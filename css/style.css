@@ -318,3 +318,8 @@ html[data-theme] .btn.pri,.ssadd{min-height:48px}
 html[data-theme=atelier] .btn.pri{font-size:.95rem}
 html[data-theme=contrast] .ssadd,html[data-theme=contrast] .viewer.ss .ssbuy .btn.pri{background:#00b050!important;color:#000!important;border:2px solid #fff!important;box-shadow:none}
 @media(max-width:600px){.viewer.ss .ssbuy{bottom:5.6rem}.viewer.ss:has(.ssbuy) img{margin-bottom:19rem}}
+
+.viewer.ss:has(.ssbuy) .ssbuy{bottom:var(--barh,2.9rem)!important;z-index:3}
+.viewer.ss .ssbar{z-index:4}
+.viewer.ss:has(.ssbuy) .ssbar{background:#000}
+@media(max-width:600px){.viewer.ss:has(.ssbuy) img{max-height:calc(100dvh - var(--barh,6rem) - 15rem);margin-bottom:calc(var(--barh,6rem) + 10rem)}.viewer.ss .ssbuy{max-height:calc(100dvh - var(--barh,6rem) - 14rem)}}

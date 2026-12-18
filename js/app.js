@@ -641,3 +641,9 @@
   addEventListener('hashchange', route);
   applyPrefs(); syncCart(); route();
 })();
+
+/* aranjare: panoul de cumpărare stă mereu deasupra barei de control, indiferent de câte rânduri are */
+(function(){function fix(){var o=document.querySelector('.viewer.ss');if(!o)return;var bar=o.querySelector('.ssbar');if(!bar)return;o.style.setProperty('--barh',bar.offsetHeight+'px')}
+window.addEventListener('resize',fix);window.addEventListener('orientationchange',fix);
+new MutationObserver(function(){requestAnimationFrame(fix)}).observe(document.body,{childList:true,subtree:true});
+setInterval(fix,700)})();
