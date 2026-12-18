@@ -1,2 +1,4 @@
 ﻿license: Freeware
 link: https://www.fontspace.com/hiatus-font-f58685
+
+Nota artED: fonturile Hiatus.woff2/Hiatus-ro.ttf contin in plus literele ă â î ș ț Ă Â Î Ș Ț, compuse din glifele originale (tools/hiatus_diacritice.py). Original: Khurasan, freeware.
