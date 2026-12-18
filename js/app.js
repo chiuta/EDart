@@ -131,7 +131,7 @@
     return '<section><div class="wrap two"><div class="reveal"><h2>Contact</h2><p>Scrie-mi pentru o ofertă, un print personalizat al unei lucrări de pe Facebook sau Instagram, sau pentru cursuri.</p><p><a href="mailto:' + S.email + '">' + S.email + '</a><br><a href="' + S.facebook + '" rel="noopener">Facebook</a> · <a href="' + S.instagram + '" rel="noopener">Instagram</a></p></div>' + contactForm() + '</div></section>';
   }
   function contactForm() {
-    return '<form class="panel reveal" id="cform"><label for="cn">Nume</label><input id="cn" required><label for="ce">E-mail</label><input id="ce" type="email" required><label for="cm">Mesaj</label><textarea id="cm" rows="5" required></textarea><p class="row"><button class="btn pri" type="submit">Trimite prin e-mail</button></p><p class="mut">Formularul deschide aplicația ta de e-mail; nu trimitem date către niciun server.</p></form>';
+    return '<form class="panel reveal" id="cform"><label for="cn">Nume</label><input id="cn" required><label for="ce">E-mail</label><input id="ce" type="email" required><label for="cm">Mesaj</label><textarea id="cm" rows="5" required></textarea><p class="row"><button class="btn pri" type="submit">Trimite prin e-mail</button></p><p class="mut">Formularul deschide aplicația ta de e-mail; nu trimitem date către niciun server. Dacă nu se deschide, scrie direct la <a href="mailto:' + S.email + '">' + S.email + '</a> (selectează și copiază adresa).</p></form>';
   }
   function pagePortfolio(cid) {
     var cats = D.categories.filter(function (c) { return c.id !== 'cursuri'; });
