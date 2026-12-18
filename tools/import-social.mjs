@@ -83,5 +83,5 @@ if (args.instagram) console.log('Instagram:', add(await instagram(args.instagram
 if (args.youtube) console.log('YouTube:', add(await youtube(args.youtube)));
 all.sort((a, b) => b.date.localeCompare(a.date));
 await mkdir(path.dirname(OUT), { recursive: true });
-await writeFile(OUT, `/* Generat de tools/import-social.mjs — ${new Date().toISOString().slice(0, 10)} */\nwindow.EDART_SOCIAL = ${JSON.stringify({ items: all }, null, 1)};\n`);
+await writeFile(OUT, `/* Generat de tools/import-social.mjs — ${new Date().toISOString().slice(0, 10)} */\nwindow.EDART_SOCIAL = JSON.parse(${JSON.stringify(JSON.stringify({ items: all }))});\n`);
 console.log('Total în', OUT + ':', all.length);

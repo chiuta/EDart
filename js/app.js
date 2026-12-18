@@ -37,7 +37,7 @@
     var real = src && (prefs.remote || !/^https?:/.test(src)), th = real && /^media\/(20\d\d)\//.test(src) ? 'media/t/' + src.slice(6) + '.webp' : null;
     return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + esc(th || (real ? src : cover(title))) + '" alt="' + esc(title) + '" loading="lazy" decoding="async" data-t="' + esc(title) + '"' + (th ? ' data-o="' + esc(src) + '" srcset="' + esc(th.replace('media/t/', 'media/t2/')) + ' 420w, ' + esc(th) + ' 640w" sizes="(max-width:860px) 50vw, 33vw"' : '') + (function () { var d = th && window.EDART_DIM && window.EDART_DIM[th]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ' width="400" height="300"'; })() + (real ? ' referrerpolicy="no-referrer"' : '') + '>';
   }
-  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fb) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.removeAttribute('srcset'); t.src = t.dataset.o; return; } t.dataset.fb = '1'; t.src = cover(t.dataset.t); } }, true);
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fb) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.removeAttribute('srcset'); t.src = t.dataset.o; return; } var cur = t.getAttribute('src') || ''; if (/^media\/(20\d\d)\//.test(cur) && !t.dataset.o3 && prefs.remote) { t.dataset.o3 = '1'; t.src = 'https://edart.ro/wp-content/uploads/' + cur.slice(6); return; } t.dataset.fb = '1'; t.src = cover(t.dataset.t); } }, true);
 
   /* ---------- preț ---------- */
   function unit(item, oi, cotton) {
@@ -257,7 +257,8 @@
   }
   function loadArticles() { lazyJs('js/articles.js', '_artReq', function () { if (/^#\/blog/.test(location.hash)) route(true); }); }
   function loadSocial() { lazyJs('js/social.js', '_socReq', function () { var h = location.hash || '#/'; if (/^#\/?$/.test(h)) { var e = $('#socialHome'); if (e) { var t = document.createElement('div'); t.innerHTML = socialHomeSec(); e.replaceWith(t.firstChild); reveal(); } } else if (/^#\/social/.test(h)) route(true); }); }
-  if (!window.EDART_SOCIAL) { var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); }; window.addEventListener('load', function () { var e = $('#socialHome'); if (e && 'IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); loadSocial(); } }, { rootMargin: '900px' }); io.observe(e); idle(function () { setTimeout(loadSocial, 6000); }, { timeout: 8000 }); } else idle(loadSocial, { timeout: 4000 }); }); if (/^#\/social/.test(location.hash)) loadSocial(); }
+  function watchSocial() { if (window.EDART_SOCIAL || window._socReq) return; var e = $('#socialHome'); if (!e) return; if (!('IntersectionObserver' in window)) { loadSocial(); return; } var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); loadSocial(); } }, { rootMargin: '900px' }); io.observe(e); }
+  if (/^#\/social/.test(location.hash) && !window.EDART_SOCIAL) loadSocial();
   if (!(window.EDART.posts || []).some(function (p) { return p.full; })) { if (/^#\/blog\//.test(location.hash)) loadArticles(); else window.addEventListener('load', function () { setTimeout(loadArticles, 600); }); }
   window.addEventListener('hashchange', function () { if (/^#\/blog\//.test(location.hash)) loadArticles(); if (/^#\/social/.test(location.hash) && !window.EDART_SOCIAL) loadSocial(); });
 
@@ -337,7 +338,7 @@
     else html = page404();
     var y = scrollY; app.innerHTML = html; renderNav(h); if (soft === true) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
     document.title = (k ? ({ portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' }[k] || 'EDart') + ' — ' : '') + 'EDart';
-    bindPage(); reveal(); if (HOME_REST) { var hr = HOME_REST; HOME_REST = null; setTimeout(function () { if (!/^#\/?$/.test(location.hash || '#/')) return; app.insertAdjacentHTML('beforeend', hr); bindPage(); reveal(); }, 0); } if (k === 'calitate') runQuality(); if (prefs.motion && root.dataset.theme !== 'contrast') startHero();
+    bindPage(); reveal(); if (HOME_REST) { var hr = HOME_REST; HOME_REST = null; setTimeout(function () { if (!/^#\/?$/.test(location.hash || '#/')) return; app.insertAdjacentHTML('beforeend', hr); bindPage(); reveal(); watchSocial(); }, 0); } if (k === 'calitate') runQuality(); if (prefs.motion && root.dataset.theme !== 'contrast') startHero();
   }
   function reveal() {
     var els = $$('.reveal'); if (!('IntersectionObserver' in window) || !prefs.motion) { els.forEach(function (e) { e.classList.add('in'); }); return; }
