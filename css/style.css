@@ -274,3 +274,18 @@ main a img,main .tile img,main .card img{cursor:pointer}
 .toast button{margin-left:.6rem;border:0;border-radius:99px;padding:.3rem .8rem;background:#f5b800;color:#000;cursor:pointer;font:inherit}
 .viewer.ss .ssgt img{position:static!important;inset:auto!important;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none;margin:0;transform:none!important;animation:none!important;cursor:pointer;pointer-events:none}
 .viewer.ss .ssgg .ssgt{position:relative;inset:auto;top:auto;right:auto;bottom:auto;left:auto;width:auto;height:auto;border-radius:8px;background:#222;display:block;transform:none;font-size:1rem}
+
+/* Contrast — corecturi pentru toate temele (WCAG AA) */
+html[data-theme=contrast] #nav a:hover,html[data-theme=contrast] #nav a[aria-current]{background:#ffe600;color:#000;outline:2px solid #fff}
+html[data-theme=contrast] .badge2{background:#000;color:#fff;border:1px solid #fff}
+html[data-theme=contrast] .qres a:hover{background:#ffe600;color:#000}
+html[data-theme=contrast] a:focus-visible,html[data-theme=contrast] button:focus-visible{outline:3px solid #ffe600;outline-offset:2px}
+html[data-theme=hartie]{--a3:#0a6b55;--mut:#4d4235}
+html[data-theme=hartie] .btn.pri,html[data-theme=hartie] .btn.pri:hover,html[data-theme=hartie] .chip[aria-pressed=true]{color:#fff}
+html[data-theme=hartie] .chip[aria-pressed=true]{background:#a01f55;border-color:#a01f55}
+html[data-theme=hartie] .btn.pri{background:linear-gradient(90deg,#a01f55,#3a4bc9)}
+.skip{color:#000;background:#ffe600}
+.im.yt .play,.im.ig .play,.im.fbp .play{background:radial-gradient(closest-side,#0007,transparent)}
+.badge2{color:var(--ink)}
+@media (forced-colors:active){.btn,.chip,.ico{border:1px solid ButtonText}#nav a[aria-current]{outline:2px solid Highlight}}
+html[data-theme=hartie] .cart span:last-child,html[data-theme=hartie] #btnCart span{color:#fff;background:#a01f55}
