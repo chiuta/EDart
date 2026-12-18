@@ -1,4 +1,4 @@
-/* EDart — date site. Conținutul (lucrări, prețuri) aparține artistului Eugen Demetercă.
+/* artED — date site. Conținutul (lucrări, prețuri) aparține artistului Eugen Demetercă.
    Imaginile sunt încărcate de pe edart.ro (vezi USE_REMOTE_IMAGES); dacă lipsesc, se generează coperți. */
 window.EDART = (function () {
   var U = 'media/';
@@ -22,7 +22,7 @@ window.EDART = (function () {
       desc: 'Aproape orice model de cană ceramică se poate face și pe cană metalică emailată; desenul va fi mai îngust pe înălțime din cauza formatului. Nume sau text scurt: +5 lei.',
       cover: m + '20250224_150658-4.jpg', orig: 'https://edart.ro/portfolio/cani-metalice/' },
     { id: 'tricouri', title: 'Tricouri', short: 'Tricouri', kind: 'simple',
-      desc: 'Tricouri din bumbac cu grafică EDart, albe sau negre, mărimile S, M, L, XL (nu toate mărimile există pentru fiecare model). Prețurile sunt într-un tabel în imagine pe site-ul original.',
+      desc: 'Tricouri din bumbac cu grafică artED, albe sau negre, mărimile S, M, L, XL (nu toate mărimile există pentru fiecare model). Prețurile sunt într-un tabel în imagine pe site-ul original.',
       cover: m + 'tricouri-1400.jpg', orig: 'https://edart.ro/portfolio/tricouri-bumbac/' },
     { id: 'ceasuri', title: 'Ceasuri de perete', short: 'Ceasuri', kind: 'simple',
       desc: 'Ceasuri cu carcasă de aluminiu și grafică artED creată pentru ele. Două mărimi: 15 cm — 60 lei, 20 cm — 80 lei. Un nume sau text scurt: +5 lei.',
@@ -103,7 +103,7 @@ window.EDART = (function () {
   var pastEvents = ['SpaceFest 2024', 'Focșani 2023'];
 
   var about = {
-    name: 'Eugen Demetercă', sign: 'EDart',
+    name: 'Eugen Demetercă', sign: 'artED',
     lead: 'Artist vizual multidisciplinar și director de imagine (operator) de televiziune. Lucrează în artă tradițională și digitală, film, fotografie, blogging și predă grafică asistată de inteligența artificială.',
     studies: 'A urmat o școală de arte în paralel cu școala generală, apoi liceul de artă, și a absolvit Facultatea de Film a UNATC, secția Imagine de film și televiziune. A continuat să învețe instrumente de imagine digitală și stăpânește mai multe programe de grafică 2D, 3D și IA.',
     timeline: [
@@ -139,7 +139,7 @@ window.EDART = (function () {
   ];
 
   var site = {
-    name: 'EDart', tagline: 'Arta lui Eugen Demetercă — tablouri, fotografie, căni, tricouri, ceasuri, calendare și cursuri',
+    name: 'artED', tagline: 'Arta lui Eugen Demetercă — tablouri, fotografie, căni, tricouri, ceasuri, calendare și cursuri',
     email: 'eugen@edart.ro', facebook: 'http://facebook.com/eugen.de.16', instagram: 'https://www.instagram.com/artedvibe',
     original: 'https://edart.ro/',
     logo: U + '2025/02/cropped-logofinal-edart.jpg',
