@@ -156,7 +156,19 @@
   }
   var EDIT = false;
   function hideSet() { var a = (window.EDART_HIDDEN || []).slice(); try { a = a.concat(JSON.parse(localStorage.getItem('edart.hide') || '[]')); } catch (e) { } var o = {}; a.forEach(function (i) { o[i] = 1; }); return o; }
-  function socialItems() { var a = (window.EDART_SOCIAL && window.EDART_SOCIAL.items) || []; if (EDIT) return a; var h = hideSet(); return a.filter(function (x) { return !h[x.id]; }); }
+  var SOCP = null;
+  function socialClean(a) {
+    var seen = {}, out = [];
+    a.forEach(function (x) {
+      var t = (x.text || '').trim();
+      if (/Vezi mai mult|See more/.test(t) || /https?:\/\/\S*\.\.\./.test(t)) t = '';
+      else { var k = x.src + '|' + t.toLowerCase().replace(/\W+/g, '').slice(0, 120); if (t.length > 40) { if (seen[k]) t = ''; else seen[k] = 1; } }
+      if (!t && !x.img && !x.full && !x.embed && !x.video) return;
+      out.push(t === (x.text || '').trim() ? x : Object.assign({}, x, { text: t }));
+    });
+    return out;
+  }
+  function socialItems() { var a = (window.EDART_SOCIAL && window.EDART_SOCIAL.items) || []; if (EDIT) return a; if (!SOCP || SOCP.n !== a.length) SOCP = { n: a.length, l: socialClean(a) }; var h = hideSet(); return SOCP.l.filter(function (x) { return !h[x.id]; }); }
   function socialCard(x) {
     var txt = x.text || '', short = txt.length > 320 ? txt.slice(0, 320).replace(/\s+\S*$/, '') + '…' : txt;
     var media = x.full ? '<div class="im gimg" data-full="' + esc(x.full) + '"' + (x.lo ? ' data-lo="1"' : '') + (x.url ? ' data-orig="' + esc(x.url) + '"' : '') + ' role="button" tabindex="0" aria-label="Deschide imaginea">' + img(x.img, (txt.slice(0, 90).replace(/\s+/g, ' ') || SRC[x.src] + ' ' + x.date)) + '</div>' : x.fb ? '<div class="im fbp" data-fb="' + esc(x.fb) + '" role="button" tabindex="0" aria-label="Încarcă postarea Facebook">' + img(null, 'Facebook · postare cu foto/video') + '<span class="play">⤓</span></div>' : x.embed && x.full ? '<div class="im gimg" data-full="' + esc(x.full) + '" role="button" tabindex="0" aria-label="Deschide imaginea">' + img(x.img, (txt.slice(0, 90).replace(/\s+/g, ' ') || 'Postare Instagram ' + x.date)) + '</div>' : x.embed ? '<div class="im ig" data-embed="' + esc(x.embed) + '" role="button" tabindex="0" aria-label="Încarcă postarea Instagram">' + img(x.img, 'Postare Instagram ' + x.date) + '<span class="play">⤓</span></div>' : x.video ? '<div class="im yt" data-yt="' + esc(x.video) + '" role="button" tabindex="0" aria-label="Redă videoclipul">' + img(x.img, txt.slice(0, 40) || 'Video') + '<span class="play">▶</span></div>' : (x.img ? '<div class="im">' + img(x.img, txt.slice(0, 40) || SRC[x.src]) + '</div>' : '');
@@ -212,7 +224,7 @@
     return '<section><div class="wrap prose qpage"><div class="crumbs"><a href="#/">Acasă</a> › Calitate și securitate</div><h1>Calitate și securitate</h1><p>Indicatorii de performanță și de securitate ai acestui site: măsurători făcute la construire și verificări făcute chiar acum, în browserul tău.</p>' + sc +
       '<section aria-labelledby="qh2"><h2 id="qh2">Performanță în direct (această vizită)</h2><ul class="qlist" id="qperf"><li>Se măsoară…</li></ul></section>' +
       '<section aria-labelledby="qh3"><h2 id="qh3">Securitate verificată acum, în browserul tău</h2><ul class="qlist" id="qsec"><li>Se verifică…</li></ul></section>' +
-      '<section aria-labelledby="qh4"><h2 id="qh4">Măsuri aplicate</h2><ul><li>Politică de securitate a conținutului (CSP): scripturi doar de pe acest domeniu, fără script inline</li><li>Fără cookie-uri, fără urmărire, fără analiză, fără scripturi sau fonturi de la terți</li><li>Referrer: strict-origin-when-cross-origin; legăturile externe au rel=noopener</li><li>base-uri și form-action limitate la acest domeniu; iframe-uri doar către Facebook, Instagram și YouTube (nocookie), încărcate la cerere</li><li>Imagini în format WebP, miniaturi pentru liste, încărcare leneșă; textele sociale și articolele se încarcă după prima afișare</li><li>Accesibilitate: link „Sari la conținut”, navigare de la tastatură, teme cu contrast ridicat, dimensiune text reglabilă, citire cu voce, animații opționale</li><li>Fără dependențe la rulare, fără pas de construire pentru site (doar pentru varianta single-file)</li><li>Raportare vulnerabilități: <a href="https://github.com/chiuta/artED/security" rel="noopener">GitHub</a> · <a href="https://edart.fediverse.ro/.well-known/security.txt">security.txt</a></li></ul><p class="mut">Conținut: ' + D.items.length + ' lucrări, ' + D.posts.length + ' articole, ' + socialItems().length + ' postări din rețele sociale.</p></section></div></section>';
+      '<section aria-labelledby="qh4"><h2 id="qh4">Măsuri aplicate</h2><ul><li>Politică de securitate a conținutului (CSP): scripturi doar de pe acest domeniu, fără script inline</li><li>Fără cookie-uri, fără urmărire, fără analiză, fără scripturi sau fonturi de la terți</li><li>Referrer: strict-origin-when-cross-origin; legăturile externe au rel=noopener</li><li>base-uri și form-action limitate la acest domeniu; iframe-uri doar către Facebook, Instagram și YouTube (nocookie), încărcate la cerere</li><li>Imagini în format WebP, miniaturi pentru liste, încărcare leneșă; textele sociale și articolele se încarcă după prima afișare</li><li>Accesibilitate: link „Sari la conținut”, navigare de la tastatură, teme cu contrast ridicat, dimensiune text reglabilă, citire cu voce, animații opționale</li><li>Fără dependențe la rulare, fără pas de construire pentru site (doar pentru varianta single-file)</li><li>Raportare vulnerabilități: <a href="https://github.com/chiuta/EDart/security" rel="noopener">GitHub</a> · <a href="https://edart.fediverse.ro/.well-known/security.txt">security.txt</a></li></ul><p class="mut">Conținut: ' + D.items.length + ' lucrări, ' + D.posts.length + ' articole, ' + socialItems().length + ' postări din rețele sociale.</p></section></div></section>';
   }
   function runQuality() {
     var perf = $('#qperf'), sec = $('#qsec'); if (!perf || !sec) return;
@@ -244,7 +256,7 @@
       ].join('');
     }, 800);
   }
-  function page404() { return '<section><div class="wrap"><h1>Pagină negăsită</h1><p><a href="#/">Înapoi acasă</a></p></div></section>'; }
+  function page404() { return '<section><div class="wrap"><h1>Pagină negăsită</h1><p>Adresa nu există sau a fost mutată.</p><p><a class="btn" href="#/">Înapoi acasă</a> <a class="btn" href="#/portofoliu">Portofoliu</a></p></div></section>'; }
   function pageCart() {
     var h = '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Cerere de ofertă</div><h1>Cerere de ofertă</h1>';
     if (!cart.length) return h + '<p>Cererea este goală. <a href="#/portofoliu">Alege lucrări din portofoliu</a>.</p></div></section>';
@@ -361,7 +373,9 @@
     else if (k === 'calitate') html = pageQuality();
     else html = page404();
     var y = scrollY; app.innerHTML = html; renderNav(h); if (soft === true) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
-    document.title = (k ? ({ portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' }[k] || 'artED') + ' — ' : '') + 'artED';
+    var TT = { portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', social: 'Rețele sociale', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' };
+    var known = !k || TT[k]; document.title = !k ? 'artED — arta lui Eugen Demetercă' : (known ? TT[k] + ' — artED' : 'Pagină negăsită — artED');
+    var rb = document.querySelector('meta[name=robots]'); if (rb) rb.setAttribute('content', known ? 'index, follow, max-image-preview:large' : 'noindex, follow');
     bindPage(); reveal(); if (HOME_REST) { var hr = HOME_REST; HOME_REST = null; setTimeout(function () { if (!/^#\/?$/.test(location.hash || '#/')) return; app.insertAdjacentHTML('beforeend', hr); bindPage(); reveal(); watchSocial(); }, 0); } if (k === 'calitate') runQuality(); if (prefs.motion && root.dataset.theme !== 'contrast') startHero();
   }
   function reveal() {

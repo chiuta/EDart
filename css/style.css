@@ -339,3 +339,8 @@ html[data-theme=contrast] .ssadd,html[data-theme=contrast] .viewer.ss .ssbuy .bt
 @font-face{font-family:"Hiatus";src:url(../fonts/Hiatus.woff2) format("woff2"),local("Hiatus");font-display:swap}
 html[data-theme] .brand b{font-family:"Hiatus",var(--serif);letter-spacing:.02em}
 html[data-theme] main h1.hb,html[data-theme] main h2.hb{font-family:"Hiatus",var(--serif);font-weight:400;letter-spacing:.02em}
+/* ținte de atingere ≥44px (audit) */
+.chip{min-height:44px;display:inline-flex;align-items:center}
+.ico{min-width:44px;min-height:44px}
+.card .tx a{display:inline-flex;align-items:center;min-height:44px}
+footer a,.foot a{display:inline-block;padding:.75rem .15rem}
