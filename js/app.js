@@ -310,11 +310,68 @@
   }
 
   /* ---------- cititor audio ---------- */
+  /* detectare automată a limbii + alegerea vocii potrivite */
+  var LG = {
+    ro: 'și de la în cu pe pentru este sunt care să nu un o mai dar sau ce din prin sa lui ale fost foarte acest această aceasta ca se la au fi cum și',
+    en: 'the and of to in is that for it with as was on are be this by at from or an have not but they you which their has were will can your more about',
+    fr: 'le la les des du de et est un une que qui dans pour pas sur au avec ce il elle nous vous sont plus par mais ou où été cette ses leur comme aux',
+    de: 'der die das und ist nicht ein eine zu den mit von auf für im dem sich des auch es dass als wie aber oder wir sie ich bei nach über wird sind',
+    es: 'el la los las de que y en un una es por con para no se su al lo como más pero sus le ya o este sí porque esta entre cuando muy sin sobre',
+    it: 'il lo la i gli le di che e un una è per con non si da in del della dei delle più come ma anche sono nel alla questo quello suo loro tra',
+    pt: 'o a os as de que e do da em um uma para com não se na no por mais como mas foi ao ele ela seu sua ou ser quando muito já também nos pelo',
+    hu: 'a az és hogy nem egy is van volt meg de ez azt mint csak már vagy még el ki be fel le át rá igen sem ha',
+    nl: 'de het een en van ik te dat die in is niet zijn op aan met ook als maar voor er om dan nog wel naar door over'
+  }, LGW = null;
+  function detectLang(t, dflt) {
+    t = String(t || ''); var n = t.length;
+    var sc = function (re) { var m = t.match(re); return m ? m.length : 0; };
+    var cy = sc(/[\u0400-\u04FF]/g), gr = sc(/[\u0370-\u03FF]/g), ar = sc(/[\u0600-\u06FF]/g), he = sc(/[\u0590-\u05FF]/g), ka = sc(/[\u3040-\u30FF]/g), han = sc(/[\u4E00-\u9FFF]/g), ko = sc(/[\uAC00-\uD7AF]/g);
+    var lat = sc(/[A-Za-zÀ-ž]/g), top = Math.max(cy, gr, ar, he, ka, han, ko);
+    if (top > lat && top > 3) { if (top === ka || (ka && han)) return 'ja-JP'; if (top === han) return 'zh-CN'; if (top === ko) return 'ko-KR'; if (top === gr) return 'el-GR'; if (top === ar) return 'ar-SA'; if (top === he) return 'he-IL'; return /[іїєґ]/i.test(t) ? 'uk-UA' : 'ru-RU'; }
+    if (!LGW) { LGW = {}; Object.keys(LG).forEach(function (k) { var o = {}; LG[k].split(' ').forEach(function (w) { o[w] = 1; }); LGW[k] = o; }); }
+    var words = t.toLowerCase().match(/[a-zà-ž]+/g) || [], score = {};
+    Object.keys(LG).forEach(function (k) { score[k] = 0; });
+    words.forEach(function (w) { Object.keys(LGW).forEach(function (k) { if (LGW[k][w]) score[k]++; }); });
+    var bonus = function (k, re, m) { score[k] += sc(re) * m; };
+    bonus('ro', /[ăășțţşâî]/gi, 3); bonus('de', /[äöüß]/gi, 2); bonus('es', /[ñ¿¡]/gi, 3); bonus('pt', /[ãõ]/gi, 3); bonus('fr', /[èêëùûœçà]/gi, 1); bonus('hu', /[őű]/gi, 4); bonus('it', /[ìò]/gi, 1);
+    var best = null, bv = 0; Object.keys(score).forEach(function (k) { if (score[k] > bv) { bv = score[k]; best = k; } });
+    if (!best || bv < 2) return dflt || 'ro-RO';
+    return { ro: 'ro-RO', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT', pt: 'pt-PT', hu: 'hu-HU', nl: 'nl-NL' }[best];
+  }
+  var VOICES = [];
+  function loadVoices() { try { VOICES = speechSynthesis.getVoices() || []; } catch (e) { VOICES = []; } }
+  if (window.speechSynthesis) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { } }
+  function pickVoice(lang) {
+    if (!VOICES.length) loadVoices();
+    var base = lang.slice(0, 2).toLowerCase(), best = null, bs = -1;
+    VOICES.forEach(function (v) { var vl = (v.lang || '').replace('_', '-'); if (vl.slice(0, 2).toLowerCase() !== base) return; var sc = 1 + (vl.toLowerCase() === lang.toLowerCase() ? 3 : 0) + (v.localService ? 1 : 0) + (/natural|neural|google|online/i.test(v.name) ? 1 : 0); if (sc > bs) { bs = sc; best = v; } });
+    return best;
+  }
+  /* citește un text pe bucăți, cu limba detectată pentru fiecare bucată */
+  function speakAuto(text, rate, onend) {
+    var s = window.speechSynthesis; if (!s) return;
+    s.cancel();
+    var parts = String(text).replace(/\s+/g, ' ').match(/[^.!?…]+[.!?…]*\s*/g) || [String(text)], chunks = [], cur = '';
+    parts.forEach(function (p) { if ((cur + p).length > 220 && cur) { chunks.push(cur); cur = p; } else cur += p; });
+    if (cur.trim()) chunks.push(cur);
+    var whole = detectLang(text), prev = whole, i = 0;
+    SPEAK_TOK++; var tok = SPEAK_TOK;
+    (function next() {
+      if (tok !== SPEAK_TOK) return;
+      if (i >= chunks.length) { if (onend) onend(); return; }
+      var c = chunks[i++], lg = c.length < 40 ? prev : detectLang(c, whole); prev = lg;
+      var u = new SpeechSynthesisUtterance(c), v = pickVoice(lg); u.lang = lg; if (v) u.voice = v; if (rate) u.rate = rate;
+      u.onend = next; u.onerror = function (e) { if (e && (e.error === 'canceled' || e.error === 'interrupted')) return; next(); };
+      s.speak(u);
+    })();
+  }
+  var SPEAK_TOK = 0;
+  function stopSpeak() { SPEAK_TOK++; if (window.speechSynthesis) speechSynthesis.cancel(); }
   function readAloud(btn) {
     var s = window.speechSynthesis; if (!s) { btn.textContent = 'Indisponibil'; return; }
-    if (s.speaking) { s.cancel(); btn.textContent = '🔊 Ascultă'; return; }
-    var u = new SpeechSynthesisUtterance($('#readable').innerText); u.lang = 'ro-RO'; u.onend = function () { btn.textContent = '🔊 Ascultă'; };
-    s.speak(u); btn.textContent = '⏹ Oprește';
+    if (s.speaking) { stopSpeak(); btn.textContent = '🔊 Ascultă'; return; }
+    btn.textContent = '⏹ Oprește';
+    speakAuto($('#readable').innerText, 0, function () { btn.textContent = '🔊 Ascultă'; });
   }
 
   /* ---------- hero animat ---------- */
@@ -463,8 +520,8 @@
     SS.cap = cap; SS.o.querySelector('.sscap').textContent = cap;
     ssNote(); if (SS.say) ssSpeak();
   }
-  function ssSpeak() { var sy = window.speechSynthesis; if (!sy || !SS || !SS.cap) return; sy.cancel(); var u = new SpeechSynthesisUtterance(SS.cap); u.lang = 'ro-RO'; u.rate = 0.95; sy.speak(u); }
-  function ssSay(on) { SS.say = on; var b = SS.o.querySelector('[data-ss=say]'); b.setAttribute('aria-pressed', on); b.textContent = on ? '🗣 Citește: da' : '🗣 Citește'; if (on) ssSpeak(); else if (window.speechSynthesis) speechSynthesis.cancel(); }
+  function ssSpeak() { var sy = window.speechSynthesis; if (!sy || !SS || !SS.cap) return; speakAuto(SS.cap, 0.95); }
+  function ssSay(on) { SS.say = on; var b = SS.o.querySelector('[data-ss=say]'); b.setAttribute('aria-pressed', on); b.textContent = on ? '🗣 Citește: da' : '🗣 Citește'; if (on) ssSpeak(); else stopSpeak(); }
   function ssSound(on) { SS.snd = on; save('ssnd', on); var b = SS.o.querySelector('[data-ss=snd]'); b.setAttribute('aria-pressed', on); b.textContent = on ? '🔊 Sunet' : '🔇 Sunet'; if (on) ssNote(); else if (AU) AU.m.gain.setTargetAtTime(0, AU.c.currentTime, .1); }
   var AU = null;
   function ssAudio() {
@@ -610,7 +667,7 @@
     if (on) SS.t = setInterval(function () { ssGo(1); }, SS.ctx.ms);
     SS.o.querySelector('[data-ss=play]').textContent = on ? '❚❚ Pauză' : '▶ Redare';
   }
-  function ssClose() { if (!SS) return; clearInterval(SS.t); ssStopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (document.fullscreenElement) document.exitFullscreen(); SS.o.remove(); SS = null; }
+  function ssClose() { if (!SS) return; clearInterval(SS.t); ssStopAudio(); stopSpeak(); if (document.fullscreenElement) document.exitFullscreen(); SS.o.remove(); SS = null; }
   document.addEventListener('click', function (e) {
     var hb = e.target.closest && e.target.closest('[data-hide]');
     if (hb) { var id = hb.dataset.hide, a; try { a = JSON.parse(localStorage.getItem('edart.hide') || '[]'); } catch (x) { a = []; } var k = a.indexOf(id); if (k > -1) a.splice(k, 1); else a.push(id); localStorage.setItem('edart.hide', JSON.stringify(a)); var on = a.indexOf(id) > -1 || (window.EDART_HIDDEN || []).indexOf(id) > -1; hb.setAttribute('aria-pressed', on); hb.textContent = on ? 'Ascunsă — arată' : 'Ascunde'; hb.closest('.card').classList.toggle('ishid', on); var n = $('#hidN'); if (n) n.textContent = Object.keys(hideSet()).length; return; }
