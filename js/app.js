@@ -34,10 +34,10 @@
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
   function img(src, title, cls) {
-    var real = src && (prefs.remote || !/^https?:/.test(src));
-    return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + esc(real ? src : cover(title)) + '" alt="' + esc(title) + '" loading="lazy" decoding="async" data-t="' + esc(title) + '"' + (real ? ' referrerpolicy="no-referrer"' : '') + '>';
+    var real = src && (prefs.remote || !/^https?:/.test(src)), th = real && /^media\/(20\d\d)\//.test(src) ? 'media/t/' + src.slice(6) + '.webp' : null;
+    return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + esc(th || (real ? src : cover(title))) + '" alt="' + esc(title) + '" loading="lazy" decoding="async" data-t="' + esc(title) + '"' + (th ? ' data-o="' + esc(src) + '"' : '') + (real ? ' referrerpolicy="no-referrer"' : '') + '>';
   }
-  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fb) { t.dataset.fb = '1'; t.src = cover(t.dataset.t); } }, true);
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fb) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.src = t.dataset.o; return; } t.dataset.fb = '1'; t.src = cover(t.dataset.t); } }, true);
 
   /* ---------- preț ---------- */
   function unit(item, oi, cotton) {
@@ -204,6 +204,18 @@
     $('#lad').onclick = function () { addToCart(it.id, +$('#lo').value, !!($('#lc') && $('#lc').checked), Math.max(1, +$('#lq').value || 1), $('#lx').value.trim()); $('#lad').textContent = '✓ Adăugat'; };
   }
 
+
+  /* ---------- încărcare leneșă: textele sociale (2 MB) și articolele nu blochează prima afișare ---------- */
+  function lazyJs(src, flag, then) {
+    if (window[flag]) return; window[flag] = 1;
+    var sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = then; document.head.appendChild(sc);
+  }
+  function loadArticles() { lazyJs('js/articles.js', '_artReq', function () { if (/^#\/blog/.test(location.hash)) route(true); }); }
+  function loadSocial() { lazyJs('js/social.js', '_socReq', function () { if (/^(#\/?|#\/social.*)$/.test(location.hash || '#/')) route(true); }); }
+  if (!window.EDART_SOCIAL) { var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); }; window.addEventListener('load', function () { idle(loadSocial, { timeout: 4000 }); }); if (/^#\/social/.test(location.hash)) loadSocial(); }
+  if (!(window.EDART.posts || []).some(function (p) { return p.full; })) { if (/^#\/blog\//.test(location.hash)) loadArticles(); else window.addEventListener('load', function () { setTimeout(loadArticles, 600); }); }
+  window.addEventListener('hashchange', function () { if (/^#\/blog\//.test(location.hash)) loadArticles(); if (/^#\/social/.test(location.hash) && !window.EDART_SOCIAL) loadSocial(); });
+
   /* ---------- căutare ---------- */
   function doSearch(q) {
     q = q.trim().toLowerCase(); var out = $('#qres'); if (q.length < 2) { out.innerHTML = '<p class="mut">Scrie cel puțin două litere.</p>'; return; }
@@ -263,7 +275,7 @@
   }
 
   /* ---------- router ---------- */
-  function route() {
+  function route(soft) {
     stopHero();
     var h = location.hash || '#/', p = h.replace(/^#\/?/, '').split('/'), html;
     var k = p[0] || '';
@@ -277,7 +289,7 @@
     else if (k === 'cerere') html = pageCart();
     else if (k === 'legal') html = pageLegal();
     else html = page404();
-    app.innerHTML = html; renderNav(h); scrollTo(0, 0); app.focus({ preventScroll: true });
+    var y = scrollY; app.innerHTML = html; renderNav(h); if (soft === true) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
     document.title = (k ? ({ portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate' }[k] || 'EDart') + ' — ' : '') + 'EDart';
     bindPage(); reveal(); if (prefs.motion && root.dataset.theme !== 'contrast') startHero();
   }

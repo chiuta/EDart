@@ -15,8 +15,7 @@ html = html
   .replace('<link rel="stylesheet" href="css/style.css">', () => `<style>\n${css}\n</style>`)
   .replace('<link rel="icon" href="favicon.svg" type="image/svg+xml">', () => `<link rel="icon" href="data:image/svg+xml;base64,${Buffer.from(fav).toString('base64')}">`)
   .replace('<script src="js/data.js"></script>', () => `<script>\n${data}\n</script>`)
-  .replace('<script src="js/articles.js"></script>', () => arts ? `<script>\n${arts}\n</script>` : '')
-  .replace('<script src="js/social.js"></script>', () => `<script>\n${social}\n</script>`)
+  .replace('<!--lazy-scripts-->', () => (arts ? `<script>\n${arts}\n</script>\n` : '') + `<script>\n${social}\n</script>`)
   .replace('<script src="js/app.js"></script>', () => `<script>\n${app}\n</script>`)
   .replace('<meta property="og:image" content="og-default.png">', '<meta property="og:image" content="https://edart.fediverse.ro/og-default.png">');
 
