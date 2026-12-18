@@ -355,3 +355,14 @@ footer a,.foot a{display:inline-block;padding:.75rem .15rem}
 .viewer.ss:has(.ssbuy) img{max-height:calc(100dvh - var(--barh,3rem) - var(--buyh,0px) - 1.5rem)!important;margin-bottom:calc(var(--barh,3rem) + var(--buyh,0px))!important}
 .viewer.ss .ssp,.viewer.ss .ssn,.viewer.ss:has(.ssbuy) .ssp,.viewer.ss:has(.ssbuy) .ssn{top:max(5.5rem,calc((100dvh - var(--barh,3rem) - var(--buyh,0px))/2))!important}
 @media (max-height:440px){.viewer.ss:has(.ssbuy) .ssp,.viewer.ss:has(.ssbuy) .ssn{display:none!important}}
+/* bară mobilă pe 3 rânduri fixe: [contor Redare Sunet Citește] / [zoom] / [Galerie Distribuie Ecran complet] */
+@media (max-width:700px){
+.viewer.ss .ssbar{flex-wrap:wrap;justify-content:center;row-gap:.4rem;column-gap:.35rem}
+.viewer.ss .ssbar>.ssc,.viewer.ss .ssbar>[data-ss=play],.viewer.ss .ssbar>[data-ss=snd],.viewer.ss .ssbar>[data-ss=say]{order:1}
+.viewer.ss .ssbar>.sszm{order:2;flex:0 0 100%;display:flex;justify-content:center;align-items:center;gap:.35rem}
+.viewer.ss .ssbar>[data-ss=gal],.viewer.ss .ssbar>[data-ss=share],.viewer.ss .ssbar>[data-ss=fs]{order:3}
+.viewer.ss .ssb2{padding:.4rem .6rem;font-size:.82rem;white-space:nowrap}
+.viewer.ss .sscap{bottom:calc(var(--barh,2.9rem) + .7rem)!important}
+}
+@media (max-width:340px){.viewer.ss .ssb2{padding:.35rem .45rem;font-size:.74rem}}
+@media (max-width:340px){.top .tools{gap:.25rem}.top .ico{min-width:40px;min-height:40px;width:40px;height:40px}.brand small{display:none}}
