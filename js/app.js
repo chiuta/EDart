@@ -305,9 +305,24 @@
     ssShow();
   }
   function ssShow() {
-    var im = SS.o.querySelector('img'); im.src = SS.list[SS.i];
+    var cur = SS.list[SS.i], im = SS.o.querySelector('img'); im.src = typeof cur === 'string' ? cur : cur.u; ssBuy(typeof cur === 'string' ? null : cur.id);
     SS.o.querySelector('.ssc').textContent = (SS.i + 1) + ' / ' + SS.list.length;
-    [1, -1].forEach(function (d) { var n = new Image(); n.src = SS.list[(SS.i + d + SS.list.length) % SS.list.length]; });
+    [1, -1].forEach(function (d) { var q = SS.list[(SS.i + d + SS.list.length) % SS.list.length], n = new Image(); n.src = typeof q === 'string' ? q : q.u; });
+  }
+  function ssBuy(id) {
+    var box = SS.o.querySelector('.ssbuy'); if (box) box.remove(); if (!id) return;
+    var it = itemOf(id), c = catOf(it.cat), b = document.createElement('div'); b.className = 'ssbuy';
+    var opts = it.options.map(function (o, i) { return '<option value="' + i + '">' + esc(o.l) + (o.p != null ? ' — ' + o.p + ' lei' : '') + '</option>'; }).join('');
+    b.innerHTML = '<div class="sst"><b>' + esc(it.title) + '</b><span>' + esc(c.short) + '</span></div><select class="sso" aria-label="Variantă">' + opts + '</select>' + (it.canvasChoice ? '<label class="ssl"><input type="checkbox" class="ssc2"> bumbac +30%</label>' : '') + '<input class="ssq" type="number" min="1" value="1" aria-label="Cantitate"><span class="ssm"></span><button type="button" class="btn pri ssadd">🛒 Cumpără / Adaugă la cerere</button><a class="ssb2" href="#/cerere" data-ss="x">Vezi cererea</a><button type="button" class="ssb2" data-det="' + esc(id) + '">Detalii</button>';
+    SS.o.appendChild(b);
+    var upd = function () { var co = !!(b.querySelector('.ssc2') && b.querySelector('.ssc2').checked), q = Math.max(1, +b.querySelector('.ssq').value || 1), u = unit(it, +b.querySelector('.sso').value, co), t = lineTotal(u, q); b.querySelector('.ssm').textContent = t == null ? 'la cerere' : lei(t) + (disc(q) ? ' (-' + disc(q) + '%)' : ''); };
+    b.addEventListener('input', function () { upd(); b.querySelector('.ssadd').textContent = '🛒 Cumpără / Adaugă la cerere'; }); upd();
+    b.querySelector('.ssadd').onclick = function () { addToCart(it.id, +b.querySelector('.sso').value, !!(b.querySelector('.ssc2') && b.querySelector('.ssc2').checked), Math.max(1, +b.querySelector('.ssq').value || 1), ''); this.textContent = '✓ Adăugat în cerere'; };
+    b.querySelector('[data-det]').onclick = function () { var i = id; ssClose(); openLight(i); };
+  }
+  function ssProducts(id) {
+    var ids = $$('[data-open]').map(function (b) { return b.dataset.open; }).filter(function (x, k, a) { return a.indexOf(x) === k; });
+    ssOpen(ids.map(function (x) { return { id: x, u: itemOf(x).img }; }), Math.max(0, ids.indexOf(id)));
   }
   function ssGo(d) { if (!SS) return; SS.i = (SS.i + d + SS.list.length) % SS.list.length; ssShow(); }
   function ssPlay(on) {
@@ -323,7 +338,7 @@
     if (lim && !e.target.closest('button')) { var im = lim.querySelector('img'); if (!im) return; var items = lightList.map(function (id) { return itemOf(id).img; }); ssOpen(items, lightIdx); }
   });
   document.addEventListener('keydown', function (e) {
-    if (SS) { if (e.key === 'Escape') { e.preventDefault(); ssClose(); } else if (e.key === 'ArrowRight') ssGo(1); else if (e.key === 'ArrowLeft') ssGo(-1); else if (e.key === ' ') { e.preventDefault(); ssPlay(!SS.t); } else if (e.key === 'f' || e.key === 'F') { SS.o.querySelector('[data-ss=fs]').click(); } return; }
+    if (SS) { if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || '')) && e.key !== 'Escape') return; if (e.key === 'Escape') { e.preventDefault(); ssClose(); } else if (e.key === 'ArrowRight') ssGo(1); else if (e.key === 'ArrowLeft') ssGo(-1); else if (e.key === ' ') { e.preventDefault(); ssPlay(!SS.t); } else if (e.key === 'f' || e.key === 'F') { SS.o.querySelector('[data-ss=fs]').click(); } return; }
     if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('gimg')) document.activeElement.click();
   });
   (function () { if (!prefs.remote || !D.logo) return; var sv = $('.brand svg'); if (!sv) return; var im = new Image(); im.className = 'logo'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { sv.replaceWith(im); }; im.src = D.logo; })();
@@ -347,7 +362,7 @@
     var ig = e.target.closest('[data-embed]'); if (ig) { ig.outerHTML = '<div class="igf"><iframe src="https://www.instagram.com/p/' + encodeURIComponent(ig.dataset.embed) + '/embed/captioned/" title="Instagram" loading="lazy" allowtransparency="true" style="width:100%;height:620px;border:0;background:#fff"></iframe></div>'; return; }
     var yt = e.target.closest('[data-yt]'); if (yt) { yt.outerHTML = '<div class="im"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt.dataset.yt) + '?autoplay=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'; return; }
     var t = e.target.closest('[data-open],[data-del],[data-close],[data-lp],[data-read]'); if (!t) return;
-    if (t.dataset.open) openLight(t.dataset.open);
+    if (t.dataset.open) { ssProducts(t.dataset.open); return; }
     else if (t.dataset.del) { cart.splice(+t.dataset.del, 1); syncCart(); route(); }
     else if (t.dataset.close) { $('#dlgLight').close(); }
     else if (t.dataset.lp) { lightIdx = (lightIdx + +t.dataset.lp + lightList.length) % lightList.length; showLight(); }

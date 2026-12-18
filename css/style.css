@@ -183,3 +183,14 @@ dialog{max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:cont
 @media (max-width:600px){.viewer.ss .ssb{width:40px;height:40px}.viewer.ss .ssp,.viewer.ss .ssn{top:auto;bottom:3.6rem;transform:none}}
 .viewer.ss .ssb2{position:static;width:auto;height:auto;border-radius:999px;font-size:.95rem}
 @media (max-width:600px){.viewer.ss .ssbar{flex-wrap:wrap}}
+
+/* Slideshow produse: panou de cumpărare */
+.viewer.ss .ssbuy{position:absolute;left:0;right:0;bottom:2.9rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;padding:.7rem 1rem;background:#fffffff2;color:#000;max-height:45dvh;overflow:auto}
+.viewer.ss .ssbuy .sst{display:flex;flex-direction:column;flex:1 1 100%;text-align:center;line-height:1.25}.viewer.ss .ssbuy .sst span{opacity:.65;font-size:.85rem}
+.viewer.ss .ssbuy select,.viewer.ss .ssbuy .ssq{width:auto;max-width:100%;padding:.4rem .5rem;border:1px solid #ccc;border-radius:.5rem;font:inherit}.viewer.ss .ssbuy .ssq{width:4.2rem}
+.viewer.ss .ssbuy .ssl{display:flex;gap:.3rem;align-items:center;font-size:.9rem}.viewer.ss .ssbuy .ssl input{width:auto}
+.viewer.ss .ssbuy .ssm{font-weight:700}
+.viewer.ss .ssbuy .btn,.viewer.ss .ssbuy .ssb2{position:static;width:auto;height:auto;text-decoration:none;border:1px solid #000;background:#fff;color:#000}.viewer.ss .ssbuy .btn.pri{background:#000;color:#fff}
+.viewer.ss:has(.ssbuy) img{max-height:calc(100dvh - 15rem);margin-bottom:11rem}
+@media (max-width:600px){.viewer.ss:has(.ssbuy) img{max-height:calc(100dvh - 21rem);margin-bottom:17rem}.viewer.ss:has(.ssbuy) .ssp,.viewer.ss:has(.ssbuy) .ssn{bottom:auto;top:30%}}
+.viewer.ss{background:#000f}
