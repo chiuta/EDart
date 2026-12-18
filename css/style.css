@@ -329,3 +329,5 @@ html[data-theme=contrast] .ssadd,html[data-theme=contrast] .viewer.ss .ssbuy .bt
 @keyframes cutfloat{50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.blob.cut img{animation:none}}
 .ath-pic{display:flex;align-items:flex-end}.ath-pic .blob.cut{height:auto}
+
+.viewer.ss .sslo{position:absolute;left:50%;top:.8rem;transform:translateX(-50%);z-index:5;background:#000c;color:#fff;border:1px solid #fff6;border-radius:999px;padding:.35rem .9rem;font-size:.82rem;max-width:92vw;text-align:center}.viewer.ss .sslo a{color:#ffd54a;text-decoration:underline}
