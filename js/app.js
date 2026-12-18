@@ -179,7 +179,7 @@
   }
   function pageContact() { return '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Contact</div><h1>Contact</h1></div></section>' + contactBlock(); }
   function pageLegal() {
-    return '<section><div class="wrap prose"><div class="crumbs"><a href="#/">Acasă</a> › Confidențialitate</div><h1>Confidențialitate, cookie-uri, termeni</h1><p>Această reimplementare nu folosește cookie-uri, nu are statistici externe și nu trimite date către niciun server. Aspectul ales și cererea de ofertă se păstrează doar în spațiul local al browserului tău și pot fi șterse oricând din setările browserului.</p><p>Formularele deschid aplicația ta de e-mail. Imaginile se încarcă de pe edart.ro dacă opțiunea din „Aspect” este bifată; în acest caz serverul edart.ro vede cererea de imagine.</p><p>Politica de confidențialitate, cookie-urile și termenii și condițiile oficiale ale magazinului sunt cele de pe <a href="https://edart.ro/politica-de-confidentialitate/" rel="noopener">edart.ro</a>.</p></div>' + (D.legal ? '<div class="prose"><h2>Textele de pe site-ul original</h2>' + D.legal.map(function (t, n) { return (/^(Politica|Termeni|Ce |Cum )/.test(t) || /^\d\. /.test(t) && false) ? '<h3>' + esc(t) + '</h3>' : '<p>' + esc(t) + '</p>'; }).join('') + '</div>' : '') + '</section>';
+    return '<section><div class="wrap prose"><div class="crumbs"><a href="#/">Acasă</a> › Confidențialitate</div><h1>Confidențialitate, cookie-uri, termeni</h1><p>Această reimplementare nu folosește cookie-uri, nu are statistici externe și nu trimite date către niciun server. Aspectul ales și cererea de ofertă se păstrează doar în spațiul local al browserului tău și pot fi șterse oricând din setările browserului.</p><p>Formularele deschid aplicația ta de e-mail. Imaginile se încarcă de pe edart.ro dacă opțiunea din „Aspect” este bifată; în acest caz serverul edart.ro vede cererea de imagine.</p><p>Politica de confidențialitate, cookie-urile și termenii și condițiile oficiale ale magazinului sunt cele de pe <a href="https://edart.ro/politica-de-confidentialitate/" rel="noopener">edart.ro</a>.</p></div>' + (D.legal ? '<div class="wrap prose"><h2>Textele de pe site-ul original</h2>' + D.legal.map(function (t, n) { return (/^(Politica|Termeni|Ce |Cum )/.test(t) || /^\d\. /.test(t) && false) ? '<h3>' + esc(t) + '</h3>' : '<p>' + esc(t) + '</p>'; }).join('') + '</div>' : '') + '</section>';
   }
   /* ---------- Calitate și securitate (ca pe fan.fediverse.ro) ---------- */
   var QL = window.EDART_QUALITY || null;
@@ -352,20 +352,22 @@
     ssClose(); if (!list.length) return;
     list = list.map(function (x) { return typeof x === 'string' ? { u: x } : x; });
     var o = document.createElement('div'); o.className = 'viewer ss'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Slideshow imagini');
-    o.innerHTML = '<img alt="" referrerpolicy="no-referrer"><button type="button" class="ssb ssx" data-ss="x" aria-label="Închide">✕</button><button type="button" class="ssb ssp" data-ss="prev" aria-label="Anterioara">‹</button><button type="button" class="ssb ssn" data-ss="next" aria-label="Următoarea">›</button><div class="sscap" aria-live="polite"></div><div class="ssbar"><span class="ssc"></span><button type="button" class="ssb2" data-ss="play">▶ Redare</button><button type="button" class="ssb2" data-ss="snd" aria-pressed="true">🔊 Sunet</button><button type="button" class="ssb2" data-ss="say" aria-pressed="false">🗣 Citește</button><button type="button" class="ssb2" data-ss="fs">⛶ Ecran complet</button></div>';
+    o.innerHTML = '<img alt="" referrerpolicy="no-referrer"><button type="button" class="ssb ssx" data-ss="x" aria-label="Închide">✕</button><button type="button" class="ssb ssp" data-ss="prev" aria-label="Anterioara">‹</button><button type="button" class="ssb ssn" data-ss="next" aria-label="Următoarea">›</button><div class="sscap" aria-live="polite"></div><div class="ssbar"><span class="ssc"></span><button type="button" class="ssb2" data-ss="play">▶ Redare</button><button type="button" class="ssb2" data-ss="snd" aria-pressed="true">🔊 Sunet</button><button type="button" class="ssb2" data-ss="say" aria-pressed="false">🗣 Citește</button><span class="sszm" role="group" aria-label="Zoom"><button type="button" class="ssb2" data-ss="zout" aria-label="Micșorează">−</button><input type="range" class="ssz" min="100" max="300" step="10" value="100" aria-label="Zoom 100–300%"><button type="button" class="ssb2" data-ss="zin" aria-label="Mărește">+</button><button type="button" class="ssb2 sszv" data-ss="zreset" aria-label="Zoom 100%">100%</button></span><button type="button" class="ssb2" data-ss="share" aria-haspopup="true" aria-expanded="false">↗ Distribuie</button><button type="button" class="ssb2" data-ss="fs">⛶ Ecran complet</button></div>';
     document.body.appendChild(o);
-    SS = { o: o, list: list, i: Math.max(0, idx), t: null, x0: null, dir: 1, ctx: ssCtx(list[Math.max(0, idx)]), snd: load('ssnd', true), say: false };
+    SS = { o: o, list: list, i: Math.max(0, idx), t: null, x0: null, dir: 1, ctx: ssCtx(list[Math.max(0, idx)]), snd: load('ssnd', true), say: false, z: 1, px: 0, py: 0 };
+    ssBindZoom(o);
     o.addEventListener('click', function (e) {
       var a = e.target.closest('[data-ss]'); var k = a ? a.dataset.ss : (e.target === o ? 'x' : '');
       if (k === 'x') ssClose(); else if (k === 'prev') ssGo(-1); else if (k === 'next') ssGo(1);
-      else if (k === 'play') ssPlay(!SS.t); else if (k === 'snd') ssSound(!SS.snd); else if (k === 'say') ssSay(!SS.say); else if (k === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (o.requestFullscreen) o.requestFullscreen().catch(function () {}); }
+      else if (k === 'play') ssPlay(!SS.t); else if (k === 'snd') ssSound(!SS.snd); else if (k === 'say') ssSay(!SS.say); else if (k === 'zin') ssZoom(SS.z + .25); else if (k === 'zout') ssZoom(SS.z - .25); else if (k === 'zreset') ssZoom(1); else if (k === 'share') ssShare(); else if (k === 'sh') ssShareGo(a.dataset.n); else if (k === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (o.requestFullscreen) o.requestFullscreen().catch(function () {}); }
     });
     o.addEventListener('touchstart', function (e) { SS.x0 = e.touches[0].clientX; }, { passive: true });
-    o.addEventListener('touchend', function (e) { if (SS.x0 == null) return; var d = e.changedTouches[0].clientX - SS.x0; SS.x0 = null; if (Math.abs(d) > 40) ssGo(d < 0 ? 1 : -1); }, { passive: true });
+    o.addEventListener('touchend', function (e) { if (SS.x0 == null) return; var d = e.changedTouches[0].clientX - SS.x0; SS.x0 = null; if (SS.z === 1 && Math.abs(d) > 40) ssGo(d < 0 ? 1 : -1); }, { passive: true });
     if (!SS.snd) { var sb = o.querySelector('[data-ss=snd]'); sb.textContent = '🔇 Sunet'; sb.setAttribute('aria-pressed', 'false'); }
     ssShow();
   }
   function ssShow() {
+    ssZoom(1);
     var cur = SS.list[SS.i], im = SS.o.querySelector('img'); im.src = cur.u; ssBuy(cur.id); ssFx(cur);
     SS.o.querySelector('.ssc').textContent = (SS.i + 1) + ' / ' + SS.list.length;
     [1, -1].forEach(function (d) { var q = SS.list[(SS.i + d + SS.list.length) % SS.list.length], n = new Image(); n.src = q.u; });
@@ -440,6 +442,81 @@
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.6); o.connect(g); g.connect(a.f); o.start(t); o.stop(t + 1.7);
   }
   function ssStopAudio() { if (!AU) return; var a = AU; AU = null; a.m.gain.setTargetAtTime(0, a.c.currentTime, .15); setTimeout(function () { try { a.v.forEach(function (o) { o.stop(); }); a.lfo.stop(); a.c.close(); } catch (e) {} }, 800); }
+
+  function ssApply() {
+    var im = SS.o.querySelector('img'), z = SS.z;
+    if (z > 1) { im.style.animation = 'none'; im.style.transition = 'none'; im.style.transform = 'translate(' + SS.px + 'px,' + SS.py + 'px) scale(' + z + ')'; im.style.cursor = 'grab'; }
+    else { im.style.animation = ''; im.style.transition = ''; im.style.transform = ''; im.style.cursor = ''; SS.px = SS.py = 0; }
+    SS.o.classList.toggle('zoomed', z > 1);
+    var r = SS.o.querySelector('.ssz'); if (r) r.value = Math.round(z * 100);
+    var v = SS.o.querySelector('.sszv'); if (v) { v.textContent = Math.round(z * 100) + '%'; v.setAttribute('aria-label', 'Zoom ' + Math.round(z * 100) + '%, resetează'); }
+  }
+  function ssZoom(z) {
+    if (!SS) return; z = Math.max(1, Math.min(3, Math.round(z * 100) / 100));
+    if (z > 1 && SS.z === 1 && SS.t) ssPlay(false);
+    SS.z = z; if (z === 1) { SS.px = SS.py = 0; } else ssClamp(); ssApply();
+  }
+  function ssClamp() {
+    var im = SS.o.querySelector('img'), w = im.offsetWidth * SS.z, h = im.offsetHeight * SS.z, mx = Math.max(0, (w - innerWidth) / 2 / 1), my = Math.max(0, (h - innerHeight) / 2);
+    mx = Math.max(mx, im.offsetWidth * (SS.z - 1) / 2); my = Math.max(my, im.offsetHeight * (SS.z - 1) / 2);
+    SS.px = Math.max(-mx, Math.min(mx, SS.px)); SS.py = Math.max(-my, Math.min(my, SS.py));
+  }
+  function ssBindZoom(o) {
+    var im = o.querySelector('img'), pts = {}, d0 = 0, z0 = 1, drag = null;
+    o.querySelector('.ssz').addEventListener('input', function (e) { ssZoom(e.target.value / 100); });
+    o.addEventListener('wheel', function (e) { if (e.target.closest('.ssbuy,.ssbar,.sshare')) return; e.preventDefault(); ssZoom(SS.z + (e.deltaY < 0 ? .2 : -.2)); }, { passive: false });
+    im.addEventListener('dblclick', function (e) { e.preventDefault(); ssZoom(SS.z > 1 ? 1 : 2); });
+    im.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    im.addEventListener('pointerdown', function (e) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var k = Object.keys(pts);
+      if (k.length === 2) { d0 = Math.hypot(pts[k[0]].x - pts[k[1]].x, pts[k[0]].y - pts[k[1]].y); z0 = SS.z; drag = null; }
+      else if (SS.z > 1) { drag = { x: e.clientX, y: e.clientY, px: SS.px, py: SS.py }; im.setPointerCapture(e.pointerId); im.style.cursor = 'grabbing'; }
+    });
+    im.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId]) return; pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var k = Object.keys(pts);
+      if (k.length === 2 && d0) { ssZoom(z0 * Math.hypot(pts[k[0]].x - pts[k[1]].x, pts[k[0]].y - pts[k[1]].y) / d0); }
+      else if (drag && SS.z > 1) { SS.px = drag.px + e.clientX - drag.x; SS.py = drag.py + e.clientY - drag.y; ssClamp(); ssApply(); }
+    });
+    function up(e) { delete pts[e.pointerId]; drag = null; d0 = 0; if (SS && SS.z > 1) im.style.cursor = 'grab'; }
+    im.addEventListener('pointerup', up); im.addEventListener('pointercancel', up);
+  }
+  function ssShareData() {
+    var cur = SS.list[SS.i], abs = new URL(cur.u, location.href).href, url = location.href.split('#')[0] + (cur.id ? '#/portofoliu' : location.hash);
+    var t = (cur.cap || (cur.id && itemOf(cur.id).title) || 'Eugen Demetercă — EDart');
+    return { url: url, img: abs, text: String(t).slice(0, 200) };
+  }
+  function ssShare() {
+    var old = SS.o.querySelector('.sshare'); if (old) { old.remove(); SS.o.querySelector('[data-ss=share]').setAttribute('aria-expanded', 'false'); return; }
+    var d = ssShareData();
+    if (navigator.share) { navigator.share({ title: 'EDart', text: d.text, url: d.url }).catch(function () {}); return; }
+    ssShareMenu();
+  }
+  function ssShareMenu() {
+    var b = document.createElement('div'); b.className = 'sshare'; b.setAttribute('role', 'menu');
+    var N = ['Facebook', 'X', 'WhatsApp', 'Telegram', 'LinkedIn', 'Pinterest', 'Reddit', 'E-mail', 'Copiază linkul'];
+    b.innerHTML = '<button type="button" class="ssb2 shx" data-ss="share" aria-label="Închide meniul">✕</button>' + N.map(function (n) { return '<button type="button" role="menuitem" class="ssb2" data-ss="sh" data-n="' + n + '">' + n + '</button>'; }).join('');
+    SS.o.appendChild(b); SS.o.querySelector('[data-ss=share]').setAttribute('aria-expanded', 'true');
+    var f = b.querySelector('[data-n]'); if (f) f.focus();
+  }
+  function ssShareGo(n) {
+    var d = ssShareData(), u = encodeURIComponent(d.url), t = encodeURIComponent(d.text), m = encodeURIComponent(d.img), L = {
+      'Facebook': 'https://www.facebook.com/sharer/sharer.php?u=' + u,
+      'X': 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t,
+      'WhatsApp': 'https://wa.me/?text=' + t + '%20' + u,
+      'Telegram': 'https://t.me/share/url?url=' + u + '&text=' + t,
+      'LinkedIn': 'https://www.linkedin.com/sharing/share-offsite/?url=' + u,
+      'Pinterest': 'https://pinterest.com/pin/create/button/?url=' + u + '&media=' + m + '&description=' + t,
+      'Reddit': 'https://www.reddit.com/submit?url=' + u + '&title=' + t,
+      'E-mail': 'mailto:?subject=' + t + '&body=' + u };
+    if (n === 'Copiază linkul') {
+      var done = function (ok) { var el = SS && SS.o.querySelector('[data-n="Copiază linkul"]'); if (el) el.textContent = ok ? 'Link copiat ✓' : d.url; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.url).then(function () { done(true); }, function () { done(false); }); else done(false);
+      return;
+    }
+    if (L[n]) { if (n === 'E-mail') location.href = L[n]; else window.open(L[n], '_blank', 'noopener,noreferrer,width=640,height=560'); }
+  }
   function ssGo(d) { if (!SS) return; SS.dir = d < 0 ? -1 : 1; SS.i = (SS.i + d + SS.list.length) % SS.list.length; ssShow(); }
   function ssPlay(on) {
     if (!SS) return; clearInterval(SS.t); SS.t = null;
@@ -454,7 +531,7 @@
     if (lim && !e.target.closest('button')) { var im = lim.querySelector('img'); if (!im) return; var items = lightList.map(function (id) { return { id: id, u: itemOf(id).img }; }); ssOpen(items, lightIdx); }
   });
   document.addEventListener('keydown', function (e) {
-    if (SS) { if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || '')) && e.key !== 'Escape') return; if (e.key === 'Escape') { e.preventDefault(); ssClose(); } else if (e.key === 'ArrowRight') ssGo(1); else if (e.key === 'ArrowLeft') ssGo(-1); else if (e.key === ' ') { e.preventDefault(); ssPlay(!SS.t); } else if (e.key === 'f' || e.key === 'F') { SS.o.querySelector('[data-ss=fs]').click(); } return; }
+    if (SS) { if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || '')) && e.key !== 'Escape') return; if (e.key === 'Escape') { e.preventDefault(); ssClose(); } else if (e.key === '+' || e.key === '=') ssZoom(SS.z + .25); else if (e.key === '-') ssZoom(SS.z - .25); else if (e.key === '0') ssZoom(1); else if (e.key === 'ArrowRight') ssGo(1); else if (e.key === 'ArrowLeft') ssGo(-1); else if (e.key === ' ') { e.preventDefault(); ssPlay(!SS.t); } else if (e.key === 'f' || e.key === 'F') { SS.o.querySelector('[data-ss=fs]').click(); } return; }
     if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('gimg')) document.activeElement.click();
   });
   (function () { if (!prefs.remote || !D.logo) return; var sv = $('.brand svg'); if (!sv) return; var im = new Image(); im.className = 'logo'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { sv.replaceWith(im); }; im.src = D.logo; })();
