@@ -9,7 +9,7 @@
   function load(k, d) { try { var v = localStorage.getItem('edart.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem('edart.' + k, JSON.stringify(v)); } catch (e) { } }
 
-  var prefs = { theme: load('theme', 'atelier'), font: load('font', 'verdana'), fs: load('fs', 100), motion: load('motion', !matchMedia('(prefers-reduced-motion:reduce)').matches), remote: load('remote', true) };
+  var prefs = { theme: load('theme', 'atelier'), font: load('font', 'verdana'), fs: load('fs', 100), motion: load('motion', !matchMedia('(prefers-reduced-motion:reduce)').matches), remote: load('remote', true), auto: load('auto', false) };
   var cart = load('cart', []);
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -352,14 +352,14 @@
     ssClose(); if (!list.length) return;
     list = list.map(function (x) { return typeof x === 'string' ? { u: x } : x; });
     var o = document.createElement('div'); o.className = 'viewer ss'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Slideshow imagini');
-    o.innerHTML = '<img alt="" referrerpolicy="no-referrer"><button type="button" class="ssb ssx" data-ss="x" aria-label="Închide">✕</button><button type="button" class="ssb ssp" data-ss="prev" aria-label="Anterioara">‹</button><button type="button" class="ssb ssn" data-ss="next" aria-label="Următoarea">›</button><div class="sscap" aria-live="polite"></div><div class="ssbar"><span class="ssc"></span><button type="button" class="ssb2" data-ss="play">▶ Redare</button><button type="button" class="ssb2" data-ss="snd" aria-pressed="true">🔊 Sunet</button><button type="button" class="ssb2" data-ss="say" aria-pressed="false">🗣 Citește</button><span class="sszm" role="group" aria-label="Zoom"><button type="button" class="ssb2" data-ss="zout" aria-label="Micșorează">−</button><input type="range" class="ssz" min="100" max="300" step="10" value="100" aria-label="Zoom 100–300%"><button type="button" class="ssb2" data-ss="zin" aria-label="Mărește">+</button><button type="button" class="ssb2 sszv" data-ss="zreset" aria-label="Zoom 100%">100%</button></span><button type="button" class="ssb2" data-ss="share" aria-haspopup="true" aria-expanded="false">↗ Distribuie</button><button type="button" class="ssb2" data-ss="fs">⛶ Ecran complet</button></div>';
+    o.innerHTML = '<img alt="" referrerpolicy="no-referrer"><button type="button" class="ssb ssx" data-ss="x" aria-label="Închide">✕</button><button type="button" class="ssb ssp" data-ss="prev" aria-label="Anterioara">‹</button><button type="button" class="ssb ssn" data-ss="next" aria-label="Următoarea">›</button><div class="sscap" aria-live="polite"></div><div class="ssbar"><span class="ssc"></span><button type="button" class="ssb2" data-ss="play">▶ Redare</button><button type="button" class="ssb2" data-ss="snd" aria-pressed="true">🔊 Sunet</button><button type="button" class="ssb2" data-ss="say" aria-pressed="false">🗣 Citește</button><span class="sszm" role="group" aria-label="Zoom"><button type="button" class="ssb2" data-ss="zout" aria-label="Micșorează">−</button><input type="range" class="ssz" min="100" max="300" step="10" value="100" aria-label="Zoom 100–300%"><button type="button" class="ssb2" data-ss="zin" aria-label="Mărește">+</button><button type="button" class="ssb2 sszv" data-ss="zreset" aria-label="Zoom 100%">100%</button></span><button type="button" class="ssb2" data-ss="gal">▦ Galerie</button><button type="button" class="ssb2" data-ss="share" aria-haspopup="true" aria-expanded="false">↗ Distribuie</button><button type="button" class="ssb2" data-ss="fs">⛶ Ecran complet</button></div>';
     document.body.appendChild(o);
     SS = { o: o, list: list, i: Math.max(0, idx), t: null, x0: null, dir: 1, ctx: ssCtx(list[Math.max(0, idx)]), snd: load('ssnd', true), say: false, z: 1, px: 0, py: 0 };
     ssBindZoom(o);
     o.addEventListener('click', function (e) {
       var a = e.target.closest('[data-ss]'); var k = a ? a.dataset.ss : (e.target === o ? 'x' : '');
       if (k === 'x') ssClose(); else if (k === 'prev') ssGo(-1); else if (k === 'next') ssGo(1);
-      else if (k === 'play') ssPlay(!SS.t); else if (k === 'snd') ssSound(!SS.snd); else if (k === 'say') ssSay(!SS.say); else if (k === 'zin') ssZoom(SS.z + .25); else if (k === 'zout') ssZoom(SS.z - .25); else if (k === 'zreset') ssZoom(1); else if (k === 'share') ssShare(); else if (k === 'sh') ssShareGo(a.dataset.n); else if (k === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (o.requestFullscreen) o.requestFullscreen().catch(function () {}); }
+      else if (k === 'play') ssPlay(!SS.t); else if (k === 'snd') ssSound(!SS.snd); else if (k === 'say') ssSay(!SS.say); else if (k === 'zin') ssZoom(SS.z + .25); else if (k === 'zout') ssZoom(SS.z - .25); else if (k === 'zreset') ssZoom(1); else if (k === 'share') ssShare(); else if (k === 'gal') ssGallery(); else if (k === 'gi') { SS.i = +a.dataset.n; var gg = SS.o.querySelector('.ssgal'); if (gg) gg.remove(); ssShow(); } else if (k === 'sh') ssShareGo(a.dataset.n); else if (k === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (o.requestFullscreen) o.requestFullscreen().catch(function () {}); }
     });
     o.addEventListener('touchstart', function (e) { SS.x0 = e.touches[0].clientX; }, { passive: true });
     o.addEventListener('touchend', function (e) { if (SS.x0 == null) return; var d = e.changedTouches[0].clientX - SS.x0; SS.x0 = null; if (SS.z === 1 && Math.abs(d) > 40) ssGo(d < 0 ? 1 : -1); }, { passive: true });
@@ -517,6 +517,43 @@
     }
     if (L[n]) { if (n === 'E-mail') location.href = L[n]; else window.open(L[n], '_blank', 'noopener,noreferrer,width=640,height=560'); }
   }
+
+  function ssThumb(u) { var m = /^media\/(20\d\d)\/(.*)$/.exec(u); return m ? 'media/t2/' + m[1] + '/' + m[2] + '.webp' : u; }
+  function ssGallery() {
+    var old = SS.o.querySelector('.ssgal'); if (old) { old.remove(); return; }
+    if (SS.t) ssPlay(false);
+    var g = document.createElement('div'); g.className = 'ssgal'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Galerie');
+    g.innerHTML = '<div class="ssgh"><b>Galerie · ' + SS.list.length + ' imagini</b><button type="button" class="ssb2" data-ss="gal">✕ Închide galeria</button></div><div class="ssgg">' + SS.list.map(function (it, n) {
+      return '<button type="button" class="ssgt' + (n === SS.i ? ' on' : '') + '" data-ss="gi" data-n="' + n + '" aria-label="Imaginea ' + (n + 1) + (it.cap ? ': ' + esc(it.cap) : '') + '"><img loading="lazy" decoding="async" alt="" src="' + esc(ssThumb(it.u)) + '" data-o="' + esc(it.u) + '" ></button>';
+    }).join('') + '</div>';
+    g.addEventListener('error', function (e) { var t = e.target; if (!t || t.tagName !== 'IMG') return; if (!t.dataset.f && t.dataset.o && t.src.indexOf(t.dataset.o) < 0) { t.dataset.f = '1'; t.src = t.dataset.o; } else { var bt = t.closest('.ssgt'); if (bt) bt.style.display = 'none'; } }, true);
+    SS.o.appendChild(g); var on = g.querySelector('.on'); if (on) { on.scrollIntoView({ block: 'center' }); on.focus(); }
+  }
+  /* Orice imagine de conținut deschide slideshow-ul */
+  function contentImgClick(e) {
+    var im = e.target.closest && e.target.closest('img'); if (!im || SS) return;
+    if (im.closest('.brand,.ssbuy,.viewer,.gimg,.lim,header,nav,footer,button,dialog,.tile,.card,.marq')) { if (!im.closest('dialog,.card,.tile')) return; }
+    var a = im.closest('a'); if (a && !/\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(a.getAttribute('href') || '')) return;
+    var host = im.closest('dialog') || im.closest('main') || document;
+    var imgs = Array.prototype.slice.call(host.querySelectorAll('img')).filter(function (x) { return !x.closest('.brand,.ssbuy,header,nav,footer,.marq,button') && (x.naturalWidth > 120 || x.width > 120); });
+    var i = imgs.indexOf(im); if (i < 0) return;
+    if (a && im.closest('.tile,.card')) return;
+    e.preventDefault();
+    ssOpen(imgs.map(function (x) { return { u: x.dataset.o || x.currentSrc || x.src, cap: x.alt || '' }; }), i);
+  }
+  document.addEventListener('click', contentImgClick);
+  /* Reîmprospătare automată */
+  var VER = null, verTimer = null;
+  function verSig() { return fetch('js/app.js', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + ':' + h; }); }
+  function toast(msg, act) { var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg + ' '; if (act) { var b = document.createElement('button'); b.type = 'button'; b.textContent = act; b.onclick = function () { location.reload(); }; t.appendChild(b); } document.body.appendChild(t); setTimeout(function () { t.remove(); }, 9000); }
+  function checkNew(manual) {
+    verSig().then(function (v) {
+      if (VER === null) { VER = v; if (manual) toast('Ești la zi.'); return; }
+      if (v !== VER) { if (prefs.auto && !SS) location.reload(); else toast('Există o versiune nouă a site-ului.', 'Reîncarcă'); } else if (manual) toast('Ești la zi.');
+    }).catch(function () { if (manual) toast('Nu pot verifica acum (fără conexiune sau versiune într-un singur fișier).'); });
+  }
+  function setAuto() { clearInterval(verTimer); verTimer = null; if (prefs.auto) { if (VER === null) checkNew(); verTimer = setInterval(function () { if (!document.hidden) checkNew(); }, 300000); } }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && prefs.auto) checkNew(); });
   function ssGo(d) { if (!SS) return; SS.dir = d < 0 ? -1 : 1; SS.i = (SS.i + d + SS.list.length) % SS.list.length; ssShow(); }
   function ssPlay(on) {
     if (!SS) return; clearInterval(SS.t); SS.t = null;
@@ -571,6 +608,7 @@
   $$('input[name=font]').forEach(function (i) { i.onchange = function () { prefs.font = i.value; save('font', prefs.font); applyPrefs(); }; });
   $('#fsize').oninput = function () { prefs.fs = +this.value; save('fs', prefs.fs); applyPrefs(); };
   $('#optMotion').onchange = function () { prefs.motion = this.checked; save('motion', prefs.motion); applyPrefs(); };
+  if ($('#optAuto')) { $('#optAuto').checked = prefs.auto; $('#optAuto').onchange = function () { prefs.auto = this.checked; save('auto', prefs.auto); setAuto(); }; $('#btnRefresh').onclick = function () { checkNew(true); }; $('#btnHard').onclick = function () { try { if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { caches.delete(n); }); }); } catch (e) {} location.reload(); }; setAuto(); }
   $('#optRemote').onchange = function () { prefs.remote = this.checked; save('remote', prefs.remote); route(); };
   document.addEventListener('keydown', function (e) {
     var d = $('#dlgLight');
