@@ -171,9 +171,9 @@
   function socialItems() { var a = (window.EDART_SOCIAL && window.EDART_SOCIAL.items) || []; if (EDIT) return a; if (!SOCP || SOCP.n !== a.length) SOCP = { n: a.length, l: socialClean(a) }; var h = hideSet(); return SOCP.l.filter(function (x) { return !h[x.id]; }); }
   function socialCard(x) {
     var txt = x.text || '', short = txt.length > 320 ? txt.slice(0, 320).replace(/\s+\S*$/, '') + '…' : txt;
-    var media = x.full ? '<div class="im gimg" data-full="' + esc(x.full) + '"' + (x.lo ? ' data-lo="1"' : '') + (x.url ? ' data-orig="' + esc(x.url) + '"' : '') + ' role="button" tabindex="0" aria-label="Deschide imaginea">' + img(x.img, (txt.slice(0, 90).replace(/\s+/g, ' ') || SRC[x.src] + ' ' + x.date)) + '</div>' : x.fb ? '<div class="im fbp" data-fb="' + esc(x.fb) + '" role="button" tabindex="0" aria-label="Încarcă postarea Facebook">' + img(null, 'Facebook · postare cu foto/video') + '<span class="play">⤓</span></div>' : x.embed && x.full ? '<div class="im gimg" data-full="' + esc(x.full) + '" role="button" tabindex="0" aria-label="Deschide imaginea">' + img(x.img, (txt.slice(0, 90).replace(/\s+/g, ' ') || 'Postare Instagram ' + x.date)) + '</div>' : x.embed ? '<div class="im ig" data-embed="' + esc(x.embed) + '" role="button" tabindex="0" aria-label="Încarcă postarea Instagram">' + img(x.img, 'Postare Instagram ' + x.date) + '<span class="play">⤓</span></div>' : x.video ? '<div class="im yt" data-yt="' + esc(x.video) + '" role="button" tabindex="0" aria-label="Redă videoclipul">' + img(x.img, txt.slice(0, 40) || 'Video') + '<span class="play">▶</span></div>' : (x.img ? '<div class="im">' + img(x.img, txt.slice(0, 40) || SRC[x.src]) + '</div>' : '');
+    var media = x.full ? '<div class="im gimg" data-sid="' + esc(x.id) + '" data-full="' + esc(x.full) + '"' + (x.lo ? ' data-lo="1"' : '') + (x.url ? ' data-orig="' + esc(x.url) + '"' : '') + ' role="button" tabindex="0" aria-label="Deschide imaginea">' + img(x.img, (txt.slice(0, 90).replace(/\s+/g, ' ') || SRC[x.src] + ' ' + x.date)) + '</div>' : x.fb ? '<div class="im fbp" data-fb="' + esc(x.fb) + '" role="button" tabindex="0" aria-label="Încarcă postarea Facebook">' + img(null, 'Facebook · postare cu foto/video') + '<span class="play">⤓</span></div>' : x.embed && x.full ? '<div class="im gimg" data-full="' + esc(x.full) + '" role="button" tabindex="0" aria-label="Deschide imaginea">' + img(x.img, (txt.slice(0, 90).replace(/\s+/g, ' ') || 'Postare Instagram ' + x.date)) + '</div>' : x.embed ? '<div class="im ig" data-embed="' + esc(x.embed) + '" role="button" tabindex="0" aria-label="Încarcă postarea Instagram">' + img(x.img, 'Postare Instagram ' + x.date) + '<span class="play">⤓</span></div>' : x.video ? '<div class="im yt" data-yt="' + esc(x.video) + '" role="button" tabindex="0" aria-label="Redă videoclipul">' + img(x.img, txt.slice(0, 40) || 'Video') + '<span class="play">▶</span></div>' : (x.img ? '<div class="im">' + img(x.img, txt.slice(0, 40) || SRC[x.src]) + '</div>' : '');
     var hb = ''; if (EDIT) { var hid = !!hideSet()[x.id]; hb = '<button type="button" class="btn hidebtn" data-hide="' + esc(x.id) + '" aria-pressed="' + hid + '">' + (hid ? 'Ascunsă — arată' : 'Ascunde') + '</button>'; }
-    return '<article class="card reveal' + (EDIT && hideSet()[x.id] ? ' ishid' : '') + '">' + hb + media + '<div class="tx"><div class="mut"><span class="badge2">' + esc(SRC[x.src] || x.src) + '</span> ' + esc(x.date) + '</div>' + (short ? '<p class="soc">' + esc(short) + '</p>' : '') + '<a href="' + esc(x.url) + '" rel="noopener">Deschide originalul →</a></div></article>';
+    return '<article class="card reveal' + (EDIT && hideSet()[x.id] ? ' ishid' : '') + '">' + hb + media + '<div class="tx"><div class="mut"><span class="badge2">' + esc(SRC[x.src] || x.src) + '</span> ' + esc(x.date) + '</div>' + (short ? '<p class="soc">' + esc(short) + '</p>' : '') + '<a href="' + esc(x.url) + '" rel="noopener">Deschide originalul →</a> <button type="button" class="lnk" data-sharep="' + esc(x.id) + '">↗ Distribuie</button></div></article>';
   }
 
   var INF = null, infIO = null;
@@ -585,8 +585,27 @@
     function up(e) { delete pts[e.pointerId]; drag = null; d0 = 0; if (SS && SS.z > 1) im.style.cursor = 'grab'; }
     im.addEventListener('pointerup', up); im.addEventListener('pointercancel', up);
   }
+  /* URL-uri unice, partajabile (pagini statice cu Open Graph propriu) */
+  var ORIGIN = location.origin;
+  function slugOf(it) { return (it.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + it.id; }
+  function staticUrl() {
+    var h = location.hash.replace(/^#\/?/, '').split('?')[0];
+    if (!h && document.body.dataset.static) return ORIGIN + location.pathname;
+    var p = h.split('/'), k = p[0];
+    if (!k) return ORIGIN + '/';
+    if (k === 'blog') return ORIGIN + (p[1] ? '/articol/' + p[1] + '/' : '/articole/');
+    if (k === 'social') return ORIGIN + '/social/' + (p[1] && p[1] !== 'edit' ? p[1] + '/' : '');
+    if (k === 'portofoliu') return ORIGIN + '/portofoliu/' + (p[1] ? p[1] + '/' : '');
+    return ORIGIN + '/' + k + '/';
+  }
+  function sharePage(title, url, btn) {
+    if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () { }); return; }
+    var done = function () { if (btn) { var t = btn.textContent; btn.textContent = '✓ Link copiat'; setTimeout(function () { btn.textContent = t; }, 1800); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copiază linkul:', url); });
+    else window.prompt('Copiază linkul:', url);
+  }
   function ssShareData() {
-    var cur = SS.list[SS.i], abs = new URL(cur.u, location.href).href, url = location.href.split('#')[0] + (cur.id ? '#/portofoliu' : location.hash);
+    var cur = SS.list[SS.i], abs = new URL(cur.u, location.href).href, url = cur.id ? ORIGIN + '/lucrare/' + slugOf(itemOf(cur.id)) + '/' : cur.sid ? ORIGIN + '/social/p/' + cur.sid + '/' : staticUrl();
     var t = (cur.cap || (cur.id && itemOf(cur.id).title) || 'Eugen Demetercă — artED');
     return { url: url, img: abs, text: String(t).slice(0, 200) };
   }
@@ -673,8 +692,10 @@
     if (hb) { var id = hb.dataset.hide, a; try { a = JSON.parse(localStorage.getItem('edart.hide') || '[]'); } catch (x) { a = []; } var k = a.indexOf(id); if (k > -1) a.splice(k, 1); else a.push(id); localStorage.setItem('edart.hide', JSON.stringify(a)); var on = a.indexOf(id) > -1 || (window.EDART_HIDDEN || []).indexOf(id) > -1; hb.setAttribute('aria-pressed', on); hb.textContent = on ? 'Ascunsă — arată' : 'Ascunde'; hb.closest('.card').classList.toggle('ishid', on); var n = $('#hidN'); if (n) n.textContent = Object.keys(hideSet()).length; return; }
     var hc = e.target.closest && e.target.closest('#hidCopy');
     if (hc) { var txt = 'window.EDART_HIDDEN=' + JSON.stringify(Object.keys(hideSet())) + ';'; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Lista a fost copiată. Trimite-o pentru a ascunde postările definitiv.'); }, function () { prompt('Copiază lista:', txt); }); return; }
+    var spb = e.target.closest && e.target.closest('[data-sharep]'); if (spb) { sharePage('artED', ORIGIN + '/social/p/' + spb.dataset.sharep + '/', spb); return; }
+    var pgb = e.target.closest && e.target.closest('#pgShare'); if (pgb) { sharePage(document.title, staticUrl(), pgb); return; }
     var g = e.target.closest && e.target.closest('.gimg');
-    if (g) { var all = $$('.gimg'), urls = all.map(function (x) { var m = x.querySelector('img'); return { u: x.dataset.full, cap: m ? m.alt : '', lo: x.dataset.lo, orig: x.dataset.orig }; }); ssOpen(urls, all.indexOf(g)); return; }
+    if (g) { var all = $$('.gimg'), urls = all.map(function (x) { var m = x.querySelector('img'); return { u: x.dataset.full, cap: m ? m.alt : '', lo: x.dataset.lo, orig: x.dataset.orig, sid: x.dataset.sid }; }); ssOpen(urls, all.indexOf(g)); return; }
     var lim = e.target.closest && e.target.closest('.lim');
     if (lim && !e.target.closest('button')) { var im = lim.querySelector('img'); if (!im) return; var items = lightList.map(function (id) { return { id: id, u: itemOf(id).img }; }); ssOpen(items, lightIdx); }
   });
