@@ -287,8 +287,45 @@
     els.forEach(function (e) { io.observe(e); });
   }
   (function(){var b=document.createElement('button');b.id='totop';b.type='button';b.setAttribute('aria-label','Sus');b.textContent='↑';b.onclick=function(){scrollTo({top:0,behavior:'smooth'});};document.body.appendChild(b);addEventListener('scroll',function(){b.classList.toggle('show',scrollY>600);},{passive:true});})();
-  document.addEventListener('click', function (e) { var g = e.target.closest && e.target.closest('.gimg'); if (!g) return; var o = document.createElement('div'); o.className = 'viewer'; o.innerHTML = '<img src="' + esc(g.dataset.full) + '" alt="" referrerpolicy="no-referrer"><button type="button" aria-label="Închide">✕</button>'; o.onclick = function () { o.remove(); }; document.body.appendChild(o); });
-  document.addEventListener('keydown', function (e) { var v = $('.viewer'); if (v && e.key === 'Escape') v.remove(); if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('gimg')) document.activeElement.click(); });
+  /* ---------- slideshow (ca pe fan.fediverse.ro) ---------- */
+  var SS = null;
+  function ssOpen(list, idx) {
+    ssClose(); if (!list.length) return;
+    var o = document.createElement('div'); o.className = 'viewer ss'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Slideshow imagini');
+    o.innerHTML = '<img alt="" referrerpolicy="no-referrer"><button type="button" class="ssb ssx" data-ss="x" aria-label="Închide">✕</button><button type="button" class="ssb ssp" data-ss="prev" aria-label="Anterioara">‹</button><button type="button" class="ssb ssn" data-ss="next" aria-label="Următoarea">›</button><div class="ssbar"><span class="ssc"></span><button type="button" class="ssb2" data-ss="play">▶ Redare</button><button type="button" class="ssb2" data-ss="fs">⛶ Ecran complet</button></div>';
+    document.body.appendChild(o);
+    SS = { o: o, list: list, i: Math.max(0, idx), t: null, x0: null };
+    o.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-ss]'); var k = a ? a.dataset.ss : (e.target === o ? 'x' : '');
+      if (k === 'x') ssClose(); else if (k === 'prev') ssGo(-1); else if (k === 'next') ssGo(1);
+      else if (k === 'play') ssPlay(!SS.t); else if (k === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (o.requestFullscreen) o.requestFullscreen().catch(function () {}); }
+    });
+    o.addEventListener('touchstart', function (e) { SS.x0 = e.touches[0].clientX; }, { passive: true });
+    o.addEventListener('touchend', function (e) { if (SS.x0 == null) return; var d = e.changedTouches[0].clientX - SS.x0; SS.x0 = null; if (Math.abs(d) > 40) ssGo(d < 0 ? 1 : -1); }, { passive: true });
+    ssShow();
+  }
+  function ssShow() {
+    var im = SS.o.querySelector('img'); im.src = SS.list[SS.i];
+    SS.o.querySelector('.ssc').textContent = (SS.i + 1) + ' / ' + SS.list.length;
+    [1, -1].forEach(function (d) { var n = new Image(); n.src = SS.list[(SS.i + d + SS.list.length) % SS.list.length]; });
+  }
+  function ssGo(d) { if (!SS) return; SS.i = (SS.i + d + SS.list.length) % SS.list.length; ssShow(); }
+  function ssPlay(on) {
+    if (!SS) return; clearInterval(SS.t); SS.t = null;
+    if (on) SS.t = setInterval(function () { ssGo(1); }, 4000);
+    SS.o.querySelector('[data-ss=play]').textContent = on ? '❚❚ Pauză' : '▶ Redare';
+  }
+  function ssClose() { if (!SS) return; clearInterval(SS.t); if (document.fullscreenElement) document.exitFullscreen(); SS.o.remove(); SS = null; }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('.gimg');
+    if (g) { var all = $$('.gimg'), urls = all.map(function (x) { return x.dataset.full; }); ssOpen(urls, all.indexOf(g)); return; }
+    var lim = e.target.closest && e.target.closest('.lim');
+    if (lim && !e.target.closest('button')) { var im = lim.querySelector('img'); if (!im) return; var items = lightList.map(function (id) { return itemOf(id).img; }); ssOpen(items, lightIdx); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (SS) { if (e.key === 'Escape') { e.preventDefault(); ssClose(); } else if (e.key === 'ArrowRight') ssGo(1); else if (e.key === 'ArrowLeft') ssGo(-1); else if (e.key === ' ') { e.preventDefault(); ssPlay(!SS.t); } else if (e.key === 'f' || e.key === 'F') { SS.o.querySelector('[data-ss=fs]').click(); } return; }
+    if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('gimg')) document.activeElement.click();
+  });
   (function () { if (!prefs.remote || !D.logo) return; var sv = $('.brand svg'); if (!sv) return; var im = new Image(); im.className = 'logo'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { sv.replaceWith(im); }; im.src = D.logo; })();
   function bindPage() {
     $$('.fchips .chip').forEach(function (b) { b.onclick = function () { $$('.fchips .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); var f = b.dataset.f; $$('.tile').forEach(function (t) { t.hidden = !!f && t.dataset.c !== f; }); }; });
