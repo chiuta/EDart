@@ -591,7 +591,10 @@
   addEventListener('hashchange', function () { if (SS) ssClose(); });
   /* Reîmprospătare automată */
   var VER = null, verTimer = null;
-  function verSig() { return fetch('js/app.js', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + ':' + h; }); }
+  function verSig() {
+    var hs = function (r) { if (!r.ok) throw 0; return r.text(); };
+    return Promise.all(['js/app.js', 'css/style.css', 'js/data.js'].map(function (u) { return fetch(u, { cache: 'no-store' }).then(hs); })).then(function (a) { var t = a.join('\u0001'), h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + ':' + h; });
+  }
   function toast(msg, act) { var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg + ' '; if (act) { var b = document.createElement('button'); b.type = 'button'; b.textContent = act; b.onclick = function () { location.reload(); }; t.appendChild(b); } document.body.appendChild(t); setTimeout(function () { t.remove(); }, 9000); }
   function checkNew(manual) {
     verSig().then(function (v) {

@@ -37,6 +37,11 @@ jobs:
           npm install --no-save --no-audit --no-fund esbuild
           for f in _site/js/*.js; do npx esbuild "$f" --minify --target=es2019 --allow-overwrite --outfile="$f"; done
           npx esbuild _site/css/style.css --minify --allow-overwrite --outfile=_site/css/style.css
+      - name: Versionează resursele (evită memoria veche a browserului)
+        run: |
+          V=${GITHUB_SHA::8}
+          find _site -name '*.html' -exec sed -i -E "s#(src|href)=\"(/?)(js|css)/([A-Za-z0-9.-]+\.(js|css))\"#\1=\"\2\3/\4?v=$V\"#g" {} +
+          grep -o 'css/style.css?v=[0-9a-f]*' _site/index.html | head -1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
