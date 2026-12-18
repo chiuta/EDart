@@ -194,3 +194,29 @@ dialog{max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:cont
 .viewer.ss:has(.ssbuy) img{max-height:calc(100dvh - 15rem);margin-bottom:11rem}
 @media (max-width:600px){.viewer.ss:has(.ssbuy) img{max-height:calc(100dvh - 21rem);margin-bottom:17rem}.viewer.ss:has(.ssbuy) .ssp,.viewer.ss:has(.ssbuy) .ssn{bottom:auto;top:30%}}
 .viewer.ss{background:#000f}
+
+/* Animații slideshow, adaptate contextului */
+.viewer.ss img{will-change:transform,opacity}
+@keyframes kbzin{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes kbzout{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes kbpl{from{transform:scale(1.1) translateX(2.5%)}to{transform:scale(1.1) translateX(-2.5%)}}
+@keyframes kbpr{from{transform:scale(1.1) translateX(-2.5%)}to{transform:scale(1.1) translateX(2.5%)}}
+@keyframes kbrot{from{transform:scale(1.05) rotate(-1.2deg)}to{transform:scale(1.05) rotate(1.2deg)}}
+.viewer.ss img.kb-zin{animation:kbzin var(--kbms,6s) ease-out both}
+.viewer.ss img.kb-zout{animation:kbzout var(--kbms,6s) ease-out both}
+.viewer.ss img.kb-pl{animation:kbpl var(--kbms,6s) ease-in-out both}
+.viewer.ss img.kb-pr{animation:kbpr var(--kbms,6s) ease-in-out both}
+.viewer.ss img.kb-rot{animation:kbrot var(--kbms,6s) ease-in-out both}
+@keyframes trfade{from{opacity:0}to{opacity:1}}
+@keyframes trslide{from{opacity:0;translate:calc(var(--dir,1)*14vw) 0}to{opacity:1;translate:0 0}}
+@keyframes trflip{from{opacity:0;rotate:y calc(var(--dir,1)*70deg)}to{opacity:1;rotate:y 0deg}}
+@keyframes trrot{from{opacity:0;rotate:calc(var(--dir,1)*-8deg);scale:.9}to{opacity:1;rotate:0deg;scale:1}}
+.viewer.ss img.tr-fade{animation:trfade .6s ease-out,kbzin var(--kbms,6s) ease-out both}
+.viewer.ss img[class*="tr-"]{animation-duration:.6s,var(--kbms,6s)}
+.viewer.ss img.tr-slide{animation-name:trslide,kbzout}.viewer.ss img.tr-flip{animation-name:trflip,kbpl}.viewer.ss img.tr-rot{animation-name:trrot,kbrot}
+.viewer.ss img.tr-fade.kb-zout{animation-name:trfade,kbzout}.viewer.ss img.tr-fade.kb-pr{animation-name:trfade,kbpr}.viewer.ss img.tr-fade.kb-pl{animation-name:trfade,kbpl}
+.viewer.ss img[class*="tr-"]{animation-timing-function:ease-out,ease-in-out;animation-fill-mode:both,both}
+.viewer.ss .sscap{position:absolute;left:0;right:0;bottom:2.9rem;text-align:center;color:#fff;padding:.4rem 1rem;font-size:.95rem;text-shadow:0 1px 6px #000;pointer-events:none}
+.viewer.ss:has(.ssbuy) .sscap{display:none}
+@media (prefers-reduced-motion:reduce){.viewer.ss img{animation:none!important}}
+@media (max-width:600px){.viewer.ss .ssp,.viewer.ss .ssn{top:40%!important;bottom:auto!important;transform:translateY(-50%)!important}.viewer.ss .ssbar{gap:.35rem;padding:.5rem}.viewer.ss .ssb2{padding:.35rem .65rem;font-size:.85rem}.viewer.ss img{max-height:calc(100dvh - 8rem);margin-bottom:6rem}.viewer.ss .sscap{bottom:5.6rem}.viewer.ss .ssbuy{bottom:5.2rem}}

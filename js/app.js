@@ -291,23 +291,25 @@
   var SS = null;
   function ssOpen(list, idx) {
     ssClose(); if (!list.length) return;
+    list = list.map(function (x) { return typeof x === 'string' ? { u: x } : x; });
     var o = document.createElement('div'); o.className = 'viewer ss'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Slideshow imagini');
-    o.innerHTML = '<img alt="" referrerpolicy="no-referrer"><button type="button" class="ssb ssx" data-ss="x" aria-label="Închide">✕</button><button type="button" class="ssb ssp" data-ss="prev" aria-label="Anterioara">‹</button><button type="button" class="ssb ssn" data-ss="next" aria-label="Următoarea">›</button><div class="ssbar"><span class="ssc"></span><button type="button" class="ssb2" data-ss="play">▶ Redare</button><button type="button" class="ssb2" data-ss="fs">⛶ Ecran complet</button></div>';
+    o.innerHTML = '<img alt="" referrerpolicy="no-referrer"><button type="button" class="ssb ssx" data-ss="x" aria-label="Închide">✕</button><button type="button" class="ssb ssp" data-ss="prev" aria-label="Anterioara">‹</button><button type="button" class="ssb ssn" data-ss="next" aria-label="Următoarea">›</button><div class="sscap" aria-live="polite"></div><div class="ssbar"><span class="ssc"></span><button type="button" class="ssb2" data-ss="play">▶ Redare</button><button type="button" class="ssb2" data-ss="snd" aria-pressed="true">🔊 Sunet</button><button type="button" class="ssb2" data-ss="say" aria-pressed="false">🗣 Citește</button><button type="button" class="ssb2" data-ss="fs">⛶ Ecran complet</button></div>';
     document.body.appendChild(o);
-    SS = { o: o, list: list, i: Math.max(0, idx), t: null, x0: null };
+    SS = { o: o, list: list, i: Math.max(0, idx), t: null, x0: null, dir: 1, ctx: ssCtx(list[Math.max(0, idx)]), snd: load('ssnd', true), say: false };
     o.addEventListener('click', function (e) {
       var a = e.target.closest('[data-ss]'); var k = a ? a.dataset.ss : (e.target === o ? 'x' : '');
       if (k === 'x') ssClose(); else if (k === 'prev') ssGo(-1); else if (k === 'next') ssGo(1);
-      else if (k === 'play') ssPlay(!SS.t); else if (k === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (o.requestFullscreen) o.requestFullscreen().catch(function () {}); }
+      else if (k === 'play') ssPlay(!SS.t); else if (k === 'snd') ssSound(!SS.snd); else if (k === 'say') ssSay(!SS.say); else if (k === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (o.requestFullscreen) o.requestFullscreen().catch(function () {}); }
     });
     o.addEventListener('touchstart', function (e) { SS.x0 = e.touches[0].clientX; }, { passive: true });
     o.addEventListener('touchend', function (e) { if (SS.x0 == null) return; var d = e.changedTouches[0].clientX - SS.x0; SS.x0 = null; if (Math.abs(d) > 40) ssGo(d < 0 ? 1 : -1); }, { passive: true });
+    if (!SS.snd) { var sb = o.querySelector('[data-ss=snd]'); sb.textContent = '🔇 Sunet'; sb.setAttribute('aria-pressed', 'false'); }
     ssShow();
   }
   function ssShow() {
-    var cur = SS.list[SS.i], im = SS.o.querySelector('img'); im.src = typeof cur === 'string' ? cur : cur.u; ssBuy(typeof cur === 'string' ? null : cur.id);
+    var cur = SS.list[SS.i], im = SS.o.querySelector('img'); im.src = cur.u; ssBuy(cur.id); ssFx(cur);
     SS.o.querySelector('.ssc').textContent = (SS.i + 1) + ' / ' + SS.list.length;
-    [1, -1].forEach(function (d) { var q = SS.list[(SS.i + d + SS.list.length) % SS.list.length], n = new Image(); n.src = typeof q === 'string' ? q : q.u; });
+    [1, -1].forEach(function (d) { var q = SS.list[(SS.i + d + SS.list.length) % SS.list.length], n = new Image(); n.src = q.u; });
   }
   function ssBuy(id) {
     var box = SS.o.querySelector('.ssbuy'); if (box) box.remove(); if (!id) return;
@@ -324,18 +326,73 @@
     var ids = $$('[data-open]').map(function (b) { return b.dataset.open; }).filter(function (x, k, a) { return a.indexOf(x) === k; });
     ssOpen(ids.map(function (x) { return { id: x, u: itemOf(x).img }; }), Math.max(0, ids.indexOf(id)));
   }
-  function ssGo(d) { if (!SS) return; SS.i = (SS.i + d + SS.list.length) % SS.list.length; ssShow(); }
+  /* ---------- context: sunet + animații adaptate ---------- */
+  var CTXS = {
+    'cani-ceramica': { r: 196.0, sc: [0, 2, 4, 7, 9], w: 'triangle', kb: 'zin', tr: 'fade', ms: 4500, nm: 'cald, ceramic' },
+    'cani-metal': { r: 220.0, sc: [0, 3, 5, 7, 10], w: 'sawtooth', kb: 'pl', tr: 'slide', ms: 4000, nm: 'metalic' },
+    'ceasuri': { r: 174.6, sc: [0, 2, 4, 6, 8, 10], w: 'sine', kb: 'rot', tr: 'rot', ms: 4500, nm: 'timp, ceas' },
+    'calendare': { r: 233.1, sc: [0, 2, 4, 5, 7, 9, 11], w: 'triangle', kb: 'pr', tr: 'flip', ms: 4500, nm: 'file de calendar' },
+    'tricouri': { r: 207.7, sc: [0, 2, 4, 7, 9], w: 'triangle', kb: 'zout', tr: 'slide', ms: 4000, nm: 'vesel' },
+    'foto': { r: 146.8, sc: [0, 2, 3, 5, 7, 9, 10], w: 'sine', kb: 'pr', tr: 'fade', ms: 6000, nm: 'fotografie, calm' },
+    'deschisa': { r: 164.8, sc: [0, 2, 4, 6, 7, 9, 11], w: 'sine', kb: 'zin', tr: 'fade', ms: 5000, nm: 'galerie' },
+    'limitata': { r: 164.8, sc: [0, 2, 4, 6, 7, 9, 11], w: 'sine', kb: 'zin', tr: 'fade', ms: 5500, nm: 'serie limitată' },
+    'cursuri': { r: 261.6, sc: [0, 2, 4, 6, 7, 9, 11], w: 'triangle', kb: 'zout', tr: 'slide', ms: 4500, nm: 'curs' },
+    'blog': { r: 130.8, sc: [0, 3, 5, 7, 10], w: 'sine', kb: 'zout', tr: 'fade', ms: 6000, nm: 'articol' },
+    'def': { r: 196.0, sc: [0, 2, 4, 7, 9], w: 'sine', kb: 'zin', tr: 'fade', ms: 5000, nm: 'general' }
+  };
+  function ssCtx(first) {
+    var h = location.hash || '', k = 'def';
+    if (first && first.id) { var it = itemOf(first.id); if (it && CTXS[it.cat]) k = it.cat; }
+    else if (/#\/blog/.test(h)) k = 'blog'; else if (/#\/cursuri/.test(h)) k = 'cursuri';
+    else { var m = h.match(/#\/portofoliu\/([\w-]+)/); if (m && CTXS[m[1]]) k = m[1]; }
+    return CTXS[k];
+  }
+  function ssFx(cur) {
+    var im = SS.o.querySelector('img'), c = SS.ctx, mo = prefs.motion;
+    if (cur.id) { var it = itemOf(cur.id); if (it && CTXS[it.cat]) SS.ctx = c = CTXS[it.cat]; }
+    im.className = '';
+    if (mo) { void im.offsetWidth; im.style.setProperty('--kbms', (c.ms + 1500) + 'ms'); im.style.setProperty('--dir', SS.dir); im.className = 'tr-' + c.tr + ' kb-' + c.kb; }
+    var cap = cur.cap || (cur.id ? (itemOf(cur.id).title + ' — ' + catOf(itemOf(cur.id).cat).short) : '');
+    SS.cap = cap; SS.o.querySelector('.sscap').textContent = cap;
+    ssNote(); if (SS.say) ssSpeak();
+  }
+  function ssSpeak() { var sy = window.speechSynthesis; if (!sy || !SS || !SS.cap) return; sy.cancel(); var u = new SpeechSynthesisUtterance(SS.cap); u.lang = 'ro-RO'; u.rate = 0.95; sy.speak(u); }
+  function ssSay(on) { SS.say = on; var b = SS.o.querySelector('[data-ss=say]'); b.setAttribute('aria-pressed', on); b.textContent = on ? '🗣 Citește: da' : '🗣 Citește'; if (on) ssSpeak(); else if (window.speechSynthesis) speechSynthesis.cancel(); }
+  function ssSound(on) { SS.snd = on; save('ssnd', on); var b = SS.o.querySelector('[data-ss=snd]'); b.setAttribute('aria-pressed', on); b.textContent = on ? '🔊 Sunet' : '🔇 Sunet'; if (on) ssNote(); else if (AU) AU.m.gain.setTargetAtTime(0, AU.c.currentTime, .1); }
+  var AU = null;
+  function ssAudio() {
+    if (AU) return AU; var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    try {
+      var c = new AC(), m = c.createGain(), f = c.createBiquadFilter(), d = c.createDelay(1), fb = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+      m.gain.value = 0; f.type = 'lowpass'; f.frequency.value = 1400; d.delayTime.value = .38; fb.gain.value = .38;
+      lfo.frequency.value = .12; lg.gain.value = 500; lfo.connect(lg); lg.connect(f.frequency); lfo.start();
+      f.connect(m); f.connect(d); d.connect(fb); fb.connect(d); d.connect(m); m.connect(c.destination);
+      var v = []; for (var i = 0; i < 3; i++) { var o = c.createOscillator(), g = c.createGain(); o.frequency.value = 196; g.gain.value = .07; o.connect(g); g.connect(f); o.start(); v.push(o); }
+      AU = { c: c, m: m, f: f, v: v, lfo: lfo };
+    } catch (e) { AU = null; }
+    return AU;
+  }
+  function ssNote() {
+    if (!SS || !SS.snd) return; var a = ssAudio(); if (!a) return; var c = a.c, t = c.currentTime, x = SS.ctx, sc = x.sc, n = sc.length, i = SS.i, fr = function (k) { return x.r * Math.pow(2, (sc[k % n] + 12 * Math.floor(k / n)) / 12); };
+    if (c.state === 'suspended') c.resume();
+    a.m.gain.setTargetAtTime(.5, t, .4);
+    a.v.forEach(function (o, k) { o.type = x.w === 'sawtooth' ? 'triangle' : x.w; o.frequency.setTargetAtTime(fr((i % n) + k * 2), t, .6); });
+    var o = c.createOscillator(), g = c.createGain(); o.type = x.w === 'sawtooth' ? 'square' : 'sine'; o.frequency.value = fr(n + ((i * 3) % n));
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.6); o.connect(g); g.connect(a.f); o.start(t); o.stop(t + 1.7);
+  }
+  function ssStopAudio() { if (!AU) return; var a = AU; AU = null; a.m.gain.setTargetAtTime(0, a.c.currentTime, .15); setTimeout(function () { try { a.v.forEach(function (o) { o.stop(); }); a.lfo.stop(); a.c.close(); } catch (e) {} }, 800); }
+  function ssGo(d) { if (!SS) return; SS.dir = d < 0 ? -1 : 1; SS.i = (SS.i + d + SS.list.length) % SS.list.length; ssShow(); }
   function ssPlay(on) {
     if (!SS) return; clearInterval(SS.t); SS.t = null;
-    if (on) SS.t = setInterval(function () { ssGo(1); }, 4000);
+    if (on) SS.t = setInterval(function () { ssGo(1); }, SS.ctx.ms);
     SS.o.querySelector('[data-ss=play]').textContent = on ? '❚❚ Pauză' : '▶ Redare';
   }
-  function ssClose() { if (!SS) return; clearInterval(SS.t); if (document.fullscreenElement) document.exitFullscreen(); SS.o.remove(); SS = null; }
+  function ssClose() { if (!SS) return; clearInterval(SS.t); ssStopAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); if (document.fullscreenElement) document.exitFullscreen(); SS.o.remove(); SS = null; }
   document.addEventListener('click', function (e) {
     var g = e.target.closest && e.target.closest('.gimg');
-    if (g) { var all = $$('.gimg'), urls = all.map(function (x) { return x.dataset.full; }); ssOpen(urls, all.indexOf(g)); return; }
+    if (g) { var all = $$('.gimg'), urls = all.map(function (x) { var m = x.querySelector('img'); return { u: x.dataset.full, cap: m ? m.alt : '' }; }); ssOpen(urls, all.indexOf(g)); return; }
     var lim = e.target.closest && e.target.closest('.lim');
-    if (lim && !e.target.closest('button')) { var im = lim.querySelector('img'); if (!im) return; var items = lightList.map(function (id) { return itemOf(id).img; }); ssOpen(items, lightIdx); }
+    if (lim && !e.target.closest('button')) { var im = lim.querySelector('img'); if (!im) return; var items = lightList.map(function (id) { return { id: id, u: itemOf(id).img }; }); ssOpen(items, lightIdx); }
   });
   document.addEventListener('keydown', function (e) {
     if (SS) { if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || '')) && e.key !== 'Escape') return; if (e.key === 'Escape') { e.preventDefault(); ssClose(); } else if (e.key === 'ArrowRight') ssGo(1); else if (e.key === 'ArrowLeft') ssGo(-1); else if (e.key === ' ') { e.preventDefault(); ssPlay(!SS.t); } else if (e.key === 'f' || e.key === 'F') { SS.o.querySelector('[data-ss=fs]').click(); } return; }
