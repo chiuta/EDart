@@ -611,6 +611,7 @@
   (function () { if (!prefs.remote || !D.logo) return; var sv = $('.brand svg'); if (!sv) return; var im = new Image(); im.className = 'logo'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { sv.replaceWith(im); }; im.src = D.logo; })();
   function bindPage() {
     try { firstEager(); } catch (e) { }
+    try { document.querySelectorAll('main h1,main h2').forEach(function (h) { h.classList.toggle('hb', !h.classList.contains('h3') && !/[ăâîșțşţĂÂÎȘȚŞŢ]/.test(h.textContent)); }); } catch (e) { }
     $$('.fchips .chip').forEach(function (b) { b.onclick = function () { $$('.fchips .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); var f = b.dataset.f; $$('.tile').forEach(function (t) { t.hidden = !!f && t.dataset.c !== f; }); }; });
     if (prefs.motion) {
       $$('.mag').forEach(function (m) { m.onpointermove = function (e) { var r = m.getBoundingClientRect(); m.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)'; }; m.onpointerleave = function () { m.style.transform = ''; }; });

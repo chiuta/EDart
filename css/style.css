@@ -338,3 +338,4 @@ html[data-theme=contrast] .ssadd,html[data-theme=contrast] .viewer.ss .ssbuy .bt
 .card.ishid{opacity:.45;outline:3px dashed #c0392b}
 @font-face{font-family:"Hiatus";src:url(../fonts/Hiatus.woff2) format("woff2"),local("Hiatus");font-display:swap}
 html[data-theme] .brand b{font-family:"Hiatus",var(--serif);letter-spacing:.02em}
+html[data-theme] main h1.hb,html[data-theme] main h2.hb{font-family:"Hiatus",var(--serif);font-weight:400;letter-spacing:.02em}
