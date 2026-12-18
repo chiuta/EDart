@@ -289,3 +289,16 @@ html[data-theme=hartie] .btn.pri{background:linear-gradient(90deg,#a01f55,#3a4bc
 .badge2{color:var(--ink)}
 @media (forced-colors:active){.btn,.chip,.ico{border:1px solid ButtonText}#nav a[aria-current]{outline:2px solid Highlight}}
 html[data-theme=hartie] .cart span:last-child,html[data-theme=hartie] #btnCart span{color:#fff;background:#a01f55}
+
+/* Buton „Îl vreau” — verde cald, prietenos */
+.viewer.ss .ssbuy .btn.pri,.ssadd{background:linear-gradient(135deg,#1f9d55,#15803d)!important;color:#fff!important;border:0!important;border-radius:999px;padding:.7rem 1.3rem;font-weight:700;font-size:1rem;letter-spacing:.01em;text-transform:none;box-shadow:0 4px 14px #15803d66;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}
+.viewer.ss .ssbuy .btn.pri:hover,.ssadd:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 20px #15803d88}
+.viewer.ss .ssbuy .btn.pri:active{transform:scale(.98)}
+.viewer.ss .ssbuy .btn.pri:focus-visible{outline:3px solid #f5b800;outline-offset:2px}
+.viewer.ss .ssbuy .btn.pri.ok{background:linear-gradient(135deg,#0e7490,#155e75)!important}
+.viewer.ss .ssbuy .btn.pri *{color:inherit}
+@media(prefers-reduced-motion:no-preference){.viewer.ss .ssbuy .btn.pri:not(.ok){animation:calm 3.2s ease-in-out 1.5s 2}@keyframes calm{50%{box-shadow:0 0 0 8px #1f9d5533}}}
+
+/* Infinite scroll */
+.infs{display:flex;justify-content:center;padding:1.5rem 0;min-height:4rem}
+#infGrid>*,.grid>.card{content-visibility:auto;contain-intrinsic-size:auto 380px}

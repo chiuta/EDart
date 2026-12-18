@@ -1,0 +1,1 @@
+(function(){var h=location.hash;if(h&&h!=='#'&&h!=='#/')return;var l=document.createElement('link');l.rel='preload';l.as='image';l.href='media/t/2025/02/800-2-3-Eugen_resized2.jpg.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)})();

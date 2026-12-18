@@ -140,10 +140,11 @@
     var cats = D.categories.filter(function (c) { return c.id !== 'cursuri'; });
     var cur = cid ? catOf(cid) : null, list = D.items.filter(function (i) { return !cid || i.cat === cid; });
     var chips = '<div class="chips"><a class="chip" aria-pressed="' + !cid + '" href="#/portofoliu">Toate</a>' + cats.map(function (c) { return '<a class="chip" aria-pressed="' + (cid === c.id) + '" href="#/portofoliu/' + c.id + '">' + esc(c.short) + '</a>'; }).join('') + '</div>';
+    INF = { list: list, render: itemCard, n: Math.min(list.length, 24), step: 18 };
     var gal = '';
     if (cid && D.gallery[cid] && cid !== 'cursuri') gal = '<h2>Galerie foto</h2><div class="grid reveal" style="margin:1rem 0">' + D.gallery[cid].map(function (u, i) { return '<div class="card"><div class="im gimg" data-full="' + esc(u) + '" role="button" tabindex="0">' + img(u, cur.short + ' ' + (i + 1)) + '</div></div>'; }).join('') + '</div>';
     return '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Portofoliu' + (cur ? ' › ' + esc(cur.short) : '') + '</div><h1>' + (cur ? esc(cur.title) : 'Portofoliu') + '</h1>' + (cur ? '<div class="prose mut" style="max-width:48rem">' + (cur.long || [cur.desc]).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' : '<p class="mut">Alege o categorie sau răsfoiește toate lucrările.</p>') + chips +
-      '<div class="grid">' + list.map(itemCard).join('') + '</div>' + gal + (cur ? '<p class="note">Culorile de pe ecran pot diferi puțin de cele tipărite. Nu există plată online: adaugă lucrările în <a href="#/cerere">cererea de ofertă</a> și trimite-o artistului. Pagina originală: <a href="' + cur.orig + '" rel="noopener">' + cur.orig.replace('https://', '') + '</a>.</p>' : '') + '</div></section>';
+      '<div class="grid" id="infGrid">' + list.slice(0, INF.n).map(itemCard).join('') + '</div>' + infSentinel() + gal + (cur ? '<p class="note">Culorile de pe ecran pot diferi puțin de cele tipărite. Nu există plată online: adaugă lucrările în <a href="#/cerere">cererea de ofertă</a> și trimite-o artistului. Pagina originală: <a href="' + cur.orig + '" rel="noopener">' + cur.orig.replace('https://', '') + '</a>.</p>' : '') + '</div></section>';
   }
   function pageCourses() {
     var c = catOf('cursuri');
@@ -151,7 +152,7 @@
       return '<div class="panel reveal" style="margin-bottom:1rem"><h2>' + esc(k.title) + '</h2><p class="mut">' + esc(k.level) + '</p><p>' + esc(k.text) + '</p>' + (k.topics.length ? '<ul>' + k.topics.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
     }).join('') + '<p class="note">Nu sunt anunțate date sau prețuri pentru sesiuni viitoare. Pentru înscrieri sau o ofertă, scrie la <a href="mailto:' + S.email + '">' + S.email + '</a>, sau prin <a href="#/contact">pagina de contact</a>. Ateliere anterioare: ' + D.pastEvents.join(', ') + '.</p></div><div class="panel">' + img(c.cover, 'Cursuri EDart') + '</div></div><h2 style="margin-top:2rem">Din ateliere</h2><div class="grid">' + D.gallery.cursuri.map(function (u, i) { return '<div class="card reveal"><div class="im">' + img(u, 'Atelier ' + (i + 1)) + '</div></div>'; }).join('') + '</div></div></section>';
   }
-  var SRC = { facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' }, socialShown = 12;
+  var SRC = { facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' }, socialShown = 18;
   function socialHomeSec() {
     var n = socialItems().length;
     return '<section id="socialHome" style="min-height:' + (n ? 'auto' : '28rem') + '">' + (n ? '<div class="wrap"><h2 class="reveal">Din social</h2><div class="grid">' + socialItems().slice(0, 6).map(socialCard).join('') + '</div><p><a class="btn pill" href="#/social">Toate postările (' + n + ')</a></p></div>' : '') + '</section>';
@@ -162,10 +163,31 @@
     var media = x.fb ? '<div class="im fbp" data-fb="' + esc(x.fb) + '" role="button" tabindex="0" aria-label="Încarcă postarea Facebook">' + img(null, 'Facebook · postare cu foto/video') + '<span class="play">⤓</span></div>' : x.embed ? '<div class="im ig" data-embed="' + esc(x.embed) + '" role="button" tabindex="0" aria-label="Încarcă postarea Instagram">' + img(x.img, 'Postare Instagram ' + x.date) + '<span class="play">⤓</span></div>' : x.video ? '<div class="im yt" data-yt="' + esc(x.video) + '" role="button" tabindex="0" aria-label="Redă videoclipul">' + img(x.img, txt.slice(0, 40) || 'Video') + '<span class="play">▶</span></div>' : (x.img ? '<div class="im">' + img(x.img, txt.slice(0, 40) || SRC[x.src]) + '</div>' : '');
     return '<article class="card reveal">' + media + '<div class="tx"><div class="mut"><span class="badge2">' + esc(SRC[x.src] || x.src) + '</span> ' + esc(x.date) + '</div>' + (short ? '<p class="soc">' + esc(short) + '</p>' : '') + '<a href="' + esc(x.url) + '" rel="noopener">Deschide originalul →</a></div></article>';
   }
+
+  var INF = null, infIO = null;
+  function infSentinel() { if (!INF || INF.n >= INF.list.length) return ''; return '<div id="infSent" class="infs" role="status" aria-live="polite"><button type="button" class="btn" id="moreSoc">Mai multe (' + (INF.list.length - INF.n) + ')</button></div>'; }
+  function infMore() {
+    var g = $('#infGrid'), st = $('#infSent'); if (!INF || !g || !st) return;
+    var from = INF.n, to = Math.min(INF.list.length, from + INF.step); INF.n = to;
+    g.insertAdjacentHTML('beforeend', INF.list.slice(from, to).map(INF.render).join(''));
+    if (INF.social) socialShown = INF.n;
+    if (to >= INF.list.length) { st.remove(); if (infIO) infIO.disconnect(); } else { var b = st.querySelector('button'); if (b) b.textContent = 'Mai multe (' + (INF.list.length - to) + ')'; }
+    reveal();
+  }
+  function initInf() {
+    if (infIO) { infIO.disconnect(); infIO = null; }
+    var st = $('#infSent'); if (!st) return;
+    var b = st.querySelector('button'); if (b) b.onclick = infMore;
+    if (!('IntersectionObserver' in window)) return;
+    var busy = false;
+    infIO = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !busy) { busy = true; requestAnimationFrame(function () { infMore(); busy = false; var s2 = $('#infSent'); if (s2) { infIO.unobserve(st); st = s2; infIO.observe(st); } }); } }, { rootMargin: '1400px 0px' });
+    infIO.observe(st);
+  }
   function pageSocial(f) {
     var all = socialItems(), list = all.filter(function (x) { return !f || x.src === f; });
     var chips = '<div class="chips"><a class="chip" aria-pressed="' + !f + '" href="#/social">Toate</a>' + Object.keys(SRC).map(function (k) { return '<a class="chip" aria-pressed="' + (f === k) + '" href="#/social/' + k + '">' + SRC[k] + '</a>'; }).join('') + '</div>';
-    var body = list.length ? '<div class="grid">' + list.slice(0, socialShown).map(socialCard).join('') + '</div>' + (list.length > socialShown ? '<p class="row" style="margin-top:1rem"><button class="btn" id="moreSoc">Mai multe (' + (list.length - socialShown) + ')</button></p>' : '') : '<p class="note">Încă nu au fost importate postări. Urmărește artistul pe <a href="' + S.facebook + '" rel="noopener">Facebook</a> și <a href="' + S.instagram + '" rel="noopener">Instagram</a>.</p>';
+    INF = { social: 1, list: list, render: socialCard, n: Math.min(socialShown, list.length), step: 18 };
+    var body = list.length ? '<div class="grid" id="infGrid">' + list.slice(0, INF.n).map(socialCard).join('') + '</div>' + infSentinel() : '<p class="note">Încă nu au fost importate postări. Urmărește artistul pe <a href="' + S.facebook + '" rel="noopener">Facebook</a> și <a href="' + S.instagram + '" rel="noopener">Instagram</a>.</p>';
     return '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Din social</div><h1>Din social</h1><p class="mut">Postări de pe Facebook, Instagram și YouTube.</p>' + chips + body + '</div></section>';
   }
   function pageBlog() { return '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Articole</div><h1>Articole utile</h1><div class="grid">' + D.posts.map(postCard).join('') + '</div></div></section>'; }
@@ -329,7 +351,7 @@
     else if (k === 'portofoliu') html = pagePortfolio(p[1] && catOf(p[1]) ? p[1] : null);
     else if (k === 'cursuri') html = pageCourses();
     else if (k === 'blog') html = p[1] ? pagePost(p[1]) : pageBlog();
-    else if (k === 'social') { socialShown = 12; html = pageSocial(SRC[p[1]] ? p[1] : null); }
+    else if (k === 'social') { socialShown = 18; html = pageSocial(SRC[p[1]] ? p[1] : null); }
     else if (k === 'despre') html = pageAbout();
     else if (k === 'contact') html = pageContact();
     else if (k === 'cerere') html = pageCart();
@@ -376,11 +398,11 @@
     var box = SS.o.querySelector('.ssbuy'); if (box) box.remove(); if (!id) return;
     var it = itemOf(id), c = catOf(it.cat), b = document.createElement('div'); b.className = 'ssbuy';
     var opts = it.options.map(function (o, i) { return '<option value="' + i + '">' + esc(o.l) + (o.p != null ? ' — ' + o.p + ' lei' : '') + '</option>'; }).join('');
-    b.innerHTML = '<div class="sst"><b>' + esc(it.title) + '</b><span>' + esc(c.short) + '</span></div><select class="sso" aria-label="Variantă">' + opts + '</select>' + (it.canvasChoice ? '<label class="ssl"><input type="checkbox" class="ssc2"> bumbac +30%</label>' : '') + '<input class="ssq" type="number" min="1" value="1" aria-label="Cantitate"><span class="ssm"></span><button type="button" class="btn pri ssadd">🛒 Cumpără / Adaugă la cerere</button><a class="ssb2" href="#/cerere" data-ss="x">Vezi cererea</a><button type="button" class="ssb2" data-det="' + esc(id) + '">Detalii</button>';
+    b.innerHTML = '<div class="sst"><b>' + esc(it.title) + '</b><span>' + esc(c.short) + '</span></div><select class="sso" aria-label="Variantă">' + opts + '</select>' + (it.canvasChoice ? '<label class="ssl"><input type="checkbox" class="ssc2"> bumbac +30%</label>' : '') + '<input class="ssq" type="number" min="1" value="1" aria-label="Cantitate"><span class="ssm"></span><button type="button" class="btn pri ssadd">🛒 Îl vreau — adaugă la cerere</button><a class="ssb2" href="#/cerere" data-ss="x">Vezi cererea</a><button type="button" class="ssb2" data-det="' + esc(id) + '">Detalii</button>';
     SS.o.appendChild(b);
     var upd = function () { var co = !!(b.querySelector('.ssc2') && b.querySelector('.ssc2').checked), q = Math.max(1, +b.querySelector('.ssq').value || 1), u = unit(it, +b.querySelector('.sso').value, co), t = lineTotal(u, q); b.querySelector('.ssm').textContent = t == null ? 'la cerere' : lei(t) + (disc(q) ? ' (-' + disc(q) + '%)' : ''); };
-    b.addEventListener('input', function () { upd(); b.querySelector('.ssadd').textContent = '🛒 Cumpără / Adaugă la cerere'; }); upd();
-    b.querySelector('.ssadd').onclick = function () { addToCart(it.id, +b.querySelector('.sso').value, !!(b.querySelector('.ssc2') && b.querySelector('.ssc2').checked), Math.max(1, +b.querySelector('.ssq').value || 1), ''); this.textContent = '✓ Adăugat în cerere'; };
+    b.addEventListener('input', function () { upd(); b.querySelector('.ssadd').textContent = '🛒 Îl vreau — adaugă la cerere'; }); upd();
+    b.querySelector('.ssadd').onclick = function () { addToCart(it.id, +b.querySelector('.sso').value, !!(b.querySelector('.ssc2') && b.querySelector('.ssc2').checked), Math.max(1, +b.querySelector('.ssq').value || 1), ''); this.textContent = '✓ Adăugat — mulțumim!'; this.classList.add('ok'); var me = this; setTimeout(function () { me.classList.remove('ok'); me.textContent = '🛒 Îl vreau — adaugă la cerere'; }, 3500); };
     b.querySelector('[data-det]').onclick = function () { var i = id; ssClose(); openLight(i); };
   }
   function ssProducts(id) {
@@ -578,7 +600,7 @@
       $$('.mag').forEach(function (m) { m.onpointermove = function (e) { var r = m.getBoundingClientRect(); m.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)'; }; m.onpointerleave = function () { m.style.transform = ''; }; });
       var pic = $('.ath-pic'); if (pic) { var py = function () { pic.style.setProperty('--sy', Math.min(scrollY, 700) * -.08 + 'px'); }; addEventListener('scroll', py, { passive: true }); py(); }
     }
-    var ms = $('#moreSoc'); if (ms) ms.onclick = function () { socialShown += 12; var y = scrollY; var q = (location.hash.split('/')[2]) || null; app.innerHTML = pageSocial(SRC[q] ? q : null); bindPage(); reveal(); scrollTo(0, y); };
+    initInf();
     var dq = $('#dq'); if (dq) { var u = function () { var q = Math.max(1, +dq.value || 1), p = +$('#dp').value || 0, d = disc(q); $('#dout').textContent = lei(Math.round(q * p * (1 - d / 100))) + (d ? ' (reducere ' + d + '%)' : ''); }; dq.oninput = $('#dp').oninput = u; u(); }
     var cf = $('#cform'); if (cf) cf.onsubmit = function (e) { e.preventDefault(); location.href = 'mailto:' + S.email + '?subject=' + encodeURIComponent('Mesaj de pe EDart de la ' + $('#cn').value) + '&body=' + encodeURIComponent($('#cm').value + '\n\n' + $('#cn').value + ' <' + $('#ce').value + '>'); };
     var mc = $('#mailCart'); if (mc) mc.onclick = function (e) { e.preventDefault(); location.href = 'mailto:' + S.email + '?subject=' + encodeURIComponent('Cerere de ofertă EDart') + '&body=' + encodeURIComponent(cartText()); };
