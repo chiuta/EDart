@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ro" data-theme="atelier" data-font="verdana">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDart — arta lui Eugen Demetercă</title>
+<meta name="description" content="EDart: portofoliul și magazinul artistului vizual Eugen Demetercă — tablouri în serie limitată și deschisă, fotografie, căni, tricouri, ceasuri, calendare și cursuri de grafică asistată de IA.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="EDart — arta lui Eugen Demetercă">
+<meta property="og:description" content="Tablouri, fotografie, căni, tricouri, ceasuri, calendare și cursuri de grafică asistată de IA.">
+<meta property="og:image" content="og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#app">Sari la conținut</a>
+<div class="aura" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#/" aria-label="EDart — acasă">
+    <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="none" stroke="url(#bg)" stroke-width="3"/><path d="M14 17h20M14 24h14M14 31h20" stroke="url(#bg)" stroke-width="3.2" stroke-linecap="round"/></svg>
+    <span><b>EDart</b><small>Eugen Demetercă</small></span>
+  </a>
+  <nav id="nav" aria-label="Meniu principal"></nav>
+  <div class="tools">
+    <button id="btnSearch" class="ico" aria-label="Caută" title="Caută (/)">⌕</button>
+    <button id="btnAspect" class="ico" aria-label="Aspect" title="Aspect">◐</button>
+    <a id="btnCart" class="ico cart" href="#/cerere" aria-label="Cererea de ofertă" title="Cerere de ofertă">🛒<span id="cartN">0</span></a>
+    <button id="btnMenu" class="ico menu" aria-label="Meniu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"><noscript><p class="wrap">Acest site funcționează cel mai bine cu JavaScript. Versiunea originală: <a href="https://edart.ro/">edart.ro</a>. Contact: <a href="mailto:eugen@edart.ro">eugen@edart.ro</a>.</p></noscript></main>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><b>EDart</b><p>© Eugen Demetercă. Lucrările, textele și prețurile aparțin artistului.</p></div>
+    <div><p>Cod: Apache-2.0 · fără urmăritori, fără cookie-uri.</p></div>
+    <div><a href="#/legal">Confidențialitate și termeni</a><br><a href="mailto:eugen@edart.ro">eugen@edart.ro</a><br><a href="http://facebook.com/eugen.de.16" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/artedvibe" rel="noopener">Instagram</a></div>
+  </div>
+</footer>
+
+<dialog id="dlgSearch" aria-label="Căutare"><form method="dialog" class="dform"><input id="q" type="search" placeholder="Caută lucrări, articole, pagini…" autocomplete="off" aria-label="Caută"><button class="ico" aria-label="Închide">✕</button></form><div id="qres" class="qres"></div></dialog>
+
+<dialog id="dlgAspect" aria-label="Aspect"><form method="dialog" class="dform"><b>Aspect</b><button class="ico" aria-label="Închide">✕</button></form>
+  <div class="aspect">
+    <fieldset><legend>Temă</legend>
+      <label><input type="radio" name="theme" value="atelier"> Atelier (alb, ca pe edart.ro)</label>
+      <label><input type="radio" name="theme" value="metamorfoza"> Metamorfoză (animată)</label>
+      <label><input type="radio" name="theme" value="galerie"> Galerie (întunecat)</label>
+      <label><input type="radio" name="theme" value="hartie"> Hârtie (luminos)</label>
+      <label><input type="radio" name="theme" value="contrast"> Contrast ridicat</label>
+    </fieldset>
+    <fieldset><legend>Font</legend>
+      <label><input type="radio" name="font" value="verdana"> Verdana (foarte clar)</label>
+      <label><input type="radio" name="font" value="serif"> Serif</label>
+      <label><input type="radio" name="font" value="system"> Sistem</label>
+    </fieldset>
+    <fieldset><legend>Dimensiune text</legend><input id="fsize" type="range" min="90" max="150" step="5" aria-label="Dimensiune text"></fieldset>
+    <label class="chk"><input id="optMotion" type="checkbox"> Animații</label>
+    <label class="chk"><input id="optRemote" type="checkbox"> Imagini de pe edart.ro (altfel, coperți generate)</label>
+  </div>
+</dialog>
+
+<dialog id="dlgLight" class="light" aria-label="Lucrare"><div id="lightBody"></div></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/articles.js"></script>
+<script src="js/social.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

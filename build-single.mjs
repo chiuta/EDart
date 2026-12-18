@@ -1,0 +1,25 @@
+// Generează dist/edart-single.html: tot site-ul (CSS, JS, date, favicon) într-un singur fișier.
+// Imaginile rămân externe (edart.ro), iar coperțile generate funcționează și offline.
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+
+const read = (p) => readFile(new URL(p, import.meta.url), 'utf8');
+let html = await read('./index.html');
+const css = await read('./css/style.css');
+const data = await read('./js/data.js');
+const arts = await read('./js/articles.js').catch(() => '');
+const app = await read('./js/app.js');
+const social = await read('./js/social.js');
+const fav = (await read('./favicon.svg')).trim();
+
+html = html
+  .replace('<link rel="stylesheet" href="css/style.css">', () => `<style>\n${css}\n</style>`)
+  .replace('<link rel="icon" href="favicon.svg" type="image/svg+xml">', () => `<link rel="icon" href="data:image/svg+xml;base64,${Buffer.from(fav).toString('base64')}">`)
+  .replace('<script src="js/data.js"></script>', () => `<script>\n${data}\n</script>`)
+  .replace('<script src="js/articles.js"></script>', () => arts ? `<script>\n${arts}\n</script>` : '')
+  .replace('<script src="js/social.js"></script>', () => `<script>\n${social}\n</script>`)
+  .replace('<script src="js/app.js"></script>', () => `<script>\n${app}\n</script>`)
+  .replace('<meta property="og:image" content="og-default.png">', '<meta property="og:image" content="https://edart.fediverse.ro/og-default.png">');
+
+await mkdir(new URL('./dist/', import.meta.url), { recursive: true });
+await writeFile(new URL('./dist/edart-single.html', import.meta.url), html);
+console.log('dist/edart-single.html', (html.length / 1024).toFixed(1), 'KB');
