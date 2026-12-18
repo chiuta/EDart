@@ -30,6 +30,11 @@ jobs:
           touch _site/.nojekyll
           [ -f CNAME ] && cp CNAME _site/ || true
           cp dist/edart-single.html _site/edart-single.html
+      - name: Minifică JS și CSS
+        run: |
+          npm install --no-save --no-audit --no-fund esbuild
+          for f in _site/js/*.js; do npx esbuild "$f" --minify --target=es2019 --allow-overwrite --outfile="$f"; done
+          npx esbuild _site/css/style.css --minify --allow-overwrite --outfile=_site/css/style.css
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

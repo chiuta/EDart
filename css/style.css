@@ -126,7 +126,7 @@ html[data-motion=on] .lt{opacity:0;transform:translateY(.7em) rotate(4deg);anima
 .ath-tx .lead{font-size:1.12rem;max-width:34rem;line-height:1.7}
 .ath-tx .sm{font-size:.9rem;max-width:34rem}
 .ath-pic{position:relative;aspect-ratio:420/460;max-width:560px;width:100%;justify-self:center;transform:translateY(var(--sy,0));z-index:1}
-.ath-pic .blob{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 30px 40px #00000030)}
+.ath-pic .blob{width:100%;height:100%;overflow:visible}
 .pxl{position:absolute;left:var(--x);top:var(--y);width:26px;height:26px;background:var(--c);border-radius:3px;opacity:.85;animation:pxf 6s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes pxf{50%{transform:translateY(-16px) rotate(18deg);opacity:.5}}
 html[data-motion=off] .pxl{animation:none}
@@ -232,3 +232,5 @@ dialog{max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:cont
 @media (max-width:600px){.qlist li{flex-direction:column;gap:.2rem}.qlist li b{text-align:left}}
 .brand>span{display:block;min-width:96px;min-height:50px}
 main#app{min-height:100vh;min-height:100svh}
+.ath-pic::before{content:'';position:absolute;inset:12% 6% -6%;background:radial-gradient(closest-side,#00000038,transparent);z-index:-1;pointer-events:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

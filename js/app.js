@@ -35,9 +35,9 @@
   }
   function img(src, title, cls) {
     var real = src && (prefs.remote || !/^https?:/.test(src)), th = real && /^media\/(20\d\d)\//.test(src) ? 'media/t/' + src.slice(6) + '.webp' : null;
-    return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + esc(th || (real ? src : cover(title))) + '" alt="' + esc(title) + '" loading="lazy" decoding="async" data-t="' + esc(title) + '"' + (th ? ' data-o="' + esc(src) + '"' : '') + (real ? ' referrerpolicy="no-referrer"' : '') + '>';
+    return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + esc(th || (real ? src : cover(title))) + '" alt="' + esc(title) + '" loading="lazy" decoding="async" data-t="' + esc(title) + '"' + (th ? ' data-o="' + esc(src) + '" srcset="' + esc(th.replace('media/t/', 'media/t2/')) + ' 420w, ' + esc(th) + ' 640w" sizes="(max-width:860px) 50vw, 33vw"' : '') + (function () { var d = th && window.EDART_DIM && window.EDART_DIM[th]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ' width="400" height="300"'; })() + (real ? ' referrerpolicy="no-referrer"' : '') + '>';
   }
-  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fb) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.src = t.dataset.o; return; } t.dataset.fb = '1'; t.src = cover(t.dataset.t); } }, true);
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fb) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.removeAttribute('srcset'); t.src = t.dataset.o; return; } t.dataset.fb = '1'; t.src = cover(t.dataset.t); } }, true);
 
   /* ---------- preț ---------- */
   function unit(item, oi, cotton) {
@@ -104,6 +104,7 @@
     'M70,100 C60,50 130,15 185,55 C240,25 320,20 355,85 C400,120 380,180 365,225 C395,280 360,350 320,385 C280,430 210,410 160,415 C100,425 40,380 60,320 C30,300 45,240 40,195 C20,160 50,130 70,100 Z',
     'M55,135 C30,85 95,40 160,35 C225,20 305,45 345,60 C385,100 400,160 375,200 C395,250 390,325 345,360 C310,405 235,430 175,405 C115,410 55,400 50,340 C25,305 25,225 55,205 C30,180 45,155 55,135 Z'];
   function heroImgSrc(src, title) { return (src && (prefs.remote || !/^https?:/.test(src))) ? src : cover(title); }
+  var HOME_REST = null;
   function pageHomeAtelier() {
     var A = D.about, n = D.items.length, name = 'Eugen Demetercă';
     var ci = 0, letters = name.split(' ').map(function (w) { return '<span class="wd">' + w.split('').map(function (c) { return '<span class="lt" style="--i:' + (ci++) + '">' + esc(c) + '</span>'; }).join('') + '</span>'; }).join(' ');
@@ -126,7 +127,8 @@
       '<section><div class="wrap"><h2 class="reveal">Articole utile</h2><div class="grid">' + D.posts.map(postCard).join('') + '</div></div></section>' +
       socialHomeSec() + contactBlock();
     var tm = (D.testimonials && D.testimonials.length) ? '<section><div class="wrap"><h2 class="reveal">Ce spun clienții</h2><div class="grid">' + D.testimonials.map(function (u, k) { return '<div class="card reveal"><div class="im gimg tm" data-full="' + esc(u) + '" role="button" tabindex="0">' + img(u, 'Testimonial ' + (k + 1)) + '</div></div>'; }).join('') + '</div></div></section>' : '';
-    return hero + marquee + social + gal + tm + rest;
+    HOME_REST = gal + tm + rest;
+    return hero + marquee + social;
   }
   function contactBlock() {
     return '<section><div class="wrap two"><div class="reveal"><h2>Contact</h2><p>Scrie-mi pentru o ofertă, un print personalizat al unei lucrări de pe Facebook sau Instagram, sau pentru cursuri.</p><p><a href="mailto:' + S.email + '">' + S.email + '</a><br><a href="' + S.facebook + '" rel="noopener">Facebook</a> · <a href="' + S.instagram + '" rel="noopener">Instagram</a></p></div>' + contactForm() + '</div></section>';
@@ -335,7 +337,7 @@
     else html = page404();
     var y = scrollY; app.innerHTML = html; renderNav(h); if (soft === true) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
     document.title = (k ? ({ portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' }[k] || 'EDart') + ' — ' : '') + 'EDart';
-    bindPage(); reveal(); if (k === 'calitate') runQuality(); if (prefs.motion && root.dataset.theme !== 'contrast') startHero();
+    bindPage(); reveal(); if (HOME_REST) { var hr = HOME_REST; HOME_REST = null; setTimeout(function () { if (!/^#\/?$/.test(location.hash || '#/')) return; app.insertAdjacentHTML('beforeend', hr); bindPage(); reveal(); }, 0); } if (k === 'calitate') runQuality(); if (prefs.motion && root.dataset.theme !== 'contrast') startHero();
   }
   function reveal() {
     var els = $$('.reveal'); if (!('IntersectionObserver' in window) || !prefs.motion) { els.forEach(function (e) { e.classList.add('in'); }); return; }
