@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://edart.fediverse.ro/sitemap.xml

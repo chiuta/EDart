@@ -669,7 +669,8 @@
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); $('#btnSearch').click(); }
   });
   addEventListener('hashchange', route);
-  applyPrefs(); syncCart(); route();
+  applyPrefs(); syncCart();
+  if (document.body.dataset.static) { renderNav('#/' + (location.pathname.split('/')[1] || '').replace(/^articole?$/, 'blog').replace(/^lucrare$/, 'portofoliu')); } else route();
 })();
 
 /* aranjare: panoul de cumpărare stă mereu deasupra barei de control, indiferent de câte rânduri are */

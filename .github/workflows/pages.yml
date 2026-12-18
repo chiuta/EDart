@@ -30,6 +30,8 @@ jobs:
           touch _site/.nojekyll
           [ -f CNAME ] && cp CNAME _site/ || true
           cp dist/edart-single.html _site/edart-single.html
+      - name: Prerandare pagini statice, sitemap, 404
+        run: node tools/prerender.mjs _site
       - name: Minifică JS și CSS
         run: |
           npm install --no-save --no-audit --no-fund esbuild
