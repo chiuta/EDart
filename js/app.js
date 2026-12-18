@@ -77,14 +77,14 @@
   /* ---------- carduri ---------- */
   function itemCard(it) {
     var c = catOf(it.cat), p = minPrice(it);
-    return '<div class="card reveal"><button class="pick" data-open="' + it.id + '"><div class="im">' + img(it.img, it.title) + (it.series ? '<span class="badge">' + esc(it.series) + '</span>' : '') + '</div><div class="tx"><h3>' + esc(it.title) + '</h3><div class="mut">' + esc(c.short) + (it.size ? ' · ' + esc(it.size) : '') + '</div><div class="pr">' + (p == null ? 'preț în tabel' : (it.options.length > 1 || (it.canvasChoice && it.cat !== 'limitata') ? 'de la ' : '') + lei(p)) + '</div></div></button></div>';
+    return '<div class="card reveal"><button class="pick" data-open="' + it.id + '"><div class="im">' + img(it.img, it.title) + (it.series ? '<span class="badge">' + esc(it.series) + '</span>' : '') + '</div><div class="tx"><h2 class="h3">' + esc(it.title) + '</h2><div class="mut">' + esc(c.short) + (it.size ? ' · ' + esc(it.size) : '') + '</div><div class="pr">' + (p == null ? 'preț în tabel' : (it.options.length > 1 || (it.canvasChoice && it.cat !== 'limitata') ? 'de la ' : '') + lei(p)) + '</div></div></button></div>';
   }
   function catCard(c) {
     var n = D.items.filter(function (i) { return i.cat === c.id; }).length;
-    return '<a class="card reveal" href="' + (c.id === 'cursuri' ? '#/cursuri' : '#/portofoliu/' + c.id) + '"><div class="im">' + img(c.cover, c.short) + '</div><div class="tx"><h3>' + esc(c.title) + '</h3><div class="mut">' + (n ? n + ' lucrări / modele' : 'cursuri și ateliere') + '</div></div></a>';
+    return '<a class="card reveal" href="' + (c.id === 'cursuri' ? '#/cursuri' : '#/portofoliu/' + c.id) + '"><div class="im">' + img(c.cover, c.short) + '</div><div class="tx"><h2 class="h3">' + esc(c.title) + '</h2><div class="mut">' + (n ? n + ' lucrări / modele' : 'cursuri și ateliere') + '</div></div></a>';
   }
   function postCard(p) {
-    return '<a class="card reveal" href="#/blog/' + p.id + '"><div class="im">' + img(p.img, p.title) + '</div><div class="tx"><h3>' + esc(p.title) + '</h3><div class="mut">' + esc(p.date) + '</div><p>' + esc(p.excerpt) + '</p></div></a>';
+    return '<a class="card reveal" href="#/blog/' + p.id + '"><div class="im">' + img(p.img, p.title) + '</div><div class="tx"><h2 class="h3">' + esc(p.title) + '</h2><div class="mut">' + esc(p.date) + '</div><p>' + esc(p.excerpt) + '</p></div></a>';
   }
 
   /* ---------- pagini ---------- */
@@ -139,7 +139,7 @@
   function pagePortfolio(cid) {
     var cats = D.categories.filter(function (c) { return c.id !== 'cursuri'; });
     var cur = cid ? catOf(cid) : null, list = D.items.filter(function (i) { return !cid || i.cat === cid; });
-    var chips = '<div class="chips"><a class="chip" aria-pressed="' + !cid + '" href="#/portofoliu">Toate</a>' + cats.map(function (c) { return '<a class="chip" aria-pressed="' + (cid === c.id) + '" href="#/portofoliu/' + c.id + '">' + esc(c.short) + '</a>'; }).join('') + '</div>';
+    var chips = '<div class="chips"><a class="chip" aria-current="' + !cid + '" href="#/portofoliu">Toate</a>' + cats.map(function (c) { return '<a class="chip" aria-current="' + (cid === c.id) + '" href="#/portofoliu/' + c.id + '">' + esc(c.short) + '</a>'; }).join('') + '</div>';
     INF = { list: list, render: itemCard, n: Math.min(list.length, 24), step: 18 };
     var gal = '';
     if (cid && D.gallery[cid] && cid !== 'cursuri') gal = '<h2>Galerie foto</h2><div class="grid reveal" style="margin:1rem 0">' + D.gallery[cid].map(function (u, i) { return '<div class="card"><div class="im gimg" data-full="' + esc(u) + '" role="button" tabindex="0">' + img(u, cur.short + ' ' + (i + 1)) + '</div></div>'; }).join('') + '</div>';
@@ -185,7 +185,7 @@
   }
   function pageSocial(f) {
     var all = socialItems(), list = all.filter(function (x) { return !f || x.src === f; });
-    var chips = '<div class="chips"><a class="chip" aria-pressed="' + !f + '" href="#/social">Toate</a>' + Object.keys(SRC).map(function (k) { return '<a class="chip" aria-pressed="' + (f === k) + '" href="#/social/' + k + '">' + SRC[k] + '</a>'; }).join('') + '</div>';
+    var chips = '<div class="chips"><a class="chip" aria-current="' + !f + '" href="#/social">Toate</a>' + Object.keys(SRC).map(function (k) { return '<a class="chip" aria-current="' + (f === k) + '" href="#/social/' + k + '">' + SRC[k] + '</a>'; }).join('') + '</div>';
     INF = { social: 1, list: list, render: socialCard, n: Math.min(socialShown, list.length), step: 18 };
     var body = list.length ? '<div class="grid" id="infGrid">' + list.slice(0, INF.n).map(socialCard).join('') + '</div>' + infSentinel() : '<p class="note">Încă nu au fost importate postări. Urmărește artistul pe <a href="' + S.facebook + '" rel="noopener">Facebook</a> și <a href="' + S.instagram + '" rel="noopener">Instagram</a>.</p>';
     return '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Din social</div><h1>Din social</h1><p class="mut">Postări de pe Facebook, Instagram și YouTube.</p>' + chips + body + '</div></section>';
