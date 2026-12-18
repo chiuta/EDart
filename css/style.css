@@ -291,7 +291,7 @@ html[data-theme=hartie] .btn.pri{background:linear-gradient(90deg,#a01f55,#3a4bc
 html[data-theme=hartie] .cart span:last-child,html[data-theme=hartie] #btnCart span{color:#fff;background:#a01f55}
 
 /* Buton „Îl vreau” — verde cald, prietenos */
-.viewer.ss .ssbuy .btn.pri,.ssadd{background:linear-gradient(135deg,#1f9d55,#15803d)!important;color:#fff!important;border:0!important;border-radius:999px;padding:.7rem 1.3rem;font-weight:700;font-size:1rem;letter-spacing:.01em;text-transform:none;box-shadow:0 4px 14px #15803d66;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}
+.viewer.ss .ssbuy .btn.pri,.ssadd{background:linear-gradient(135deg,#168040,#0f6b31)!important;color:#fff!important;border:0!important;border-radius:999px;padding:.7rem 1.3rem;font-weight:700;font-size:1rem;letter-spacing:.01em;text-transform:none;box-shadow:0 4px 14px #15803d66;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}
 .viewer.ss .ssbuy .btn.pri:hover,.ssadd:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 20px #15803d88}
 .viewer.ss .ssbuy .btn.pri:active{transform:scale(.98)}
 .viewer.ss .ssbuy .btn.pri:focus-visible{outline:3px solid #f5b800;outline-offset:2px}
@@ -307,9 +307,14 @@ h2.h3{font-size:1.05rem}
 @media(max-width:860px){#infGrid>*,.grid>.card{contain-intrinsic-size:auto 560px}}
 
 /* CTA unic, peste tot, toate temele: verde cald, text alb, prietenos */
-html[data-theme] .btn.pri,html[data-theme] .btn.pri:visited{background:linear-gradient(135deg,#1f9d55,#15803d);color:#fff;border:0;border-radius:999px;padding:.75rem 1.4rem;font-weight:700;text-transform:none;letter-spacing:.01em;box-shadow:0 4px 14px #15803d55;transition:transform .15s,box-shadow .15s,filter .2s}
-html[data-theme] .btn.pri:hover{background:linear-gradient(135deg,#22a85d,#166f3a);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px #15803d80}
+html[data-theme] .btn.pri,html[data-theme] .btn.pri:visited{background:linear-gradient(135deg,#168040,#0f6b31);color:#fff;border:0;border-radius:999px;padding:.75rem 1.4rem;font-weight:700;text-transform:none;letter-spacing:.01em;box-shadow:0 4px 14px #15803d55;transition:transform .15s,box-shadow .15s,filter .2s}
+html[data-theme] .btn.pri:hover{background:linear-gradient(135deg,#1a8a45,#0d5e2b);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px #15803d80}
 html[data-theme] .btn.pri:active{transform:scale(.98)}
 html[data-theme] .btn.pri:focus-visible{outline:3px solid #f5b800;outline-offset:2px}
 html[data-theme=contrast] .btn.pri{background:#00b050;color:#000;border:2px solid #fff;box-shadow:none}
 html[data-theme=contrast] .btn.pri:hover{background:#7dff7d;color:#000}
+
+html[data-theme] .btn.pri,.ssadd{min-height:48px}
+html[data-theme=atelier] .btn.pri{font-size:.95rem}
+html[data-theme=contrast] .ssadd,html[data-theme=contrast] .viewer.ss .ssbuy .btn.pri{background:#00b050!important;color:#000!important;border:2px solid #fff!important;box-shadow:none}
+@media(max-width:600px){.viewer.ss .ssbuy{bottom:5.6rem}.viewer.ss:has(.ssbuy) img{margin-bottom:19rem}}

@@ -564,6 +564,7 @@
     ssOpen(imgs.map(function (x) { return { u: x.dataset.o || x.currentSrc || x.src, cap: x.alt || '' }; }), i);
   }
   document.addEventListener('click', contentImgClick);
+  addEventListener('hashchange', function () { if (SS) ssClose(); });
   /* Reîmprospătare automată */
   var VER = null, verTimer = null;
   function verSig() { return fetch('js/app.js', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + ':' + h; }); }
