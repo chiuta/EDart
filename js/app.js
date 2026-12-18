@@ -674,7 +674,7 @@
 })();
 
 /* aranjare: panoul de cumpărare stă mereu deasupra barei de control, indiferent de câte rânduri are */
-(function(){function fix(){var o=document.querySelector('.viewer.ss');if(!o)return;var bar=o.querySelector('.ssbar');if(!bar)return;o.style.setProperty('--barh',bar.offsetHeight+'px')}
+(function(){function fix(){var o=document.querySelector('.viewer.ss');if(!o)return;var bar=o.querySelector('.ssbar');if(!bar)return;o.style.setProperty('--barh',bar.offsetHeight+'px');var by=o.querySelector('.ssbuy');o.style.setProperty('--buyh',by&&by.offsetHeight?by.offsetHeight+'px':'0px')}
 window.addEventListener('resize',fix);window.addEventListener('orientationchange',fix);
 new MutationObserver(function(){requestAnimationFrame(fix)}).observe(document.body,{childList:true,subtree:true});
 setInterval(fix,700)})();

@@ -344,3 +344,14 @@ html[data-theme] main h1.hb,html[data-theme] main h2.hb{font-family:"Hiatus",var
 .ico{min-width:44px;min-height:44px}
 .card .tx a{display:inline-flex;align-items:center;min-height:44px}
 footer a,.foot a{display:inline-block;padding:.75rem .15rem}
+/* fără suprapuneri: tot ce stă deasupra barei se ia după înălțimea reală a barei (--barh, setată din JS) */
+.viewer.ss .sscap{bottom:calc(var(--barh,2.9rem) + .15rem)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:.3rem 1rem}
+.viewer.ss img{max-height:calc(100dvh - var(--barh,3rem) - 1.5rem)!important;margin-bottom:var(--barh,3rem)!important}
+.viewer.ss .sshare{bottom:calc(var(--barh,2.9rem) + .5rem)!important}
+.viewer.ss .ssbuy{bottom:var(--barh,2.9rem)!important}
+.viewer.ss .ssp,.viewer.ss .ssn{top:calc((100dvh - var(--barh,3rem))/2)!important;bottom:auto!important;transform:translateY(-50%)!important}
+.viewer.ss .ssc{white-space:nowrap}
+.viewer.ss:has(.ssbuy) .ssp,.viewer.ss:has(.ssbuy) .ssn{top:calc((100dvh - var(--barh,3rem) - var(--buyh,0px))/2)!important}
+.viewer.ss:has(.ssbuy) img{max-height:calc(100dvh - var(--barh,3rem) - var(--buyh,0px) - 1.5rem)!important;margin-bottom:calc(var(--barh,3rem) + var(--buyh,0px))!important}
+.viewer.ss .ssp,.viewer.ss .ssn,.viewer.ss:has(.ssbuy) .ssp,.viewer.ss:has(.ssbuy) .ssn{top:max(5.5rem,calc((100dvh - var(--barh,3rem) - var(--buyh,0px))/2))!important}
+@media (max-height:440px){.viewer.ss:has(.ssbuy) .ssp,.viewer.ss:has(.ssbuy) .ssn{display:none!important}}
