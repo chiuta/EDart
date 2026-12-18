@@ -381,7 +381,7 @@
     o.addEventListener('click', function (e) {
       var a = e.target.closest('[data-ss]'); var k = a ? a.dataset.ss : (e.target === o ? 'x' : '');
       if (k === 'x') ssClose(); else if (k === 'prev') ssGo(-1); else if (k === 'next') ssGo(1);
-      else if (k === 'play') ssPlay(!SS.t); else if (k === 'snd') ssSound(!SS.snd); else if (k === 'say') ssSay(!SS.say); else if (k === 'zin') ssZoom(SS.z + .25); else if (k === 'zout') ssZoom(SS.z - .25); else if (k === 'zreset') ssZoom(1); else if (k === 'share') ssShare(); else if (k === 'gal') ssGallery(); else if (k === 'gi') { SS.i = +a.dataset.n; var gg = SS.o.querySelector('.ssgal'); if (gg) gg.remove(); ssShow(); } else if (k === 'sh') ssShareGo(a.dataset.n); else if (k === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (o.requestFullscreen) o.requestFullscreen().catch(function () {}); }
+      else if (k === 'play') ssPlay(!SS.t); else if (k === 'snd') ssSound(!SS.snd); else if (k === 'say') ssSay(!SS.say); else if (k === 'zin') ssZoom(SS.z + .25); else if (k === 'zout') ssZoom(SS.z - .25); else if (k === 'zreset') ssZoom(1); else if (k === 'share') ssShare(); else if (k === 'shclose') { var shm = SS.o.querySelector('.sshare'); if (shm) shm.remove(); SS.o.querySelector('[data-ss=share]').setAttribute('aria-expanded', 'false'); } else if (k === 'gal') ssGallery(); else if (k === 'gi') { SS.i = +a.dataset.n; var gg = SS.o.querySelector('.ssgal'); if (gg) gg.remove(); ssShow(); } else if (k === 'sh') ssShareGo(a.dataset.n); else if (k === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (o.requestFullscreen) o.requestFullscreen().catch(function () {}); }
     });
     o.addEventListener('touchstart', function (e) { SS.x0 = e.touches[0].clientX; }, { passive: true });
     o.addEventListener('touchend', function (e) { if (SS.x0 == null) return; var d = e.changedTouches[0].clientX - SS.x0; SS.x0 = null; if (SS.z === 1 && Math.abs(d) > 40) ssGo(d < 0 ? 1 : -1); }, { passive: true });
@@ -518,7 +518,7 @@
   function ssShareMenu() {
     var b = document.createElement('div'); b.className = 'sshare'; b.setAttribute('role', 'menu');
     var N = ['Facebook', 'X', 'WhatsApp', 'Telegram', 'LinkedIn', 'Pinterest', 'Reddit', 'E-mail', 'Copiază linkul'];
-    b.innerHTML = '<button type="button" class="ssb2 shx" data-ss="share" aria-label="Închide meniul">✕</button>' + N.map(function (n) { return '<button type="button" role="menuitem" class="ssb2" data-ss="sh" data-n="' + n + '">' + n + '</button>'; }).join('');
+    b.innerHTML = '<button type="button" class="ssb2 shx" data-ss="shclose" aria-label="Închide meniul">✕</button>' + N.map(function (n) { return '<button type="button" role="menuitem" class="ssb2" data-ss="sh" data-n="' + n + '">' + n + '</button>'; }).join('');
     SS.o.appendChild(b); SS.o.querySelector('[data-ss=share]').setAttribute('aria-expanded', 'true');
     var f = b.querySelector('[data-n]'); if (f) f.focus();
   }
