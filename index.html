@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>EDart — arta lui Eugen Demetercă</title>
 <meta name="description" content="EDart: portofoliul și magazinul artistului vizual Eugen Demetercă — tablouri în serie limitată și deschisă, fotografie, căni, tricouri, ceasuri, calendare și cursuri de grafică asistată de IA.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data:; frame-src https://www.instagram.com https://www.facebook.com https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -27,6 +28,7 @@
 <meta property="og:image:alt" content="EDart — Eugen Demetercă">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="media/t/2025/02/800-2-3-Eugen_resized2.jpg.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Eugen Demetercă","alternateName":"EDart","jobTitle":"Artist vizual, director de imagine","url":"https://edart.fediverse.ro/","image":"https://edart.fediverse.ro/media/2025/02/800-2-3-Eugen_resized2.jpg","email":"eugen@edart.ro","sameAs":["https://edart.ro/","https://www.facebook.com/eugen.de.16","https://www.instagram.com/artedvibe/","https://www.youtube.com/@eugend5463"]}</script>
 </head>
@@ -54,7 +56,7 @@
   <div class="wrap fgrid">
     <div><b>EDart</b><p>© Eugen Demetercă. Lucrările, textele și prețurile aparțin artistului.</p></div>
     <div><p>Cod: Apache-2.0 · fără urmăritori, fără cookie-uri.</p></div>
-    <div><a href="#/legal">Confidențialitate și termeni</a><br><a href="mailto:eugen@edart.ro">eugen@edart.ro</a><br><a href="http://facebook.com/eugen.de.16" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/artedvibe" rel="noopener">Instagram</a></div>
+    <div><a href="#/legal">Confidențialitate și termeni</a><br><a href="#/calitate">Calitate și securitate</a><br><a href="mailto:eugen@edart.ro">eugen@edart.ro</a><br><a href="http://facebook.com/eugen.de.16" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/artedvibe" rel="noopener">Instagram</a></div>
   </div>
 </footer>
 
@@ -82,8 +84,8 @@
 
 <dialog id="dlgLight" class="light" aria-label="Lucrare"><div id="lightBody"></div></dialog>
 
-<script src="js/data.js"></script>
+<script src="js/data.js" defer></script>
 <!--lazy-scripts-->
-<script src="js/app.js"></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

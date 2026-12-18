@@ -96,7 +96,7 @@
       '<section><div class="wrap"><h2 class="reveal">Portofoliu</h2><div class="grid">' + D.categories.map(catCard).join('') + '</div></div></section>' +
       '<section><div class="wrap two"><div class="reveal"><h2>Reduceri la cantitate</h2><p>La 5 bucăți din același produs primești <b>5%</b> reducere, iar la 10 bucăți <b>10%</b>.</p><p class="mut">Calculatorul de mai jos folosește aceleași reguli ca <a href="#/cerere">cererea de ofertă</a>.</p></div><div class="panel reveal"><label for="dq">Cantitate</label><input id="dq" type="number" min="1" value="5"><label for="dp">Preț unitar (lei)</label><input id="dp" type="number" min="1" value="50"><p class="sum" id="dout"></p></div></div></section>' +
       '<section><div class="wrap"><h2 class="reveal">Articole utile</h2><div class="grid">' + D.posts.map(postCard).join('') + '</div></div></section>' +
-      (socialItems().length ? '<section><div class="wrap"><h2 class="reveal">Din social</h2><div class="grid">' + socialItems().slice(0, 6).map(socialCard).join('') + '</div><p><a class="btn" href="#/social">Toate postările</a></p></div></section>' : '') + contactBlock();
+      socialHomeSec() + contactBlock();
   }
 
   /* ---------- ATELIER: tema implicită, inspirată de edart.ro ---------- */
@@ -124,7 +124,7 @@
     var gal = '<section class="ath-gal"><div class="wrap"><h2 class="reveal">Portofoliu</h2>' + chips + '</div><div class="tiles">' + tiles + '</div><p class="row" style="justify-content:center;margin-top:1.4rem"><a class="btn pill" href="#/portofoliu">Toate categoriile</a></p></section>';
     var rest = '<section><div class="wrap two"><div class="reveal"><h2>Reduceri la cantitate</h2><p>La 5 bucăți din același produs primești <b>5%</b> reducere, iar la 10 bucăți <b>10%</b>.</p><p class="mut">Calculatorul folosește aceleași reguli ca <a href="#/cerere">cererea de ofertă</a>.</p></div><div class="panel reveal"><label for="dq">Cantitate</label><input id="dq" type="number" min="1" value="5"><label for="dp">Preț unitar (lei)</label><input id="dp" type="number" min="1" value="50"><p class="sum" id="dout"></p></div></div></section>' +
       '<section><div class="wrap"><h2 class="reveal">Articole utile</h2><div class="grid">' + D.posts.map(postCard).join('') + '</div></div></section>' +
-      (socialItems().length ? '<section><div class="wrap"><h2 class="reveal">Din social</h2><div class="grid">' + socialItems().slice(0, 6).map(socialCard).join('') + '</div><p><a class="btn pill" href="#/social">Toate postările (' + socialItems().length + ')</a></p></div></section>' : '') + contactBlock();
+      socialHomeSec() + contactBlock();
     var tm = (D.testimonials && D.testimonials.length) ? '<section><div class="wrap"><h2 class="reveal">Ce spun clienții</h2><div class="grid">' + D.testimonials.map(function (u, k) { return '<div class="card reveal"><div class="im gimg tm" data-full="' + esc(u) + '" role="button" tabindex="0">' + img(u, 'Testimonial ' + (k + 1)) + '</div></div>'; }).join('') + '</div></div></section>' : '';
     return hero + marquee + social + gal + tm + rest;
   }
@@ -150,6 +150,10 @@
     }).join('') + '<p class="note">Nu sunt anunțate date sau prețuri pentru sesiuni viitoare. Pentru înscrieri sau o ofertă, scrie la <a href="mailto:' + S.email + '">' + S.email + '</a>, sau prin <a href="#/contact">pagina de contact</a>. Ateliere anterioare: ' + D.pastEvents.join(', ') + '.</p></div><div class="panel">' + img(c.cover, 'Cursuri EDart') + '</div></div><h2 style="margin-top:2rem">Din ateliere</h2><div class="grid">' + D.gallery.cursuri.map(function (u, i) { return '<div class="card reveal"><div class="im">' + img(u, 'Atelier ' + (i + 1)) + '</div></div>'; }).join('') + '</div></div></section>';
   }
   var SRC = { facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' }, socialShown = 12;
+  function socialHomeSec() {
+    var n = socialItems().length;
+    return '<section id="socialHome" style="min-height:' + (n ? 'auto' : '28rem') + '">' + (n ? '<div class="wrap"><h2 class="reveal">Din social</h2><div class="grid">' + socialItems().slice(0, 6).map(socialCard).join('') + '</div><p><a class="btn pill" href="#/social">Toate postările (' + n + ')</a></p></div>' : '') + '</section>';
+  }
   function socialItems() { return (window.EDART_SOCIAL && window.EDART_SOCIAL.items) || []; }
   function socialCard(x) {
     var txt = x.text || '', short = txt.length > 320 ? txt.slice(0, 320).replace(/\s+\S*$/, '') + '…' : txt;
@@ -174,6 +178,45 @@
   function pageContact() { return '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Contact</div><h1>Contact</h1></div></section>' + contactBlock(); }
   function pageLegal() {
     return '<section><div class="wrap prose"><div class="crumbs"><a href="#/">Acasă</a> › Confidențialitate</div><h1>Confidențialitate, cookie-uri, termeni</h1><p>Această reimplementare nu folosește cookie-uri, nu are statistici externe și nu trimite date către niciun server. Aspectul ales și cererea de ofertă se păstrează doar în spațiul local al browserului tău și pot fi șterse oricând din setările browserului.</p><p>Formularele deschid aplicația ta de e-mail. Imaginile se încarcă de pe edart.ro dacă opțiunea din „Aspect” este bifată; în acest caz serverul edart.ro vede cererea de imagine.</p><p>Politica de confidențialitate, cookie-urile și termenii și condițiile oficiale ale magazinului sunt cele de pe <a href="https://edart.ro/politica-de-confidentialitate/" rel="noopener">edart.ro</a>.</p></div>' + (D.legal ? '<div class="prose"><h2>Textele de pe site-ul original</h2>' + D.legal.map(function (t, n) { return (/^(Politica|Termeni|Ce |Cum )/.test(t) || /^\d\. /.test(t) && false) ? '<h3>' + esc(t) + '</h3>' : '<p>' + esc(t) + '</p>'; }).join('') + '</div>' : '') + '</section>';
+  }
+  /* ---------- Calitate și securitate (ca pe fan.fediverse.ro) ---------- */
+  var QL = window.EDART_QUALITY || null;
+  function pageQuality() {
+    var sc = QL ? '<section aria-labelledby="qh1"><h2 id="qh1">Scoruri Lighthouse</h2><div class="qscores">' + [['perf', 'Performanță'], ['a11y', 'Accesibilitate'], ['bp', 'Bune practici'], ['seo', 'SEO']].map(function (k) { var v = QL.scores[k[0]], c = v >= 90 ? '#16a34a' : v >= 50 ? '#d97706' : '#dc2626'; return '<div class="qs" role="img" aria-label="' + k[1] + ': ' + v + '/100"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#8883" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + v + ' 100" transform="rotate(-90 18 18)"/></svg><b>' + v + '</b><span>' + k[1] + '</span></div>'; }).join('') + '</div><p class="mut">Măsurat la ' + esc(QL.date) + ' · ' + esc(QL.tool) + ' · ' + esc(QL.note) + '</p></section>' : '';
+    return '<section><div class="wrap prose qpage"><div class="crumbs"><a href="#/">Acasă</a> › Calitate și securitate</div><h1>Calitate și securitate</h1><p>Indicatorii de performanță și de securitate ai acestui site: măsurători făcute la construire și verificări făcute chiar acum, în browserul tău.</p>' + sc +
+      '<section aria-labelledby="qh2"><h2 id="qh2">Performanță în direct (această vizită)</h2><ul class="qlist" id="qperf"><li>Se măsoară…</li></ul></section>' +
+      '<section aria-labelledby="qh3"><h2 id="qh3">Securitate verificată acum, în browserul tău</h2><ul class="qlist" id="qsec"><li>Se verifică…</li></ul></section>' +
+      '<section aria-labelledby="qh4"><h2 id="qh4">Măsuri aplicate</h2><ul><li>Politică de securitate a conținutului (CSP): scripturi doar de pe acest domeniu, fără script inline</li><li>Fără cookie-uri, fără urmărire, fără analiză, fără scripturi sau fonturi de la terți</li><li>Referrer: strict-origin-when-cross-origin; legăturile externe au rel=noopener</li><li>base-uri și form-action limitate la acest domeniu; iframe-uri doar către Facebook, Instagram și YouTube (nocookie), încărcate la cerere</li><li>Imagini în format WebP, miniaturi pentru liste, încărcare leneșă; textele sociale și articolele se încarcă după prima afișare</li><li>Accesibilitate: link „Sari la conținut”, navigare de la tastatură, teme cu contrast ridicat, dimensiune text reglabilă, citire cu voce, animații opționale</li><li>Fără dependențe la rulare, fără pas de construire pentru site (doar pentru varianta single-file)</li><li>Raportare vulnerabilități: <a href="https://github.com/chiuta/EDart/security" rel="noopener">GitHub</a> · <a href="https://edart.fediverse.ro/.well-known/security.txt">security.txt</a></li></ul><p class="mut">Conținut: ' + D.items.length + ' lucrări, ' + D.posts.length + ' articole, ' + socialItems().length + ' postări din rețele sociale.</p></section></div></section>';
+  }
+  function runQuality() {
+    var perf = $('#qperf'), sec = $('#qsec'); if (!perf || !sec) return;
+    var li = function (ok, label, val) { return '<li class="' + (ok === true ? 'ok' : ok === false ? 'no' : 'in') + '"><span>' + esc(label) + '</span><b>' + (ok === true ? '✓ ' : ok === false ? '✗ ' : 'ℹ ') + esc(val) + '</b></li>'; };
+    var nav = performance.getEntriesByType('navigation')[0] || {}, res = performance.getEntriesByType('resource');
+    var fcp = (performance.getEntriesByName('first-contentful-paint')[0] || {}).startTime, lcp = 0, cls = 0, rows = [];
+    try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { lcp = e.startTime; }); }).observe({ type: 'largest-contentful-paint', buffered: true }); new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (!e.hadRecentInput) cls += e.value; }); }).observe({ type: 'layout-shift', buffered: true }); } catch (e) { }
+    setTimeout(function () {
+      var sz = res.reduce(function (a, r) { return a + (r.transferSize || 0); }, 0) + (nav.transferSize || 0), s1 = function (ms) { return ms >= 1000 ? (ms / 1000).toFixed(2) + ' s' : Math.round(ms) + ' ms'; };
+      rows.push(li(nav.responseStart < 800, 'Timp până la primul octet', nav.responseStart != null ? s1(nav.responseStart) : '—'));
+      rows.push(li(fcp ? fcp < 1800 : null, 'Prima afișare (FCP)', fcp ? s1(fcp) : '—'));
+      rows.push(li(lcp ? lcp < 2500 : null, 'Cel mai mare element (LCP)', lcp ? s1(lcp) : '—'));
+      rows.push(li(cls < 0.1, 'Salturi de aspect (CLS)', cls.toFixed(3)));
+      rows.push(li(nav.loadEventEnd ? nav.loadEventEnd < 3000 : null, 'Încărcare completă', nav.loadEventEnd ? s1(nav.loadEventEnd) : '—'));
+      rows.push(li(null, 'Date transferate', sz ? (sz / 1024).toFixed(0) + ' KiB (fără cache; 0 înseamnă din memoria browserului)' : 'din cache sau fără măsurare'));
+      rows.push(li(null, 'Cereri de rețea', String(res.length + 1)));
+      perf.innerHTML = rows.join('');
+      var hosts = {}; res.forEach(function (r) { try { var h = new URL(r.name).host; if (h && h !== location.host) hosts[h] = 1; } catch (e) { } });
+      var hl = Object.keys(hosts), ck = document.cookie ? document.cookie.split(';').length : 0, ls = 0; try { ls = localStorage.length; } catch (e) { }
+      var csp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]'), ext = $$('script[src],link[rel=stylesheet]').filter(function (n) { var u = n.src || n.href; try { return new URL(u).host !== location.host; } catch (e) { return false; } });
+      sec.innerHTML = [
+        li(location.protocol === 'https:' || location.hostname === 'localhost', 'Conexiune criptată (HTTPS)', location.protocol === 'https:' ? 'HTTPS' : location.protocol),
+        li(csp, 'Politică de securitate a conținutului (CSP)', csp ? 'activă (scripturi doar de pe acest domeniu)' : 'neactivă în această variantă'),
+        li(ck === 0, 'Cookie-uri', ck === 0 ? 'niciunul' : ck + ' găsite'),
+        li(ext.length === 0, 'Scripturi și stiluri de la terți', ext.length === 0 ? 'niciunul (tot codul vine de pe acest domeniu)' : ext.length + ' externe'),
+        li(null, 'Gazde externe contactate', hl.length ? hl.join(', ') + ' (imagini/inserări, la cerere)' : 'niciuna'),
+        li(null, 'Date salvate local', ls ? ls + ' setări de aspect (doar în browserul tău)' : 'nimic'),
+        li(true, 'Urmărire și analiză', 'fără analiză, fără pixeli de urmărire, fără fingerprinting')
+      ].join('');
+    }, 800);
   }
   function page404() { return '<section><div class="wrap"><h1>Pagină negăsită</h1><p><a href="#/">Înapoi acasă</a></p></div></section>'; }
   function pageCart() {
@@ -211,8 +254,8 @@
     var sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = then; document.head.appendChild(sc);
   }
   function loadArticles() { lazyJs('js/articles.js', '_artReq', function () { if (/^#\/blog/.test(location.hash)) route(true); }); }
-  function loadSocial() { lazyJs('js/social.js', '_socReq', function () { if (/^(#\/?|#\/social.*)$/.test(location.hash || '#/')) route(true); }); }
-  if (!window.EDART_SOCIAL) { var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); }; window.addEventListener('load', function () { idle(loadSocial, { timeout: 4000 }); }); if (/^#\/social/.test(location.hash)) loadSocial(); }
+  function loadSocial() { lazyJs('js/social.js', '_socReq', function () { var h = location.hash || '#/'; if (/^#\/?$/.test(h)) { var e = $('#socialHome'); if (e) { var t = document.createElement('div'); t.innerHTML = socialHomeSec(); e.replaceWith(t.firstChild); reveal(); } } else if (/^#\/social/.test(h)) route(true); }); }
+  if (!window.EDART_SOCIAL) { var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); }; window.addEventListener('load', function () { var e = $('#socialHome'); if (e && 'IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); loadSocial(); } }, { rootMargin: '900px' }); io.observe(e); idle(function () { setTimeout(loadSocial, 6000); }, { timeout: 8000 }); } else idle(loadSocial, { timeout: 4000 }); }); if (/^#\/social/.test(location.hash)) loadSocial(); }
   if (!(window.EDART.posts || []).some(function (p) { return p.full; })) { if (/^#\/blog\//.test(location.hash)) loadArticles(); else window.addEventListener('load', function () { setTimeout(loadArticles, 600); }); }
   window.addEventListener('hashchange', function () { if (/^#\/blog\//.test(location.hash)) loadArticles(); if (/^#\/social/.test(location.hash) && !window.EDART_SOCIAL) loadSocial(); });
 
@@ -288,10 +331,11 @@
     else if (k === 'contact') html = pageContact();
     else if (k === 'cerere') html = pageCart();
     else if (k === 'legal') html = pageLegal();
+    else if (k === 'calitate') html = pageQuality();
     else html = page404();
     var y = scrollY; app.innerHTML = html; renderNav(h); if (soft === true) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
-    document.title = (k ? ({ portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate' }[k] || 'EDart') + ' — ' : '') + 'EDart';
-    bindPage(); reveal(); if (prefs.motion && root.dataset.theme !== 'contrast') startHero();
+    document.title = (k ? ({ portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' }[k] || 'EDart') + ' — ' : '') + 'EDart';
+    bindPage(); reveal(); if (k === 'calitate') runQuality(); if (prefs.motion && root.dataset.theme !== 'contrast') startHero();
   }
   function reveal() {
     var els = $$('.reveal'); if (!('IntersectionObserver' in window) || !prefs.motion) { els.forEach(function (e) { e.classList.add('in'); }); return; }

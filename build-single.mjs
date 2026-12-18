@@ -12,11 +12,12 @@ const social = await read('./js/social.js');
 const fav = (await read('./favicon.svg')).trim();
 
 html = html
-  .replace('<link rel="stylesheet" href="css/style.css">', () => `<style>\n${css}\n</style>`)
+  .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/, '')
+  .replace(/<link rel="preload"[^>]*>\n?/, '').replace('<link rel="stylesheet" href="css/style.css">', () => `<style>\n${css}\n</style>`)
   .replace('<link rel="icon" href="favicon.svg" type="image/svg+xml">', () => `<link rel="icon" href="data:image/svg+xml;base64,${Buffer.from(fav).toString('base64')}">`)
-  .replace('<script src="js/data.js"></script>', () => `<script>\n${data}\n</script>`)
+  .replace('<script src="js/data.js" defer></script>', () => `<script>\n${data}\n</script>`)
   .replace('<!--lazy-scripts-->', () => (arts ? `<script>\n${arts}\n</script>\n` : '') + `<script>\n${social}\n</script>`)
-  .replace('<script src="js/app.js"></script>', () => `<script>\n${app}\n</script>`)
+  .replace('<script src="js/app.js" defer></script>', () => `<script>\n${app}\n</script>`)
   .replace('<meta property="og:image" content="og-default.png">', '<meta property="og:image" content="https://edart.fediverse.ro/og-default.png">');
 
 await mkdir(new URL('./dist/', import.meta.url), { recursive: true });

@@ -26,7 +26,8 @@ jobs:
       - name: Pregătește site-ul
         run: |
           mkdir -p _site
-          cp -r index.html favicon.svg og-default.png icon-512.png manifest.webmanifest robots.txt css js media _site/
+          cp -r index.html favicon.svg og-default.png icon-512.png manifest.webmanifest robots.txt css js media .well-known _site/
+          touch _site/.nojekyll
           [ -f CNAME ] && cp CNAME _site/ || true
           cp dist/edart-single.html _site/edart-single.html
       - uses: actions/upload-pages-artifact@v3
