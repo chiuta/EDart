@@ -28,14 +28,15 @@ async function collect(p, opt) {
     return res;
   }, opt);
 }
-function roScore(t) {
+function roScore(t, L) {
   /* nume proprii (cuvinte cu majusculă, în interiorul frazei) nu contează: Demetercă, Timișoara, Focșani… */
   const toks = t.split(/\s+/); let m = 0, sw = 0;
   toks.forEach((w, i) => {
     const bare = w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''); if (!bare) return;
     const cap = /^\p{Lu}/u.test(bare) && i > 0;
     if (!cap) m += (bare.match(MARK) || []).length;
-    if (RO_STOP.has(bare.toLowerCase())) sw++;
+    /* în latină „cum” și „sunt” sunt cuvinte latine, nu română */
+    const low = bare.toLowerCase(); if (RO_STOP.has(low) && !(L === 'la' && (low === 'cum' || low === 'sunt'))) sw++;
   });
   return m * 2 + sw * 2;
 }
@@ -47,7 +48,7 @@ for (const L of langs) {
   const visit = async (r, label) => {
     await p.goto(base + r); await p.waitForTimeout(700);
     const items = await collect(p, { skipSoc: !flags.includes('--social') });
-    for (const it of items) { const s = roScore(it.t); if (s >= 3) rows.push({ r: label || r, s, ...it }); }
+    for (const it of items) { const s = roScore(it.t, L); if (s >= 3) rows.push({ r: label || r, s, ...it }); }
   };
   for (const r of routes) await visit(r);
   // articole (liste + fiecare articol)
@@ -56,7 +57,7 @@ for (const L of langs) {
   for (const id of ids) await visit('#/blog/' + id, '#/blog/' + id);
   // ferestre: meniul de aspect, căutare, bandă
   await p.goto(base); await p.waitForTimeout(500);
-  for (const sel of ['#btnSearch', '#btnPrefs', '#btnTheme', '#btnLang']) { try { await p.click(sel, { timeout: 1500 }); await p.waitForTimeout(400); const items = await collect(p, { skipSoc: true }); for (const it of items) { const s = roScore(it.t); if (s >= 3) rows.push({ r: 'dialog ' + sel, s, ...it }); } await p.keyboard.press('Escape'); } catch (e) { } }
+  for (const sel of ['#btnSearch', '#btnPrefs', '#btnTheme', '#btnLang']) { try { await p.click(sel, { timeout: 1500 }); await p.waitForTimeout(400); const items = await collect(p, { skipSoc: true }); for (const it of items) { const s = roScore(it.t, L); if (s >= 3) rows.push({ r: 'dialog ' + sel, s, ...it }); } await p.keyboard.press('Escape'); } catch (e) { } }
   /* articole rămase în română (corpul marcat lang=ro) și postări sociale în altă limbă decât a interfeței */
   let artRo = 0, artAll = 0; for (const id of ids) { await p.goto(base + '#/blog/' + id); await p.waitForTimeout(500); const r = await p.evaluate(() => ({ ro: !!document.querySelector('#readable[lang="ro"]'), has: !!document.querySelector('#readable') })); if (r.has) { artAll++; if (r.ro) artRo++; } }
   await p.goto(base + '#/social'); await p.waitForTimeout(900);

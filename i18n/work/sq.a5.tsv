@@ -1,0 +1,56 @@
+871	Pasoi rrotullimi i kokës, të cilën e bëra në disa hapa, duke korrigjuar çdo herë defektet gjeometrike që u shfaqën në mënyrë të pashmangshme.
+872	Me përfundimin e fazës së parë dhe të dytë, ne shkuam në detaje, duke përdorur imazhe të ndryshme me pore dhe tekstura të lëkurës por edhe intervenim manual aty ku ndjeva nevojën.
+873	Teksturimi i lëkurës
+874	Pasi i kemi përfunduar detajet e modelimit, ne kalojmë në fazën e teksturimit, që është shtimi i ngjyrave dhe materializimi i lëkurës.
+875	Kur bëhet fjalë për portretin, ekziston ajo që quhet teoria e zonave ngjyrore, e cila ndan fytyrën në tre rajone:
+876	• zonën e verdhë të kafkës dhe ballës, ku kockat janë afër sipërfaqes së lëkurës
+877	• zona e kuqe e fytyrës, nga ballë deri në buzë që është më shumë vaskularizuar
+878	• zonën blu të mjekrës dhe nofullës, e cila merr ngjyrën nga follikulet e flokëve në sipërfaqen e lëkurës
+879	Dhe si ky është një teori që vjen nga vëzhgimi, mund të shihet jo vetëm në grafikën dixhitale, por edhe në shumë piktura të mjeshtrave të mëdhenj.
+880	Në anën tjetër, lëkura ka shumë shtresa që bashkëveprojnë me dritën në një mënyrë të veçantë. Përtëritja natyrore e lëkurës ka qenë gjithmonë një sfidë për artistët, por veçanërisht për ata që përdorin kompjuterin si mjet shprehjeje.
+881	Sepse lëkura është e përbërë nga shumë shtresa, kështu që edhe unë u mundova ta pikturoja. Mbi shtresën e verdhë të pasatur të ngjyrës themelore, kemi aplikuar ngjyra të ngopura sipas teorisë së zonave.
+882	Mos u frikësoni, thjesht e dini se nuk do të mbetet kështu! 🙂
+883	Pasi vendosëm ngjyrat e duhura në zonat, erdha me pensullën dhe thyej uniformitetin me shtigje të ndryshme që simulojnë enët e gjakut nën sipërfaqen e lëkurës. Mbi të gjitha këto, ne kemi shtuar një shtresë tjetër të ngjyrës themelore, me opacitete të ulët, për të zbehur dallimet e ngjyrave dhe për të unifikuar.
+884	Teksturën e mësipërme e kam kombinuar me materialin  ⁇ skin shade4 ⁇  të programit, për të cilin kam modifikuar disa parametra.
+885	Dhe struktura dhe materiali janë kombinuar ashtu siç shihet më poshtë.
+886	Flokët, tatuazhi dhe qarqet
+887	Kur mendon për një punker, gjëja e parë që të vjen në mendje është flokët. Si miku im i zjarrtë dëshiron të mbajë ballin, dekorimi i flokëve duhet të jetë në përputhje. ZBrush është aq i zgjuar saqë ofron opsionin  ⁇ FiberMesh ⁇  që është perfekt për krijimin e flokëve. Por është aq fleksibël saqë mund ta bësh me qetësi edhe barkun, gjethet ose pendët.
+888	Dhe pjesa më e mirë është se FiberMesh në fakt krijon poligona për çdo fije të flokëve, që mund t'i modifikoni sipas nevojave tuaja. Kjo nuk do të thotë se është e përsosur nga fillimi.
+889	Me cilësimet fillestare e kam zbukuruar shokun tim me një fshikëzë në kokë.
+890	Nga kjo pikë, me ndihmën e  ⁇ move ⁇ ,  ⁇ smooth ⁇  dhe atë të furçës së programit të veçantë për flokët (grooming brushes), pas disa përpjekjeve arritëm këtu:
+891	Meqenëse nuk ekziston asnjë punker i respektuar pa të paktën një tatuazh, unë u bëra në punë për ta bërë një me dragoi të stilizuar në Photoshop.
+892	Në nivelin më të lartë të detajeve, e kam projektuar atë në gjeometri, duke përdorur ZAppLink nga ZBrush, pasi e kemi rregulluar atë për t'u përshtatur siç duhet.
+893	E njëjta gjë e bëra edhe me rrugët e qarqeve në kafkë: së pari i vizatuam ato në Photoshop, dhe më pas i përdorëm ato në Zbrush.
+894	Për të shtuar një tërheqje vizuale, i dhashë mikut tim në flakë një dhuratë: një mikro-kompjuter, i maskuar si një vath me kafkë.
+895	Drita dhe rendërimi
+896	Sepse po shihnim tatuazhin dhe rrugët e qarqeve si emetues të dritës, në imazhin përfundimtar, ne kishim nevojë që pjesa nga paniku i punkerit të ishte në hije. Kështu që e vendosëm dritën kryesore në ZBrush prapa personazhit dhe e mbajta dritën e ambientit mjaft të ulët.
+897	Pas të gjitha këtyre hapave, isha gati për rendimentin përfundimtar. Unë kam lëvizur mbi në cilësimet si ju mund të shihni:
+898	Dhe për shkak se i kërkova një rezolucion të lartë me cilësi shumë të mirë, u desh pak kohë që imazhi përfundimtar të dilte!
+899	Uhu! 🙂
+900	Përfundimi në Photoshop
+901	Edhe pse e thashë se është "finale", renderizimi nuk ishte hapi i fundit në krijimin e imazhit, por fillimi i një raundi të dytë pune, ai i Photoshop.
+902	Përveç kësaj renderizimi kam ruajtur nga ZBrush dhe variante të tjera të imazhit që mund të më ndihmojnë për procesim.
+903	Disa nga këto ZBrush mund t'i bëjë bashkë me renderizimin, nëse i thoni duke aktivizuar butona specifike.
+904	Disa të tjera i kam nxjerrë veçmas për më shumë fleksibilitet.
+905	Në Photoshop, rendersimi përfundimtar u bë shtresa themelore, mbi të cilën vendosëm shtresën e ngjyrës së lëmuar mbi shtresën për të intensifikuar pak ngopjen.
+906	Mbi to e kam vendosur shtresën e dritës së konturit në  ⁇ screen ⁇ , të cilën e kam zbutur pak me shtresën e hijeve pa ngjyra deri këtu:
+907	Layer AmbientOcclusion ishte i dobishëm për mua për të theksuar më shumë zonat në hije, një hap i dobishëm për efektin e dritës më pas.
+908	Syri i dukshëm duhej të ishte pak më realist, kështu që e bëra atë dhe në këtë rast kam shtuar edhe pak makiazh.
+909	Për efektin e dritës filluam me theksimin e qarqeve, vazhdova me ndriçimin manual të tatuazhit dhe qarqeve së bashku me flokët dhe përfundova duke shtuar një shtresë të kuqe-portokalli mbi flokët dhe qarqet, në ngjyrën "burn" si blend mode.
+910	Mund ta kisha lënë shokun tim punker mbi një sfond të zi, por më erdhi në mendje se do të dukej më mirë në një sfond me ngjyra komplementare. Kam zgjedhur tre imazhe për të luajtur me to.
+911	I kam kombinuar ato me "duplicate" dhe mënyra të ndryshme të përzierjes deri sa kemi arritur në rezultatin që ju e dini.
+912	Përfundim
+913	Këto ishin të gjitha hapat që bëra për t'i dhënë një mantel vizual një ideje të vogël.
+914	Nëse më lart i kam përshkruar ato në një progresim të vazhdueshëm, në fakt ka pasur mjaft zhurmë për arsye të ndryshme. Unë nuk e dija se çfarë funksioni i programit do të bënte atë që më duhej (ose si), diçka që dukej e thjeshtë në fakt ishte e komplikuar, dhe unë po përfundoja një fazë dhe nuk më pëlqente rezultati përfundimtar kështu që fillova nga fillimi.
+915	Përveç kësaj, në fund, disa shpëtime të projektit (.ZPR) nuk donin të hapeshin më në program. Kërkova në internet për të zgjidhur etjen dhe zbuluam se... nuk ekziston! Fatmirësisht unë kam zakon të ruaj në mënyrë iterative, kështu që nuk humba shumë punë. Por të paktën kam mësuar se është më mirë ta ruani objektin (.ZTL) sesa të gjithë projektin.
+916	Sidoqoftë, më pëlqen që e kam arritur projektin deri në fund dhe ta bëj atë të afrohet imazhit mendor që kisha.
+917	Dhe tani që kam fituar disa njohuri, mezi pres të shoh se si do të duket personifikimi juaj i ardhshëm vizual!
+918	Telefonat e lirë dhe të fuqishëm kanë bërë fotografinë një zakon universal, por çdokush mund të shtypë një buton pa e ditur se çfarë bën një pamje të paharrueshme. Autori këshillon fillestarët të lënë rregullat teknike në automatik dhe të përdorin aparatin më të mirë që kanë tashmë.
+919	Një fotografi është një pjesë e realitetit të zgjedhur: fotografi vendos se çfarë mbetet jashtë kuadrit dhe pse. Çdo imazh duhet t'ju përgjigjet dy pyetjeve  ⁇  çfarë është subjekti dhe si e bëni atë të shfaqet me kontrast, ngjyrë, dritë, linja ose pozicion.
+920	Artikulli kalon mbi rregullin e trefishtave, strukturat gjeometrike (triangula, spirale, rreth, diagonale), përbërjen e hapur dhe të mbyllur, dhe përfundon me nëntë rekomandime të shpejta: më shumë korniza, hapësirë në drejtimin e shikimit, fotografinë RAW.
+921	Truri e rindërton atë që syri i dërgon, ndërsa makina zbaton zgjedhjet e sensorit, objektivit dhe përpunimit. Edhe lloji i sensorit dhe algoritmet e prodhuesit formojnë imazhin përfundimtar.
+922	Përpunimi justifikohet për korrigjimin e ekspozimit dhe balancës së bardhë, por është gjithashtu një mjet krijues. Dosjet RAW mbajnë më shumë të dhëna të editueshme sesa JPEG-të.
+923	Autori paraqet hap pas hapi redaktimin e një imazhi RAW, rekomandon Lightroom, RawTherapee dhe LightZone, shpjegon HDR dhe arrin në përfundimin se nuk ka një nivel  ⁇ të drejtë ⁇  të redaktimit, vetëm preferenca personale.
+924	Personazhi punk është gdhendur në ZBrush: së pari format e mëdha, pastaj ato të dyta dhe më pas detajet e vogla. Për lëkurën u përdor një qasje në zona me ngjyra, me enët e gjakut të simuluara nën sipërfaqe.
+925	Flokët e fibrave janë bërë me FiberMesh, dhe tatuazhi i dragoit dhe modelet e qarqeve janë projektuar në figurë. Përfundimi është bërë në Photoshop, me shtresa të ngjyrave, dritës dhe shkëlqimit mbi një sfond ngjyrë komplementare.
+926	Një mësim praktik: një skedar i humbur projekti ju mëson të ruani skedarin tuaj shpesh.

@@ -1,0 +1,56 @@
+871	Nasledovalo otáčanie hlavy, ktoré som urobil vo viacerých krokoch, pričom som pri každom opravoval chyby geometrie, ktoré nevyhnutne vznikali.
+872	Po dokončení primárnej a sekundárnej fázy som prešiel k detailom, pričom som používal rôzne obrázky pórov a textúr pokožky, ale zasiahol som aj ručne tam, kde som to považoval za potrebné.
+873	Textúrovanie pokožky
+874	Keď boli hotové modelovacie detaily, prešiel som do fázy textúrovania, teda pridávania farby a dodávania materiálnosti pokožke.
+875	Pokiaľ ide o portrét, existuje takzvaná teória farebných zón, ktorá delí tvár na tri oblasti:
+876	• žltá zóna lebečnej klenby a čela, kde sú kosti blízko povrchu kože
+877	• červená zóna tváre, od čela po pery, ktorá je silnejšie prekrvená
+878	• modrá zóna brady a čeľuste, ktorá preberá farbu z folikulov chlpov pri povrchu kože
+879	Keďže ide o teóriu, ktorá vznikla pozorovaním, možno ju vidieť nielen v digitálnej grafike, ale aj v mnohých obrazoch veľkých majstrov.
+880	Na druhej strane má pokožka viac vrstiev, ktoré interagujú so svetlom osobitným spôsobom. Prirodzené podanie pokožky bolo odjakživa výzvou pre umelcov, ale obzvlášť pre tých, ktorí používajú počítač ako výrazový prostriedok.
+881	Keďže pokožka je tvorená viacerými vrstvami, aj ja som ju skúsil takto maľovať. Na vrstvu odsýtenej žltej základnej farby som nanášal sýte farby podľa teórie zón.
+882	Nelekajte sa, veď viete, že to tak nezostane! 🙂
+883	Po nanesení farieb zodpovedajúcich zónam som vzal štetec a „narušil“ jednotnosť rôznymi stopami, ktoré mali simulovať krvné cievy pod povrchom pokožky. Na toto všetko som pridal ďalšiu vrstvu základnej farby s nízkou krytosťou, ktorá zjemní farebné rozdiely a zjednotí ich.
+884	Vyššie uvedenú textúru som skombinoval s materiálom „skin shade4“ z programu, ktorému som upravil niektoré parametre.
+885	A textúra s materiálom sa spojili tak, ako vidno nižšie.
+886	Vlasy, tetovanie a obvody
+887	Keď myslíš na pankáča, prvé, čo ti napadne, je účes. Keďže môj ohnivý priateľ chce niesť hlavu hrdo vztýčenú, jeho vlasová ozdoba musela byť tomu primeraná. ZBrush je taký šikovný, že ponúka možnosť „FiberMesh“, ktorá je dokonalá na tvorbu vlasov. Ale je taká flexibilná, že pokojne môžeš robiť aj trávu, listy alebo perá.
+888	Skvelé je, že FiberMesh skutočne vytvára polygóny pre každý vlas, ktoré môžeš upravovať podľa potreby. To neznamená, že to vyjde dokonale hneď na prvýkrát.
+889	S pôvodnými nastaveniami som môjho priateľa ozdobil metličkou na hlave.
+890	Z tohto štádia som sa pomocou „move“, „smooth“ a štetcov programu určených na vlasy (grooming brushes) po istom úsilí dostal sem:
+891	Keďže žiadny pankáč, ktorý sa rešpektuje, nie je bez aspoň jedného tetovania, dal som sa do práce a vo Photoshope som mu urobil jedno so štylizovanými drakmi.
+892	Na najvyššej úrovni detailu som ho premietol na geometriu pomocou ZAppLinku zo ZBrushu, po tom, čo som ho upravil, aby sedel tak, ako som potreboval.
+893	Rovnako som postupoval aj s dráhami obvodov na lebke: najprv som ich nakreslil vo Photoshope a potom som ich použil v ZBrushi.
+894	Aby som pridal vizuálnu príťažlivosť, urobil som svojmu priateľovi v plameňoch darček: mikropočítač zamaskovaný do podoby náušnice s lebkou.
+895	Svetlo a renderovanie
+896	Keďže som tetovanie a dráhy obvodov „videl“ ako žiariče svetla, potreboval som, aby v konečnom obraze bola strana pankáča privrátená k pozorovateľovi v tieni. Preto som hlavné svetlo zo ZBrushu umiestnil za postavu a okolité svetlo som ponechal pri pomerne nízkej intenzite.
+897	Po všetkých týchto etapách som bol pripravený na konečné renderovanie. Pohral som sa s nastaveniami, ako vidno:
+898	A keďže som požadoval vysoké rozlíšenie pri veľmi dobrej kvalite, chvíľu trvalo, kým vyšiel konečný obraz!
+899	Hurááá! 🙂
+900	Dokončenie vo Photoshope
+901	Hoci som renderovanie nazval „konečným“, nebolo posledným krokom pri tvorbe obrazu, ale prvým z druhého kola práce, toho vo Photoshope.
+902	Okrem tohto renderu som zo ZBrushu uložil aj ďalšie varianty obrazu, ktoré mi môžu pomôcť pri úprave.
+903	Niektoré z nich dokáže ZBrush vytvoriť spolu s renderovaním, ak mu to povieš aktivovaním konkrétnych tlačidiel.
+904	Iné som vytvoril osobitne, pre väčšiu flexibilitu.
+905	Vo Photoshope sa konečný render stal základnou vrstvou, na ktorú som položil vrstvu „flat color“ (len farba, bez tieňov) v režime „overlay“, aby som trochu zintenzívnil sýtosť.
+906	Na ne som dal vrstvu s okrajovým svetlom v režime „screen“, ktorú som trochu zjemnil pomocou vrstvy s tieňmi bez farby, kým som sa nedostal sem:
+907	Vrstva „AmbientOcclusion“ mi pomohla ešte viac zvýrazniť tieňové oblasti, čo je užitočný krok pre neskorší svetelný efekt.
+908	Viditeľné oko potrebovalo trochu realizmu, tak som vyhovel a pri tej príležitosti som mu pridal aj trochu mejkapu.
+909	Pre svetelný efekt som začal zvýraznením obvodov, pokračoval ručným „osvetľovaním“ tetovania a obvodov spolu s vlasmi a skončil som pridaním vrstvy červenooranžovej cez vlasy a obvody v režime prelínania „color burn“.
+910	Mohol som svojho pankáčskeho priateľa nechať na čiernom pozadí, ale napadlo ma, že by vyzeral lepšie na pozadí v komplementárnych farbách. Vybral som tri obrázky, s ktorými som sa hral.
+911	Skombinoval som ich pomocou „duplicate“ a rôznych režimov prelínania, kým som sa nedostal k výsledku, ktorý poznáte.
+912	Zakončenie
+913	Toto boli všetky kroky, ktoré som urobil, aby som mohol dať vizuálne rúcho jednej konkrétnej myšlienke.
+914	Hoci som ich vyššie opísal v plynulom postupe, v skutočnosti bolo dosť kolísania a omylov, z rôznych dôvodov. Raz som nevedel, ktorá funkcia programu robí to, čo som potreboval (alebo ako), inokedy sa vec, ktorá sa zdala jednoduchá, ukázala ako zložitá, a inokedy som dokončil etapu a konečný výsledok sa mi nepáčil, tak som začal odznova.
+915	Okrem toho sa ku koncu niektoré uloženia projektu (.ZPR) už nechceli v programe otvoriť. Horúčkovito som hľadal riešenie na internete a zistil som, že… neexistuje! Našťastie mám zvyk ukladať iteratívne, takže som neprišiel o príliš veľa práce. Ale aspoň som sa naučil, že najlepšie je ukladať objekt (.ZTL) skôr než celý projekt.
+916	Napriek tomu ma teší, že sa mi podarilo dotiahnuť projekt do konca a priblížiť ho mentálnemu obrazu, ktorý som mal.
+917	A teraz, keď som už nazbieral nejaké vedomosti, už sa neviem dočkať, ako bude vyzerať ďalšie vizuálne stvárnenie!
+918	Lacné a výkonné telefóny urobili z fotografovania univerzálny zvyk, ale každý môže stlačiť tlačidlo bez toho, aby vedel, čo robí obraz nezabudnuteľným. Autor radí začiatočníkom nechať technické nastavenia na automatike a používať najlepší fotoaparát, aký už majú.
+919	Fotografia je vybraný výsek reality: fotograf rozhoduje, čo zostane mimo záberu a prečo. Každý obraz musí odpovedať na dve otázky — aký je námet a ako ho necháš vyniknúť kontrastom, farbou, svetlom, líniami alebo polohou.
+920	Článok prechádza pravidlom tretín, geometrickými štruktúrami (trojuholník, špirála, kruh, uhlopriečka), otvorenou a uzavretou kompozíciou a končí deviatimi rýchlymi odporúčaniami: viac záberov, priestor v smere pohľadu, fotografovanie vo formáte RAW.
+921	Mozog rekonštruuje to, čo mu pošle oko, a fotoaparát uplatňuje voľby snímača, objektívu a spracovania. Aj typ snímača a algoritmy výrobcu formujú výsledný obraz.
+922	Úprava je opodstatnená na korekciu expozície a vyváženia bielej, ale je aj tvorivým nástrojom. Súbory RAW uchovávajú viac upraviteľných údajov než súbory JPEG.
+923	Autor krok za krokom predstavuje úpravu obrázka RAW, odporúča Lightroom, RawTherapee a LightZone, vysvetľuje HDR a uzatvára, že neexistuje „správna“ úroveň úprav, len osobné preferencie.
+924	Punková postava bola vysochaná v ZBrushi: najprv veľké tvary, potom sekundárne, potom jemné detaily. Na pokožku sa použil prístup podľa farebných zón so simulovanými krvnými cievami pod povrchom.
+925	Vlákna vlasov boli vytvorené pomocou FiberMesh a tetovanie s drakom a vzory obvodov boli premietnuté na postavu. Dokončenie sa urobilo vo Photoshope, s vrstvami farby, svetla a lesku, na pozadí komplementárnej farby.
+926	Praktická lekcia: stratený projektový súbor ťa naučí ukladať súbory často.

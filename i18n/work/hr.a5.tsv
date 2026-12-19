@@ -1,0 +1,56 @@
+871	Uslijedilo je okretanje glave, koje sam izveo u više koraka, ispravljajući pri svakom geometrijske nedostatke koji su se neizbježno pojavljivali.
+872	Kad su primarna i sekundarna faza bile završene, prešao sam na detaljiranje, koristeći razne slike pora i tekstura kože, ali sam intervenirao i ručno tamo gdje sam osjetio potrebu.
+873	Teksturiranje kože
+874	Kad su detalji modeliranja bili gotovi, prešao sam na fazu teksturiranja, to jest dodavanja boje i davanja materijalnosti koži.
+875	Kad je riječ o portretu, postoji takozvana teorija kromatskih zona, koja dijeli lice na tri područja:
+876	• žuta zona kalote lubanje i čela, gdje su kosti blizu površine kože
+877	• crvena zona lica, od čela do usana, koja je jače vaskularizirana
+878	• plava zona brade i čeljusti, koja svoju boju dobiva od folikula dlaka na površini kože
+879	Budući da je ovo teorija nastala iz promatranja, može se vidjeti ne samo u digitalnoj grafici, već i u mnogim slikama velikih majstora.
+880	S druge strane, koža ima više slojeva, koji na specifičan način međudjeluju sa svjetlošću. Prirodno prikazivanje kože oduvijek je bilo izazov za umjetnike, ali posebno za one koji kao sredstvo izražavanja koriste računalo.
+881	Budući da je koža sastavljena od više slojeva, tako sam je i ja pokušao slikati. Preko sloja desaturirane žute osnovne boje nanio sam zasićene boje, prema teoriji zona.
+882	Ne uplašite se, ipak znate da neće tako ostati! 🙂
+883	Nakon što sam nanio boje koje odgovaraju zonama, došao sam s kistom i „narušio“ ujednačenost raznim potezima koji simuliraju krvne žile ispod površine kože. Preko svega toga dodao sam još jedan sloj osnovne boje, s niskom neprozirnošću, koji ublažava razlike u boji i ujednačava.
+884	Gornju teksturu kombinirao sam s materijalom „skin shade4“ programa, kojemu sam i sam izmijenio poneki parametar.
+885	A tekstura i materijal kombinirali su se kao što se vidi ispod.
+886	Kosa, tetovaža i strujni krugovi
+887	Kad pomisliš na punkera, prva stvar koja ti pada na pamet je frizura. Kako moj vatreni prijatelj želi držati čelo uzdignuto, ukras od kose morao je biti odgovarajući. ZBrush je toliko majstorski da stavlja na raspolaganje opciju „FiberMesh“ koja je savršena za stvaranje kose. Ali je toliko fleksibilna da možeš mirno napraviti i travu, lišće ili perje.
+888	Dobro je to što FiberMesh doista stvara poligone za svaku vlas, koje možeš mijenjati prema potrebi. To ne znači da iz prvog pokušaja ispada savršeno.
+889	S početnim postavkama ukrasio sam prijatelja metlicom na glavi.
+890	Od te faze, uz pomoć „move“, „smooth“ i kistova iz programa specifičnih za kosu (grooming brushes), nakon nekog truda stigao sam ovdje:
+891	Budući da nijedan punker koji drži do sebe ne postoji bez barem jedne tetovaže, prihvatio sam se posla da mu napravim jednu sa stiliziranim zmajevima, u Photoshopu.
+892	Na najvišoj razini detalja projicirao sam je na geometriju, uz pomoć ZAppLinka iz ZBrusha, nakon što sam je prilagodio da odgovara onako kako mi je trebalo.
+893	Isto sam učinio i s trasama strujnih krugova na lubanji: prvo sam ih nacrtao u Photoshopu, a zatim koristio u ZBrushu.
+894	Da bih dodao još vizualne privlačnosti, napravio sam prijatelju u plamenu poklon: mikroračunalo, prerušeno u oblik naušnice s lubanjom.
+895	Svjetlo i renderiranje
+896	Budući da sam tetovažu i trase krugova „vidio“ kao emitere svjetlosti na konačnoj slici, trebalo mi je da strana punkera okrenuta promatraču bude u sjeni. Tako sam glavno svjetlo iz ZBrusha postavio iza lika, a ambijentalno svjetlo zadržao na prilično niskom intenzitetu.
+897	Nakon svih ovih faza bio sam spreman za završno renderiranje. Malo sam se poigrao s postavkama, kao što se vidi:
+898	A budući da sam tražio visoku rezoluciju pri vrlo dobroj kvaliteti, potrajalo je dok nije izašla konačna slika!
+899	Uhuu! 🙂
+900	Završna obrada u Photoshopu
+901	Iako sam rekao da je „završno“, renderiranje nije bilo posljednji korak u stvaranju slike, već prvi iz drugog kruga rada, onog u Photoshopu.
+902	Uz ovo renderiranje, spremio sam iz ZBrusha i druge varijante slike kojima sam si mogao pomoći pri obradi.
+903	Neke od njih ZBrush može napraviti zajedno s renderiranjem, ako mu kažeš aktiviranjem specifičnih tipki.
+904	Ostale sam izdvojio ja zasebno, radi veće fleksibilnosti.
+905	U Photoshopu je završno renderiranje postalo osnovni sloj (layer), preko kojeg sam stavio sloj „flat color“ (samo boja, bez sjena) na „overlay“, kako bih malo pojačao zasićenost.
+906	Preko njih sam stavio sloj s konturnim svjetlom na „screen“, koji sam malo ublažio pomoću sloja sa sjenama bez boje dok nisam stigao ovdje:
+907	Sloj „AmbientOcclusion“ bio mi je od koristi da još jače naglasim zone u sjeni, što je koristan korak za kasniji učinak svjetla.
+908	Vidljivo oko trebalo je dobiti malo realizma, pa sam se i tim povodom prilagodio i dodao mu malo šminke.
+909	Za učinak svjetla počeo sam s naglašavanjem krugova, nastavio ručnim „osvjetljavanjem“ tetovaže i krugova zajedno s kosom, a završio dodavanjem sloja crveno-narančaste preko kose i krugova, na „color burn“ kao načinu miješanja (blend mode).
+910	Mogao sam ostaviti prijatelja punkera na crnoj pozadini, ali mi je palo na pamet da bi bolje izgledao na pozadini u komplementarnim bojama. Odabrao sam tri slike s kojima ću se igrati.
+911	Kombinirao sam ih s „duplicate“ i raznim načinima miješanja (blend modes) dok nisam stigao do rezultata koji znate.
+912	Zaključak
+913	To su bili svi koraci koje sam napravio da bih mogao dati vizualno ruho jednoj ideji.
+914	Ako sam ih gore opisao u stalnom napredovanju, u stvarnosti je bilo dosta šepanja, iz raznih razloga. Čas nisam znao koja funkcija programa radi ono što mi treba (ili kako), čas se nešto što je izgledalo jednostavno pokazalo zapravo kompliciranim, čas sam završavao etapu, a nije mi se sviđao konačni rezultat, pa sam počinjao ispočetka.
+915	Uz to, pred kraj, neki snimci projekta (.ZPR) više nisu htjeli da se otvore u programu. Grozničavo sam tražio rješenje na netu i otkrio da… ga nema! Srećom, imam naviku spremati iterativno, pa nisam izgubio previše rada. Ali barem sam naučio da je najbolje spremati objekt (.ZTL), a ne cijeli projekt.
+916	Unatoč svemu, drago mi je da sam uspio projekt dovesti do kraja i približiti ga mentalnoj slici koju sam imao.
+917	A sada, budući da sam stekao neka znanja, jedva čekam vidjeti kako će izgledati sljedeće vizualno utjelovljenje!
+918	Jeftini i moćni telefoni učinili su od fotografije univerzalnu naviku, ali svatko može pritisnuti tipku, a da ne zna što jednu sliku čini nezaboravnom. Autor savjetuje početnicima da tehničke postavke ostave na automatskom i da koriste najbolji aparat koji već imaju.
+919	Fotografija je odabrani isječak stvarnosti: fotograf odlučuje što ostaje izvan kadra i zašto. Svaka slika mora odgovoriti na dva pitanja — koji je motiv i kako ga ističeš kontrastom, bojom, svjetlošću, linijama ili položajem.
+920	Članak prolazi kroz pravilo trećina, geometrijske strukture (trokut, spirala, krug, dijagonala), otvorenu i zatvorenu kompoziciju i završava s devet brzih preporuka: više kadrova, prostor u smjeru pogleda, fotografiranje u RAW-u.
+921	Mozak rekonstruira ono što mu šalje oko, a aparat primjenjuje odabire senzora, objektiva i obrade. Čak i tip senzora i algoritmi proizvođača oblikuju konačnu sliku.
+922	Obrada je opravdana za ispravljanje ekspozicije i ravnoteže bijele, ali je i kreativni instrument. RAW datoteke čuvaju više podataka koji se mogu uređivati nego JPEG datoteke.
+923	Autor korak po korak prikazuje uređivanje jedne RAW slike, preporučuje Lightroom, RawTherapee i LightZone, objašnjava HDR i zaključuje da ne postoji „ispravna“ razina uređivanja, već samo osobni ukusi.
+924	Punk lik je izvajan u ZBrushu: prvo veliki oblici, zatim sekundarni, pa fini detalji. Za kožu je korišten pristup po zonama boje, sa simuliranim krvnim žilama ispod površine.
+925	Kosa od vlakana napravljena je pomoću FiberMesha, a tetovaža sa zmajem i uzorci krugova projicirani su na lik. Završna obrada napravljena je u Photoshopu, sa slojevima boje, svjetla i sjaja, na pozadini u komplementarnoj boji.
+926	Jedna praktična lekcija: izgubljena datoteka projekta uči te da često spremaš svoje datoteke.

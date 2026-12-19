@@ -1,0 +1,100 @@
+771	Pogledaj nekoliko profila na Instagramu.
+772	Ako pronađeš dva ista… to znači da je jedan od njih kopiran, a ne „izgrađen“! 😉
+773	I vraćam se na ono što sam pitao na početku:
+774	Tko je u pravu? Oni koji obrađuju sliku više ili manje ili oni koji joj ništa ne rade?
+775	Odgovor je: I onaj koji uopće ne obrađuje naknadno je u pravu, kao i onaj koji prekomjerno obrađuje!
+776	Jer je to stvar osobnih sklonosti, vlastitog viđenja!
+777	A tebi se ta osobna perspektiva svijeta može ili ne mora svidjeti.
+778	Ako ti je postalo jasno da obradom već obrađene slike ni u čemu ne mijenjaš vanjsku stvarnost, hajde da vidimo…
+779	Kada bi bilo preporučljivo obraditi sliku?
+780	Da bi slika izašla savršeno iz aparata, preporučljivo je da pri okidanju svi parametri kamere budu podešeni u skladu s karakteristikama scene koja se fotografira.
+781	To se ne događa uvijek, iz različitih razloga, pa će neke fotografije ispasti svjetlije (preeksponirane), tamnije (podeksponirane), plavlje ili žućkaste, ovisno o tome koliko je dobro podešena ravnoteža bijele (white balance). U tom je slučaju naknadna obrada preporučljiva za ispravljanje tih nedostataka nastalih pri fotografiranju.
+782	To je korektivna obrada, kao ona koju sam napravio na naslovnoj fotografiji članka.
+783	Drugi tip obrade je „interpretativna“, u kojoj se igraš parametrima programa da bi stvorio slike i efekte kakvi nikad nisu viđeni!
+784	Kad smo već kod obrade, dobro je znati da su neki formati slike prikladniji za tu operaciju od drugih.
+785	Ako govorimo o slici u formatu .JPEG koju daju gotovo svi digitalni aparati, to je već komprimirana slika, prilično obrađena algoritmima aparata. Ima prednost što se može odmah koristiti i najbolji je izbor kad ne želiš naknadno obrađivati sliku u namjenskom programu.
+786	Kad te zanima naknadna obrada, slika u formatu RAW (sirovi, neobrađeni format zabilježenih podataka) je najprikladnija, jer čuva vizualnu informaciju onako kako ju je zabilježio senzor. Zauzima više prostora na kartici od .JPEG-a, ali ti pruža najveću fleksibilnost pri obradi. Slika u formatu RAW izgleda manje privlačno od odgovarajućeg .JPEG-a upravo zato što nije obrađena i zato što ti pruža puno veću fleksibilnost pri obradi.
+787	RAW slika
+788	JPEG slika izravno iz aparata
+789	Za razliku od formata .JPEG, u RAW-u možeš u puno širem rasponu podesiti ekspoziciju, kontrast, ravnotežu bijele, oštrinu. Ovisno o programu koji koristiš, možeš fino raditi samo na određenim elementima slike (svijetlim dijelovima, sjenama ili zoni crnog) ili, uz pomoć virtualnog kista, možeš mijenjati samo određene zone.
+790	Da bi ti postalo potpuno jasno, hajde da vidimo kako izgleda…
+791	Obrada RAW slike
+792	Kao što vidiš, spektakularna je kao motiv, ali vizualno nije baš privlačna, bez kontrasta, bez zasićenosti i gotovo bez detalja u zoni oblaka.
+793	Hajde da vidimo što joj možemo učiniti. Promijenio sam postavke ovako:
+794	• -{0} Svijetli dijelovi (highlights)
+795	• +{0} Sjene (shadows)
+796	• +{0} Bijele (Whites)
+797	• +{0} Jasnoća (Clarity)
+798	• +{0} Zasićenost (Saturation)
+799	Želim da primijetiš da nisam ništa dodao niti uklonio sa slike. Ali poboljšanja koja je donijela obrada su očita, zar ne?
+800	Da bih još bolje riješio zonu oblaka, koristio sam neutralni gradijentni filtar sa sljedećim postavkama:
+801	• -{0} Ekspozicija (Exposure)
+802	• -{0} Zasićenost (Saturation)
+803	Selektivno sam još povećao zasićenost boja ovako:
+804	• +{0} Žuta (Yellow)
+805	• +{0} Zelena (Green)
+806	• +{0} Plava (Blue)
+807	Ušao sam i u odjeljak za promjenu oštrine:
+808	• +{0} Oštrina (Sharpening)
+809	A u odjeljku za smanjenje šuma (noise reduction) promijenio sam ovako:
+810	• {0} Luminancija (Luminance)
+811	• {0} Boja (Color)
+812	Te je izmjene dobro raditi na slici uvećanoj {0} %.
+813	Još sam malo zatamnio rubove kadra opcijom vinjetiranja podešenom na prioritet svijetlih dijelova (Highlight priority) s -{0} na Amount.
+814	Budući da su gornje izmjene riješile neke zone, ali promijenile druge, vratio sam se na početne postavke i napravio završne izmjene:
+815	• +{0} Svijetli dijelovi (highlights)
+816	• +{0} Crne (Blacks)
+817	Kao da postoji razlika između slike s kojom sam počeo i završne, zar ne? 😀
+818	PAŽNJA: Koraci obrade specifični su za ovu sliku i moj ukus. Druge slike zahtijevaju personaliziran pristup.
+819	Opcije obrade iste su i za fotografije snimljene u .JPEG, samo što je raspon obrade puno uži i brzo ostaješ bez detalja u zonama prekomjerne ili nedovoljne ekspozicije.
+820	Ako ti se čini da vrijedi prihvatiti se naknadne obrade, na raspolaganju ti je više…
+821	Programi za obradu
+822	Jedan od najpoznatijih i najmoćnijih programa je Lightroom. Program iz Adobea ima sve što mu treba (uključujući i dio za upravljanje fotografijama) i još mnogo toga povrh, uključujući podešavanja koja možeš raditi na dijelovima slike koristeći kistove. Budući da je komercijalni program, plaćaš, i to mjesečno, počevši od {0} eura.
+823	Ako ne želiš vaditi novac iz kasice, postoje i besplatni programi. Budući da je .RAW najbolji izbor, preporučit ću ti dva besplatna programa koja dobro rade s tim formatom: RawTherapee i LightZone.
+824	Za preuzimanje programa LightZone potrebna ti je prethodna registracija na stranici.
+825	Oba programa izvrsno rade s formatom .RAW, a tebi ne preostaje ništa drugo nego isprobati oba da vidiš koji ti više odgovara.
+826	Naravno da postoje i drugi programi ako ti ovi ne odgovaraju. U tom slučaju pretraga na Googleu brzo rješava problem.
+827	A budući da ga je na početku Cristian spomenuo, hajde da vidimo ukratko…
+828	Što je HDR?
+829	HDR je kratica za High Dynamic Range (prošireni dinamički raspon) i funkcija je kojom su opremljeni mnogi fotoaparati i mobiteli.
+830	Ukratko, opcija HDR podrazumijeva izradu više fotografija jedne za drugom, s različitim ekspozicijama, koje se zatim kombiniraju u jednu.
+831	Konačna fotografija ima detalje i u zonama sjene i u svijetlim zonama, zadržavajući iz početnog skupa fotografija ispravno eksponirane zone. Broj slika napravljenih za jednu HDR fotografiju varira, ali uobičajeno su to tri fotografije.
+832	To je očito drugačija vrsta slike, a sviđa li ti se ili ne, ovisi samo o osobnom ukusu. 😉
+833	Na kraju
+834	Ovim sam člankom htio pokazati da ni oko ni fotoaparat ne reproduciraju stvarnost kakva jest, već prave samo jedan poseban i osoban prikaz nje. Uz pomoć očiju ili hvatanjem slike fotoaparatom stvaraš vlastiti svijet koji vodi podrijetlo iz okolne stvarnosti, ali nije identičan s njom.
+835	Proces bilježenja slike fotoaparatom ima veliki kreativni potencijal koji se može povećati naknadnom obradom, ako osjećaš da je to opcija koja ti odgovara.
+836	Ono što želim da zapamtiš jest da u fotografiji ne postoji „točno“ ili „pogrešno“, već opcije koje ti odgovaraju ili ne.
+837	Zato istražuj koliko god možeš i izaberi put koji ti najviše odgovara!
+838	Općenito, mnoge su stvari u ovom životu jednostavne. Sve dok se ne prihvatiš da ih radiš, i tada brzo postaju složene i pokazuju mnoge aspekte.
+839	Tako je i s digitalnom grafikom, bila ona u dvije ili tri dimenzije.
+840	Ima ih dosta koji smatraju da se, ako nije na papiru ili na platnu, vizualni rad na računalu radi vrlo lako i supabrzo.
+841	Pa, upravo tako i jest!
+842	Samo što vrijedi za malo slučajeva i za jednostavne stvari. Inače, ono što izgleda komplicirano, doista jest. Čak su i mnoge stvari koje izgledaju jednostavno, zapravo komplicirane.
+843	Da bi se u programu za računalnu grafiku napravilo bilo što, prvo ga treba upoznati, znati što radi. A svaki program u kojem se može dobiti nešto pristojno je… doista složen!
+844	Ima li netko tko nije čuo za Photoshop barem jednom u životu?
+845	Vidio sam jednom, negdje na netu, članak koji je govorio da postoji više od {0} radnji koje možeš napraviti u programu. Ako uračunam i činjenicu da redoslijed operacija ogromno utječe na ono što dobivaš na kraju, stižem do beskonačnosti mogućnosti.
+846	Ja volim vjerovati da znam ponešto o Photoshopu, ali ni u kojem slučaju ne mogu reći da sam saznao sve što može. Stalno naiđem na nešto novo.
+847	A Photoshop je namjenski program za {0}D grafiku. Kad je riječ o {1}D, složenost naglo raste. Bacite kratak pogled na {2}DMax, Mayu ili Zbrush da vidite jesam li u pravu.
+848	Zaključak?
+849	Ako želiš dobiti nekakve zadovoljavajuće rezultate iz bilo kojeg programa, moraš prijeći dalje od običnog prijateljstva s njim, dobro se upoznati s načinom rada, sa sučeljem i naredbama.
+850	Ali ni to nije dovoljno!
+851	Bez obzira koliko dobro poznaješ bilo koji program, to ne znači da ćeš nužno doći do WOW rezultata!
+852	Ti su programi, u suštini, alati, to jest kistovi ili dlijeta, malo složeniji. Čak i ako znaš što rade, to ne znači da ih i koristiš stručno.
+853	Na primjer, kao i gotovo svi, znam što je skalpel. Znam da ima dršku i oštricu koja je dobro naoštrena. Mogu mirno rezati razne stvari njime, čak i sebe ako nisam pažljiv. Ali nijedno od tih znanja ne pretvara me u kirurga. Potpuno mi nedostaju godine proučavanja anatomije (da ne spominjem one prakse) i nikako ne bi bilo dobro po nekoga kome je potrebna pomoć da ja glumim kirurga.
+854	Isto je i s vizualnim stvaralaštvom. Uzalud savršeno poznaješ bilo koji program ako nemaš znanje o kompoziciji, boji, ritmu, svjetlosti, o anatomiji (umjetničkoj, ne medicinskoj, za kirurge). Po mom mišljenju, ovo posljednje čini razliku između zanatlije i majstora.
+855	Mene s vremena na vrijeme uhvati želja da radim nešto na vizualnom planu. U nedavnoj prošlosti zaokupili su me fraktali i igrao sam se oblicima, bojama i ritmovima. To jest, bio sam pomalo apstraktan.
+856	U još bližoj prošlosti uvukla se figurativna potreba koja je tražila da se ostvari u stvarnosti. A figurativno dolazi od figure, što znači lik, pa anatomija ima važnu ulogu. Budući da je moje anatomsko znanje bilo jako nagrizeno hrđom, nametnulo se da ga osvježim, pa sam usporedno sa zaranjanjem među kosti, mišiće i tetive marljivo jahao i tutorijale za „ZBrush {0}“, koji je PROGRAM kad je riječ o organskom modeliranju.
+857	Rezultat istraživanja oličio se ispod, u punkeru s vatrenom kosom i sa SF pričom.
+858	Ali koji su bili koraci koji su me doveli ovdje?
+859	Vidjet ćemo odmah!
+860	Jaje
+861	U našem svijetu mnoga podrijetla počinju s… jajetom.
+862	Bilo da je krokodilsko, nojevo ili jajna stanica, sve se zove jaje, a moj punker nije mogao doći na svijet osim iz jednog, u ovom slučaju virtualnog.
+863	ZBrush manipulira geometrijom u virtualnom prostoru i mijenja je pomoću „brush“-eva, to jest kistova. Svaki kist ima specifičan učinak, koji korisnik može mijenjati. Od mnoštva brush-eva uglavnom sam koristio „move“, „standard“, „claybuildup“, „claytubes“, „smooth“, „pinch“, i to gotovo isključivo onakve kakvi dolaze s programom. To su ikone u donjem dijelu sučelja, gdje sam ih stavio radi brzog pristupa.
+864	Modeliranje
+865	Kad pristupaš figurativnoj skulpturi, bilo da je radiš od gline u ateljeu ili u virtualnom okruženju, pristup je isti.
+866	Prvo se baviš velikim primarnim oblicima i proporcijama među njima, kao što su volumeni glave, trupa, ruku i nogu. Preko njih se postavljaju sekundarni oblici nosa, ušiju, usana itd., a na kraju se pristupa tercijarnim: fini detalji pora, bora, ožiljaka, madeža, vena.
+867	Da, znam da je prirodna tendencija što prije doći do tercijarne razine detalja po kojoj je ZBrush toliko poznat, ali skulptura neriješena na prve dvije razine je loša, bez obzira koliko je detaljna.
+868	U ZBrushu je dobro primarnim oblicima pristupati s malim brojem poligona (faseta od kojih je izgrađen model), sekundarnim sa srednjim brojem, a tercijarnim s dovoljno velikim, koliko da prikaže najfinije detalje koje želiš na modelu.
+869	Slijedeći gornja načela, započeo sam modeliranje lika u neutralnoj pozi kako bih mogao koristiti funkciju zrcaljenja („symmetry“) koja savršeno kopira duž središnje osi radnje izvedene na jednoj strani.
+870	Nakon što sam stigao do ovog zadovoljavajućeg stadija, počeo sam raditi na izrazu i izašao sam iz načina simetrije kako bih liku dao više vjerodostojnosti, jer u stvarnosti ne postoje savršeno simetrična lica.

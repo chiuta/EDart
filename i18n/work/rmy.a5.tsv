@@ -1,0 +1,56 @@
+871	Pala kodo avilo o rotaripe e šereskoro, savo kerdem les ande maj but pasurya, korigindoj sako drom e defektura e geometriako save ikljonas inevitabilo.
+872	Kana agorisardem i angluni hem i dujti faza, gelem ke o detaliripe, folosindoj but imagini le porurenca hem le teksturenca la mortiako, ama vi manualo čhivdem o vast kote so dikhlem ke trubul.
+873	O teksturiripe la mortiako
+874	Kana agorisardem e detalie e modeliripaske, gelem ke i faza e teksturiripaske, kodo si te čhivav rengo hem te dav materialitate la mortiake.
+875	Kana si vorba pala o portreto, si i akhardi teoria e kromatikane zonengi, savi čhinel o muj ande trin regiuni:
+876	• i žuti zona e kalotako e šereskoro hem e čeloskoro, kaj e kokala si paš i suprafata la mortiako
+877	• i loli zona e mujesko, katar o čelo dži ke e buze, savi si maj zuralo vaskularizime
+878	• i sini zona e barbijako hem e maxilarosko, savi lel pe o rengo katar e foliculi e balengo katar i suprafata la mortiako
+879	Sar kadi si ek teoria ikljili katar i observacia, šaj te dikhel pes na numa ande i digitalo grafika, ama vi ande but pikturi e bare maestrengere.
+880	Pe aver rig, i morti si la maj but straturya, save interakcinen le luminasa ande ek specifiko drom. O naturalo sikaripe la mortiako sas sa i vrema ek provocare pala e artišti, ama specialo pala kola save folosinen o kompjuteri sar mijloko e ekspresiako.
+881	Ke i morti si kerdi katar maj but straturya, kadja zumavdem vi me te pikturinav la. Opral o desaturime žuto strato e bazutne rengosko, thodem saturime rengi, pala i teoria e zonengi.
+882	Ma daran, tumen džanen ke na ačhel kadja! 🙂
+883	Pala so thodem e rengi save si pala e zone, avilem le pensulasa hem «phagadem» i uniformitate le but traseurenca save te simulinen e veni le rathesko tele katar i suprafata la mortiako. Opral sa kala thodem ek aver strato katar o bazutno rengo, setime pe cikni opacitate, savo te estompinel e diferenci e rengengi hem te uniformizinel.
+884	I tekstura opral kombinisardem la le materialosa «skin shade4» e programosko, savesko paruvdem vi me varesave parametri.
+885	Hem i tekstura hem o materialo kombinisardile sar dikhel pes maj tele.
+886	Bal, tatuajo hem e cirkuite
+887	Kana gindines pala ek punker, o angluno lukro so avel tuke ande godi si i frizura. Sar miro jagalo amal kamel te ikerel o šero opre, o ornamento e balengo trubulas te avel pe mesura. O ZBrush si asavko džanglo ke del tuke i opcia «FiberMesh», savi si perfekto pala o kerdipe e balengo. Ama si asavke flexibili ke šaj te keres šantes vi čar, patrina vaj pera.
+888	O maj šukar kotor si ke o FiberMesh kerel čačes poligone pala sako bal, save šaj te paruves len sar trubul tuke. Kodo na značinel ke ikljol perfekto anda o angluno drom.
+889	Le anglune setingurenca šukardem miro amal ek tikni maturasa pe o šero.
+890	Katar kadava stadio, le «move» hem «smooth» hem le pensulenca anda o program specifike pala bal (grooming brushes), pala nekobor zuravipa aresadem dži kate:
+891	Ke ni jek punker so respektinel pes na si bi vi ek tatuajo, počindem te kerav leske jek le stilizime dragonenca, ande Photoshop.
+892	Pe o maj baro nivelo e detaliesko, proiektisardem les pe i geometria, le ZAppLink anda o ZBrush, pala so ajustisardem les te potrivinel sar trubulas mange.
+893	Kadja kerdem vi le traseurenca e cirkuitengo pe o kraniu: angluno desinisardem len ande Photoshop, pala kodo folosisardem len ande ZBrush.
+894	Te baravav nekobor i vizualo atraktivitate, dindem le amaleske ande jag ek dar: ek mikrokompjuteri garavdo ande i forma jekhe kanengosko le kraniosa.
+895	I lumina hem o render
+896	Ke «dikhavas» o tatuajo hem e traseurya e cirkuitengo sar emitorya e luminako, ande i agoruni imagina, trubulas mange te avel ande umbra o rig le punkeroskoro savo dikhel ke o dikhutno. Kadja thodem i primara lumina anda o ZBrush palal o personaje, hem i ambientalo lumina ikerdem la ande ek destul tikni intensitate.
+897	Pala sa kala etapi, somas pregatimo pala o agoruno render. Kheldem nekobor le setingurenca sar dikhel pes:
+898	Hem ke mangdem lestar ek bari rezolucia ande but lačhi kvalitate, lija nekobor vrema dži ke ikljili i agoruni imagina!
+899	Uhuuu! 🙂
+900	O agorutno kerdipe ande Photoshop
+901	Vi te phendem pala leste ke si «agoruno», o render na sas o agoruno pas ande kerdipe e imaginako, ama o angluno anda ek dujti runda e butyako, i anda Photoshop.
+902	Paš kadava render salvisardem anda o ZBrush vi aver variante e imaginako save šaj te ažutinen man ando prelucripe.
+903	Varesave katar lende o ZBrush šaj te kerel len ekhetane le renderosa, te phenes leske aktivindoj specifike butonurya.
+904	Aver ankaldem len me aparte, pala maj but flexibilitate.
+905	Ande Photoshop, o agoruno render kerdilo o bazutno layer, opral savo thodem o layer «flat color» (numa o rengo, bi umbre) pe «overlay», te baravav nekobor i saturacia.
+906	Opral kala thodem o layer le luminasa e konturosko pe «screen», savo estompisardem les nekobor le layer le umbrenca bi rengo, dži kaj aresadem kate:
+907	O layer «AmbientOcclusion» sas mange foloso te akcentuinav vi maj zuralo e zone anda e umbra, ek pas lačho pala o efekto e luminako maj pala.
+908	O jakh so dikhel pes trubulas te lel nekobor realismo, kodoleske kerdem so trubulas hem, ande kodi okazia, thodem leske vi nekobor makijaž.
+909	Pala o efekto e luminako počindem le akcentuaripe e cirkuitengo, kontinuisardem le manualo «iluminaripe» e tatuajosko hem e cirkuitengo ekhetane le balenca hem agorisardem le čhivipe jekhe layer lolo-portokalo opral e bal hem e cirkuite, pe «color burn» sar blend mode.
+910	Šaj te mukhavas miro amal le punkeres pe o kalo fondo, ama avilas man ande godi ke ka dikhel pes maj šukar pe ek fondo ande komplementare rengi. Alosardem trin imagini lenca te khelav.
+911	Kombinisardem len le «duplicate» hem le aver blend mode dži kaj aresadem ke o rezultato so džanen les.
+912	O agor
+913	Kala sas sa e pasurya save kerdem len te šaj te dav ek vizualo gad jekhe xamo idejake.
+914	Vi te opral phendem len ande ek konstanto progresia, ande realitate sas destul but ghalatimata, anda but motivurya. Jekhvar na džanavas savi funkcia e programosko kerel so trubulas mange (vaj sar), jekhvar ek buti so dikhelas pes lokhi sikavelas pes ande čačipe komplikadi, jekhvar agorisavas ek etapa hem na kamlas man o agoruno rezultato, kodoleske počinavas pale katar o počipe.
+915	Paš kala, maj paš o agor, varesave salvaripa le projektosko (.ZPR) na kamle te putaren pen maj ande program. Rodlem sigo-sigo pe o internetos o rezolvipe hem arakhlem ke… nane! Sar bacht, si man o obiceiuri te salvinav iterativo, kodoleske na našadem destul but buti. Ama nekobor sikhljem ke si maj lačho te salvines o objekto (.ZTL) sar o sasto projekto.
+916	Le sa kadalenca, kamel man ke reusisardem te anav o projekto dži ko agor hem te kerav les te avel paš la mentalo imagina so sas man.
+917	Hem akana, kana si man varesave džanipa, ašarav sigo te dikhav sar ka dikhel pes i avutni vizualo inkarnacia!
+918	E telefonurya le tikne pretesa hem zurale kerde anda i fotografia ek universalo obiceiuri, ama sako šaj te dabarel ek butono bi te džanel so kerel ek imagina so ačhel ande godi. O autoro sfatuinel e počinutne te mukhen e tehnikane setingurya pe automato hem te folosinen o maj lačho aparato so si len uže.
+919	Ek fotografia si ek kotor e realitatesko alosardo: o fotografo decidinel so ačhel avri anda o kadro hem sostar. Sako imagina trubul te del jevapo pala duj pučhipa — savo si o subjekto hem sar kerdes les te ikljol ande jakh prin kontrasto, rengo, lumina, linie vaj pozicia.
+920	O artikuli nakhel prin i regula e trin kotorengi, geometrikane strukturi (triunghio, spirala, kruglo, diagonala), i putardi hem i phandli kompozicija, hem agorisarel pes le inja sigo sfaturya: maj but kadre, than ande i direkcia e dikhipasko, fotografiripe ande RAW.
+921	O mozgo rekonstruinel so bičhalel leske o jakh, hem o aparato aplikinel e alosaripa e senzorosko, e obiektivosko hem e prelucripasko. Vi o tipo e senzorosko hem e algoritmi e producatorosko modelinen i agoruni imagina.
+922	O prelucripe si lačho pala o korektaripe e ekspozicijako hem e parne balansosko, ama si vi ek kreativo instrumento. E fišiere RAW ikeren maj but datura save šaj te paruven pen sar e JPEG.
+923	O autoro sikavel pas pala pas o prelucripe jekhe RAW imaginako, sfatuinel Lightroom, RawTherapee hem LightZone, phenel so si o HDR hem aresel ke konkluzia ke naj ek «čačo» nivelo e prelucripasko, numa personalo preferince.
+924	O personaje punk sas skulptime ande ZBrush: angluno e bare formi, pala kodo e sekundare, pala kodo e fine detalie. Pala i morti folosisardas pes ek abordaripe pe e zone e rengoske, le simulime veni le rathesko tele katar i suprafata.
+925	O bal anda fibre sas kerdo le FiberMesh, hem o tatuajo le dragonosa hem e modele e cirkuitengo sas proiektime pe i figura. O agorutno kerdipe kerdilo ande Photoshop, le layerenca e rengoskere, e luminakere hem e blišipaskere, pe ek fondo le komplementaro rengosa.
+926	Ek praktikani lekcia: ek našavdo fišiero e projektosko sikavel tut te salvines tire fišiere but drom.

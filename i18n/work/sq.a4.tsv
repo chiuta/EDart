@@ -1,0 +1,100 @@
+771	Shikoni disa profile në Instagram.
+772	Nëse gjen dy të njëjta... do të thotë se njëri prej tyre është kopjuar dhe jo "konstruar"! 😉
+773	Keshtu qe te kthehem tek pyetja ime e pare:
+774	Kush ka të drejtë? Ata qe perpunojne imazhin me shume ose me pak apo ata qe nuk bejne asgje?
+775	Përgjigja është: Dhe ai që nuk e pasproceson aspak është aq i drejtë sa ai që e mbiproceson!
+776	Sepse është një çështje e preferencave personale, e vizionit tuaj!
+777	Dhe mund t'ju pëlqejë apo jo kjo pikëpamje personale e botës.
+778	Nëse keni arritur në përfundimin se përpunimi i një imazhi të përpunuar nuk ndryshon asgjë nga realiteti i jashtëm, le ta shohim...
+779	Kur do të ishte e këshillueshme ta përpunosh një imazh?
+780	Për një imazh të përsosur që të dalë nga kamera, është e përshtatshme që të gjitha parametrat e kamerës të rregullohen në përputhje me karakteristikat e skenës.
+781	Kjo nuk ndodh gjithmonë për disa arsye, kështu që disa fotografi do të duken më të hapura, më të errëta, më blu ose më të verdhë në varësi se sa mirë është vendosur balanci i bardhë. Në këtë rast, përpunimi i mëtejshëm është i përshtatshëm për të korrigjuar këto defekte nga fotografimi.
+782	Kjo është përpunimi i korrigjimit, si ai që e bëra në foton e kopertinës së artikullit.
+783	Një tjetër lloj i përpunimit është ai interpretues, ku ju luani me parametrat e programeve për të krijuar imazhe dhe efekte të papara!
+784	Nëse po flasim për procesimin, është mirë të dini se disa formate imazhi janë më të përshtatshme për këtë pajisje sesa të tjerët.
+785	Nëse flasim për imazhin në formatin .JPEG që nxjerrin shumica e aparateve dixhitale, ai është tashmë i kompresuar dhe i përpunuar mjaft mirë nga algoritmet e aparatit. Ajo ka avantazhin që mund të përdoret menjëherë dhe është zgjedhja më e mirë kur nuk doni të pasprocesoni imazhin në një program të dedikuar.
+786	Kur jeni të interesuar për pas-përpunim, një imazh RAW (formati i papërpunuar, i papërpunuar i të dhënave të regjistruara) është më i përshtatshmi sepse mban informacionin vizual ashtu siç e ka regjistruar sensori. Ajo merr më shumë hapësirë në kartë sesa .JPEG por ju jep fleksibilitetin më të madh për procesim. Një imazh në formatin RAW duket më pak tërheqës se .JPEG përkatësi sepse nuk është i përpunuar dhe ju jep një fleksibilitet shumë më të madh në përpunim.
+787	Imazh RAW
+788	Imazh JPEG direkt nga kamera
+789	Për dallim nga forma. JPEG, në RAW mund të rregullohet në një gamë shumë më të madhe ekspozimi, kontrasti, balanca e bardhë, qartësia. Në varësi të programit që përdorni, mund të luani me hollësi vetëm në elemente të caktuara të imazhit (shkëlqime, hije ose zonë të zezë) ose duke përdorur një brushë virtuale, mund të ndryshoni vetëm zona të caktuara.
+790	Dhe për ta bërë këtë të qartë, le të shohim se si duket...
+791	Përpunimi i një imazhi RAW
+792	Siç mund ta shihni, është spektakolare si subjekt por jo shumë tërheqëse vizualisht, pa kontrast, pa ngopje dhe pothuajse pa detaje në zonën e re.
+793	Le të shohim se çfarë mund t'i bëjmë. Kam ndryshuar cilësimet kështu:
+794	• -{0} Pjesët e ndritura (highlights)
+795	• +{0} Hijet (shadows)
+796	• +{0} Të bardhat (Whites)
+797	• +{0} Qartësia (Clarity)
+798	• +{0} Ngopja (Saturation)
+799	Dua t'ju tregoj që nuk kam shtuar as hequr asgjë nga imazhi. Por përmirësimet e përpunimit janë të dukshme, apo jo?
+800	Për të zgjidhur edhe më mirë zonën e re, kam përdorur një filtër net degradë me cilësimet e mëposhtme:
+801	• -{0} Ekspozimi (Exposure)
+802	• -{0} Ngopja (Saturation)
+803	Ne kemi rritur në mënyrë selektive saturacionin e ngjyrave kështu:
+804	• +{0} E verdha (Yellow)
+805	• +{0} E gjelbra (Green)
+806	• +{0} E kaltra (Blue)
+807	Unë gjithashtu hyra në seksionin e ndryshimit të qartësisë:
+808	• +{0} Mprehtësia (Sharpening)
+809	Dhe në seksionin e reduktimit të zërit, i kam ndryshuar kështu:
+810	• {0} Luminanca (Luminance)
+811	• {0} Ngjyra (Color)
+812	Këto ndryshime duhet të bëhen në madhësi {0} %.
+813	Unë kam mbyllur pak më shumë skajet e kuadrit me opsionin e vignetimit të vendosur në përparësinë e ndriçimit (Highlight priority) me -{0} në Amount.
+814	Për shkak se ndryshimet e mësipërme zgjidhën disa zona por ndryshuan të tjera, u kthyem në cilësimet fillestare dhe bëmë ndryshimet përfundimtare:
+815	• +{0} Pjesët e ndritura (highlights)
+816	• +{0} Të zezat (Blacks)
+817	Duket si një dallim mes imazhit me të cilin fillova dhe atij me të cilin përfundova, apo jo? 😀
+818	ATENCIONI: Hapat e përpunimit janë specifike për këtë imazh dhe shijet e mia. Imazhet e tjera kërkojnë një qasje të personalizuar.
+819	Opsionet e përpunimit janë të njëjta edhe për fotot e marra në .JPEG vetëm që gama e përpunimit është shumë më e ngushtë dhe ju shpejt humbni detaje në zonat e mbieksponuara ose nëneksponuara.
+820	Nëse mendon se është e vlefshme të merresh me post-procesin, ke më shumë...
+821	Programe përpunimi
+822	Një nga programet më të njohura dhe me performancë është Lightroom. Programi i Adobe ka gjithçka që ju nevojitet (duke përfshirë një pjesë të menaxhimit të fotove) dhe shumë më tepër, duke përfshirë rregullime që mund t'i bëni pjesëve të imazhit duke përdorur pikat. Duke qenë një program tregtar, ju paguani dhe e bëni këtë çdo muaj, duke filluar nga {0} euro.
+823	Nëse nuk doni të merrni monedhën tuaj, ka programe falas. Meqenëse .RAW është zgjedhja më e mirë, unë do të rekomandoj dy programe që punojnë mirë me këtë format: RawTherapee dhe LightZone.
+824	Për LightZone ju duhet të regjistroheni në faqen e internetit për ta shkarkuar.
+825	Të dy programet veprojnë shkëlqyeshëm me formatin .RAW dhe ju duhet të provoni të dyja për të parë se cila është e përshtatshme për ju.
+826	Sigurisht që ka programe të tjera nëse ato nuk janë për ju. Në këtë rast, një kërkim në Google do t'ju zgjidhë problemin shpejt.
+827	Dhe duke qenë se Kristian e ka përmendur atë në fillim, le të shohim shkurt...
+828	Çfarë është HDR?
+829	HDR është shkurtim për High Dynamic Range dhe është një funksion me të cilin janë pajisur shumë kamera dhe telefona celularë.
+830	Me pak fjalë, opsioni HDR përfshin marrjen e disa fotografive një pas tjetrit, me ekspozimet e ndryshme, të cilat më pas kombinohen në një.
+831	Fotografia përfundimtare ka detaje në të dy zonat e errët dhe të ndritshme, duke mbajtur nga grupi fillestar të fotografive zonat e ekspozuara saktë. Numri i imazheve të marra për një fotografi HDR ndryshon, por zakonisht është tre foto.
+832	Është padyshim një imazh i ndryshëm, dhe nëse ju pëlqen apo jo kjo varet vetëm nga shijet tuaja. 😉
+833	Në fund
+834	Me këtë artikull kam dashur t'ju tregoj se as syri dhe as aparati fotografik nuk e riprodhojnë realitetin ashtu siç është, por vetëm realizojnë një përfaqësim të veçantë dhe personal të tij. Duke përdorur sytë tuaj ose duke kapur një imazh me kamerën, ju krijoni një botë të vetin që ka origjinën e saj në realitetin përreth por nuk është identike me atë.
+835	Procesi i regjistrimit të imazhit me një aparat fotografik ka potencialin e madh krijues që mund të rritet nga pas-përpunimi, nëse ndieni se është një opsion për ju.
+836	Ajo që dua t'ju kujtoj është se në fotografi nuk ka të drejtë apo të gabuar, por opsione që ju përshtaten ose jo.
+837	Pra, eksploroni sa më shumë dhe zgjidhni rrugën që ju përshtatet më së miri!
+838	Në përgjithësi, shumë gjëra në këtë jetë janë të thjeshta. Dhe kjo deri sa të filloni t'i bëni ato, dhe atëherë ato shpejt bëhen komplekse dhe kanë shumë aspekte.
+839	E njëjta gjë ndodh edhe me grafikën dixhitale, qoftë ajo në dy ose tre dimensione.
+840	Ka mjaft njerëz që mendojnë se nëse nuk është në letër apo tela, një vepër vizuale në kompjuter bëhet shumë lehtë dhe super shpejt.
+841	Epo, kështu është!
+842	Vetëm që është e vërtetë për disa raste dhe gjëra të thjeshta. Përndryshe, ajo që duket e komplikuar është. Edhe shumë gjëra që duken të thjeshta, në fakt janë të komplikuara.
+843	Për të bërë diçka në një program grafik kompjuterik, së pari duhet ta njihni atë, të dini se çfarë bën. Dhe çdo program në të cilin mund të arrini diçka të tillë është... krejtësisht i ndërlikuar!
+844	A ka njeri që nuk e ka dëgjuar Photoshop-in një herë në jetë?
+845	Kam parë një herë, diku në internet, një artikull që thoshte se ka më shumë se {0} veprime që mund të bëhen në program. Nëse marr parasysh edhe faktin se rendi i veprimeve ka rëndësi të madhe për atë që merr në fund, arrij te një pafundësi mundësish.
+846	Më pëlqen të mendoj se e di diçka për Photoshop, por në asnjë mënyrë nuk mund të them se kam mësuar gjithçka që mund të bëjë. Gjithmonë kam rast me diçka të re.
+847	Dhe Photoshop-i është një program i dedikuar për grafikën {0}D. Kur bëhet fjalë për ato {1}D, kompleksiteti rritet befas. Hidhini një sy {2}DMax, Maya ose Zbrush që të shihni nëse kam të drejtë.
+848	Konkluzioni?
+849	Nëse doni të merrni ndonjë rezultat të kënaqshëm nga çdo program, ju duhet të kaloni përtej miqësisë së thjeshtë me të, të njiheni mirë me mënyrën se si funksionon, me ndërfaqjen dhe komandat.
+850	Por kjo nuk është e mjaftueshme!
+851	Pavarësisht se sa mirë e njeh ndonjë program, kjo nuk do të thotë që do të arrish në rezultate WOW!
+852	Këto programe janë në thelb disa mjete, që do të thotë disa pjekje ose shkopinj pak më të komplikuar. Edhe pse e dini se çfarë bëjnë, nuk do të thotë që i përdorni me aftësi.
+853	Për shembull, si shumica e njerëzve, unë e di se çfarë është një thikë. E di që ka një dore dhe një lemë që është shumë e mprehtë. Mund t'i thyej heshtjes gjëra me të, madje edhe veten time nëse nuk jam e kujdesshme. Por asnjë nga këto njohuri nuk më bën një kirurg. Më mungojnë shumë vitet e studimit të anatomisë, për të mos përmendur praktikën, dhe nuk do të ishte mirë për dikë që ka nevojë për mua si kirurg.
+854	E njëjta gjë ndodh edhe me krijimin vizual. Ju nuk mund të keni njohuri për çdo program nëse nuk dini për kompozitën, ngjyrën, ritmin, dritën, anatominë. Në mendimin tim, këto të fundit bëjnë dallimin midis një mjeshtri dhe një mjeshtri.
+855	Ndonjëherë më vjen kënaqësia për të bërë diçka në aspektin vizual. Në të kaluarën e afërt, kam qenë i përfshirë nga fraktalët dhe kam luajtur me forma, ngjyra dhe ritme. Dua të them që isha pak abstrakte.
+856	Në të kaluarën edhe më të afërt, një nevojë figurative u shfaq që kërkonte të manifestohej në realitet. Dhe figurativisht vjen nga figura, që do të thotë karakter, kështu që anatomia luan një rol të rëndësishëm. Duke qenë se njohuritë e mia anatomike ishin të dëmtuara nga ndryshimi, duhej t'i freskoja ato, kështu që në paralel me zhytjet midis eshtrave, muskuj dhe tendina, Unë kam hipur të ashpër dhe tutorial nga  ⁇ ZBrush {0} ⁇ , që është PROGRAMI kur bëhet fjalë për modelimin organik.
+857	Rezultati i eksplorimeve është realizuar më poshtë, në punker me flokë të zjarrtë dhe një histori SF.
+858	Por cilat ishin hapat që më sollën këtu?
+859	Do ta shohim menjëherë!
+860	Veza
+861	Në botën tonë, shumë origjina fillojnë me... një vezë.
+862	Nëse është një krokodil, ose një ostrut apo një vezë, çdo vezë quhet vezë, dhe punkeri im nuk mund të shfaqet në botë përveçse nga një, virtualisht në këtë rast.
+863	ZBrush manipulon dhe ndryshon gjeometrinë në hapësirën virtuale përmes  ⁇ brushes, domethënë pikat. Çdo brushë ka një efekt specifik, të cilin mund ta modifikojë përdoruesi. Nga shumësia e brushes, kam përdorur shumicën  ⁇ move ⁇ ,  ⁇ standard ⁇ ,  ⁇ claybuildup ⁇ ,  ⁇ claytubes ⁇ ,  ⁇ smooth ⁇ ,  ⁇ pinch ⁇  dhe pothuajse ekskluzivisht ashtu siç vijnë me programin. Janë piktogramat në fund të ndërfaqes, ku i kam vendosur për qasje të shpejtë.
+864	Modelimi
+865	Kur i afroheni një skulpture figurative, pavarësisht nëse e bëni atë me balta në studio apo në mjedisin virtual, qasja është e njëjtë.
+866	Ju filloni me forma të mëdha primare dhe sasitë mes tyre, si vëllimet e kokës, trurit, duarve dhe këmbëve. Mbi to vendosen format e dyta të hundës, veshëve, buzëve etj. dhe më në fund trajtohen ato të treta: detajet e hollë të poreve, rrudhat, plagët, njollat, venat.
+867	Po, e di që prirja natyrale është të arrini sa më shpejt në nivelin e tretë të detajeve për të cilën ZBrsush është i famshëm, por një skulpturë e pazgjidhur në dy nivelet e para, është e dobët pavarësisht se sa e hollësishme është.
+868	Në ZBrush është mirë t'i qasesh formave primare me një numër të vogël poligonësh (faqet me të cilat ndërtohet modeli), ato sekondare me një numër mesatar dhe ato terciare me mjaftueshëm, për të dhënë detajet më të mira që dëshironi në model.
+869	Duke ndjekur parimet e mësipërme, fillova të modelej personazhin në pozicionin neutral në mënyrë që të mund të përdor funksionin e pasqytimit ( ⁇ symmetry ⁇ ) i cili kopjon plotësisht përgjatë boshtit të mesëm veprimet e bëra nga njëra anë.
+870	Pasi arrita në këtë fazë të kënaqshme, fillova të punoja me shprehjen dhe dal nga modaliteti i simmetrisë për t'i dhënë më shumë besueshmëri personazhit, sepse në realitet nuk ka fytyra që janë plotësisht simetike.

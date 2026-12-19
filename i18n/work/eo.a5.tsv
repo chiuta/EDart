@@ -1,0 +1,56 @@
+871	Poste sekvis la turnado de la kapo, kiun mi faris en pluraj paŝoj, korektante ĉiufoje la mankojn de geometrio, kiuj neeviteble aperis.
+872	Kun finitaj la primara kaj sekundara fazoj, mi pasis al detaligo, uzante diversajn bildojn de poroj kaj haŭtteksturoj, sed mi intervenis ankaŭ mane tie, kie mi sentis bezonon.
+873	Teksturado de la haŭto
+874	Post kiam la modeladaj detaloj estis finitaj, mi pasis al la fazo de teksturado, tio estas aldoni koloron kaj doni materialecon al la haŭto.
+875	Kiam temas pri portreto, ekzistas la tiel nomata teorio de la kolorzonoj, kiu dividas la vizaĝon en tri regionojn:
+876	• la flava zono de la kranio kaj de la frunto, kie la ostoj estas proksime al la surfaco de la haŭto
+877	• la ruĝa zono de la vizaĝo, de la frunto ĝis la lipoj, kiu estas pli forte vaskularizita
+878	• la blua zono, de la mentono kaj la makzelo, kiu prenas sian koloron de la harfolikloj ĉe la surfaco de la haŭto
+879	Ĉar ĉi tio estas teorio ekestinta el observado, ĝi videblas ne nur en cifereca grafiko, sed ankaŭ en multaj pentraĵoj de la grandaj majstroj.
+880	Aliflanke, la haŭto havas plurajn tavolojn, kiuj interagas kun la lumo en specifa maniero. La natura redono de la haŭto ĉiam estis defio por artistoj, sed aparte por tiuj, kiuj uzas la komputilon kiel rimedon de esprimo.
+881	Ĉar la haŭto konsistas el pluraj tavoloj, tiel provis ankaŭ mi ĝin pentri. Super la tavolo de malsaturita flavo de la baza koloro mi aplikis saturitajn kolorojn, laŭ la teorio de la zonoj.
+882	Ne timu, ja vi scias, ke ĝi ne restos tiel! 🙂
+883	Post kiam mi aplikis la kolorojn respondajn al la zonoj, mi venis kun la peniko kaj “rompis” la unuformecon per diversaj spuroj, kiuj simulu la sangovaskulojn sub la surfaco de la haŭto. Super ĉio ĉi mi aldonis alian tavolon de la baza koloro, kun malalta opakeco, kiu mildigu la kolordiferencojn kaj unuformigu.
+884	La supran teksturon mi kombinis kun la materialo “skin shade4” de la programo, al kiu mi ankoraŭ modifis iujn parametrojn.
+885	Kaj la teksturo kaj la materialo kombiniĝis tiel, kiel videblas malsupre.
+886	La haroj, la tatuo kaj la cirkvitoj
+887	Kiam vi pensas pri punkulo, la unua afero, kiu venas en la menson, estas la hararanĝo. Ĉar mia flama amiko volas teni la frunton alte, la hara ornamo devis esti je la sama nivelo. ZBrush estas tiel lerta, ke ĝi disponigas la opcion “FiberMesh”, kiu estas perfekta por krei harojn. Sed ĝi estas tiel fleksebla, ke vi povas senĝene fari ankaŭ herbon, foliojn aŭ plumojn.
+888	La bona parto estas, ke FiberMesh efektive kreas plurlaterojn por ĉiu hararo, kiujn vi povas modifi laŭbezone. Tio ne signifas, ke ĝi eliras perfekta de la unua fojo.
+889	Per la komencaj agordoj mi ornamis mian amikon per balaileto sur la kapo.
+890	El ĉi tiu stadio, helpe de “move”, “smooth” kaj de la specifaj por haroj penikoj de la programo (grooming brushes), post iom da penoj mi alvenis ĉi tien:
+891	Ĉar neniu punkulo, kiu respektas sin, ekzistas sen almenaŭ unu tatuo, mi ekokupiĝis fari al li unu kun stiligitaj drakoj, en Photoshop.
+892	Je la plej alta nivelo de detaleco mi projekciis ĝin sur la geometrion, helpe de ZAppLink el ZBrush, post kiam mi alĝustigis ĝin, por ke ĝi konvenu tiel, kiel mi bezonis.
+893	Same mi faris ankaŭ kun la spuroj de cirkvitoj sur la kranio: unue mi desegnis ilin en Photoshop, poste mi uzis ilin en ZBrush.
+894	Por aldoni plian vidan allogon, mi faris al la amiko en flamoj donacon: mikrokomputilon, maskitan en la formo de orelringo kun kranio.
+895	La lumo kaj la bildigo
+896	Ĉar mi “vidis” la tatuon kaj la spurojn de la cirkvitoj kiel lumemitorojn, en la fina bildo mi bezonis, ke la parto de la punkulo turnita al la spektanto estu en ombro. Tial mi metis la ĉefan lumon de ZBrush malantaŭ la figuron, kaj la ĉirkaŭan lumon mi konservis je sufiĉe malalta intenseco.
+897	Post ĉiuj ĉi etapoj mi estis preta por la fina bildigo. Mi ludetis kun la agordoj kiel videblas:
+898	Kaj ĉar mi petis grandan distingivon je tre bona kvalito, daŭris iom ĝis eliris la fina bildo!
+899	Uhuu! 🙂
+900	La fina polurado en Photoshop
+901	Kvankam mi diris pri ĝi, ke ĝi estas “fina”, la bildigo ne estis la lasta paŝo en la kreado de la bildo, sed la unua el dua laborrondo, tiu en Photoshop.
+902	Krom ĉi tiu bildigo, mi konservis el ZBrush ankaŭ aliajn variantojn de la bildo, kiuj helpu min dum la prilaborado.
+903	Kelkajn el ili ZBrush povas fari samtempe kun la bildigo, se vi diras tion al ĝi, aktivigante specifajn butonojn.
+904	Aliajn mi eligis aparte, por pli granda fleksebleco.
+905	En Photoshop la fina bildigo fariĝis la baza tavolo, super kiu mi metis la tavolon “flat color” (nur la koloro, sen ombroj) sur “overlay”, por iomete intensigi la saturon.
+906	Super ili mi metis la tavolon kun la konturlumo sur “screen”, kiun mi iomete malakrigis helpe de la tavolo kun la senkoloraj ombroj, ĝis mi alvenis ĉi tien:
+907	La tavolo “AmbientOcclusion” utilis al mi por akcenti ankoraŭ pli forte la zonojn en ombro, paŝo utila por la posta lumefekto.
+908	La videbla okulo bezonis iom da realismo, tial mi obeis kaj ĉi-okaze mi aldonis ankaŭ iom da ŝminko.
+909	Por la lumefekto mi komencis per akcentado de la cirkvitoj, daŭrigis per mana “lumigado” de la tatuo kaj cirkvitoj kune kun la haroj kaj finis per aldono de tavolo de ruĝ-oranĝa super la haroj kaj cirkvitoj, kun “color burn” kiel blend mode.
+910	Mi povus lasi la amikon punkulon sur la nigra fono, sed venis al mia kapo, ke li aspektus pli bone sur fono en komplementaj koloroj. Mi elektis tri bildojn, kun kiuj ludi.
+911	Mi kombinis ilin per “duplicate” kaj diversaj blend mode-oj, ĝis mi alvenis al la rezulto, kiun vi konas.
+912	Fermo
+913	Tiuj estis ĉiuj paŝoj, kiujn mi faris por povi doni vidan vestaĵon al konkreta ideo.
+914	Se supre mi priskribis ilin en konstanta progreso, en la realo estis sufiĉe da stumblado, pro diversaj kialoj. Jen mi ne sciis, kiu funkcio de la programo faras tion, kion mi bezonis (aŭ kiel), jen afero, kiu aspektis simpla, montriĝis fakte komplika, jen mi finis etapon kaj la fina rezulto ne plaĉis al mi, tial mi ekis denove.
+915	Krom tio, pli proksime al la fino, kelkaj konservoj de la projekto (.ZPR) ne plu volis malfermiĝi en la programo. Mi febre serĉis solvon en la reto kaj eltrovis, ke… ĝi ne ekzistas! Feliĉe mi havas kutimon konservi iteracie, tial mi ne perdis tro multe da laboro. Sed almenaŭ mi lernis, ke plej bone estas konservi la objekton (.ZTL) prefere ol la tutan projekton.
+916	Malgraŭ tio, plaĉas al mi, ke mi sukcesis konduki la projekton ĝis la fino kaj proksimigi ĝin al la mensa bildo, kiun mi havis.
+917	Kaj nun, kiam mi akumulis iom da scioj, mi apenaŭ atendas vidi, kiel aspektos la sekva vida enkorpiĝo!
+918	Malmultekostaj kaj potencaj telefonoj faris el fotado universalan kutimon, sed ĉiu povas premi butonon sen scii, kio faras bildon memorinda. La aŭtoro konsilas al komencantoj lasi la teknikajn agordojn aŭtomataj kaj uzi la plej bonan fotilon, kiun ili jam havas.
+919	Foto estas elektita tranĉaĵo de realo: la fotisto decidas, kio restas ekster la kadro kaj kial. Ĉiu bildo devas respondi al du demandoj — kiu estas la temo kaj kiel vi igas ĝin elstari per kontrasto, koloro, lumo, linioj aŭ pozicio.
+920	La artikolo trairas la regulon de trionoj, geometriajn strukturojn (triangulo, spiralo, cirklo, diagonalo), la malfermitan kaj fermitan kompozicion, kaj finiĝas per naŭ rapidaj rekomendoj: pli da kadroj, spaco en la direkto de la rigardo, fotado en RAW.
+921	La cerbo rekonstruas tion, kion la okulo sendas al ĝi, kaj la fotilo aplikas la elektojn de la sensilo, de la objektivo kaj de la prilaboro. Eĉ la speco de sensilo kaj la algoritmoj de la fabrikanto formas la finan bildon.
+922	La prilaboro pravigeblas por korekto de la ekspozicio kaj de la blanka ekvilibro, sed ĝi estas ankaŭ kreiva ilo. La RAW-dosieroj konservas pli da redakteblaj datumoj ol la JPEG-dosieroj.
+923	La aŭtoro prezentas paŝon post paŝo la redaktadon de RAW-bildo, rekomendas Lightroom, RawTherapee kaj LightZone, klarigas HDR kaj konkludas, ke ne ekzistas “ĝusta” nivelo de redaktado, nur personaj preferoj.
+924	La punka persono estis skulptita en ZBrush: unue la grandaj formoj, poste la sekundaraj, poste la fajnaj detaloj. Por la haŭto oni uzis aliron laŭ kolorzonoj, kun simulitaj sangovaskuloj sub la surfaco.
+925	La fibra hararo estis farita per FiberMesh, kaj la tatuo kun drako kaj la cirkvitaj ŝablonoj estis projekciitaj sur la figuron. La fina polurado okazis en Photoshop, kun tavoloj de koloro, lumo kaj brilo, sur fono de komplementa koloro.
+926	Praktika lekcio: perdita projektdosiero instruas vin ofte konservi viajn dosierojn.

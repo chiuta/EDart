@@ -1,0 +1,100 @@
+771	Rigardu kelkajn profilojn en Instagram.
+772	Se vi trovas du identajn… tio signifas, ke unu el ili estas kopiita kaj ne “konstruita”! 😉
+773	Kaj mi revenas al tio, kion mi demandis komence:
+774	Kiu pravas? Tiuj, kiuj pli aŭ malpli prilaboras la bildon, aŭ tiuj, kiuj faras nenion al ĝi?
+775	La respondo estas: Ankaŭ tiu, kiu tute ne postprilaboras, pravas same kiel tiu, kiu troprilaboras!
+776	Ĉar temas pri afero de personaj preferoj, de propra vizio!
+777	Kaj al vi tiu persona perspektivo de la mondo povas plaĉi aŭ ne.
+778	Se vi alvenis al la konkludo, ke prilaborante jam prilaboritan bildon, vi neniel ŝanĝas la eksteran realon, ni rigardu…
+779	Kiam indas postprilabori bildon?
+780	Por ke bildo eliru perfekta el la fotilo, indas, ke je la ellaso ĉiuj parametroj de la fotilo estu alĝustigitaj laŭ la karakterizaĵoj de la fotota sceno.
+781	Tio ne ĉiam okazas pro diversaj kialoj, do kelkaj fotoj eliros pli helaj (supereksponitaj), pli malhelaj (subeksponitaj), pli bluaj aŭ pli flavaj laŭ tio, kiom bone estis agordita la blanka ekvilibro (white balance). En tia kazo la posta prilaboro indas por korekti tiujn mankojn de la fotado.
+782	Tio estas la korekta prilaboro, kiel tiu, kiun mi faris en la kovrila foto de la artikolo.
+783	Alia speco de prilaboro estas la “interpreta”, en kiu vi ludas kun la parametroj de la programoj por krei neniam vidatajn bildojn kaj efektojn!
+784	Se ni jam parolas pri prilaboro, estas bone scii, ke kelkaj bildformatoj pli taŭgas por tiu operacio ol aliaj.
+785	Se ni parolas pri la bildo en formato .JPEG, kiun eligas preskaŭ ĉiuj ciferecaj fotiloj, ĝi estas jam kunpremita kaj sufiĉe multe prilaborita de la algoritmoj de la fotilo. Ĝi havas la avantaĝon, ke ĝi povas esti uzata tuj, kaj estas la plej bona elekto, kiam vi ne volas postprilabori la bildon en dediĉita programo.
+786	Kiam vin interesas la postprilaboro, bildo en formato RAW (la kruda, neprilaborita formato de la registritaj datumoj) estas la plej konsilinda, ĉar ĝi konservas la vidan informon tiel, kiel ĝin registris la sensilo. Ĝi okupas pli da spaco sur la karto ol .JPEG, sed donas al vi la plej grandan flekseblecon en prilaborado. Bildo en formato RAW aspektas malpli alloga ol la responda .JPEG ĝuste ĉar ĝi ne estas prilaborita kaj ĉar ĝi donas al vi multe pli grandan flekseblecon en prilaborado.
+787	RAW-bildo
+788	JPEG-bildo rekte el la fotilo
+789	Kontraste al la formato .JPEG, en RAW vi povas alĝustigi sur multe pli granda amplekso la ekspozicion, la kontraston, la blankan ekvilibron, la klarecon. Laŭ la uzata programo, vi povas ludi delikate nur kun iuj elementoj de la bildo (la brilaĵoj, la ombroj aŭ la nigra zono) aŭ, per virtuala peniko, vi povas modifi nur iujn zonojn.
+790	Por ke estu tute klare, ni rigardu kiel aspektas…
+791	Prilaboro de RAW-bildo
+792	Kiel vi vidas, ĝi estas impona kiel temo, sed ne tre alloga vide, sen kontrasto, sen saturo kaj preskaŭ sen detaloj en la zono de la nuboj.
+793	Ni vidu, kion ni povas fari kun ĝi. Mi modifis la agordojn tiel:
+794	• -{0} Brilaĵoj (highlights)
+795	• +{0} Ombroj (shadows)
+796	• +{0} Blankoj (Whites)
+797	• +{0} Klareco (Clarity)
+798	• +{0} Saturo (Saturation)
+799	Mi volas, ke vi rimarku, ke mi nek aldonis nek forigis ion el la bildo. Sed la plibonigoj, kiujn alportis la prilaboro, estas evidentaj, ĉu ne?
+800	Por solvi ankoraŭ pli bone la zonon de la nuboj mi uzis neŭtralan gradientan filtrilon kun la jenaj agordoj:
+801	• -{0} Ekspozicio (Exposure)
+802	• -{0} Saturo (Saturation)
+803	Mi ankoraŭ selekteme pliigis la saturon de la koloroj tiel:
+804	• +{0} Flava (Yellow)
+805	• +{0} Verda (Green)
+806	• +{0} Blua (Blue)
+807	Mi eniris ankaŭ en la sekcion por modifi la akrecon:
+808	• +{0} Akreco (Sharpening)
+809	Kaj en la sekcio por redukto de bruo (noise reduction) mi modifis tiel:
+810	• {0} Lumeco (Luminance)
+811	• {0} Koloro (Color)
+812	Tiujn modifojn indas fari sur la bildo pligrandigita je {0} %.
+813	Mi iom malheligis la randojn de la kadro per la opcio de vinjetado agordita je brilprioritato (Highlight priority) kun -{0} ĉe Amount.
+814	Ĉar la supraj modifoj solvis kelkajn zonojn sed ŝanĝis aliajn, mi revenis al la komencaj agordoj kaj faris la finajn modifojn:
+815	• +{0} Brilaĵoj (highlights)
+816	• +{0} Nigroj (Blacks)
+817	Ŝajnas, ke estas diferenco inter la bildo, kun kiu mi komencis, kaj la fina, ĉu ne? 😀
+818	ATENTU: La paŝoj de la prilaboro estas specifaj por ĉi tiu bildo kaj miaj gustoj. Aliaj bildoj postulas personecigitan aliron.
+819	La prilaboraj opcioj estas samaj ankaŭ por la fotoj faritaj en .JPEG, nur ke la amplekso de prilaboro estas multe pli mallarĝa kaj vi rapide restas sen detaloj en la zonoj de supereksponado aŭ subeksponado.
+820	Se ŝajnas al vi, ke indas ekokupiĝi pri postprilaboro, vi havas je dispono plurajn…
+821	Prilaboraj programoj
+822	Unu el la plej konataj kaj plej efikaj programoj estas Lightroom. La programo de Adobe havas ĉion necesan (inkluzive parton pri administrado de fotoj) kaj ankoraŭ multon aldone, inkluzive alĝustigojn, kiujn vi povas fari sur partoj de la bildo, uzante penikojn. Ĉar ĝi estas komerca programo, vi pagas monate, ekde {0} eŭroj.
+823	Se vi ne volas elpoŝigi monon, ekzistas ankaŭ senpagaj programoj. Ĉar .RAW estas la plej bona elekto, mi rekomendos al vi du senpagajn programojn, kiuj bone laboras kun ĉi tiu formato: RawTherapee kaj LightZone.
+824	Por LightZone vi devas unue registriĝi en la retejo, por povi elŝuti ĝin.
+825	Ambaŭ programoj bonege traktas la formaton .RAW, kaj al vi restas nur provi ambaŭ por vidi, kiu konvenas al vi.
+826	Kompreneble ekzistas ankaŭ aliaj programoj, se tiuj ne konvenas al vi. En tiu kazo serĉo per Google rapide solvos la problemon.
+827	Kaj ĉar Cristian menciis ĝin komence, ni rigardu mallonge…
+828	Kio estas HDR?
+829	HDR estas mallongigo de High Dynamic Range (Etendita dinamika amplekso) kaj estas funkcio, per kiu estas provizitaj multaj fotiloj kaj poŝtelefonoj.
+830	Mallonge, la opcio HDR implicas realigon de pluraj fotoj unu post alia, kun malsamaj ekspozicioj, kiuj poste estas kombinitaj en unu solan.
+831	La fina foto havas detalojn kaj en la ombraj kaj en la lumaj zonoj, konservante el la komenca aro de fotoj la ĝuste eksponitajn zonojn. La nombro de bildoj faritaj por HDR-foto varias, sed kutime estas tri fotoj.
+832	Evidente temas pri alia speco de bildo, kaj ĉu ĝi plaĉas al vi aŭ ne, dependas nur de viaj propraj gustoj. 😉
+833	Fine
+834	Per ĉi tiu artikolo mi intencis montri al vi, ke nek la okulo nek la fotilo reproduktas la realon tia, kia ĝi estas, sed realigas nur apartan kaj personan reprezenton de ĝi. Helpe de la okuloj aŭ per la kaptado de la bildo per fotilo vi kreas propran mondon, kiu havas sian originon en la ĉirkaŭa realo, sed ne estas identa al ĝi.
+835	La procezo de registrado de la bildo per fotilo havas grandan kreivan potencialon, kiu povas esti plifortigita per postprilaboro, se vi sentas, ke tio estas opcio, kiu konvenas al vi.
+836	Kion mi volas, ke vi retenu, estas ke en fotado ne ekzistas “ĝusta” aŭ “malĝusta”, sed opcioj, kiuj konvenas al vi aŭ ne.
+837	Do, esploru kiom eble plej multe kaj elektu la vojon, kiu plej bone konvenas al vi!
+838	Ĝenerale, multaj aferoj en ĉi tiu vivo estas simplaj. Tio ĝis kiam vi ekprenas fari ilin, kaj tiam ili rapide fariĝas komplikaj kaj havas multajn aspektojn.
+839	Tiel estas ankaŭ kun cifereca grafiko, ĉu dudimensia, ĉu tridimensia.
+840	Estas sufiĉe multaj, kiuj opinias, ke, se ne estas sur papero aŭ sur tolo, vida verko sur komputilo estas farata tre facile kaj superrapide.
+841	Nu, efektive tiel estas!
+842	Nur ke tio validas por malmultaj kazoj kaj por simplaj aferoj. Alie, kio ŝajnas komplika, efektive estas. Eĉ multaj aferoj, kiuj ŝajnas simplaj, fakte estas komplikaj.
+843	Por fari ion ajn en grafika programo sur komputilo, vi unue devas koni ĝin, scii, kion ĝi faras. Kaj ĉiu programo, en kiu vi povas akiri ion deca, estas… rekte komplika!
+844	Ĉu ekzistas iu, kiu neniam aŭdis pri Photoshop almenaŭ unufoje en la vivo?
+845	Iam mi vidis ie en la reto artikolon, kiu diris, ke estas pli ol {0} agoj, kiujn vi povas fari en la programo. Se mi kalkulas ankaŭ tion, ke la ordo de la operacioj gravas enorme por tio, kion vi akiras fine, mi alvenas al senfineco da eblecoj.
+846	Mi ŝatas kredi, ke mi scias ion pri Photoshop, sed neniel mi povas diri, ke mi eksciis ĉion, kion ĝi povas fari. Ĉiam mi renkontas ion novan.
+847	Kaj Photoshop estas dediĉita programo por {0}D grafiko. Kiam temas pri la {1}D, la komplikeco kreskas abrupte. Ĵetu iomete rigardon al {2}DMax, Maya aŭ ZBrush por vidi, ĉu mi pravas.
+848	Konkludo?
+849	Se vi volas akiri iujn kontentigajn rezultojn de iu ajn programo, vi devas transpasi la simplan amikecon kun ĝi, bone konatiĝi kun la maniero de laboro, kun la interfaco kaj la komandoj.
+850	Sed tio ne sufiĉas!
+851	Ne gravas kiom bone vi konas ian programon, tio ne signifas, ke vi nepre atingos ian WOW rezultojn!
+852	Tiuj programoj estas esence iloj, tio estas penikoj aŭ ĉizilo, iom pli komplikaj. Eĉ se vi scias, kion ili faras, tio ne signifas, ke vi ankaŭ uzas ilin kompetente.
+853	Ekzemple, kiel preskaŭ ĉiuj, mi scias, kio estas skalpelo. Mi scias, ke ĝi havas tenilon kaj klingon, kiu estas bone akra. Mi povas trankvile tranĉi diversajn aferojn per ĝi, eĉ min, se mi ne atentas. Sed neniu el ĉi tiuj scioj transformas min en kirurgon. Tute mankas al mi la jaroj de studo de anatomio (ne parolante pri tiuj de praktiko), kaj tute ne estus bone por iu en bezono, ke mi ludu la kirurgon.
+854	Same estas kun la vida kreado. Vane vi konas perfekte ian programon, se vi ne havas sciojn pri kompozicio, koloro, ritmo, lumo, pri anatomio (la arta, ne la medicina, por kirurgoj). Laŭ mi, tiuj lastaj faras la diferencon inter metiisto kaj majstro.
+855	Min de tempo al tempo kaptas la deziro fari ion en la vida flanko. En la proksima pasinteco min kaptis la fraktaloj kaj mi ludis kun formoj, koloroj kaj ritmoj. Tio estas, mi estis iom abstrakta.
+856	En la ankoraŭ pli proksima pasinteco insinuiĝis figura bezono, kiu postulis manifestiĝi en la realo. Kaj figura venas de figuro, kiu signifas personon, tial anatomio havas gravan rolon. Ĉar miaj anatomiaj scioj estis forte kovritaj de rusto, necesis refreŝigi ilin, tial, paralele kun la plonĝoj inter ostojn, muskolojn kaj tendenojn, mi diligente studis ankaŭ lernilojn de “ZBrush {0}”, kiu estas LA PROGRAMO kiam temas pri organika modelado.
+857	La rezulto de la esploroj konkretiĝis malsupre, en la punkulo kun la flamaj haroj kaj kun sciencfikcia rakonto.
+858	Sed kiuj estis la paŝoj, kiuj kondukis min ĉi tien?
+859	Ni vidos tuj!
+860	La ovo
+861	En nia mondo multaj originoj komenciĝas per… ovo.
+862	Ĉu ĝi estas ovo de krokodilo, de strutbirdo aŭ ovulo, tamen ĝi nomiĝas ovo, kaj mia punkulo ne povis aperi en la mondo alie ol el unu, virtuala en ĉi tiu kazo.
+863	ZBrush manipulas kaj modifas la geometrion en la virtuala spaco per “brush”-oj, tio estas penikoj. Ĉiu peniko havas specifan efikon, kiun la uzanto povas modifi. El la multego de penikoj mi plejparte uzis “move”, “standard”, “claybuildup”, “claytubes”, “smooth”, “pinch” kaj preskaŭ ekskluzive tiel, kiel ili venas kun la programo. Ili estas la piktogramoj en la malsupra parto de la interfaco, kie mi metis ilin por rapida aliro.
+864	La modelado
+865	Kiam vi alproksimiĝas al figura skulptaĵo, ĉu vi faras ĝin per argilo en la ateliero aŭ en la virtuala medio, la aliro estas la sama.
+866	Unue vi okupiĝas pri la grandaj primaraj formoj kaj la proporcioj inter ili, kiel la volumoj de la kapo, de la torso, de la manoj kaj piedoj. Sur ili metiĝas la sekundaraj formoj de la nazo, oreloj, lipoj ktp., kaj fine oni traktas la terciarajn: la fajnajn detalojn de poroj, sulkoj, cikatroj, nevusoj, vejnoj.
+867	Jes, mi scias, ke la natura tendenco estas atingi kiel eble plej rapide la terciaran nivelon de detaleco, pro kiu ZBrush estas tiel konata, sed skulptaĵo nesolvita je la unuaj du niveloj estas malbona, negrave kiom multe ĝi estas detaligita.
+868	En ZBrush estas bone alproksimiĝi al la primaraj formoj kun malgranda nombro de plurlateroj (la facetoj, el kiuj estas konstruita la modelo), al la sekundaraj kun meza nombro, kaj al la terciaraj kun sufiĉe multaj, por redoni la plej fajnajn detalojn, kiujn vi volas sur la modelo.
+869	Sekvante la supre menciitajn principojn, mi komencis modeli la personon en neŭtrala pozicio, por povi uzi la funkcion de spegulado (“symmetry”), kiu perfekte kopias laŭlonge de la meza akso la agojn faritajn sur unu flanko.
+870	Post kiam mi alvenis al ĉi tiu kontentiga stadio, mi komencis labori pri la esprimo kaj eliris el la reĝimo de simetrio por doni pli da kredindeco al la persono, ĉar en la realo ne ekzistas perfekte simetriaj vizaĝoj.
