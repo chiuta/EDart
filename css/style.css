@@ -367,3 +367,36 @@ footer a,.foot a{display:inline-block;padding:.75rem .15rem}
 @media (max-width:340px){.viewer.ss .ssb2{padding:.35rem .45rem;font-size:.74rem}}
 @media (max-width:340px){.top .tools{gap:.25rem}.top .ico{min-width:40px;min-height:40px;width:40px;height:40px}.brand small{display:none}}
 .lnk{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 .4rem}
+
+/* ---------- limbă: buton în antet, intrare în meniul mobil, fereastră de alegere ---------- */
+.lang{gap:.3rem;padding:0 .7rem}.lang .lcode{font-size:.72rem;font-weight:700;letter-spacing:.06em}
+.navlang{display:none}
+@media(max-width:860px){
+  #btnLang{display:none}
+  #nav.open .navlang{display:flex}
+  .navlang{align-items:center;gap:.6rem;width:100%;margin-top:.5rem;padding:.8rem 1rem;min-height:48px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer;text-align:start}
+  .navlang b{margin-inline-start:auto;font-weight:600}
+  .navlang::after{content:'›';opacity:.6;font-size:1.3em;line-height:1}
+  [dir=rtl] .navlang::after{content:'‹'}
+  #nav{max-height:calc(100dvh - 4.2rem);overflow-y:auto}
+}
+.langdlg{max-width:min(94vw,640px)}
+.langlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.6rem,1fr));gap:.45rem}
+.langlist button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:start}
+.langlist button:hover{border-color:var(--a1)}
+.langlist button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.langlist .lc{font-size:.7rem;opacity:.7;letter-spacing:.06em;white-space:nowrap}
+.langnote{font-size:.8rem;margin:.8rem 0 0}
+.lowc{display:inline-block;width:.78em;height:.78em;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);vertical-align:-.08em;margin-inline:.08em;box-sizing:border-box}
+[dir=rtl] .lowc{transform:scaleX(-1)}
+.navlang .nl{opacity:.85}
+#pgLang b{font-weight:600}
+@media(max-width:700px){#dlgLang{margin:auto 0 0;max-width:none;width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(1rem + env(safe-area-inset-bottom))}.langlist{grid-template-columns:repeat(2,1fr)}}
+html[data-theme=atelier] .navlang{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700}
+html[data-theme=atelier] .langlist button[aria-current]{background:#1c1b1b;color:#fff;border-color:#1c1b1b}
+html[data-theme=contrast] .langlist button[aria-current]{background:#ffe600;color:#000;outline:2px solid #fff}
+/* limbi cu scriere de la dreapta la stânga (idiș) */
+html[dir=rtl] #nav{margin-left:0;margin-right:auto}
+html[dir=rtl] .cart span{right:auto;left:-6px}
+html[dir=rtl] #nav a,html[dir=rtl] .chip,html[dir=rtl] .ssb2,html[dir=rtl] .btn{letter-spacing:0;text-transform:none}
+@media(max-width:860px){html[dir=rtl] .tools{margin-left:0;margin-right:auto}}

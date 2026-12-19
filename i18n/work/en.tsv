@@ -1,0 +1,471 @@
+1	Back to top
+2	home
+3	Main menu
+4	Language
+5	Search
+6	Search (/)
+7	Appearance
+8	Quote request
+9	Menu
+10	Search
+11	Search artworks, articles, pages…
+12	Close
+13	Text size
+14	Artwork
+15	Skip to content
+16	quote request
+17	© Eugen Demetercă. The artworks, texts and prices belong to the artist.
+18	Code: Apache-2.0
+19	no trackers, no cookies.
+20	↗ Share this page
+21	Privacy and terms
+22	Quality and security
+23	Theme
+24	Atelier (white, as on edart.ro)
+25	Metamorphosis (animated)
+26	Gallery (dark)
+27	Paper (light)
+28	High contrast
+29	=
+30	Verdana (very clear)
+31	=
+32	System
+33	Animations
+34	Images from edart.ro (otherwise, generated covers)
+35	Automatic refresh (checks every {0} min for a new version)
+36	Check for updates
+37	Refresh now
+38	Translations are made with artificial intelligence, without review by native speakers. Languages marked with ◐ have lower confidence.
+39	Passion for art
+40	Multidisciplinary visual artist and television director of photography (cinematographer). Works in traditional and digital art, film, photography and blogging, and teaches AI-assisted graphics.
+41	Attended an arts school alongside primary school, then the art high school, and graduated from the Film Faculty of UNATC, in Film and Television Imaging. Kept learning digital imaging tools and masters several {0}D, {1}D and AI graphics programs.
+42	Learn more…
+43	Portfolio
+44	Portrait of Eugen Demetercă
+45	Limited edition
+46	Open edition
+47	Photography
+48	Ceramic mugs
+49	Metal mugs
+50	T-shirts
+51	Clocks
+52	Calendars
+53	Courses
+54	Follow me on social media:
+55	Home
+56	Articles
+57	From social media
+58	About me
+59	=
+60	Romanian
+61	the art of Eugen Demetercă
+62	All
+63	=
+64	=
+65	=
+66	=
+67	=
+68	=
+69	=
+70	=
+71	=
+72	=
+73	=
+74	=
+75	=
+76	=
+77	=
+78	=
+79	=
+80	=
+81	Divinity
+82	Sea of clouds
+83	Kayaks on the Neajlov
+84	Sunrise in Cappadocia
+85	Bay of Kotor
+86	The salt mill
+87	Morning dew
+88	Holiday
+89	Your holiday awaits
+90	Naughty cats
+91	Cute dogs
+92	Wildflowers
+93	Abstract flowers
+94	Kayaks among the stars (black)
+95	Painted cats
+96	{0} Cheerful cats
+97	Watercolour flowers
+98	Cats in windows
+99	Flowers with abstract waves
+100	Pups in windows
+101	Colourful dogs
+102	Well-behaved cats
+103	Butterflies
+104	Butterflies with wildflowers
+105	Butterflies with flowers
+106	Enamelled metal mug
+107	Kayaks among the stars
+108	=
+109	=
+110	=
+111	=
+112	Cat lover (white version)
+113	=
+114	Cheerful cats
+115	Small pups
+116	Pups and cats
+117	Big pups
+118	fenWOMENall calendar
+119	=
+120	Small desk calendar
+121	All categories
+122	What customers say
+123	=
+124	Quantity discounts
+125	Buy {0} pieces of the same product and get <1>{1}%</1> off; buy {2} pieces and get <2>{3}%</2>.
+126	The calculator uses the same rules as the <1>quote request</1>.
+127	Quantity
+128	Unit price (RON)
+129	Useful articles
+130	Want to take the best photos? It's simple
+131	Good photography comes from conscious decisions, not expensive equipment.
+132	Photography: processed or unprocessed?
+133	Neither the eye nor the camera gives pure “reality”
+134	both construct a representation.
+135	Making of “Fire Punk”, or how to get from an egg to an illustration
+136	How the digital portrait “Fire Punk” came about: it is not the software that makes the artist, but knowledge of composition, colour, light and anatomy.
+137	Write to me for a quote, a custom print of a work from Facebook or Instagram, or for courses.
+138	Name
+139	Email
+140	Message
+141	Send by email
+142	The form opens your email app; we do not send any data to a server. If it does not open, write directly to <1>eugen@edart.ro</1> (select and copy the address).
+143	{0} RON ({1}% off)
+144	Choose a category or browse all the artworks.
+145	{0} RON
+146	from {0} RON
+147	More ({0})
+148	price in table
+149	🔊 Listen
+150	Full article on edart.ro
+151	Full text imported from edart.ro, © Eugen Demetercă.
+152	Article illustrations ({0})
+153	Page not found
+154	The address does not exist or has been moved.
+155	Back home
+156	Performance and security indicators for this site: measurements taken at build time and checks run right now, in your browser.
+157	Lighthouse scores
+158	Performance: {0}/{1}
+159	Performance
+160	Accessibility: {0}/{1}
+161	Accessibility
+162	Best practices: {0}/{1}
+163	Best practices
+164	=
+165	=
+166	Measured on {0}-{1}-{2} · Lighthouse {3} · mobile emulation, throttled {4}G network, CPU ×{5}, minified JS/CSS, local server without compression · FCP {6} s · LCP {7} s · TBT {8} ms · CLS {9} · measured after prerendering
+167	Live performance (this visit)
+168	Measuring…
+169	Security checked now, in your browser
+170	Checking…
+171	Measures applied
+172	Content Security Policy (CSP): scripts only from this domain, no inline scripts
+173	No cookies, no tracking, no analytics, no third-party scripts or fonts
+174	Referrer: strict-origin-when-cross-origin; external links have rel=noopener
+175	base-uri and form-action limited to this domain; iframes only to Facebook, Instagram and YouTube (nocookie), loaded on request
+176	Images in WebP format, thumbnails for lists, lazy loading; social texts and articles load after the first render
+177	Accessibility: “Skip to content” link, keyboard navigation, high-contrast themes, adjustable text size, voice reading, optional animations
+178	No runtime dependencies, no build step for the site (only for the single-file variant)
+179	Reporting vulnerabilities: <1>GitHub</1> ·
+180	=
+181	Content: {0} artworks, {1} articles, {2} social media posts.
+182	Time to first byte
+183	First paint (FCP)
+184	Largest element (LCP)
+185	Layout shifts (CLS)
+186	Full load
+187	Data transferred
+188	ℹ {0} KiB (uncached; {1} means from the browser cache)
+189	Network requests
+190	Encrypted connection (HTTPS)
+191	Content Security Policy (CSP)
+192	✓ active (scripts only from this domain)
+193	Cookies
+194	✓ none
+195	Third-party scripts and styles
+196	✓ none (all code comes from this domain)
+197	External hosts contacted
+198	ℹ none
+199	Data saved locally
+200	ℹ {0} appearance settings (only in your browser)
+201	Tracking and analytics
+202	✓ no analytics, no tracking pixels, no fingerprinting
+203	Posts from Facebook, Instagram and YouTube.
+204	No posts have been imported yet. Follow the artist on <1>Facebook</1> and <2>Instagram</2>.
+205	Social media
+206	Open the image
+207	Open the original →
+208	↗ Share
+209	Load the Facebook post
+210	post with photo/video
+211	Play the video
+212	The request is empty. <1>Choose artworks from the portfolio</1>.
+213	Low resolution (thumbnail) · <1>See the original on Facebook ↗</1>
+214	Close menu
+215	=
+216	Copy link
+217	Copy the link:
+218	⏹ Stop
+219	Type at least two letters.
+220	Each artwork is printed in a limited number of copies, on canvas stretched over a solid wooden frame. The n/N notation shows the print's place in the series, and the price rises as the series nears its end. Certificate of authenticity. Sizes from {0} cm on the short side (minimum {1} cm recommended), up to {2} cm.
+221	Artworks with no print-run limit. Synthetic or cotton canvas (cotton costs {0}% more), on a solid wooden frame. Each artwork comes with a certificate of authenticity. They can also be ordered as photographs on photo paper, {1}×{2} or {3}×{4} cm, in a glass-fronted frame. Other works from the artist's Facebook and Instagram pages can also be printed.
+222	Photographs taken over the years, on work trips and personal travel. Canvas on a wooden frame or {0}×{1} / {2}×{3} cm photographs in a glass-fronted frame. Cotton costs {4}% more than synthetic canvas.
+223	Mugs with artwork made especially for them: white, black or thermal (the design appears only when the mug holds hot liquid). Black and thermal: +{0} RON. A name or short text: +{1} RON.
+224	Almost any ceramic mug design can also be made on an enamelled metal mug; the design will be narrower in height because of the shape. Name or short text: +{0} RON.
+225	Cotton T-shirts with artED graphics, white or black, sizes S, M, L, XL (not every size exists for every design). Prices are in a table in an image on the original site.
+226	Clocks with an aluminium case and artED graphics created for them. Two sizes: {0} cm — {1} RON, {2} cm — {3} RON. A name or short text: +{4} RON.
+227	Wall calendar with {0} colour pages, public holidays in red, and the previous, current and next month on every page (A3 or A3 oversize). The desk calendar has {1} colour pages, three months per page, {2} × {3} mm, square images. Customisable with text, a name or a logo; minimum order {4} pcs (large) / {5} pcs (small).
+228	No results.
+229	Category
+230	All posts ({0})
+231	Visual artist, director of photography
+232	Articles on photography, digital graphics and the making of artworks, by Eugen Demetercă.
+233	The article on edart.ro
+234	Lighthouse scores, accessibility and security for the artED site.
+235	Quality
+236	Static site, no tracking cookies, no third-party resources. <1>See the full report</1>.
+237	Choose the artworks you want and send a quote request to Eugen Demetercă.
+238	Add artworks to the basket from the portfolio and send the request by email.
+239	Open the form
+240	The portfolio
+241	Recent posts by Eugen Demetercă from Facebook, Instagram and YouTube.
+242	Posts by Eugen Demetercă from Facebook.
+243	Posts by Eugen Demetercă from Instagram.
+244	Posts by Eugen Demetercă from YouTube.
+245	artED: the portfolio and shop of visual artist Eugen Demetercă — limited and open edition paintings, photography, mugs, T-shirts, clocks, calendars and AI-assisted graphics courses.
+246	(images/embeds, on request)
+247	Article
+248	Unavailable
+249	🔇 Sound
+250	✓ Link copied
+251	Link copied ✓
+252	✓ Copied
+253	Could not copy
+254	Paintings
+255	limited edition
+256	This section of the site is for works that exist as a finite number of prints on canvas (special fabric), synthetic or cotton, stretched over a solid wooden frame. The notation {0}/{1} shows that the series is at the first work of the {2} available, while {3}/{4} means that four works from the series of {5} have already been printed. As the series approaches its end, the price will rise. These works are available in sizes starting from {6} cm on the short side, but my recommendation is at least {7} cm for the joy of the visual spectacle. The displayed price is for the stated sizes with print on synthetic canvas; cotton is more expensive. Print sizes can range from {8} cm up to {9} cm. Each work comes with a certificate of authenticity containing all the details for identification.
+257	We can also discuss a print of any work from my Facebook or Instagram account.
+258	ATTENTION: because of the differences between on-screen display technology and printing, the colours on the canvas/paper may not match {0}% the ones shown on screen!
+259	Photo gallery
+260	Limited edition {0}
+261	Colours on screen may differ slightly from the printed ones. There is no online payment: add the artworks to your <1>quote request</1> and send it to the artist. Original page: <2>edart.ro/portfolio/tablouri-serie-limitata/</2>.
+262	open edition
+263	This section of the site is for works that are not limited in the number of prints. Besides prints on canvas (special fabric), synthetic or cotton, stretched over a solid wooden frame, most of them can also be ordered as {0}×{1} cm or {2}×{3} cm prints on photographic paper, in a glass-fronted frame. The displayed prices are for the two photo-paper size options and for the print on synthetic canvas; cotton is {4}% more expensive. Each work comes with a certificate of authenticity containing all the details for identification.
+264	Open edition {0}
+265	Colours on screen may differ slightly from the printed ones. There is no online payment: add the artworks to your <1>quote request</1> and send it to the artist. Original page: <2>edart.ro/portfolio/serie-deschisa/</2>.
+266	This section of the site is for the photographs I have taken over the years on my various trips, for work or for pleasure. Besides prints on canvas (special fabric), synthetic or cotton, stretched over a solid wooden frame, most of them can also be ordered as {0}×{1} cm or {2}×{3} cm prints on photographic paper, in a glass-fronted frame. The displayed prices are for the two photo-paper size options and for the print on synthetic canvas; cotton is {4}% more expensive. Each work comes with a certificate of authenticity containing all the details for identification.
+267	Photography {0}
+268	Colours on screen may differ slightly from the printed ones. There is no online payment: add the artworks to your <1>quote request</1> and send it to the artist. Original page: <2>edart.ro/portfolio/fotografie/</2>.
+269	Ceramic mugs
+270	This is the place where ceramic mugs put on a show with unprecedented artwork that I made especially for them! 🙂
+271	Ceramic mugs come in white or black. Besides these, which show the design all the time, there are also some shyer, thermal mugs that show the design only when they get emotional (when they have warm/hot liquid in them). The black and the thermal mug are {0} RON more expensive than the white version.
+272	Any mug can be personalised with a name/short text for {0} RON on top of the displayed price.
+273	ATTENTION: because of the differences between on-screen display technology and printing, the colours on the mug may not match {0}% the ones shown on screen!
+274	Ceramic mugs {0}
+275	Colours on screen may differ slightly from the printed ones. There is no online payment: add the artworks to your <1>quote request</1> and send it to the artist. Original page: <2>edart.ro/portfolio/cani-ceramica/</2>.
+276	This is the place where metal mugs put on a show with amazing artwork dedicated to them! 🙂
+277	And I didn't say dedicated for nothing. For the metal mugs you can choose almost any image from the ceramic ones but, since the shape is different, the designs will be narrower in height.
+278	Metal mugs {0}
+279	Colours on screen may differ slightly from the printed ones. There is no online payment: add the artworks to your <1>quote request</1> and send it to the artist. Original page: <2>edart.ro/portfolio/cani-metalice/</2>.
+280	T-shirts are available with exclusive artED images and designs, on white or black, in sizes S, M, L, XL.
+281	Depending on the design, not all sizes may be available.
+282	ATTENTION: because of the differences between on-screen display technology and printing, the colours on the T-shirt may not match {0}% the ones shown on screen!
+283	Prices depend on the design.
+284	T-shirts {0}
+285	Colours on screen may differ slightly from the printed ones. There is no online payment: add the artworks to your <1>quote request</1> and send it to the artist. Original page: <2>edart.ro/portfolio/tricouri-bumbac/</2>.
+286	Wall clocks
+287	The wall clocks have an aluminium case and artED graphics that I made especially for them. They are available in two sizes, with a diameter of {0} or {1} cm. The {2} cm ones cost {3} RON and the {4} cm ones cost {5} RON.
+288	For {0} RON extra, they can be personalised with a name or a short text.
+289	ATTENTION: because of the differences between on-screen display technology and printing, the colours on the clock may not match {0}% the ones shown on screen!
+290	Clocks {0}
+291	Colours on screen may differ slightly from the printed ones. There is no online payment: add the artworks to your <1>quote request</1> and send it to the artist. Original page: <2>edart.ro/portfolio/ceasuri-perete/</2>.
+292	The wall calendar has {0} colour-printed pages. All public holidays are marked in red, and every page shows both the previous and the next month, besides the current one. The wall calendar is available in two formats: A3 and A3 oversize.
+293	The desk calendar also has {0} colour pages, with the holidays marked in red and three months on every page. Only the size differs ({1} x {2} mm) and the format of the images, which is square.
+294	Every calendar can be personalised with text/name/company logo for orders of at least {0} pieces for the large calendar and {1} pieces for the small one.
+295	ATTENTION: because of the differences between on-screen display technology and printing, the colours on the paper may not match {0}% the ones shown on screen!
+296	Calendars {0}
+297	Colours on screen may differ slightly from the printed ones. There is no online payment: add the artworks to your <1>quote request</1> and send it to the artist. Original page: <2>edart.ro/portfolio/calendare/</2>.
+298	workshops
+299	AI-assisted graphics and music courses.
+300	Colours on screen may differ slightly from the printed ones. There is no online payment: add the artworks to your <1>quote request</1> and send it to the artist. Original page: <2>edart.ro/portfolio/cursuri/</2>.
+301	Image slideshow
+302	Previous
+303	Next
+304	▶ Play
+305	🔊 Sound
+306	🗣 Read aloud
+307	=
+308	Zoom out
+309	=
+310	Zoom in
+311	=
+312	▦ Gallery
+313	⛶ Full screen
+314	Zoom {0}%, reset
+315	Option
+316	synthetic canvas
+317	copy {0}/{1}
+318	cotton +{0}%
+319	🛒 I want it
+320	add to request
+321	View request
+322	Details
+323	{0} RON (-{1}%)
+324	✓ Added
+325	thank you!
+326	Gallery
+327	Image {0}
+328	{0} images
+329	✕ Close gallery
+330	{0} × {1} cm (photo paper, frame)
+331	Canvas {0} × {1} cm (synthetic)
+332	Cotton canvas (+{0}%)
+333	=
+334	custom name (optional, +{0} RON where applicable)
+335	← Previous
+336	Next →
+337	White mug
+338	Black
+339	thermal +{0} RON
+340	name +{0} RON
+341	Metal mug
+342	Name or text +{0} RON
+343	almost any ceramic mug design
+344	Price as per the table on the page
+345	on request
+346	White or black
+347	Price: see the table in the category
+348	Clock Ø {0} cm
+349	Min. {0} pcs for personalisation
+350	Limited and open edition paintings, photographs, mugs, T-shirts, clocks and calendars featuring works by Eugen Demetercă.
+351	artED logo
+352	· from {0} RON
+353	Open the interactive portfolio
+354	Limited edition by Eugen Demetercă, from {0} RON.
+355	Options and prices
+356	Choose and request a quote
+357	The whole portfolio
+358	Open edition by Eugen Demetercă, from {0} RON.
+359	Photography by Eugen Demetercă, from {0} RON.
+360	Ceramic mugs by Eugen Demetercă, from {0} RON.
+361	Metal mugs by Eugen Demetercă, from {0} RON.
+362	T-shirts by Eugen Demetercă.
+363	Clocks by Eugen Demetercă, from {0} RON.
+364	Calendars by Eugen Demetercă, from {0} RON.
+365	Open interactively
+366	Courses and workshops
+367	The most important thing in life is to learn!
+368	At least, that's what I believe.
+369	And I don't mean learning out of obligation in Romanian schools. I mean learning for the pure pleasure of discovering new things that interest us, that enrich us on the inside and even on the outside, when we are rewarded for using that knowledge.
+370	Unfortunately, today's Romanian school does not excel at inspiring this desire for knowledge in pupils; it even manages, many times, to put out the flame of curiosity in the youngest and the oldest alike.
+371	That is why it is all the more important to look for alternative learning opportunities, from people who are passionate and excel at what they do.
+372	I think I fit into this category too and, because I like to share the knowledge I have gathered with passion, over time I have given several courses in Bucharest and around the country in the fields I trained in: photography, {0}D graphics, financial education.
+373	Because the field of Artificial Intelligence is very new and there are not many who know it, let alone teach it, lately I have specialised in AI-assisted graphics courses for beginners and advanced learners.
+374	I also teach introductory courses in AI-assisted music.
+375	As you can see in the “About me” section, I am not a teacher by profession; I teach out of passion, because I know that learning gives us access to more opportunities.
+376	Even though I am not a full-time teacher, that doesn't mean I have no formal training: at university I took the optional pedagogy course and, more recently, I graduated from the “Profit Point trainers' school”.
+377	AI-assisted graphics courses can be simple or complex, depending on the learners' level of knowledge and wishes. They can be introductory courses of a single {0}/{1}-hour session, or in-depth courses of several sessions.
+378	Why would such a course interest you?
+379	Because Artificial Intelligence is more and more present in our lives, and more and more companies emphasise AI knowledge when hiring
+380	Because artificial intelligence can help you bring unseen worlds to light and introduce you to extraordinary characters. Or it can just as well help you “capture” moments from everyday reality or from a parallel one.
+381	Because you can explore your favourite subjects in various art movements as you wish, and play to your heart's content with the different techniques of drawing, painting or sculpture without getting dirty.
+382	If your creative drive is fierce, you can combine various movements and techniques with spectacular, unseen and amazing results.
+383	Because this generative method of creation can help you quickly clarify your visual preferences and crystallise your preferred style(s) of creation.
+384	Because you can print your creations on photo paper, canvas, mugs, magnets etc. and enjoy them on a physical medium and not only on your computer or phone screen. These prints can be a personalised gift with great effect, or you can even sell them
+385	Because it is an extraordinary source of inspiration when you want ideas for creations on paper/cardboard/canvas/walls etc.
+386	Because it can help you create images for social media posts, blogs, articles etc.
+387	What will you learn from this course?
+388	How to create images with the help of artificial intelligence starting from a text (prompt)
+389	What the best prompt structure is, how to write the text for the results you want
+390	How to work for free with several image-generating AIs
+391	How you can influence the final result with specialised modules
+392	How you can create an image starting from another image
+393	How you can edit an image with the help of AI
+394	How to edit an image with classic editing programs (such as Photoshop)
+395	How you can modify only parts of an image
+396	How to prepare an AI-generated image for print
+397	AI-assisted graphics
+398	Beginners and advanced
+399	An introductory session of {0}–{1} hours or an in-depth course over several sessions.
+400	writing prompts
+401	working with several free image generators
+402	image-to-image creation
+403	AI combined with Photoshop-style editing
+404	editing only part of an image
+405	preparing AI images for print
+406	AI-assisted music
+407	Introductory
+408	Introductory courses on making music with artificial intelligence tools.
+409	No dates or prices have been announced for future sessions. To enrol or for a quote, write to <1>eugen@edart.ro</1>, or via the <2>contact page</2>. Previous workshops: SpaceFest {0}, Focșani {1}.
+410	artED courses
+411	From the workshops
+412	Workshop {0}
+413	I am a multidisciplinary visual artist and television director of photography, passionate about traditional and digital art, film, photography and blogging, and a trainer in AI-assisted graphics.
+414	I have had a passion for the visual since the earliest times (my own, that is :)), which is why I attended the School of Arts alongside primary school, continued with the Art High School and culminated apotheotically with the Film Faculty at UNATC, in the “Film and Television Imaging” department.
+415	Because I have a curious mind, I kept learning after finishing university, especially technology and digital tools for creating images, and I ended up mastering several {0}D, {1}D and Artificial Intelligence graphics programs very well.
+416	I have had several solo and group exhibitions and taken part in festivals, and over time I have received several awards, including the Gold Medal of the Association of Photographic Artists and the National Geographic Romania Award.
+417	In March this year I had, in Timișoara, the solo digital art exhibition “fenWOMENall”, with {0} canvas prints created with the help of Artificial Intelligence; in August I had my second exhibition, “transFIGURES”, with {1} AI-assisted works at the Atlantykron Summer Academy, Capidava; and in October I was one of the {2} artists selected to exhibit at Collage Festival {3}.
+418	Exhibitions and events
+419	March
+420	Solo digital art exhibition “fenWOMENall”, Timișoara — {0} AI-assisted works, printed on canvas.
+421	August
+422	Solo exhibition “transFIGURES”, Atlantykron Summer Academy, Capidava
+423	{0} AI-assisted works.
+424	October
+425	Selected among the {0} artists of Collage Festival {1}.
+426	December
+427	Interviews in Revista Cultura and Formula AS.
+428	Awards
+429	Gold Medal of the Association of Photographic Artists
+430	National Geographic Romania Award
+431	In the press
+432	=
+433	=
+434	=
+435	interview
+436	Three more clips have appeared on YouTube and one clip on Facebook; see the <1>original page</1>.
+437	About Eugen Demetercă
+438	About
+439	Journey
+440	<1>{0} · March</1> — Solo digital art exhibition “fenWOMENall”, Timișoara — {1} AI-assisted works, printed on canvas.
+441	<1>{0} · August</1> — Solo exhibition “transFIGURES”, Atlantykron Summer Academy, Capidava — {1} AI-assisted works.
+442	<1>{0} · October</1> — Selected among the {1} artists of Collage Festival {2}.
+443	<1>{0} · December</1> — Interviews in Revista Cultura and Formula AS.
+444	AI-assisted graphics courses
+445	The most important thing in life is to learn! At least, that's what I believe.
+446	Request a quote
+447	Write to Eugen Demetercă for a quote, a custom print or a course.
+448	Email: <1>eugen@edart.ro</1>
+449	Contact form
+450	Privacy
+451	Privacy, cookies, terms
+452	This reimplementation uses no cookies, has no external statistics and sends no data to any server. The chosen appearance and the quote request are kept only in your browser's local storage and can be deleted at any time from the browser settings.
+453	The forms open your email app. Images are loaded from edart.ro if the option under “Appearance” is ticked; in that case the edart.ro server sees the image request.
+454	The official privacy policy, cookies and terms and conditions of the shop are those on <1>edart.ro</1>.
+455	Texts from the original site
+456	Cookie policy
+457	In accordance with the EU “ePrivacy” Directive, in force since {0} May {1}, and with the provisions of Law no. {2} of {3} November {4} on the processing of personal data and the protection of privacy in the electronic communications sector, all visitors to the website are asked for consent before cookies are sent to their computers.
+458	To ensure that a site works properly, small data files known as cookies are sometimes placed on the visitor's computer. Most large sites do this.
+459	What are cookies?
+460	A cookie is a small text file that a site saves on your computer or mobile device when you visit it. Thanks to cookies, the site remembers, for a period of time, your actions and preferences (login, language, font size and other display preferences). This way you do not have to re-enter them every time you return to the site or move from one page to another.
+461	Cookies are NOT viruses! They use plain-text formats. They are not made of pieces of code, so they cannot be executed or run by themselves. Consequently, they cannot duplicate or replicate on other networks in order to run or replicate again.
+462	What are third-party cookies?
+463	Some content sections on some sites may be provided through third parties / providers (e.g. a news box, a video or an advertisement). These third parties may place cookies through another website, and they are called “third-party cookies” because they are not placed by the owner of that website. These cookies may come from third parties such as facebook.com or twitter.com.
+464	How can you control cookies?
+465	You can control and/or delete cookies as you wish – for details, see aboutcookies.org. You can delete all the cookies on your computer and you can set most browsers to block them from being placed. If you do this, you may have to set some preferences manually every time you visit the site.
+466	Terms and conditions
+467	{0}. Acceptance of the terms of use: use of this site is free, provided that visitors comply with these terms and conditions. The site may suspend its operation with or without prior notice, and the rules of use may be changed at any time. Relations and any problems that may arise are governed by the laws applicable in Romania.
+468	{0}. Property rights: the images/photographs published on this site are protected by intellectual property laws (Law no. {1} of {2}). Reproduction of any written or illustrative material from these articles is strictly prohibited without the author's consent.
+469	Privacy and cookies
+470	The privacy and cookie policy of the artED site.
+471	Legal
