@@ -20,7 +20,7 @@ for (const L of langs) for (const w of widths) {
       for (const e of document.querySelectorAll('body *')) {
         const cs = getComputedStyle(e); if (cs.position === 'fixed' || cs.visibility === 'hidden' || cs.display === 'none') continue;
         const rc = e.getBoundingClientRect(); if (!rc.width || !rc.height) continue;
-        if (e.closest('.langdlg,dialog,[hidden],.vh,.skip,svg,#nav:not(.open)') ) continue;
+        if (e.closest('.langdlg,dialog,[hidden],.vh,.skip,svg,#nav:not(.open),.marq,.marq-in') ) continue;
         if (rc.right > W + 2 || rc.left < -2) { const k = (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '')); if (!seen.has(k) && !e.closest('.scrollx,.tbl,pre,.ssbar')) { seen.add(k); out.push(k + ' ' + Math.round(rc.left) + '..' + Math.round(rc.right)); } }
       }
       const hd = document.querySelector('header'); if (hd) { const r2 = hd.getBoundingClientRect(); if (r2.height > 130) out.push('header alt ' + Math.round(r2.height)); }

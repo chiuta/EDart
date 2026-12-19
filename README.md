@@ -23,6 +23,13 @@ Tot conținutul este în `js/data.js` (prețuri, lucrări, articole). Prețurile
 ## Publicare
 `.github/workflows/pages.yml` publică pe GitHub Pages (Ubuntu 26.04, Node.js cel mai recent). Identitate git: `alexio@trom.tf`.
 
+## Limbi (27)
+Site-ul se poate citi în 27 de limbi: română (originalul), engleză, franceză, italiană, spaniolă, portugheză, germană, maghiară, ucraineană, romani (rmy), turcă, tătară crimeeană (crh), rusă, sârbă (chirilică), slovacă, bulgară, croată, greacă, idiș (de la dreapta la stânga), cehă, poloneză, armeană, rusină, albaneză, macedoneană, esperanto și latină. Alegerea se face din meniu (pe mobil, rândul „Limba” din meniul ☰; pe desktop, butonul cu glob din antet) și se reține în browser; paginile statice au adrese proprii `/<cod>/…`, cu `hreflang`, `canonical` și `og:locale`.
+
+Traducerile sunt făcute cu ajutorul IA, **fără verificare de către vorbitori nativi**; în selector, limbile cu încredere mai mică (romani, tătară crimeeană, idiș, rusină) au semnul ◐. Textul legal tradus are caracter informativ, iar versiunea în limba română prevalează. Articolele lungi sunt traduse doar în limbile din `ARTL` (`js/i18n.js`); în celelalte textul rămâne în română, cu o notă.
+
+Mecanism: `js/i18n.js` traduce „unități” de text (cheie = hash al textului românesc normalizat) din dicționarele `i18n/<cod>.js`, generate din `i18n/work/<cod>*.tsv` cu `node tools/i18n-build.mjs [coduri] [--ready]` (validează caracterele, substituenții `{n}` și etichetele). Inventarul `i18n/work/src.json` are numerotare înghețată; unitățile noi se adaugă doar la sfârșit, cu `node tools/i18n-append.mjs`. Teste de aspect: `node tools/i18n-layout.mjs fr,de 320,390,1280`.
+
 ## Licență
 Codul: Apache-2.0. Conținutul artistic: © Eugen Demetercă.
 

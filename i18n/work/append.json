@@ -1,0 +1,4 @@
+[
+ { "t": "Acest articol este disponibil integral doar în limba română; textul de mai jos este cel original.", "g": "#/blog/*", "G": "interfata" },
+ { "t": "Traducerea are caracter informativ; în caz de diferențe, prevalează versiunea în limba română.", "g": "#/legal", "G": "legal" }
+]

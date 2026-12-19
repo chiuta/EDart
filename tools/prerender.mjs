@@ -116,7 +116,7 @@ for (const p of D.posts) {
   page(`articol/${p.id}/`, {
     title: `${p.title} — artED`, desc: p.excerpt || p.title, img: p.img, type: 'article', pri: '0.7',
     ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, image: abs(p.img), author: { '@type': 'Person', name: 'Eugen Demetercă' }, mainEntityOfPage: U('articol/' + p.id + '/') },
-    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Articole', 'articole/'], [p.title])}<h1>${esc(p.title)}</h1><p class="mut">${esc(p.date)} · Eugen Demetercă</p>${p.img ? `<p><img src="${esc(p.img)}" alt="${esc(p.title)}" style="max-width:100%;max-height:75vh;width:auto;height:auto"></p>` : ''}${paras}<p><a href="${esc(p.orig || '')}" rel="noopener">Articolul pe edart.ro</a></p></div></section>`
+    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Articole', 'articole/'], [p.title])}<h1>${esc(p.title)}</h1><p class="mut">${esc(p.date)} · Eugen Demetercă</p>${(REC || (LC !== 'ro' && !I.ARTL.includes(LC))) ? '<p class="note artro">Acest articol este disponibil integral doar în limba română; textul de mai jos este cel original.</p>' : ''}${p.img ? `<p><img src="${esc(p.img)}" alt="${esc(p.title)}" style="max-width:100%;max-height:75vh;width:auto;height:auto"></p>` : ''}${paras}<p><a href="${esc(p.orig || '')}" rel="noopener">Articolul pe edart.ro</a></p></div></section>`
   });
 }
 // Despre
@@ -146,7 +146,7 @@ for (const c of D.categories.filter(c => c.kind !== 'page')) {
 }
 // Pagini simple
 const legalHtml = (D.legal || []).map(t => (t.length < 70 && !/[.!?]$/.test(t)) ? `<h2 class="h3">${esc(t)}</h2>` : `<p>${esc(t)}</p>`).join('');
-page('legal/', { title: 'Confidențialitate și cookie-uri — artED', desc: 'Politica de confidențialitate și de cookie-uri a site-ului artED.', pri: '0.3', body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Legal'])}<h1>Confidențialitate și cookie-uri</h1>${legalHtml}</div></section>` });
+page('legal/', { title: 'Confidențialitate și cookie-uri — artED', desc: 'Politica de confidențialitate și de cookie-uri a site-ului artED.', pri: '0.3', body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Legal'])}<h1>Confidențialitate și cookie-uri</h1>${(LC !== 'ro' || REC) ? '<p class="note legro">Traducerea are caracter informativ; în caz de diferențe, prevalează versiunea în limba română.</p>' : ''}${legalHtml}</div></section>` });
 page('calitate/', { title: 'Calitate și securitate — artED', desc: 'Scoruri Lighthouse, accesibilitate și securitate pentru site-ul artED.', pri: '0.3', body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Calitate'])}<h1>Calitate și securitate</h1><p>Site static, fără cookie-uri de urmărire, fără resurse de la terți. <a href="#/calitate">Vezi raportul complet</a>.</p></div></section>` });
 page('cerere/', { title: 'Cerere de ofertă — artED', desc: 'Alege lucrările dorite și trimite o cerere de ofertă lui Eugen Demetercă.', pri: '0.5', body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Cerere de ofertă'])}<h1>Cerere de ofertă</h1><p>Adaugă lucrările în coș din portofoliu și trimite cererea pe e-mail.</p><p><a class="btn" href="#/cerere">Deschide formularul</a> <a class="btn" href="portofoliu/">Portofoliul</a></p></div></section>` });
 // Social: listă + pe surse + câte o pagină pentru fiecare postare (doar pentru distribuire, noindex)

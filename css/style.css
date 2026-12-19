@@ -9,7 +9,7 @@ html[data-theme=contrast]{--bg:#000;--bg2:#000;--card:#000;--ink:#fff;--mut:#fff
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff);line-height:1.6;min-height:100vh;overflow-x:hidden}
 a{color:var(--a2);text-underline-offset:3px}a:hover{color:var(--a1)}
 :focus-visible{outline:3px solid var(--a3);outline-offset:2px}
-.skip{position:absolute;left:-999px;top:0;background:var(--a1);color:#000;padding:.6rem 1rem;z-index:100}.skip:focus{left:0}
+.skip{position:absolute;inset-inline-start:0;top:0;transform:translateY(-200%);background:var(--a1);color:#000;padding:.6rem 1rem;z-index:100}.skip:focus{transform:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 1.1rem}
 .aura{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 40% at 20% 20%,color-mix(in srgb,var(--a1) 35%,transparent),transparent 70%),radial-gradient(45% 45% at 80% 30%,color-mix(in srgb,var(--a2) 35%,transparent),transparent 70%),radial-gradient(50% 50% at 50% 90%,color-mix(in srgb,var(--a3) 22%,transparent),transparent 70%);opacity:.9}
 html[data-theme=metamorfoza][data-motion=on] .aura{animation:morph 40s linear infinite}
@@ -26,7 +26,8 @@ html[data-theme=hartie] .aura{opacity:.45}html[data-theme=contrast] .aura{displa
 .cart span{position:absolute;top:-6px;right:-6px;background:var(--a1);color:#000;border-radius:99px;font-size:.7rem;min-width:19px;height:19px;display:grid;place-items:center;font-weight:700}
 @media(max-width:860px){.menu{display:inline-flex}#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:.6rem;border-bottom:1px solid var(--line)}#nav.open{display:flex}.top{gap:.4rem}.tools{margin-left:auto}}
 section{padding:3rem 0}
-h1,h2,h3{line-height:1.2;margin:0 0 .6rem}
+body{overflow-wrap:break-word}
+h1,h2,h3{line-height:1.2;margin:0 0 .6rem;hyphens:auto}
 h1{font-size:clamp(2.2rem,6vw,4.4rem);letter-spacing:-.02em}
 h2{font-size:clamp(1.5rem,3vw,2.2rem)}
 .grad{background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -121,6 +122,7 @@ html[data-theme=atelier] .grad{color:inherit;background:none}
 .kick:before{content:"";width:48px;height:7px;background:#1c1b1b;border-radius:2px}
 html[data-theme=atelier] .hero.ath h1{font-size:clamp(2.8rem,7.4vw,6.4rem);line-height:.98;margin:0 0 1.4rem;color:#1c1b1b}
 .lt{display:inline-block}.sp{display:inline-block;width:.28em}
+html[dir=rtl] .ath-tx h1{direction:ltr;unicode-bidi:isolate;text-align:right}
 html[data-motion=on] .lt{opacity:0;transform:translateY(.7em) rotate(4deg);animation:ltin .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*55ms + .15s)}
 @keyframes ltin{to{opacity:1;transform:none}}
 .ath-tx .lead{font-size:1.12rem;max-width:34rem;line-height:1.7}

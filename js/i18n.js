@@ -62,6 +62,8 @@
 
   /* ---------- stare ---------- */
   var READY = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'uk', 'rmy', 'tr', 'crh', 'ru', 'sr', 'sk', 'bg', 'hr', 'el', 'yi', 'cs', 'pl', 'hy', 'rue', 'sq', 'mk', 'eo', 'la'];
+  /* limbile cu textul articolelor lungi tradus (≥97%); pentru celelalte, articolele rămân în română cu o notă */
+  var ARTL = ['ro'];
   var S = { L: LANGS[0], dict: null, dicts: {}, rec: G.__I18N_REC ? {} : null };
   if (G.__I18N_REC) G.__I18N_REC = S.rec;
   function dictOf(c) { return S.dicts[c] || (G.EDART_I18N && G.EDART_I18N[c]) || null; }
@@ -254,7 +256,7 @@
   }
   /* pornire: limba paginii (setată de pre.js sau de prerandare) → dicționar → aplicația */
   function boot(fn) {
-    var d = G.document, code = d.documentElement.getAttribute('lang') || 'ro'; if (!BY[code]) code = 'ro';
+    var d = G.document, code = d.documentElement.getAttribute('lang') || 'ro'; if (!BY[code]) { code = 'ro'; d.documentElement.setAttribute('lang', 'ro'); d.documentElement.removeAttribute('dir'); }
     load(code, function (ok) { if (!ok && code !== 'ro') { d.documentElement.setAttribute('lang', 'ro'); d.documentElement.removeAttribute('dir'); } fn(); });
   }
   function cur() { return S.L; }
@@ -262,5 +264,5 @@
     for (var i = 0; i < (list || []).length; i++) { var c = String(list[i]).toLowerCase().split('-')[0]; if (c === 'nb' || c === 'nn') c = 'no'; if (c === 'sh') c = 'hr'; if (c === 'iw') c = 'he'; if (c === 'ji') c = 'yi'; if (BY[c]) return c; }
     return null;
   }
-  return { LANGS: LANGS, BY: BY, READY: READY, use: use, add: add, load: load, boot: boot, cur: cur, detect: detect, H: H, T: T, tDOM: tDOM, hk: hk, normText: normText, plan: plan, worth: worth, num: num, fmtNum: fmtNum, dec: dec, encT: encT, encA: encA, state: S, active: active, VQ: VQ, TOK: TOK, INLINE: INLINE, RAW: RAW };
+  return { LANGS: LANGS, BY: BY, READY: READY, ARTL: ARTL, use: use, add: add, load: load, boot: boot, cur: cur, detect: detect, H: H, T: T, tDOM: tDOM, hk: hk, normText: normText, plan: plan, worth: worth, num: num, fmtNum: fmtNum, dec: dec, encT: encT, encA: encA, state: S, active: active, VQ: VQ, TOK: TOK, INLINE: INLINE, RAW: RAW };
 });

@@ -85,6 +85,8 @@ if (wantReady) {
   const ok = I.LANGS.map(l => l.c).filter(c => c === 'ro' || (st[c] && fs.existsSync(path.join(root, 'i18n', c + '.js')) && st[c].nonArt.done / st[c].nonArt.total >= MIN));
   const f = path.join(root, 'js', 'i18n.js'); let j = fs.readFileSync(f, 'utf8');
   j = j.replace(/var READY = \[[^\]]*\];/, 'var READY = [' + ok.map(c => "'" + c + "'").join(', ') + '];');
-  fs.writeFileSync(f, j); console.log('READY =', ok.join(','));
+  const ar = ok.filter(c => c === 'ro' || (st[c] && st[c].cov && st[c].cov.articol && st[c].cov.articol.done / st[c].cov.articol.total >= MIN));
+  j = j.replace(/var ARTL = \[[^\]]*\];/, 'var ARTL = [' + ar.map(c => "'" + c + "'").join(', ') + '];');
+  fs.writeFileSync(f, j); console.log('READY =', ok.join(',')); console.log('ARTL  =', ar.join(','));
 }
 process.exit(0);
