@@ -1,0 +1,100 @@
+771	Podívej se na pár profilů na Instagramu.
+772	Pokud najdeš dva stejné… znamená to, že jeden z nich je zkopírovaný a ne „vybudovaný“! 😉
+773	A vracím se k tomu, na co jsem se zeptal na začátku:
+774	Kdo má pravdu? Ti, kdo obraz víc či méně zpracovávají, nebo ti, kdo s ním nedělají nic?
+775	Odpověď zní: I ten, kdo vůbec nezpracovává, má pravdu stejně jako ten, kdo zpracovává přespříliš!
+776	Protože je to otázka osobních preferencí, vlastní vize!
+777	A tobě se ta osobní perspektiva světa může líbit, nebo ne.
+778	Pokud docházíš k závěru, že úpravou již zpracovaného obrazu nijak neměníš vnější realitu, pojďme se podívat…
+779	Kdy je vhodné obraz dodatečně zpracovat?
+780	Aby snímek vyšel z přístroje perfektně, je vhodné, aby v okamžiku stisku spouště byly všechny parametry fotoaparátu nastaveny v souladu s vlastnostmi fotografované scény.
+781	To se z různých důvodů neděje vždy, takže některé fotografie vyjdou světlejší (přeexponované), tmavší (podexponované), modřejší nebo žlutější podle toho, jak dobře bylo nastaveno vyvážení bílé (white balance). V takovém případě je dodatečná úprava vhodná k nápravě těchto vad vzniklých při fotografování.
+782	To je korekční úprava, jako ta, kterou jsem udělal na titulní fotografii článku.
+783	Jiným typem úprav je „interpretační“, při které si hraješ s parametry programů a vytváříš dosud nevídané snímky a efekty!
+784	Když už jsme u úprav, je dobré vědět, že některé formáty obrazu se pro tuto operaci hodí lépe než jiné.
+785	Pokud mluvíme o obraze ve formátu .JPEG, který vydávají skoro všechny digitální přístroje, jde o obraz již komprimovaný a dost silně zpracovaný algoritmy přístroje. Má tu výhodu, že jej lze použít hned, a je nejlepší volbou, když nechceš snímek dodatečně zpracovávat ve specializovaném programu.
+786	Když tě zajímá dodatečné zpracování, nejvhodnější je obraz ve formátu RAW (surový, nezpracovaný formát zaznamenaných dat), protože uchovává zrakovou informaci tak, jak ji zaznamenal snímač. Zabírá na kartě více místa než .JPEG, ale nabízí největší flexibilitu při úpravách. Obraz ve formátu RAW vypadá méně atraktivně než odpovídající .JPEG právě proto, že není zpracovaný a že ti nabízí mnohem větší flexibilitu při zpracování.
+787	Obraz RAW
+788	Obraz JPEG přímo z přístroje
+789	Na rozdíl od formátu .JPEG můžeš v RAW upravovat v mnohem širším rozsahu expozici, kontrast, vyvážení bílé, ostrost. Podle použitého programu si můžeš jemně pohrát jen s určitými prvky obrazu (světly, stíny nebo oblastí černé) nebo můžeš pomocí virtuálního štětce upravovat jen určité oblasti.
+790	Aby ti to bylo jasné, podívejme se, jak vypadá…
+791	Zpracování obrazu RAW
+792	Jak vidíš, je velkolepý jako námět, ale vizuálně není moc atraktivní, bez kontrastu, bez sytosti a skoro bez detailů v oblasti mraků.
+793	Podívejme se, co s ním můžeme udělat. Změnil jsem nastavení takto:
+794	• -{0} Světla (highlights)
+795	• +{0} Stíny (shadows)
+796	• +{0} Bílá (Whites)
+797	• +{0} Čistota (Clarity)
+798	• +{0} Sytost (Saturation)
+799	Všimni si, že jsem do snímku nic nepřidal ani z něj nic neubral. Ale vylepšení, která úprava přinesla, jsou zřejmá, že?
+800	Aby se oblast mraků vyřešila ještě lépe, použil jsem neutrální přechodový filtr s následujícím nastavením:
+801	• -{0} Expozice (Exposure)
+802	• -{0} Sytost (Saturation)
+803	Dále jsem selektivně zvýšil sytost barev takto:
+804	• +{0} Žlutá (Yellow)
+805	• +{0} Zelená (Green)
+806	• +{0} Modrá (Blue)
+807	Vstoupil jsem i do sekce úpravy ostrosti:
+808	• +{0} Doostření (Sharpening)
+809	A v sekci redukce šumu (noise reduction) jsem upravil takto:
+810	• {0} Jas (Luminance)
+811	• {0} Barva (Color)
+812	Tyto úpravy je dobré provádět na obrazu zvětšeném na {0} %.
+813	Ještě jsem trochu ztmavil okraje záběru volbou vinětace nastavenou na prioritu jasů (Highlight priority) s -{0} u položky Amount.
+814	Protože výše uvedené úpravy vyřešily některé oblasti, ale změnily jiné, vrátil jsem se k původnímu nastavení a provedl závěrečné úpravy:
+815	• +{0} Světla (highlights)
+816	• +{0} Černá (Blacks)
+817	Jako by byl rozdíl mezi snímkem, se kterým jsme začali, a tím konečným, že? 😀
+818	POZOR: Kroky zpracování jsou specifické pro tento snímek a můj vkus. Jiné snímky vyžadují individuální přístup.
+819	Možnosti zpracování jsou stejné i pro fotografie pořízené v .JPEG, jen rozsah úprav je mnohem užší a rychle ti dojdou detaily v přeexponovaných nebo podexponovaných oblastech.
+820	Pokud usoudíš, že se vyplatí pustit se do dodatečného zpracování, máš k dispozici několik…
+821	Programy pro zpracování
+822	Jedním z nejznámějších a nejvýkonnějších programů je Lightroom. Program od Adobe má všechno, co je třeba (včetně části pro správu fotografií) a ještě mnohem víc, včetně úprav, které můžeš dělat na částech obrazu pomocí štětců. Jako komerční program je placený a platí se měsíčně, od {0} eur.
+823	Pokud nechceš sahat do pokladničky, existují i programy zdarma. Protože .RAW je nejlepší volba, doporučím ti dva programy zadarmo, které s tímto formátem dobře pracují: RawTherapee a LightZone.
+824	Ke stažení LightZone se musíš nejdřív zaregistrovat na webu.
+825	Oba programy výborně zvládají formát .RAW a tobě nezbývá než vyzkoušet oba a zjistit, který ti vyhovuje.
+826	Samozřejmě existují i jiné programy, pokud ti tyto nesednou. V takovém případě problém rychle vyřeší vyhledávání na Googlu.
+827	A protože se o něm na začátku zmínil Cristian, podívejme se stručně…
+828	Co je HDR?
+829	HDR je zkratka pro High Dynamic Range (rozšířený dynamický rozsah) a je to funkce, kterou mají mnohé fotoaparáty a mobilní telefony.
+830	Stručně řečeno, volba HDR spočívá v pořízení několika fotografií za sebou s různými expozicemi, které se pak spojí do jediné.
+831	Výsledná fotografie má detaily jak ve stínech, tak ve světlých oblastech, přičemž z původní sady fotografií zachovává správně exponované oblasti. Počet snímků pořízených pro HDR fotografii se liší, ale obvykle jsou to tři fotografie.
+832	Je to samozřejmě jiný druh obrazu a zda se ti líbí, nebo ne, záleží jen na vlastním vkusu. 😉
+833	Na závěr
+834	Tímto článkem jsem ti chtěl ukázat, že ani oko, ani fotoaparát nereprodukují realitu takovou, jaká je, ale vytvářejí jen její zvláštní a osobní reprezentaci. S pomocí očí nebo zachycením obrazu fotoaparátem si vytváříš vlastní svět, který má původ v okolní realitě, ale není s ní totožný.
+835	Proces záznamu obrazu fotoaparátem má velký tvůrčí potenciál, který lze znásobit dodatečným zpracováním, pokud cítíš, že je to možnost, která ti vyhovuje.
+836	Pamatuj, že ve fotografii neexistuje „správně“ nebo „špatně“, ale jen možnosti, které ti vyhovují, nebo ne.
+837	Takže zkoumej, kolik chceš, a vyber si cestu, která ti nejlépe vyhovuje!
+838	Obecně je mnoho věcí v tomto životě jednoduchých. Dokud se do nich nepustíš, a pak se rychle stanou složitými a mají mnoho aspektů.
+839	Tak je to i s digitální grafikou, ať už ve dvou, nebo ve třech rozměrech.
+840	Je dost těch, kdo si myslí, že když to není na papíře nebo na plátně, vizuální práce na počítači se dělá velmi snadno a superrychle.
+841	No jo, opravdu to tak je!
+842	Jenže platí to jen pro málo případů a pro jednoduché věci. Jinak co se zdá složité, to opravdu je. Ba dokonce i mnoho věcí, které se zdají jednoduché, je ve skutečnosti složitých.
+843	Aby člověk mohl v grafickém programu na počítači cokoli dělat, musí ho nejdřív poznat, vědět, co umí. A každý program, ve kterém se dá získat něco pořádného, je… vyloženě složitý!
+844	Je někdo, kdo o Photoshopu alespoň jednou v životě neslyšel?
+845	Kdysi jsem někde na netu viděl článek, který tvrdil, že v programu je možné provést více než {0} akcí. Pokud připočtu i to, že pořadí operací má obrovský význam pro to, co na konci dostaneš, dostávám se k nekonečnu možností.
+846	Rád si myslím, že o Photoshopu něco vím, ale v žádném případě nemohu říct, že jsem se dozvěděl všechno, co umí. Pořád narážím na něco nového.
+847	A Photoshop je program určený pro {0}D grafiku. Když jde o {1}D, složitost prudce roste. Mrkněte trochu na {2}DMax, Mayu nebo Zbrush, abyste viděli, jestli mám pravdu.
+848	Závěr?
+849	Pokud chceš z jakéhokoli programu získat nějaké uspokojivé výsledky, musíš překročit pouhé přátelství s ním, dobře se seznámit se způsobem práce, s rozhraním a příkazy.
+850	Ale to nestačí!
+851	Bez ohledu na to, jak dobře znáš jakýkoli program, neznamená to, že nutně dospěješ k výsledkům WOW!
+852	Tyto programy jsou v podstatě nástroje, tedy štětce nebo dláta, o něco složitější. I když víš, co dělají, neznamená to, že je používáš kompetentně.
+853	Například, jako skoro všichni, vím, co je skalpel. Vím, že má rukojeť a čepel, která je naostřená do krajnosti. Můžu s ním klidně řezat různé věci, ba dokonce i sebe, pokud si nedám pozor. Ale žádná z těchto znalostí ze mě nedělá chirurga. Naprosto mi chybějí roky studia anatomie (o letech praxe nemluvě) a pro někoho v nouzi by vůbec nebylo dobré, kdybych se já hrál na chirurga.
+854	Stejně je to s vizuální tvorbou. Nadarmo znáš dokonale jakýkoli program, když nemáš znalosti o kompozici, barvě, rytmu, světle, o anatomii (umělecké, ne lékařské, té pro chirurgy). Podle mě ty poslední dělají rozdíl mezi řemeslníkem a mistrem.
+855	Mě občas přepadne chuť dělat něco na vizuální straně. V nedávné minulosti mě pohltily fraktály a hrál jsem si s tvary, barvami a rytmy. Tedy byl jsem lehce abstraktní.
+856	V ještě nedávnější minulosti se vkradla figurativní potřeba, která se žádala projevit v realitě. A figurativní pochází z figury, což znamená postava, takže anatomie hraje důležitou roli. Protože mé anatomické znalosti byly silně zrezivělé, bylo třeba je oživit, a tak jsem souběžně s potápěním se mezi kosti, svaly a šlachy horlivě projížděl i tutoriály „ZBrush {0}“, který je PROGRAMEM, když jde o organické modelování.
+857	Výsledek zkoumání se zhmotnil níže, v punkerovi s ohnivými vlasy a se sci-fi příběhem.
+858	Ale jaké byly kroky, které mě sem přivedly?
+859	Hned uvidíme!
+860	Vejce
+861	V našem světě mnoho počátků začíná… vejcem.
+862	Ať je to vejce krokodýlí, pštrosí nebo vajíčko, vždy je to vejce a můj punker se na světě nemohl objevit jinak než z jednoho z nich, v tomto případě virtuálního.
+863	ZBrush manipuluje a upravuje geometrii ve virtuálním prostoru pomocí „brushů“, tedy štětců. Každý štětec má specifický efekt, který uživatel může upravovat. Z množství brushů jsem používal většinou „move“, „standard“, „claybuildup“, „claytubes“, „smooth“, „pinch“ a téměř výhradně tak, jak přicházejí s programem. Jsou to ikony ve spodní části rozhraní, kam jsem je umístil pro rychlý přístup.
+864	Modelování
+865	Když přistupuješ k figurativní soše, ať už ji děláš z hlíny v ateliéru, nebo ve virtuálním prostředí, přístup je stejný.
+866	Nejprve se věnuješ velkým primárním tvarům a proporcím mezi nimi, jako jsou objemy hlavy, trupu, rukou a nohou. Na ně se ukládají sekundární tvary nosu, uší, rtů atd. a nakonec se přistupuje k terciárním: jemným detailům pórů, vrásek, jizev, mateřských znamének, žil.
+867	Ano, vím, že přirozenou tendencí je dostat se co nejrychleji na terciární úroveň detailu, kterou je ZBrush tak známý, ale socha nevyřešená na prvních dvou úrovních je špatná, bez ohledu na to, jak moc je detailní.
+868	Ve ZBrushi je dobré primární tvary řešit s malým počtem polygonů (ploch, ze kterých je model postaven), sekundární se středním a terciární s dostatečně velkým, aby vykreslil nejjemnější detaily, které na modelu chceš.
+869	Podle výše uvedených zásad jsem začal modelovat postavu v neutrální poloze, abych mohl použít funkci zrcadlení („symmetry“), která dokonale kopíruje podél střední osy akce provedené na jedné straně.
+870	Když jsem dospěl k tomuto uspokojivému stadiu, začal jsem pracovat na výrazu a vystoupil jsem z režimu symetrie, abych postavě dodal větší věrohodnost, protože ve skutečnosti neexistují dokonale symetrické tváře.

@@ -1,0 +1,56 @@
+871	Pak následovalo otáčení hlavy, které jsem provedl v několika krocích, přičemž jsem v každém opravoval vady geometrie, které se nevyhnutelně objevovaly.
+872	Po dokončení primární a sekundární fáze jsem přešel k detailům, přičemž jsem používal různé snímky pórů a textur kůže, ale zasahoval jsem i ručně všude tam, kde jsem to cítil jako potřebné.
+873	Texturování kůže
+874	Jakmile byly hotové detaily modelování, přešel jsem k fázi texturování, tedy přidávání barvy a propůjčování materiálnosti kůži.
+875	Když jde o portrét, existuje takzvaná teorie barevných zón, která dělí obličej na tři oblasti:
+876	• žlutá zóna lebeční klenby a čela, kde jsou kosti blízko povrchu kůže
+877	• červená zóna obličeje, od čela po rty, která je silněji prokrvená
+878	• modrá zóna brady a čelisti, která svou barvu bere z vlasových folikulů u povrchu kůže
+879	Protože jde o teorii zrozenou z pozorování, lze ji vidět nejen v digitální grafice, ale i v mnoha obrazech velkých mistrů.
+880	Na druhou stranu má kůže několik vrstev, které se světlem interagují specifickým způsobem. Přirozené vykreslení kůže bylo vždy výzvou pro umělce, ale zvlášť pro ty, kdo používají počítač jako prostředek vyjádření.
+881	Protože se kůže skládá z několika vrstev, tak jsem se ji pokusil i namalovat. Na vrstvu odsycené žluti základní barvy jsem nanesl syté barvy podle teorie zón.
+882	Nelekejte se, však víte, že to tak nezůstane! 🙂
+883	Po nanesení barev odpovídajících zónám jsem vzal štětec a „přerušil“ jednotnost různými stopami, které měly simulovat cévy pod povrchem kůže. Na to všechno jsem přidal další vrstvu základní barvy s nízkou průhledností (opacitou), která zjemnila rozdíly barev a sjednotila celek.
+884	Výše uvedenou texturu jsem zkombinoval s materiálem „skin shade4“ z programu, u něhož jsem ještě pár parametrů upravil.
+885	A textura a materiál se spojily tak, jak je vidět níže.
+886	Vlasy, tetování a obvody
+887	Když pomyslíš na punkera, první, co ti přijde na mysl, je účes. Když můj ohnivý přítel chce nosit čelo vysoko, musela mu ozdoba z vlasů odpovídat. ZBrush je tak šikovný, že nabízí volbu „FiberMesh“, která je dokonalá pro tvorbu vlasů. Ale je tak pružná, že s ní klidně uděláš i trávu, listí nebo peří.
+888	Skvělé je, že FiberMesh skutečně vytváří polygony pro každý vlas, které můžeš upravovat podle potřeby. To neznamená, že vyjde dokonale hned napoprvé.
+889	S původním nastavením jsem svého přítele ozdobil smetáčkem na hlavě.
+890	Z tohoto stadia s pomocí „move“, „smooth“ a štětců programu určených pro vlasy (grooming brushes), po nějakém úsilí jsem dospěl sem:
+891	Protože žádný punker, který na sebe dá, neexistuje bez alespoň jednoho tetování, pustil jsem se do toho, že mu udělám jedno se stylizovanými draky, ve Photoshopu.
+892	Na nejvyšší úrovni detailu jsem je promítl na geometrii pomocí ZAppLinku ve ZBrushi, poté co jsem je upravil, aby seděly tak, jak jsem potřeboval.
+893	Stejně jsem to udělal i s dráhami obvodů na lebce: nejdřív jsem je nakreslil ve Photoshopu a poté použil ve ZBrushi.
+894	Abych přidal vizuální přitažlivost, udělal jsem svému ohnivému příteli dárek: mikropočítač maskovaný do podoby náušnice s lebkou.
+895	Světlo a renderování
+896	Protože jsem tetování a dráhy obvodů „viděl“ jako zdroje světla, potřeboval jsem na výsledném obraze, aby strana punkera obrácená k divákovi byla ve stínu. Proto jsem hlavní světlo ze ZBrushe umístil za postavu a okolní světlo jsem nechal o dost nízké intenzity.
+897	Po všech těchto etapách jsem byl připraven na finální renderování. Pohrabal jsem se v nastavení, jak je vidět:
+898	A protože jsem po něm chtěl vysoké rozlišení ve velmi dobré kvalitě, chvíli trvalo, než vyšel finální obraz!
+899	Hurá! 🙂
+900	Dokončení ve Photoshopu
+901	I když jsem o něm řekl, že je „finální“, renderování nebylo posledním krokem při tvorbě obrazu, ale prvním z druhého kola práce, toho ve Photoshopu.
+902	Kromě tohoto renderu jsem ze ZBrushe uložil i další varianty obrazu, které mi mohly pomoci při zpracování.
+903	Některé z nich umí ZBrush vytvořit zároveň s renderováním, když mu to řekneš aktivací příslušných tlačítek.
+904	Jiné jsem vyexportoval zvlášť, pro větší flexibilitu.
+905	Ve Photoshopu se finální render stal základní vrstvou, na kterou jsem dal vrstvu „flat color“ (jen barva, bez stínů) v režimu „overlay“, abych trochu zesílil sytost.
+906	Na ně jsem dal vrstvu s konturovým světlem v režimu „screen“, kterou jsem trochu zjemnil pomocí vrstvy se stíny bez barvy, až jsem dospěl sem:
+907	Vrstva „AmbientOcclusion“ se mi hodila k tomu, abych ještě víc zvýraznil oblasti ve stínu, což je užitečný krok pro pozdější světelný efekt.
+908	Viditelné oko potřebovalo trochu realismu, a tak jsem se tomu přizpůsobil a při této příležitosti jsem mu přidal i trochu make-upu.
+909	Pro světelný efekt jsem začal zvýrazněním obvodů, pokračoval jsem ručním „osvětlováním“ tetování a obvodů spolu s vlasy a skončil jsem přidáním vrstvy červeno-oranžové přes vlasy a obvody s režimem prolnutí „color burn“.
+910	Mohl jsem nechat přítele punkera na černém pozadí, ale napadlo mě, že by líp vypadal na pozadí v doplňkových barvách. Vybral jsem tři snímky, se kterými si pohraju.
+911	Zkombinoval jsem je pomocí „duplicate“ a různých režimů prolnutí, až jsem dospěl k výsledku, který znáte.
+912	Závěr
+913	To byly všechny kroky, které jsem udělal, abych mohl dát vizuální oděv jisté myšlence.
+914	Ačkoli jsem je výše popsal v neustálé posloupnosti, ve skutečnosti bylo dost kulhání z různých důvodů. Buď jsem nevěděl, jaká funkce programu dělá to, co potřebuju (nebo jak), nebo se věc, která vypadala jednoduše, ukázala být složitá, nebo jsem dokončil etapu a konečný výsledek se mi nelíbil, takže jsem začal znovu.
+915	Kromě toho se mi blíž ke konci některé uložené verze projektu (.ZPR) přestaly v programu otevírat. Horečně jsem hledal na netu řešení a zjistil jsem, že… žádné neexistuje! Naštěstí mám ve zvyku ukládat iterativně, takže jsem o moc práce nepřišel. Ale aspoň jsem se naučil, že nejlepší je ukládat objekt (.ZTL), spíš než celý projekt.
+916	I přes to všechno mě těší, že se mi povedlo dovést projekt do konce a přiblížit ho mentálnímu obrazu, který jsem měl.
+917	A teď, když jsem nashromáždil nějaké znalosti, se nemůžu dočkat, až uvidím, jak bude vypadat další vizuální ztělesnění!
+918	Levné a výkonné telefony udělaly z fotografování všeobecný zvyk, ale každý může stisknout tlačítko, aniž by věděl, co dělá obraz nezapomenutelným. Autor radí začátečníkům nechat technická nastavení na automatu a používat nejlepší přístroj, který už mají.
+919	Fotografie je vybraný výsek reality: fotograf rozhoduje, co zůstane mimo záběr a proč. Každý snímek musí odpovědět na dvě otázky — jaký je námět a jak ho zdůraznit kontrastem, barvou, světlem, liniemi nebo polohou.
+920	Článek probírá pravidlo třetin, geometrické struktury (trojúhelník, spirála, kruh, úhlopříčka), otevřenou a uzavřenou kompozici a končí devíti rychlými doporučeními: více záběrů, místo ve směru pohledu, fotografování v RAW.
+921	Mozek rekonstruuje to, co mu oko posílá, a přístroj uplatňuje volby snímače, objektivu a zpracování. I typ snímače a algoritmy výrobce utvářejí výsledný obraz.
+922	Zpracování je opodstatněné pro opravu expozice a vyvážení bílé, ale je také tvůrčím nástrojem. Soubory RAW uchovávají více editovatelných dat než soubory JPEG.
+923	Autor krok za krokem ukazuje úpravu obrazu RAW, doporučuje Lightroom, RawTherapee a LightZone, vysvětluje HDR a uzavírá, že neexistuje „správná“ úroveň úprav, jen osobní preference.
+924	Postava punkera byla vymodelována ve ZBrushi: nejdřív velké tvary, pak sekundární, pak jemné detaily. Pro kůži byl použit přístup založený na barevných zónách, s cévami simulovanými pod povrchem.
+925	Vlasy z vláken byly vytvořeny pomocí FiberMesh a tetování s drakem a vzory obvodů byly promítnuty na postavu. Dokončení proběhlo ve Photoshopu, s vrstvami barvy, světla a lesku, na pozadí v doplňkové barvě.
+926	Praktická lekce: ztracený soubor projektu naučí ukládat soubory často.

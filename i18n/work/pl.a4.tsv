@@ -1,0 +1,100 @@
+771	Spójrz na kilka profili na Instagramie.
+772	Jeśli znajdziesz dwa identyczne… znaczy, że jeden z nich jest skopiowany, a nie „zbudowany”! 😉
+773	I wracam do tego, o co zapytałem na początku:
+774	Kto ma rację? Ci, którzy mniej lub bardziej obrabiają obraz, czy ci, którzy nic z nim nie robią?
+775	Odpowiedź brzmi: Także ten, kto w ogóle nie poddaje obrazu postprodukcji, ma rację tak samo jak ten, kto go przetwarza za bardzo!
+776	Bo to kwestia osobistych preferencji, własnej wizji!
+777	A tobie ta osobista perspektywa świata może się podobać lub nie.
+778	Jeśli dochodzisz do wniosku, że obrabiając obraz już przetworzony, w niczym nie zmieniasz rzeczywistości zewnętrznej, zobaczmy…
+779	Kiedy warto poddać obraz postprodukcji?
+780	Żeby obraz wyszedł z aparatu idealnie, warto, by w chwili naciśnięcia spustu wszystkie parametry aparatu były ustawione zgodnie z cechami fotografowanej sceny.
+781	To nie zawsze się zdarza z różnych powodów, więc niektóre zdjęcia wyjdą jaśniejsze (prześwietlone), ciemniejsze (niedoświetlone), bardziej niebieskie lub żółte, zależnie od tego, jak dobrze ustawiono balans bieli (white balance). W takim przypadku późniejsza obróbka jest wskazana, żeby skorygować te wady powstałe przy fotografowaniu.
+782	To jest obróbka korekcyjna, taka jak ta, którą wykonałem na zdjęciu okładkowym artykułu.
+783	Innym rodzajem obróbki jest „interpretacyjna”, w której bawisz się parametrami programów, by tworzyć niewidziane dotąd obrazy i efekty!
+784	Skoro doszło do mowy o obróbce, dobrze wiedzieć, że niektóre formaty obrazu nadają się do tej operacji lepiej niż inne.
+785	Jeśli mówimy o obrazie w formacie .JPEG, który wypluwają niemal wszystkie aparaty cyfrowe, jest on już skompresowany i dość mocno przetworzony przez algorytmy aparatu. Ma tę zaletę, że można go użyć od razu, i jest najlepszym wyborem, gdy nie chcesz poddawać obrazu postprodukcji w dedykowanym programie.
+786	Gdy interesuje cię postprodukcja, najbardziej wskazany jest obraz w formacie RAW (surowy, nieprzetworzony format zarejestrowanych danych), bo zachowuje informację wizualną tak, jak zarejestrowała ją matryca. Zajmuje więcej miejsca na karcie niż .JPEG, ale daje największą elastyczność w obróbce. Obraz w formacie RAW wygląda mniej atrakcyjnie niż odpowiadający mu .JPEG właśnie dlatego, że nie jest przetworzony i że daje ci dużo większą elastyczność przy obróbce.
+787	Obraz RAW
+788	Obraz JPEG prosto z aparatu
+789	W przeciwieństwie do formatu .JPEG, w RAW możesz dostosowywać w znacznie szerszym zakresie ekspozycję, kontrast, balans bieli, ostrość. W zależności od użytego programu możesz subtelnie bawić się tylko wybranymi elementami obrazu (światłami, cieniami czy strefą czerni) albo za pomocą wirtualnego pędzla modyfikować tylko wybrane strefy.
+790	Żeby wszystko było jasne, zobaczmy, jak wygląda…
+791	Obróbka obrazu RAW
+792	Jak widzisz, jest spektakularny jako temat, ale niezbyt atrakcyjny wizualnie: bez kontrastu, bez nasycenia i prawie bez detali w strefie chmur.
+793	Zobaczmy, co możemy z tym zrobić. Zmieniłem ustawienia w następujący sposób:
+794	• -{0} Światła (highlights)
+795	• +{0} Cienie (shadows)
+796	• +{0} Biel (Whites)
+797	• +{0} Przejrzystość (Clarity)
+798	• +{0} Nasycenie (Saturation)
+799	Zwróć uwagę, że niczego nie dodałem do obrazu ani z niego nie usunąłem. A jednak ulepszenia wprowadzone obróbką są oczywiste, prawda?
+800	Żeby jeszcze lepiej poprawić strefę chmur, użyłem filtru szarego połówkowego (gradacyjnego) z następującymi ustawieniami:
+801	• -{0} Ekspozycja (Exposure)
+802	• -{0} Nasycenie (Saturation)
+803	Dodatkowo selektywnie zwiększyłem nasycenie kolorów w następujący sposób:
+804	• +{0} Żółty (Yellow)
+805	• +{0} Zielony (Green)
+806	• +{0} Niebieski (Blue)
+807	Wszedłem też do sekcji zmiany ostrości:
+808	• +{0} Wyostrzanie (Sharpening)
+809	A w sekcji redukcji szumów (noise reduction) zmieniłem następująco:
+810	• {0} Luminancja (Luminance)
+811	• {0} Kolor (Color)
+812	Dobrze jest wykonywać te zmiany na obrazie powiększonym do {0}%.
+813	Jeszcze nieco przyciemniłem brzegi kadru opcją winietowania ustawioną na priorytet jasności (Highlight priority) z -{0} w polu Amount.
+814	Ponieważ powyższe zmiany rozwiązały niektóre strefy, ale zmieniły inne, wróciłem do ustawień początkowych i wprowadziłem poprawki końcowe:
+815	• +{0} Światła (highlights)
+816	• +{0} Czerń (Blacks)
+817	Zupełnie jakby była różnica między obrazem, od którego zaczęliśmy, a końcowym, prawda? 😀
+818	UWAGA: Kroki obróbki są specyficzne dla tego obrazu i moich gustów. Inne obrazy wymagają indywidualnego podejścia.
+819	Opcje obróbki są te same także dla zdjęć robionych w .JPEG, tyle że zakres obróbki jest znacznie węższy i szybko brakuje detali w strefach prześwietlenia lub niedoświetlenia.
+820	Jeśli uznasz, że warto zająć się postprodukcją, masz do dyspozycji kilka…
+821	Programy do obróbki
+822	Jednym z najbardziej znanych i najwydajniejszych programów jest Lightroom. Program firmy Adobe ma wszystko, czego trzeba (w tym część do zarządzania zdjęciami) i jeszcze wiele ponad to, łącznie z korektami, które możesz wykonywać na fragmentach obrazu przy użyciu pędzli. Jako program komercyjny jest płatny, a płaci się co miesiąc, od {0} euro.
+823	Jeśli nie chcesz sięgać do skarbonki, są też programy darmowe. Ponieważ .RAW jest najlepszym wyborem, polecę ci dwa programy za darmo, które dobrze pracują z tym formatem: RawTherapee i LightZone.
+824	Żeby pobrać LightZone, musisz najpierw zarejestrować się na stronie.
+825	Oba programy świetnie radzą sobie z formatem .RAW, a tobie pozostaje tylko wypróbować oba i zobaczyć, który ci odpowiada.
+826	Oczywiście są też inne programy, jeśli te do ciebie nie pasują. W takim razie wyszukiwanie w Google szybko rozwiąże problem.
+827	A ponieważ na początku wspomniał o nim Cristian, zobaczmy krótko…
+828	Co to jest HDR?
+829	HDR to skrót od High Dynamic Range (rozszerzony zakres dynamiczny) i jest to funkcja, w którą wyposażone są liczne aparaty i telefony komórkowe.
+830	Krótko mówiąc, opcja HDR polega na wykonaniu kilku zdjęć jedno po drugim, z różnymi ekspozycjami, które następnie łączy się w jedno.
+831	Zdjęcie końcowe ma detale zarówno w strefach cienia, jak i w jasnych, zachowując z początkowego zestawu zdjęć strefy prawidłowo naświetlone. Liczba obrazów wykonywanych do zdjęcia HDR bywa różna, ale zwykle są to trzy zdjęcia.
+832	To oczywiście inny rodzaj obrazu, a czy ci się podoba, czy nie, zależy tylko od własnych gustów. 😉
+833	Na koniec
+834	Tym artykułem zamierzałem pokazać ci, że ani oko, ani aparat fotograficzny nie odtwarzają rzeczywistości taką, jaka jest, lecz tworzą jedynie jej szczególną, osobistą reprezentację. Za pomocą oczu lub rejestrując obraz aparatem tworzysz własny świat, który wywodzi się z otaczającej rzeczywistości, ale nie jest z nią identyczny.
+835	Proces rejestracji obrazu aparatem ma duży potencjał twórczy, który można wzmocnić postprodukcją, jeśli czujesz, że to opcja, która ci odpowiada.
+836	Pamiętaj, że w fotografii nie ma „poprawnego” ani „błędnego”, są tylko opcje, które ci odpowiadają lub nie.
+837	Zatem eksploruj, ile tylko chcesz, i wybierz drogę, która najlepiej ci odpowiada!
+838	Ogólnie wiele rzeczy w tym życiu jest prostych. Dopóki nie zabierzesz się do ich robienia, a wtedy szybko stają się złożone i mają wiele aspektów.
+839	Tak samo jest z grafiką cyfrową, czy to dwu-, czy trójwymiarową.
+840	Jest sporo osób, które uważają, że jeśli to nie na papierze czy płótnie, praca wizualna na komputerze robi się bardzo łatwo i superszybko.
+841	No cóż, rzeczywiście tak jest!
+842	Tyle że dotyczy to niewielu przypadków i prostych rzeczy. Poza tym, co wydaje się skomplikowane, naprawdę takie jest. Co więcej, nawet wiele rzeczy, które wydają się proste, w rzeczywistości są skomplikowane.
+843	Żeby cokolwiek zrobić w programie graficznym na komputerze, trzeba go najpierw poznać, wiedzieć, co robi. A każdy program, w którym można uzyskać coś porządnego, jest… wręcz złożony!
+844	Czy jest ktoś, kto nie słyszał o Photoshopie choć raz w życiu?
+845	Widziałem kiedyś gdzieś w sieci artykuł, który mówił, że w programie można wykonać ponad {0} akcji. Jeśli dodam do tego, że kolejność operacji ma ogromne znaczenie dla tego, co dostajesz na końcu, wychodzi ku nieskończoności możliwości.
+846	Lubię myśleć, że co nieco wiem o Photoshopie, ale w żadnym razie nie mogę powiedzieć, że dowiedziałem się wszystkiego, co potrafi. Cały czas trafiam na coś nowego.
+847	A Photoshop jest programem dedykowanym grafice {0}D. Gdy chodzi o {1}D, złożoność rośnie gwałtownie. Rzućcie okiem na {2}DMax, Mayę czy Zbrusha, żeby zobaczyć, czy mam rację.
+848	Wniosek?
+849	Jeśli chcesz uzyskać jakieś zadowalające rezultaty z dowolnego programu, trzeba wyjść poza zwykłą znajomość z nim, dobrze oswoić się ze sposobem pracy, interfejsem i poleceniami.
+850	Ale to nie wystarczy!
+851	Bez względu na to, jak dobrze znasz dowolny program, nie znaczy to, że obowiązkowo osiągniesz rezultaty WOW!
+852	Te programy są w istocie narzędziami, czyli pędzlami czy dłutami, nieco bardziej skomplikowanymi. Nawet jeśli wiesz, co robią, nie znaczy to, że posługujesz się nimi kompetentnie.
+853	Na przykład, jak niemal wszyscy, wiem, co to jest skalpel. Wiem, że ma rączkę i ostrze naostrzone do granic możliwości. Mogę spokojnie ciąć nim różne rzeczy, a nawet siebie, jeśli nie będę uważał. Ale żadna z tych wiadomości nie zmienia mnie w chirurga. Całkowicie brakuje mi lat studiów anatomii (nie mówiąc o latach praktyki) i nie byłoby wcale dobrze dla kogoś w potrzebie, gdybym ja udawał chirurga.
+854	Tak samo jest z twórczością wizualną. Na nic dowolny program znany do perfekcji, jeśli nie masz wiedzy o kompozycji, kolorze, rytmie, świetle, o anatomii (artystycznej, nie medycznej, tej dla chirurgów). Według mnie te ostatnie robią różnicę między majstrem a mistrzem.
+855	Mnie od czasu do czasu łapie ochota, żeby zrobić coś na polu wizualnym. W niedawnej przeszłości pochłonęły mnie fraktale i bawiłem się formami, kolorami i rytmami. Czyli byłem lekko abstrakcyjny.
+856	W jeszcze niedawniejszej przeszłości wkradła się potrzeba figuratywna, która domagała się zamanifestowania w rzeczywistości. A figuratywny pochodzi od figury, co znaczy postać, więc anatomia odgrywa ważną rolę. Ponieważ moja wiedza anatomiczna była paskudnie przeżarta rdzą, trzeba ją było odświeżyć, więc równolegle z nurkowaniem wśród kości, mięśni i ścięgien pilnie galopowałem po tutorialach „ZBrush {0}”, który jest PROGRAMEM, gdy chodzi o modelowanie organiczne.
+857	Wynik eksploracji zmaterializował się poniżej, w punku z ognistymi włosami i z historią SF.
+858	Ale jakie były kroki, które mnie tu doprowadziły?
+859	Zaraz zobaczymy!
+860	Jajo
+861	W naszym świecie wiele początków zaczyna się od… jaja.
+862	Czy to jajo krokodyla, strusia czy komórka jajowa — wszystko to jajo, a mój punk nie mógł pojawić się na świecie inaczej niż z jednego z nich, w tym przypadku wirtualnego.
+863	ZBrush manipuluje i modyfikuje geometrię w przestrzeni wirtualnej za pomocą „brushów”, czyli pędzli. Każdy pędzel ma specyficzny efekt, który użytkownik może modyfikować. Spośród mnóstwa brushów używałem głównie „move”, „standard”, „claybuildup”, „claytubes”, „smooth”, „pinch”, i to prawie wyłącznie w takiej postaci, w jakiej dostarcza je program. To ikony w dolnej części interfejsu, gdzie umieściłem je dla szybkiego dostępu.
+864	Modelowanie
+865	Gdy podchodzisz do rzeźby figuratywnej, bez względu na to, czy robisz ją z gliny w pracowni, czy w środowisku wirtualnym, podejście jest takie samo.
+866	Najpierw zajmujesz się wielkimi formami pierwotnymi i proporcjami między nimi, takimi jak bryły głowy, tułowia, rąk i nóg. Na nich układają się formy wtórne nosa, uszu, ust itd., a na końcu zajmujesz się trzeciorzędnymi: drobnymi detalami porów, zmarszczek, blizn, pieprzyków, żył.
+867	Tak, wiem, że naturalną tendencją jest dojść jak najszybciej do trzeciorzędnego poziomu detalu, z którego ZBrush jest tak znany, ale rzeźba nierozwiązana na dwóch pierwszych poziomach jest rzeźbą złą, bez względu na to, jak bardzo jest szczegółowa.
+868	W ZBrushu warto formy pierwotne opracowywać przy małej liczbie wielokątów (ścianek, z których zbudowany jest model), wtórne przy średniej, a trzeciorzędne przy dostatecznie dużej, by oddać najdrobniejsze detale, jakie chcesz mieć na modelu.
+869	Zgodnie z powyższymi zasadami zacząłem modelować postać w pozycji neutralnej, żeby móc użyć funkcji odbicia lustrzanego („symmetry”), która idealnie kopiuje wzdłuż osi środkowej działania wykonane po jednej stronie.
+870	Gdy doszedłem do tego zadowalającego etapu, zacząłem pracować nad wyrazem twarzy i wyszedłem z trybu symetrii, żeby nadać postaci większą wiarygodność, bo w rzeczywistości nie ma twarzy idealnie symetrycznych.

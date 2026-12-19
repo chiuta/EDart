@@ -1,0 +1,56 @@
+871	Potem nastąpiło obracanie głowy, które wykonałem w wielu krokach, korygując na każdym wady geometrii, które nieuchronnie się pojawiały.
+872	Po zakończeniu fazy pierwotnej i wtórnej przeszedłem do szczegółów, używając różnych obrazów z porami i teksturami skóry, ale interweniowałem też ręcznie tam, gdzie czułem taką potrzebę.
+873	Teksturowanie skóry
+874	Gdy skończyłem detale modelowania, przeszedłem do fazy teksturowania, czyli dodawania koloru i nadawania skórze materialności.
+875	Jeśli chodzi o portret, istnieje tak zwana teoria stref chromatycznych, która dzieli twarz na trzy regiony:
+876	• żółta strefa sklepienia czaszki i czoła, gdzie kości są blisko powierzchni skóry
+877	• czerwona strefa twarzy, od czoła do ust, mocniej unaczyniona
+878	• niebieska strefa brody i szczęki, która swój kolor czerpie z mieszków włosowych przy powierzchni skóry
+879	Ponieważ jest to teoria zrodzona z obserwacji, można ją zobaczyć nie tylko w grafice cyfrowej, ale i w wielu obrazach wielkich mistrzów.
+880	Z drugiej strony skóra ma kilka warstw, które oddziałują ze światłem w specyficzny sposób. Naturalne oddanie skóry zawsze było wyzwaniem dla artystów, ale szczególnie dla tych, którzy używają komputera jako środka wyrazu.
+881	Ponieważ skóra składa się z kilku warstw, tak też próbowałem ją namalować. Na warstwę zdesaturowanej żółci koloru bazowego nałożyłem nasycone kolory, według teorii stref.
+882	Nie przestraszcie się, przecież wiecie, że tak nie zostanie! 🙂
+883	Po nałożeniu kolorów odpowiadających strefom wziąłem pędzel i „przerwałem” jednorodność różnymi śladami, które miały symulować naczynia krwionośne pod powierzchnią skóry. Na to wszystko dodałem kolejną warstwę koloru bazowego, o niskiej nieprzezroczystości, żeby zmiękczyła różnice koloru i ujednoliciła całość.
+884	Powyższą teksturę połączyłem z materiałem „skin shade4” z programu, w którym zmieniłem jeszcze kilka parametrów.
+885	A tekstura i materiał połączyły się tak, jak widać poniżej.
+886	Włosy, tatuaż i obwody
+887	Kiedy myślisz o punku, pierwsze, co przychodzi do głowy, to fryzura. Skoro mój ognisty przyjaciel chce nosić czoło wysoko, ozdoba z włosów musiała mu dorównywać. ZBrush jest tak sprytny, że oddaje do dyspozycji opcję „FiberMesh”, idealną do tworzenia włosów. Ale jest tak elastyczna, że spokojnie zrobisz nią także trawę, liście czy pióra.
+888	Fajne jest to, że FiberMesh faktycznie tworzy wielokąty dla każdego włosa, które możesz modyfikować według potrzeb. To nie znaczy, że wychodzi idealnie za pierwszym razem.
+889	Przy ustawieniach początkowych przyozdobiłem mojego przyjaciela miotełką na głowie.
+890	Od tego etapu, przy pomocy „move”, „smooth” i pędzli programu specjalnych do włosów (grooming brushes), po pewnych wysiłkach doszedłem tu:
+891	Ponieważ żaden szanujący się punk nie istnieje bez choćby jednego tatuażu, zabrałem się do zrobienia mu go ze stylizowanymi smokami, w Photoshopie.
+892	Na najwyższym poziomie szczegółowości zrzutowałem go na geometrię za pomocą ZAppLink w ZBrushu, po tym jak dopasowałem go tak, jak było trzeba.
+893	Tak samo zrobiłem ze ścieżkami obwodów na czaszce: najpierw narysowałem je w Photoshopie, a potem użyłem w ZBrushu.
+894	Żeby dodać wizualnej atrakcyjności, zrobiłem mojemu płomiennemu przyjacielowi prezent: mikrokomputer zamaskowany w formie kolczyka z czaszką.
+895	Światło i renderowanie
+896	Ponieważ „widziałem” tatuaż i ścieżki obwodów jako emitery światła, w obrazie końcowym potrzebowałem, żeby strona punka zwrócona do widza była w cieniu. Dlatego umieściłem światło główne z ZBrusha za postacią, a światło otoczenia zostawiłem o dość niskiej intensywności.
+897	Po wszystkich tych etapach byłem gotów do renderowania końcowego. Pogrzebałem w ustawieniach, jak widać:
+898	A ponieważ zażądałem wysokiej rozdzielczości w bardzo dobrej jakości, trochę trwało, zanim wyszedł obraz końcowy!
+899	Hurra! 🙂
+900	Wykończenie w Photoshopie
+901	Choć powiedziałem o nim, że jest „końcowe”, renderowanie nie było ostatnim krokiem w tworzeniu obrazu, ale pierwszym z drugiej rundy pracy, tej w Photoshopie.
+902	Poza tym renderem zapisałem z ZBrusha także inne warianty obrazu, którymi mogłem się wspomóc przy obróbce.
+903	Niektóre z nich ZBrush potrafi wygenerować równocześnie z renderowaniem, jeśli mu powiesz, uaktywniając odpowiednie przyciski.
+904	Inne wyciągnąłem osobno, dla większej elastyczności.
+905	W Photoshopie render końcowy stał się warstwą bazową, na którą położyłem warstwę „flat color” (sam kolor, bez cieni) w trybie „overlay”, żeby nieco wzmocnić nasycenie.
+906	Na to położyłem warstwę ze światłem konturowym w trybie „screen”, którą nieco złagodziłem za pomocą warstwy z cieniami bez koloru, aż doszedłem tu:
+907	Warstwa „AmbientOcclusion” przydała mi się, żeby jeszcze mocniej uwydatnić strefy w cieniu, krok przydatny dla późniejszego efektu świetlnego.
+908	Widoczne oko musiało nabrać nieco realizmu, więc dostosowałem się do tego i przy okazji dodałem mu też odrobinę makijażu.
+909	Do efektu świetlnego zacząłem od uwydatnienia obwodów, kontynuowałem ręcznym „oświetlaniem” tatuażu i obwodów razem z włosami, a skończyłem dodaniem warstwy czerwono-pomarańczowej na włosy i obwody, z trybem mieszania „color burn”.
+910	Mógłbym zostawić przyjaciela punka na czarnym tle, ale przyszło mi do głowy, że lepiej wyglądałby na tle w kolorach dopełniających. Wybrałem trzy obrazy, którymi się pobawię.
+911	Połączyłem je za pomocą „duplicate” i różnych trybów mieszania, aż doszedłem do wyniku, który znacie.
+912	Zakończenie
+913	Oto wszystkie kroki, które wykonałem, żeby nadać wizualną szatę pewnemu pomysłowi.
+914	Choć powyżej opisałem je w stałej progresji, w rzeczywistości było sporo kuśtykania z różnych powodów. A to nie wiedziałem, jaka funkcja programu robi to, czego potrzebowałem (albo jak), a to coś, co wyglądało na proste, okazywało się w rzeczywistości skomplikowane, a to kończyłem etap i nie podobał mi się wynik końcowy, więc zaczynałem od nowa.
+915	Poza tym, bliżej końca, niektóre zapisy projektu (.ZPR) nie chciały się już otwierać w programie. Szukałem gorączkowo w sieci rozwiązania i odkryłem, że… nie istnieje! Na szczęście mam zwyczaj zapisywać iteracyjnie, więc nie straciłem zbyt wiele pracy. Ale przynajmniej nauczyłem się, że najlepiej zapisywać obiekt (.ZTL), a nie cały projekt.
+916	Mimo to cieszę się, że udało mi się doprowadzić projekt do końca i zbliżyć go do obrazu mentalnego, który miałem.
+917	A teraz, skoro zgromadziłem trochę wiedzy, nie mogę się doczekać, żeby zobaczyć, jak będzie wyglądało następne wizualne wcielenie!
+918	Tanie i mocne telefony uczyniły z fotografii powszechny nawyk, ale każdy może nacisnąć przycisk, nie wiedząc, co sprawia, że obraz zapada w pamięć. Autor radzi początkującym zostawić ustawienia techniczne na automacie i użyć najlepszego aparatu, jaki już mają.
+919	Fotografia jest wybranym wycinkiem rzeczywistości: fotograf decyduje, co zostaje poza kadrem i dlaczego. Każdy obraz musi odpowiadać na dwa pytania — jaki jest temat i jak sprawić, żeby się wyróżnił przez kontrast, kolor, światło, linie lub położenie.
+920	Artykuł omawia zasadę trójpodziału, struktury geometryczne (trójkąt, spirala, koło, przekątna), kompozycję otwartą i zamkniętą, a kończy się dziewięcioma szybkimi wskazówkami: więcej kadrów, miejsce w kierunku spojrzenia, fotografowanie w RAW.
+921	Mózg rekonstruuje to, co przesyła mu oko, a aparat stosuje wybory matrycy, obiektywu i przetwarzania. Nawet typ matrycy i algorytmy producenta kształtują obraz końcowy.
+922	Obróbka jest uzasadniona dla korekty ekspozycji i balansu bieli, ale jest też narzędziem twórczym. Pliki RAW zachowują więcej edytowalnych danych niż pliki JPEG.
+923	Autor krok po kroku pokazuje edycję obrazu RAW, poleca Lightroom, RawTherapee i LightZone, wyjaśnia HDR i konkluduje, że nie istnieje „poprawny” poziom edycji, są tylko osobiste preferencje.
+924	Postać punka została wyrzeźbiona w ZBrushu: najpierw wielkie formy, potem wtórne, potem drobne detale. Do skóry zastosowano podejście oparte na strefach koloru, z naczyniami krwionośnymi symulowanymi pod powierzchnią.
+925	Włosy z włókien wykonano za pomocą FiberMesh, a tatuaż ze smokiem i wzory obwodów zrzutowano na postać. Wykończenie wykonano w Photoshopie, z warstwami koloru, światła i blasku, na tle w kolorze dopełniającym.
+926	Praktyczna lekcja: utracony plik projektu uczy częstego zapisywania plików.

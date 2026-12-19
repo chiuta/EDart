@@ -2,7 +2,12 @@
 // și traducerea locală (API-ul Translator, simulat aici cu un traducător fals care prefixează textul).
 // Rulare: node tools/i18n-ui-test.mjs [http://127.0.0.1:8791/]   (site construit: node tools/prerender.mjs <dir> + server static)
 import { chromium } from './pw.mjs';
+import fs from 'node:fs';
 const base = (process.argv[2] || 'http://127.0.0.1:8791/').replace(/\/?$/, '/');
+const I18NJS = fs.readFileSync(new URL('../js/i18n.js', import.meta.url), 'utf8');
+const listOf = n => (new RegExp('var ' + n + ' = \\[([^\\]]*)\\]').exec(I18NJS) || [0, ''])[1].match(/[a-z]{2,3}/g) || [];
+const ARTL = listOf('ARTL'), READY = listOf('READY');
+const NOART = READY.find(c => c !== 'ro' && !ARTL.includes(c)); // limbă fără articole scrise (None dacă toate le au)
 const res = []; const errs = [];
 const ok = (name, cond, extra) => { res.push([!!cond, name + (cond ? '' : '  ← ' + (extra === undefined ? '' : JSON.stringify(extra)))]); };
 
@@ -24,6 +29,8 @@ async function ctx(o = {}) {
   const c = await b.newContext({ viewport: { width: o.w || 1280, height: o.h || 900 }, locale: o.locale || 'ro-RO', isMobile: !!o.mobile, hasTouch: !!o.mobile });
   if (o.lang) await c.addInitScript(l => { try { if (!sessionStorage.getItem('__init')) { localStorage.setItem('edart.lang', JSON.stringify(l)); sessionStorage.setItem('__init', '1'); } } catch (e) { } }, o.lang);
   await c.addInitScript(stub, o.tr || 'none');
+  // noart: scoate limba din ARTL în pagină, ca articolele ei să apară ca „rămase în română” (traducere locală)
+  if (o.noart) await c.addInitScript(l => { let v; Object.defineProperty(window, 'I18N', { configurable: true, get() { return v; }, set(x) { v = x; try { const i = x.ARTL.indexOf(l); if (i >= 0) x.ARTL.splice(i, 1); } catch (e) { } } }); }, o.noart);
   const p = await c.newPage(); p.setDefaultTimeout(6000);
   p.on('pageerror', e => errs.push((o.name || '') + ' pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|favicon|net::ERR/.test(m.text())) errs.push((o.name || '') + ' console ' + m.text().slice(0, 140)); });
   return { c, p };
@@ -124,7 +131,7 @@ for (const mobile of [false, true]) {
 /* ───────── 4. traducere locală: articol rămas în română ───────── */
 async function postId(p) { return p.evaluate(() => { const D = window.EDART; return D && D.posts && D.posts[0] && D.posts[0].id; }); }
 {
-  const { c, p } = await ctx({ lang: 'pl', tr: 'available', name: 'xl-art' });
+  const { c, p } = await ctx({ lang: 'pl', tr: 'available', name: 'xl-art', noart: 'pl' });
   await p.goto(base); await p.waitForTimeout(500);
   // încărcare articole (lazy) prin ruta listei
   await p.goto(base + '#/blog'); await p.waitForTimeout(900); let id = await postId(p);
@@ -146,13 +153,13 @@ async function postId(p) { return p.evaluate(() => { const D = window.EDART; ret
 }
 { // fără API → mesaj; indisponibil → mesaj; eroare → mesaj; descărcare → progres
   for (const [mode, re, lbl] of [['none', /Tłumaczenie lokalne nie jest dostępne/, 'fără API'], ['unavailable', /Tłumaczenie lokalne nie jest dostępne/, 'pereche indisponibilă'], ['fail', /Tłumaczenie się nie powiodło/, 'eroare la traducere']]) {
-    const { c, p } = await ctx({ lang: 'pl', tr: mode, name: 'xl-' + mode });
+    const { c, p } = await ctx({ lang: 'pl', tr: mode, name: 'xl-' + mode, noart: 'pl' });
     await p.goto(base + '#/blog'); await p.waitForTimeout(1200); const id = await postId(p);
     await p.goto(base + '#/blog/' + id); await p.waitForSelector('.xl .xl-go'); await p.click('.xl .xl-go'); await p.waitForTimeout(1200);
     const st = await p.evaluate(() => ({ st: document.querySelector('.xl .xl-st').textContent, h1: document.querySelector('main h1').textContent, dis: document.querySelector('.xl .xl-go').disabled, tg: document.querySelector('.xl .xl-tg').hidden }));
     ok('mesaj pentru ' + lbl, re.test(st.st) && !/«pl»/.test(st.h1) && !st.dis && st.tg, st); await c.close();
   }
-  const { c, p } = await ctx({ lang: 'pl', tr: 'downloadable', name: 'xl-dl' });
+  const { c, p } = await ctx({ lang: 'pl', tr: 'downloadable', name: 'xl-dl', noart: 'pl' });
   await p.goto(base + '#/blog'); await p.waitForTimeout(1200); const id = await postId(p);
   await p.goto(base + '#/blog/' + id); await p.waitForSelector('.xl .xl-go');
   const seen = []; await p.exposeFunction('__seen', t => seen.push(t));
@@ -164,7 +171,7 @@ async function postId(p) { return p.evaluate(() => { const D = window.EDART; ret
 { // limbă cu articole traduse (fr) sau română: fără panou
   for (const L of ['fr', 'ro']) { const { c, p } = await ctx({ lang: L, tr: 'available', name: 'xl-no-' + L }); await p.goto(base + '#/blog'); await p.waitForTimeout(1200); const id = await postId(p); await p.goto(base + '#/blog/' + id); await p.waitForTimeout(800); ok('limba ' + L + ': fără panou de traducere pe articol', !(await p.$('.xl')) && !(await p.$('.note.artro'))); await c.close(); }
   // limbă fără articole traduse, dar RTL: yi — traducerea primește dir=rtl
-  const { c, p } = await ctx({ lang: 'yi', tr: 'available', name: 'xl-yi' }); await p.goto(base + '#/blog'); await p.waitForTimeout(1200); const id = await postId(p); await p.goto(base + '#/blog/' + id); await p.waitForSelector('.xl .xl-go');
+  const { c, p } = await ctx({ lang: 'yi', tr: 'available', name: 'xl-yi', noart: 'yi' }); await p.goto(base + '#/blog'); await p.waitForTimeout(1200); const id = await postId(p); await p.goto(base + '#/blog/' + id); await p.waitForSelector('.xl .xl-go');
   const before = await p.evaluate(() => [document.querySelector('main h1').dir, document.querySelector('main h1').lang]); await p.click('.xl .xl-go'); await p.waitForFunction(() => !document.querySelector('.xl .xl-tg').hidden, null, { timeout: 6000 }).catch(() => { });
   const after = await p.evaluate(() => [document.querySelector('main h1').dir, document.querySelector('main h1').lang, document.querySelector('#readable > p') && document.querySelector('#readable > p').dir]); await p.click('.xl .xl-tg');
   const back = await p.evaluate(() => [document.querySelector('main h1').dir, document.querySelector('main h1').lang]);
@@ -197,19 +204,30 @@ async function postId(p) { return p.evaluate(() => { const D = window.EDART; ret
 }
 
 /* ───────── 6. pagini statice prerandate ───────── */
-{
-  const { c, p } = await ctx({ lang: null, tr: 'available', name: 'static-art', locale: 'pl-PL' });
-  await p.goto(base + 'pl/articole/'); await p.waitForTimeout(500);
+{ // articole statice: limbile cu articole scrise → fără notă și fără lang=ro; celelalte → română + notă
+  for (const L of READY.filter(c => c !== 'ro')) {
+    const h = await fetch(base + L + '/articol/fotografii-simple/').then(x => x.text());
+    const own = ARTL.includes(L), hasNote = /class="note artro"/.test(h), roDiv = /<div id="readable" lang="ro"/.test(h), hl = new RegExp('<html lang="' + L + '"').test(h);
+    ok('static /' + L + '/articol/…: ' + (own ? 'articol tradus (fără notă, fără lang=ro)' : 'rămâne în română, cu notă'), hl && (own ? !hasNote && !roDiv : hasNote && roDiv), { hl, hasNote, roDiv });
+  }
+}
+{ // static, articol rămas în română: nota, panoul de traducere locală, subsolul (doar dacă există o limbă fără articole)
+  const L = NOART;
+  if (!L) ok('static: toate limbile au articole scrise (blocul cu traducere locală omis)', true);
+  else {
+  const { c, p } = await ctx({ lang: null, tr: 'available', name: 'static-art', locale: 'ro-RO' });
+  await p.goto(base + L + '/articole/'); await p.waitForTimeout(500);
   const href = await p.evaluate(() => { const a = document.querySelector('a[href*="articol/"]'); return a && a.getAttribute('href'); });
   await p.goto(base + (href || '').replace(/^\//, '')); await p.waitForSelector('.note.artro').catch(() => { }); await p.waitForTimeout(500);
   const s = await p.evaluate(() => ({ url: location.pathname, note: !!document.querySelector('.note.artro'), rd: !!document.querySelector('#readable'), rl: document.querySelector('#readable') && document.querySelector('#readable').lang, h1: document.querySelector('h1').lang, panel: !!document.querySelector('.xl .xl-go'), foot: [...document.querySelectorAll('#lgFoot a')].slice(0, 4).map(a => a.getAttribute('href')), n: document.querySelectorAll('#lgFoot a').length, cur: document.querySelector('#lgFoot [aria-current]') && document.querySelector('#lgFoot [aria-current]').getAttribute('hreflang') }));
-  ok('static /pl/articol/…: nota, #readable, lang=ro, panoul de traducere', s.note && s.rd && s.rl === 'ro' && s.h1 === 'ro' && s.panel, s);
-  ok('static: subsol cu 30 de linkuri către aceeași pagină în fiecare limbă', s.n === 30 && s.foot[0] === s.url.replace(/^\/pl\//, '/') && s.foot[2] === s.url.replace(/^\/pl\//, '/fr/') && s.cur === 'pl', s);
+  ok('static /' + L + '/articol/…: nota, #readable, lang=ro, panoul de traducere', s.note && s.rd && s.rl === 'ro' && s.h1 === 'ro' && s.panel, s);
+  ok('static: subsol cu 30 de linkuri către aceeași pagină în fiecare limbă', s.n === 30 && s.foot[0] === s.url.replace(new RegExp('^/' + L + '/'), '/') && s.foot[2] === s.url.replace(new RegExp('^/' + L + '/'), '/fr/') && s.cur === L, s);
   await p.click('.xl .xl-go'); await p.waitForFunction(() => !document.querySelector('.xl .xl-tg').hidden, null, { timeout: 6000 }).catch(() => { });
-  ok('static: traducerea locală funcționează și aici', await p.evaluate(() => /^«pl» /.test(document.querySelector('h1').textContent) && document.querySelectorAll('#readable > *').length > 2));
+  ok('static: traducerea locală funcționează și aici', await p.evaluate(l => new RegExp('^«' + l + '» ').test(document.querySelector('h1').textContent) && document.querySelectorAll('#readable > *').length > 2, L));
   await p.click('#lgFoot a[hreflang="de"]'); await p.waitForTimeout(900);
   ok('static: click pe limbă din subsol → aceeași pagină în germană', /^\/de\/articol/.test(await p.evaluate(() => location.pathname)) && await p.evaluate(() => document.documentElement.lang) === 'de', await p.evaluate(() => location.pathname));
   await c.close();
+  }
 }
 { // root ro: lista statică din HTML (fără JS) și 404
   const r = await fetch(base).then(x => x.text()); const m = /<ul id="lgFoot" data-notr>([\s\S]*?)<\/ul>/.exec(r);
