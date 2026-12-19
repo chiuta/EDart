@@ -61,7 +61,7 @@
   var SEP = /( · | — | \/ )/;
 
   /* ---------- stare ---------- */
-  var READY = ['ro', 'en'];
+  var READY = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'uk', 'tr', 'ru', 'sk', 'cs', 'pl'];
   var S = { L: LANGS[0], dict: null, dicts: {}, rec: G.__I18N_REC ? {} : null };
   if (G.__I18N_REC) G.__I18N_REC = S.rec;
   function dictOf(c) { return S.dicts[c] || (G.EDART_I18N && G.EDART_I18N[c]) || null; }

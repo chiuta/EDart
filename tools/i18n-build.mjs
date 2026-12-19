@@ -16,7 +16,7 @@ const args = process.argv.slice(2), wantReady = args.includes('--ready'), only =
 const MIN = +(process.env.INTERFATA_MIN || 0.97);
 
 const SCRIPT = { uk: 'Cyrillic', ru: 'Cyrillic', sr: 'Cyrillic', bg: 'Cyrillic', mk: 'Cyrillic', rue: 'Cyrillic', el: 'Greek', hy: 'Armenian', yi: 'Hebrew' };
-const STRIPR = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?:\/\/\S+|artED|Eugen Demetercă|Facebook|Instagram|YouTube|WhatsApp|Telegram|Pinterest|LinkedIn|Threads|Bluesky|Mastodon|Messenger|edart\.ro|fediverse\.ro|Lighthouse|Apache|Verdana|SpaceFest|National Geographic|Reddit|Photoshop|WebP|HTTPS?|CSP|LCP|FCP|CLS|TTFB|KiB|MB|ms|cm|mm|px|RON|XL|AI|IA|UNATC|Timișoara|Capidava|Atlantykron|Focșani|fenWOMENall|transFIGURES|Collage Festival|Revista Cultura|Formula AS|Profit Point|[A-Za-z0-9.\-/_]+\.(?:ro|org|com|txt)\b/g;
+const STRIPR = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?:\/\/\S+|artED|Eugen\p{L}* Demeterc\p{L}*|Facebook|Instagram|YouTube|WhatsApp|Telegram|Pinterest|LinkedIn|Threads|Bluesky|Mastodon|Messenger|edart\.ro|fediverse\.ro|Lighthouse|Apache|Verdana|SpaceFest|National Geographic|Reddit|Photoshop|WebP|HTTPS?|CSP|LCP|FCP|CLS|TTFB|KiB|MB|ms|cm|mm|px|RON|XL|AI|IA|UNATC|Timișoa\p{L}*|Capidav\p{L}*|Atlantykron|Focșan\p{L}*|fenWOMENall|transFIGURES|Collage Festival|Revista Cultura|Formula AS|Profit Point|[A-Za-z0-9.\-/_]+\.(?:ro|org|com|txt)\b/gu;
 const SYM = ['•', '✓', 'ℹ', '🔊', '🔇', '⏹', '▶', '🗣', '🛒', '✕', '▦', '⛶', '←', '→', '↗', '·'];
 const tagsOf = s => (s.match(/<\/?\d+\/?>/g) || []).slice().sort().join();
 const phOf = s => (s.match(/\{\d+\}/g) || []).slice().sort().join();

@@ -1,0 +1,441 @@
+1	Do góry
+2	strona główna
+3	Menu główne
+4	Język
+5	Szukaj
+6	Szukaj (/)
+7	Wygląd
+8	Zapytanie ofertowe
+9	Menu
+10	Wyszukiwanie
+11	Szukaj prac, artykułów, stron…
+12	Zamknij
+13	Rozmiar tekstu
+14	Praca
+15	Przejdź do treści
+16	zapytanie ofertowe
+17	© Eugen Demetercă. Prace, teksty i ceny należą do artysty.
+18	Kod: Apache-2.0
+19	bez trackerów, bez plików cookie.
+20	↗ Udostępnij stronę
+21	Prywatność i warunki
+22	Jakość i bezpieczeństwo
+23	Motyw
+24	Atelier (biały, jak na edart.ro)
+25	Metamorfoza (animowany)
+26	Galeria (ciemny)
+27	Papier (jasny)
+28	Wysoki kontrast
+29	Czcionka
+30	Verdana (bardzo czytelna)
+31	=
+32	Systemowa
+33	Animacje
+34	Obrazy z edart.ro (w przeciwnym razie generowane okładki)
+35	Automatyczna aktualizacja (co {0} min sprawdza, czy jest nowa wersja)
+36	Sprawdź aktualizacje
+37	Aktualizuj teraz
+38	Tłumaczenia wykonano za pomocą sztucznej inteligencji, bez weryfikacji przez native speakerów. Języki oznaczone ◐ są mniej wiarygodne.
+39	Pasja do sztuki
+40	Wszechstronny artysta wizualny i operator obrazu (autor zdjęć) telewizyjny. Zajmuje się sztuką tradycyjną i cyfrową, filmem, fotografią i blogowaniem oraz uczy grafiki wspomaganej sztuczną inteligencją.
+41	Równolegle ze szkołą podstawową uczęszczał do szkoły artystycznej, potem do liceum plastycznego, a studia ukończył na Wydziale Filmowym UNATC, na kierunku Obraz filmowy i telewizyjny. Dalej uczył się cyfrowych narzędzi do tworzenia obrazu i biegle posługuje się kilkoma programami do grafiki {0}D, {1}D oraz AI.
+42	Dowiedz się więcej…
+43	Portfolio
+44	Portret Eugena Demetercă
+45	Seria limitowana
+46	Seria otwarta
+47	Fotografia
+48	Kubki ceramiczne
+49	Kubki metalowe
+50	Koszulki
+51	Zegary
+52	Kalendarze
+53	Kursy
+54	Śledź mnie w mediach społecznościowych:
+55	Strona główna
+56	Artykuły
+57	W sieciach
+58	O mnie
+59	Kontakt
+60	Rumuński
+61	sztuka Eugena Demetercă
+62	Wszystkie
+81	Bóstwo
+82	Morze chmur
+83	Kajaki na Neajlovie
+84	Wschód słońca w Kapadocji
+85	Zatoka Kotorska
+86	Młyn soli
+87	Poranna rosa
+88	Urlop
+89	Urlop czeka na Ciebie
+90	Psotne koty
+91	Miłe psy
+92	Kwiaty polne
+93	Kwiaty abstrakcyjne
+94	Kajaki wśród gwiazd (czarny)
+95	Malowane koty
+96	{0} wesołych kotów
+97	Kwiaty w akwareli
+98	Koty w oknach
+99	Kwiaty z abstrakcyjnymi falami
+100	Szczeniaki w oknach
+101	Kolorowe psy
+102	Grzeczne koty
+103	Motyle
+104	Motyle z kwiatami polnymi
+105	Motyle z kwiatami
+106	Emaliowany kubek metalowy
+107	Kajaki wśród gwiazd
+112	Cat lover (wersja biała)
+114	Wesołe koty
+115	Małe szczeniaki
+116	Szczeniaki i koty
+117	Duże szczeniaki
+118	Kalendarz fenWOMENall
+120	Mały kalendarz biurkowy
+121	Wszystkie kategorie
+122	Co mówią klienci
+123	Opinia {0}
+124	Rabaty ilościowe
+125	Przy {0} sztukach tego samego produktu otrzymujesz rabat <1>{1}%</1>, a przy {2} sztukach <2>{3}%</2>.
+126	Kalkulator stosuje te same zasady co <1>zapytanie ofertowe</1>.
+127	Ilość
+128	Cena jednostkowa (RON)
+129	Przydatne artykuły
+130	Chcesz robić najlepsze zdjęcia? To proste
+131	Dobra fotografia rodzi się ze świadomie podejmowanych decyzji, a nie z drogiego sprzętu.
+132	Fotografia: obrobiona czy nieobrobiona?
+133	Ani oko, ani aparat nie dają czystej „rzeczywistości”
+134	oba budują przedstawienie.
+135	Making of „Fire Punk”, czyli jak przejść od jajka do ilustracji
+136	Jak powstał cyfrowy portret „Fire Punk”: artystę czyni nie program, lecz wiedza o kompozycji, kolorze, świetle i anatomii.
+137	Napisz do mnie w sprawie oferty, indywidualnego wydruku pracy z Facebooka lub Instagrama albo kursów.
+138	Imię i nazwisko
+139	E-mail
+140	Wiadomość
+141	Wyślij e-mailem
+142	Formularz otwiera Twoją aplikację pocztową; nie wysyłamy danych na żaden serwer. Jeśli się nie otworzy, napisz bezpośrednio na adres <1>eugen@edart.ro</1> (zaznacz i skopiuj adres).
+143	{0} RON (rabat {1}%)
+144	Wybierz kategorię lub przeglądaj wszystkie prace.
+145	{0} RON
+146	od {0} RON
+147	Więcej ({0})
+148	cena w tabeli
+149	🔊 Posłuchaj
+150	Pełny artykuł na edart.ro
+151	Pełny tekst zaimportowany z edart.ro, © Eugen Demetercă.
+152	Ilustracje do artykułu ({0})
+153	Nie znaleziono strony
+154	Adres nie istnieje lub został przeniesiony.
+155	Wróć na stronę główną
+156	Wskaźniki wydajności i bezpieczeństwa tej witryny: pomiary wykonane podczas budowania oraz kontrole wykonane przed chwilą w Twojej przeglądarce.
+157	Wyniki Lighthouse
+158	Wydajność: {0}/{1}
+159	Wydajność
+160	Dostępność: {0}/{1}
+161	Dostępność
+162	Dobre praktyki: {0}/{1}
+163	Dobre praktyki
+166	Zmierzono {0}-{1}-{2} · Lighthouse {3} · emulacja mobilna, spowolniona sieć {4}G, CPU ×{5}, zminimalizowane JS/CSS, serwer lokalny bez kompresji · FCP {6} s · LCP {7} s · TBT {8} ms · CLS {9} · zmierzono po prerenderowaniu
+167	Wydajność na żywo (ta wizyta)
+168	Pomiar…
+169	Bezpieczeństwo sprawdzone przed chwilą w Twojej przeglądarce
+170	Sprawdzanie…
+171	Zastosowane środki
+172	Content Security Policy (CSP): skrypty tylko z tej domeny, bez skryptów inline
+173	Bez plików cookie, bez śledzenia, bez analityki, bez skryptów i czcionek stron trzecich
+174	Referrer: strict-origin-when-cross-origin; linki zewnętrzne mają rel=noopener
+175	base-uri i form-action ograniczone do tej domeny; iframe tylko do Facebooka, Instagrama i YouTube (nocookie), ładowane na żądanie
+176	Obrazy w formacie WebP, miniatury na listach, leniwe ładowanie; teksty społecznościowe i artykuły ładują się po pierwszym wyświetleniu
+177	Dostępność: link „Przejdź do treści”, nawigacja klawiaturą, motywy o wysokim kontraście, regulowany rozmiar tekstu, czytanie na głos, opcjonalne animacje
+178	Bez zależności w czasie wykonania, bez kroku budowania dla witryny (tylko dla wariantu jednoplikowego)
+179	Zgłaszanie podatności: <1>GitHub</1> ·
+181	Zawartość: {0} prac, {1} artykułów, {2} wpisów z mediów społecznościowych.
+182	Czas do pierwszego bajtu
+183	Pierwsze wyświetlenie (FCP)
+184	Największy element (LCP)
+185	Przesunięcia układu (CLS)
+186	Pełne załadowanie
+187	Przesłane dane
+188	ℹ {0} KiB (bez pamięci podręcznej; {1} oznacza z pamięci podręcznej przeglądarki)
+189	Żądania sieciowe
+190	Połączenie szyfrowane (HTTPS)
+191	Content Security Policy (CSP)
+192	✓ aktywna (skrypty tylko z tej domeny)
+193	Pliki cookie
+194	✓ brak
+195	Skrypty i style stron trzecich
+196	✓ brak (cały kod pochodzi z tej domeny)
+197	Kontaktowane hosty zewnętrzne
+198	ℹ brak
+199	Dane zapisane lokalnie
+200	ℹ {0} ustawień wyglądu (tylko w Twojej przeglądarce)
+201	Śledzenie i analityka
+202	✓ bez analityki, bez pikseli śledzących, bez fingerprintingu
+203	Wpisy z Facebooka, Instagrama i YouTube.
+204	Nie zaimportowano jeszcze wpisów. Śledź artystę na <1>Facebooku</1> i <2>Instagramie</2>.
+205	Media społecznościowe
+206	Otwórz obraz
+207	Otwórz oryginał →
+208	↗ Udostępnij
+209	Załaduj wpis z Facebooka
+210	wpis ze zdjęciem/wideo
+211	Odtwórz wideo
+212	Zapytanie jest puste. <1>Wybierz prace z portfolio</1>.
+213	Niska rozdzielczość (miniatura) · <1>Zobacz oryginał na Facebooku ↗</1>
+214	Zamknij menu
+215	=
+216	Kopiuj link
+217	Skopiuj link:
+218	⏹ Zatrzymaj
+219	Wpisz co najmniej dwie litery.
+220	Każda praca jest drukowana w ograniczonym nakładzie na płótnie naciągniętym na krosno z litego drewna. Zapis n/N wskazuje miejsce odbitki w serii, a cena rośnie w miarę zbliżania się serii do końca. Certyfikat autentyczności. Rozmiary od {0} cm na krótszym boku (zalecane minimum {1} cm) do {2} cm.
+221	Prace bez limitu nakładu. Płótno syntetyczne lub bawełniane (bawełna kosztuje o {0}% więcej), na krośnie z litego drewna. Każda praca jest dostarczana z certyfikatem autentyczności. Można je też zamówić jako fotografie na papierze fotograficznym, {1}×{2} lub {3}×{4} cm, w ramie ze szkłem. Można również drukować inne prace ze stron artysty na Facebooku i Instagramie.
+222	Fotografie wykonane na przestrzeni lat w podróżach służbowych i prywatnych. Płótno na drewnianym krośnie lub fotografie {0}×{1} / {2}×{3} cm w ramie ze szkłem. Bawełna kosztuje o {4}% więcej niż płótno syntetyczne.
+223	Kubki z grafikami wykonanymi specjalnie dla nich: białe, czarne lub termoczułe (rysunek pojawia się tylko wtedy, gdy kubek zawiera wrzącą ciecz). Czarne i termoczułe: +{0} RON. Imię lub krótki tekst: +{1} RON.
+224	Niemal każdy model kubka ceramicznego można wykonać także jako emaliowany kubek metalowy; ze względu na kształt rysunek będzie węższy na wysokość. Imię lub krótki tekst: +{0} RON.
+225	Bawełniane koszulki z grafikami artED, białe lub czarne, rozmiary S, M, L, XL (nie każdy rozmiar istnieje dla każdego modelu). Ceny są w tabeli, w obrazie, na oryginalnej stronie.
+226	Zegary z aluminiową obudową i grafikami artED stworzonymi dla nich. Dwa rozmiary: {0} cm — {1} RON, {2} cm — {3} RON. Imię lub krótki tekst: +{4} RON.
+227	Kalendarz ścienny z {0} kolorowymi kartami, świętami na czerwono oraz poprzednim, bieżącym i następnym miesiącem na każdej stronie (A3 lub A3 oversize). Kalendarz biurkowy ma {1} kolorowych kart, trzy miesiące na stronie, {2} × {3} mm, kwadratowe obrazy. Można go spersonalizować tekstem, imieniem lub logo; minimalne zamówienie {4} szt. (duży) / {5} szt. (mały).
+228	Brak wyników.
+229	Kategoria
+230	Wszystkie wpisy ({0})
+231	Artysta wizualny, operator obrazu
+232	Artykuły o fotografii, grafice cyfrowej i tworzeniu prac, autorstwa Eugena Demetercă.
+233	Artykuł na edart.ro
+234	Wyniki Lighthouse, dostępność i bezpieczeństwo witryny artED.
+235	Jakość
+236	Witryna statyczna, bez śledzących plików cookie, bez zasobów stron trzecich. <1>Zobacz pełny raport</1>.
+237	Wybierz prace, które Cię interesują, i wyślij zapytanie ofertowe do Eugena Demetercă.
+238	Dodaj prace z portfolio do koszyka i wyślij zapytanie e-mailem.
+239	Otwórz formularz
+240	Portfolio
+241	Najnowsze wpisy Eugena Demetercă na Facebooku, Instagramie i YouTube.
+242	Wpisy Eugena Demetercă na Facebooku.
+243	Wpisy Eugena Demetercă na Instagramie.
+244	Wpisy Eugena Demetercă na YouTube.
+245	artED: portfolio i sklep artysty wizualnego Eugena Demetercă — obrazy w serii limitowanej i otwartej, fotografia, kubki, koszulki, zegary, kalendarze i kursy grafiki wspomaganej AI.
+246	(obrazy/osadzenia, na żądanie)
+247	Artykuł
+248	Niedostępne
+249	🔇 Dźwięk
+250	✓ Link skopiowany
+251	Link skopiowany ✓
+252	✓ Skopiowano
+253	Nie udało się skopiować
+254	Obrazy
+255	seria limitowana
+256	Ta część witryny poświęcona jest pracom, które istnieją w skończonej liczbie odbitek na płótnie syntetycznym lub bawełnianym (specjalna tkanina), naciągniętym na krosno z litego drewna. Zapis {0}/{1} oznacza, że seria jest przy pierwszej z {2} dostępnych prac, a {3}/{4} — że z serii liczącej {5} odbitek wydrukowano już cztery prace. W miarę zbliżania się serii do końca cena będzie rosnąć. Te prace są dostępne w rozmiarach od {6} cm na krótszym boku, ale polecam co najmniej {7} cm, aby cieszyć się widowiskiem wizualnym. Podana cena dotyczy wskazanych wymiarów z drukiem na płótnie syntetycznym; bawełniane jest droższe. Wymiary odbitki mogą wynosić od {8} cm do {9} cm. Każdej pracy towarzyszy certyfikat autentyczności zawierający wszystkie dane identyfikacyjne.
+257	Możemy też porozmawiać o wydruku dowolnej pracy z mojego konta na Facebooku lub Instagramie.
+258	UWAGA: ze względu na różnice między technologią wyświetlania na ekranie a drukiem kolory na płótnie/papierze mogą nie pokrywać się w {0}% z tymi pokazanymi na ekranie!
+259	Galeria zdjęć
+260	Seria limitowana {0}
+261	Kolory na ekranie mogą nieznacznie różnić się od drukowanych. Nie ma płatności online: dodaj prace do swojego <1>zapytania ofertowego</1> i wyślij je artyście. Oryginalna strona: <2>edart.ro/portfolio/tablouri-serie-limitata/</2>.
+262	seria otwarta
+263	Ta część witryny poświęcona jest pracom, których liczba odbitek nie jest ograniczona. Oprócz druku na płótnie syntetycznym lub bawełnianym (specjalna tkanina), naciągniętym na krosno z litego drewna, większość można też zamówić jako odbitki {0}×{1} cm lub {2}×{3} cm na papierze fotograficznym, w ramie ze szkłem. Podane ceny dotyczą dwóch wariantów rozmiaru papieru fotograficznego oraz druku na płótnie syntetycznym; bawełniane kosztuje o {4}% więcej. Każdej pracy towarzyszy certyfikat autentyczności zawierający wszystkie dane identyfikacyjne.
+264	Seria otwarta {0}
+265	Kolory na ekranie mogą nieznacznie różnić się od drukowanych. Nie ma płatności online: dodaj prace do swojego <1>zapytania ofertowego</1> i wyślij je artyście. Oryginalna strona: <2>edart.ro/portfolio/serie-deschisa/</2>.
+266	Ta część witryny poświęcona jest fotografiom, które wykonałem na przestrzeni lat podczas różnych podróży, służbowych lub dla przyjemności. Oprócz druku na płótnie syntetycznym lub bawełnianym (specjalna tkanina), naciągniętym na krosno z litego drewna, większość można też zamówić jako odbitki {0}×{1} cm lub {2}×{3} cm na papierze fotograficznym, w ramie ze szkłem. Podane ceny dotyczą dwóch wariantów rozmiaru papieru fotograficznego oraz druku na płótnie syntetycznym; bawełniane kosztuje o {4}% więcej. Każdej pracy towarzyszy certyfikat autentyczności zawierający wszystkie dane identyfikacyjne.
+267	Fotografia {0}
+268	Kolory na ekranie mogą nieznacznie różnić się od drukowanych. Nie ma płatności online: dodaj prace do swojego <1>zapytania ofertowego</1> i wyślij je artyście. Oryginalna strona: <2>edart.ro/portfolio/fotografie/</2>.
+269	Kubki ceramiczne
+270	To miejsce, w którym kubki ceramiczne błyszczą niespotykaną grafiką, którą stworzyłem specjalnie dla nich! 🙂
+271	Kubki ceramiczne mogą być białe lub czarne. Oprócz nich, które pokazują rysunek przez cały czas, są też bardziej nieśmiałe kubki termoczułe, które pokazują rysunek tylko wtedy, gdy się „wzruszą” (gdy jest w nich gorąca/wrząca ciecz). Kubek czarny i termoczuły kosztują o {0} RON więcej niż wersja biała.
+272	Każdy kubek można spersonalizować imieniem/krótkim tekstem za {0} RON ponad podaną cenę.
+273	UWAGA: ze względu na różnice między technologią wyświetlania na ekranie a drukiem kolory na kubku mogą nie pokrywać się w {0}% z tymi pokazanymi na ekranie!
+274	Kubki ceramiczne {0}
+275	Kolory na ekranie mogą nieznacznie różnić się od drukowanych. Nie ma płatności online: dodaj prace do swojego <1>zapytania ofertowego</1> i wyślij je artyście. Oryginalna strona: <2>edart.ro/portfolio/cani-ceramica/</2>.
+276	To miejsce, w którym kubki metalowe błyszczą niezwykłą grafiką, poświęconą właśnie im!
+277	I nie bez powodu napisałem „poświęconą”. Do kubków metalowych można wybrać niemal każdy obraz z kubków ceramicznych, ale ponieważ format jest inny, rysunki będą węższe na wysokość.
+278	Kubki metalowe {0}
+279	Kolory na ekranie mogą nieznacznie różnić się od drukowanych. Nie ma płatności online: dodaj prace do swojego <1>zapytania ofertowego</1> i wyślij je artyście. Oryginalna strona: <2>edart.ro/portfolio/cani-metalice/</2>.
+280	Koszulki są dostępne z ekskluzywnymi obrazami i wzorami artED, w kolorze białym lub czarnym, w rozmiarach S, M, L, XL.
+281	W zależności od modelu możliwe, że nie wszystkie rozmiary są dostępne.
+282	UWAGA: ze względu na różnice między technologią wyświetlania na ekranie a drukiem kolory na koszulce mogą nie pokrywać się w {0}% z tymi pokazanymi na ekranie!
+283	Ceny zależą od modelu.
+284	Koszulki {0}
+285	Kolory na ekranie mogą nieznacznie różnić się od drukowanych. Nie ma płatności online: dodaj prace do swojego <1>zapytania ofertowego</1> i wyślij je artyście. Oryginalna strona: <2>edart.ro/portfolio/tricouri-bumbac/</2>.
+286	Zegary ścienne
+287	Zegary ścienne mają aluminiową obudowę i grafiki artED, które stworzyłem specjalnie dla nich. Są dostępne w dwóch rozmiarach, o średnicy {0} lub {1} cm. Te o średnicy {2} cm kosztują {3} RON, a te o średnicy {4} cm — {5} RON.
+288	Za dodatkowe {0} RON można je spersonalizować imieniem lub krótkim tekstem.
+289	UWAGA: ze względu na różnice między technologią wyświetlania na ekranie a drukiem kolory na zegarze mogą nie pokrywać się w {0}% z tymi pokazanymi na ekranie!
+290	Zegary {0}
+291	Kolory na ekranie mogą nieznacznie różnić się od drukowanych. Nie ma płatności online: dodaj prace do swojego <1>zapytania ofertowego</1> i wyślij je artyście. Oryginalna strona: <2>edart.ro/portfolio/ceasuri-perete/</2>.
+292	Kalendarz ścienny ma {0} kolorowych drukowanych kart. Wszystkie święta są zaznaczone na czerwono, a na każdej stronie oprócz bieżącego miesiąca widać poprzedni i następny. Kalendarz ścienny jest dostępny w dwóch formatach: A3 i A3 oversize.
+293	Kalendarz biurkowy ma także {0} kolorowych kart, ze świętami zaznaczonymi na czerwono i trzema miesiącami na każdej stronie. Zmieniają się tylko rozmiar ({1} x {2} mm) oraz format obrazów, który jest kwadratowy.
+294	Każdy kalendarz można spersonalizować tekstem, imieniem lub logo firmy przy zamówieniach co najmniej {0} sztuk dużego i {1} sztuk małego kalendarza.
+295	UWAGA: ze względu na różnice między technologią wyświetlania na ekranie a drukiem kolory na papierze mogą nie pokrywać się w {0}% z tymi pokazanymi na ekranie!
+296	Kalendarze {0}
+297	Kolory na ekranie mogą nieznacznie różnić się od drukowanych. Nie ma płatności online: dodaj prace do swojego <1>zapytania ofertowego</1> i wyślij je artyście. Oryginalna strona: <2>edart.ro/portfolio/calendare/</2>.
+298	warsztaty
+299	Kursy grafiki i muzyki wspomaganych sztuczną inteligencją.
+300	Kolory na ekranie mogą nieznacznie różnić się od drukowanych. Nie ma płatności online: dodaj prace do swojego <1>zapytania ofertowego</1> i wyślij je artyście. Oryginalna strona: <2>edart.ro/portfolio/cursuri/</2>.
+301	Pokaz obrazów
+302	Wstecz
+303	Dalej
+304	▶ Odtwórz
+305	🔊 Dźwięk
+306	🗣 Czytaj na głos
+307	=
+308	Pomniejsz
+309	=
+310	Powiększ
+311	=
+312	▦ Galeria
+313	⛶ Pełny ekran
+314	Powiększenie {0}%, zresetuj
+315	Wariant
+316	płótno syntetyczne
+317	np. {0}/{1}
+318	bawełna +{0}%
+319	🛒 Chcę
+320	dodaj do zapytania
+321	Zobacz zapytanie
+322	Szczegóły
+323	{0} RON (-{1}%)
+324	✓ Dodano
+325	dziękuję!
+326	Galeria
+327	Obraz {0}
+328	{0} obrazów
+329	✕ Zamknij galerię
+330	{0} × {1} cm (papier fotograficzny, rama)
+331	Płótno {0} × {1} cm (syntetyczne)
+332	Płótno bawełniane (+{0}%)
+333	Tekst
+334	imię na zamówienie (opcjonalnie, +{0} RON tam, gdzie dotyczy)
+335	← Wstecz
+336	Dalej →
+337	Kubek biały
+338	Czarny
+339	termoczuły +{0} RON
+340	imię +{0} RON
+341	Kubek metalowy
+342	Imię lub tekst +{0} RON
+343	niemal każdy model kubka ceramicznego
+344	Cena według tabeli na stronie
+345	na zamówienie
+346	Biały lub czarny
+347	Cena: zobacz tabelę kategorii
+348	Zegar Ø {0} cm
+349	Min. {0} szt. do personalizacji
+350	Obrazy w serii limitowanej i otwartej, fotografie, kubki, koszulki, zegary i kalendarze z pracami Eugena Demetercă.
+351	Logo artED
+352	· od {0} RON
+353	Otwórz interaktywne portfolio
+354	Seria limitowana Eugena Demetercă, od {0} RON.
+355	Warianty i ceny
+356	Wybierz i poproś o ofertę
+357	Całe portfolio
+358	Seria otwarta Eugena Demetercă, od {0} RON.
+359	Fotografia Eugena Demetercă, od {0} RON.
+360	Kubki ceramiczne Eugena Demetercă, od {0} RON.
+361	Kubki metalowe Eugena Demetercă, od {0} RON.
+362	Koszulki Eugena Demetercă.
+363	Zegary Eugena Demetercă, od {0} RON.
+364	Kalendarze Eugena Demetercă, od {0} RON.
+365	Otwórz w trybie interaktywnym
+366	Kursy i warsztaty
+367	Najważniejsze w życiu to się uczyć!
+368	Tak przynajmniej uważam.
+369	I nie mam tu na myśli nauki z przymusu rumuńskiej szkoły. Mówię o nauce z czystej przyjemności odkrywania nowych rzeczy, które nas interesują, które wzbogacają nas wewnętrznie, a nawet zewnętrznie, gdy jesteśmy nagradzani za wykorzystanie tej wiedzy.
+370	Niestety dzisiejsza rumuńska szkoła nie wyróżnia się tym, że zaszczepia uczniom to pragnienie wiedzy; przeciwnie, często udaje jej się zgasić płomień ciekawości zarówno u małych, jak i u dużych.
+371	Dlatego tym ważniejsze jest szukanie alternatywnych możliwości nauki u ludzi pełnych pasji i znakomitych w tym, co robią.
+372	Uważam, że ja również należę do tej kategorii, a ponieważ lubię dzielić się wiedzą zdobytą z pasją, z czasem poprowadziłem w Bukareszcie i w kraju kilka kursów w dziedzinach, w których się kształciłem: fotografia, grafika {0}D, edukacja finansowa.
+373	Ponieważ dziedzina sztucznej inteligencji jest bardzo nowa i niewielu ją zna, a jeszcze mniej naucza, w ostatnim czasie wyspecjalizowałem się w kursach grafiki wspomaganej sztuczną inteligencją dla początkujących i zaawansowanych.
+374	Prowadzę też kursy wprowadzające w muzykę wspomaganą sztuczną inteligencją.
+375	Jak widać w sekcji „O mnie”, nie jestem nauczycielem z zawodu, lecz uczę z pasji, bo wiem, że nauka otwiera przed nami więcej możliwości.
+376	Choć nie jestem nauczycielem na pełny etat, nie znaczy to, że nie mam odpowiedniego przygotowania: na uczelni zaliczyłem przedmiot fakultatywny z pedagogiki, a ostatnio ukończyłem „Szkołę trenerów Profit Point”.
+377	Kursy grafiki wspomaganej AI mogą być proste lub złożone, w zależności od poziomu wiedzy i życzeń uczestników. Mogą to być kursy wprowadzające z jednego spotkania po {0}/{1} godziny lub pogłębione, z kilku spotkań.
+378	Dlaczego taki kurs mógłby Cię zainteresować?
+379	Ponieważ sztuczna inteligencja jest coraz obecniejsza w naszym życiu, a coraz więcej firm ceni przy zatrudnianiu wiedzę z zakresu AI
+380	Ponieważ sztuczna inteligencja może pomóc Ci wydobyć na światło dzienne nigdy niewidziane światy i przedstawić niezwykłe postaci. Albo tak samo „uchwycić” chwile z codziennej lub równoległej rzeczywistości.
+381	Ponieważ możesz do woli eksplorować ulubione tematy w różnych nurtach artystycznych i bawić się różnymi technikami rysunku, malarstwa czy rzeźby, nie brudząc się.
+382	Jeśli Twój twórczy zapał jest silny, możesz łączyć różne nurty i techniki ze spektakularnymi, niespotykanymi i niezwykłymi rezultatami.
+383	Ponieważ ta generatywna metoda tworzenia może pomóc Ci szybko doprecyzować swoje preferencje wizualne i wykrystalizować ulubiony styl (lub style) tworzenia.
+384	Ponieważ możesz drukować swoje dzieła na papierze fotograficznym, płótnie, kubkach, magnesach itp. i cieszyć się nimi na fizycznym nośniku, a nie tylko na ekranie komputera czy telefonu. Takie wydruki mogą być personalizowanym prezentem o wielkim efekcie, a nawet możesz je sprzedawać
+385	Ponieważ jest niezwykłym źródłem inspiracji, gdy szukasz pomysłów na prace na papierze/kartonie/płótnie/ścianach itp.
+386	Ponieważ może pomóc Ci tworzyć obrazy do wpisów w mediach społecznościowych, bloga, artykułów itp.
+387	Czego nauczysz się na tym kursie?
+388	Jak tworzyć obrazy z pomocą sztucznej inteligencji na podstawie tekstu (promptu)
+389	Jaka jest najlepsza struktura promptu, jak redagować tekst, aby uzyskać pożądane rezultaty
+390	Jak za darmo pracować z kilkoma generatorami obrazów AI
+391	Jak wpływać na końcowy rezultat za pomocą wyspecjalizowanych modułów
+392	Jak stworzyć obraz na podstawie innego obrazu
+393	Jak edytować obraz z pomocą AI
+394	Jak edytować obraz w klasycznych programach do edycji (typu Photoshop)
+395	Jak modyfikować tylko części obrazu
+396	Jak przygotować do druku obraz wygenerowany przez AI
+397	Grafika wspomagana sztuczną inteligencją
+398	Początkujący i zaawansowani
+399	Jedno spotkanie wprowadzające trwające {0}–{1} godziny lub pogłębiony kurs z kilku spotkań.
+400	pisanie promptów
+401	praca z kilkoma darmowymi generatorami obrazów
+402	tworzenie z obrazu w obraz (image-to-image)
+403	AI wraz z edycją w stylu Photoshopa
+404	edycja tylko części obrazu
+405	przygotowanie obrazów AI do druku
+406	Muzyka wspomagana sztuczną inteligencją
+407	Wprowadzający
+408	Kursy wprowadzające w tworzenie muzyki za pomocą narzędzi sztucznej inteligencji.
+409	Nie ogłoszono terminów ani cen kolejnych spotkań. Aby się zapisać lub poprosić o ofertę, napisz na adres <1>eugen@edart.ro</1> lub przez <2>stronę kontaktową</2>. Wcześniejsze warsztaty: SpaceFest {0}, Focșani {1}.
+410	Kursy artED
+411	Z warsztatów
+412	Warsztat {0}
+413	Jestem wszechstronnym artystą wizualnym, operatorem obrazu w telewizji, pasjonatem sztuki tradycyjnej i cyfrowej, filmu, fotografii i blogowania oraz trenerem grafiki wspomaganej sztuczną inteligencją.
+414	Pasjonuję się wizualnością od zamierzchłych czasów (moich, rzecz jasna :)), dlatego równolegle ze szkołą podstawową uczęszczałem do Szkoły Artystycznej, kontynuowałem w Liceum Plastycznym i zwieńczyłem to apoteozą na Wydziale Filmowym UNATC, na kierunku „Obraz filmowy i telewizyjny”.
+415	Ponieważ mam ciekawski umysł, uczyłem się dalej po ukończeniu uczelni, głównie technologii i cyfrowych narzędzi do tworzenia obrazu, aż bardzo dobrze opanowałem kilka programów do grafiki {0}D, {1}D oraz sztucznej inteligencji.
+416	Miałem kilka wystaw indywidualnych i zbiorowych, brałem udział w festiwalach i z czasem otrzymałem kilka nagród, w tym Złoty Medal Stowarzyszenia Artystów Fotografików oraz nagrodę National Geographic Rumunia.
+417	W marcu tego roku w Timișoarze miałem wystawę indywidualną sztuki cyfrowej „fenWOMENall” z {0} odbitkami na płótnie stworzonymi z pomocą sztucznej inteligencji; w sierpniu odbyła się druga wystawa, „transFIGURES”, z {1} pracami wspomaganymi AI na Akademii Letniej Atlantykron w Capidavie, a w październiku byłem jednym z {2} artystów wybranych do wystawy na Collage Festival {3}.
+418	Wystawy i wydarzenia
+419	marzec
+420	Wystawa indywidualna sztuki cyfrowej „fenWOMENall”, Timișoara — {0} prac wspomaganych AI, wydrukowanych na płótnie.
+421	sierpień
+422	Wystawa indywidualna „transFIGURES”, Akademia Letnia Atlantykron, Capidava
+423	{0} prac wspomaganych AI.
+424	październik
+425	Wybrany spośród {0} artystów Collage Festival {1}.
+426	grudzień
+427	Wywiady w czasopiśmie Cultura i w Formula AS.
+428	Nagrody
+429	Złoty Medal Stowarzyszenia Artystów Fotografików
+430	Nagroda National Geographic Rumunia
+431	W prasie
+435	wywiad
+436	Ukazały się też trzy filmy na YouTube i jeden na Facebooku; zobacz <1>oryginalną stronę</1>.
+437	O Eugenie Demetercă
+438	O
+439	Droga twórcza
+440	<1>{0} · marzec</1> — Wystawa indywidualna sztuki cyfrowej „fenWOMENall”, Timișoara — {1} prac wspomaganych AI, wydrukowanych na płótnie.
+441	<1>{0} · sierpień</1> — Wystawa indywidualna „transFIGURES”, Akademia Letnia Atlantykron, Capidava — {1} prac wspomaganych AI.
+442	<1>{0} · październik</1> — Wybrany spośród {1} artystów Collage Festival {2}.
+443	<1>{0} · grudzień</1> — Wywiady w czasopiśmie Cultura i w Formula AS.
+444	Kursy grafiki wspomaganej AI
+445	Najważniejsze w życiu to się uczyć! Tak przynajmniej uważam.
+446	Poproś o ofertę
+447	Napisz do Eugena Demetercă, aby poprosić o ofertę, indywidualny wydruk lub kurs.
+448	E-mail: <1>eugen@edart.ro</1>
+449	Formularz kontaktowy
+450	Prywatność
+451	Prywatność, pliki cookie, warunki
+452	Ta reimplementacja nie używa plików cookie, nie ma zewnętrznych statystyk i nie wysyła danych na żaden serwer. Wybrany wygląd i zapytanie ofertowe są zapisywane tylko w lokalnej pamięci Twojej przeglądarki i można je w każdej chwili usunąć w ustawieniach przeglądarki.
+453	Formularze otwierają Twoją aplikację pocztową. Obrazy są ładowane z edart.ro, jeśli opcja w sekcji „Wygląd” jest zaznaczona; wtedy serwer edart.ro widzi żądanie obrazu.
+454	Oficjalna polityka prywatności, pliki cookie oraz regulamin sklepu to te z <1>edart.ro</1>.
+455	Teksty z oryginalnej strony
+456	Polityka plików cookie
+457	Zgodnie z dyrektywą UE „ePrivacy”, obowiązującą od {0} maja {1} r., oraz z przepisami ustawy nr {2} z {3} listopada {4} r. o przetwarzaniu danych osobowych i ochronie prywatności w sektorze łączności elektronicznej, od wszystkich odwiedzających witrynę wymagana jest zgoda przed wysłaniem plików cookie na ich komputery.
+458	Aby zapewnić prawidłowe działanie witryny, na komputerze odwiedzającego umieszcza się czasem małe pliki danych, znane jako cookie. Większość dużych witryn tak robi.
+459	Czym są pliki cookie?
+460	Plik cookie to mały plik tekstowy, który witryna zapisuje na Twoim komputerze lub urządzeniu mobilnym podczas wizyty. Dzięki plikom cookie witryna przez pewien czas zapamiętuje Twoje działania i preferencje (logowanie, język, rozmiar czcionki i inne preferencje wyświetlania). Dzięki temu nie musisz wprowadzać ich ponownie za każdym razem, gdy wracasz na witrynę lub przechodzisz z jednej strony na drugą.
+461	Pliki cookie NIE są wirusami! Używają prostych formatów tekstowych. Nie składają się z fragmentów kodu, więc nie mogą być wykonywane ani uruchamiać się same. W konsekwencji nie mogą się duplikować ani replikować w innych sieciach, aby ponownie się wykonywać lub replikować.
+462	Czym są pliki cookie stron trzecich?
+463	Niektóre sekcje treści na niektórych witrynach mogą być dostarczane przez strony trzecie / dostawców (np. okno z wiadomościami, wideo lub reklama). Te strony trzecie mogą umieszczać pliki cookie za pośrednictwem innej witryny i nazywa się je „third party cookies”, ponieważ nie umieszcza ich właściciel danej witryny. Te pliki cookie mogą pochodzić od stron trzecich, takich jak facebook.com czy twitter.com.
+464	Jak można kontrolować pliki cookie?
+465	Możesz kontrolować i/lub usuwać pliki cookie według uznania — szczegóły znajdziesz na stronie aboutcookies.org. Możesz usunąć wszystkie pliki cookie z komputera i skonfigurować większość przeglądarek tak, aby blokowały ich umieszczanie. Jeśli to zrobisz, być może będziesz musiał ręcznie ustawiać niektóre preferencje przy każdej wizycie na witrynie.
+466	Regulamin
+467	{0}. Akceptacja warunków korzystania: korzystanie z tej witryny jest bezpłatne, pod warunkiem przestrzegania przez odwiedzających niniejszego regulaminu. Witryna może zawiesić działanie z uprzedzeniem lub bez, a zasady korzystania mogą ulec zmianie w dowolnym momencie. Relacje lub ewentualne problemy, które mogą się pojawić, podlegają obowiązującym w Rumunii przepisom prawa.
+468	{0}. Prawo własności: obrazy/fotografie opublikowane na tej witrynie są chronione przepisami o prawach własności intelektualnej (ustawa nr {1} z {2}). Powielanie jakichkolwiek materiałów pisemnych lub ilustracyjnych z tych artykułów bez zgody autora jest surowo zabronione.
+469	Prywatność i pliki cookie
+470	Polityka prywatności i plików cookie witryny artED.
+471	Informacje prawne

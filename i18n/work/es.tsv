@@ -1,0 +1,441 @@
+1	Volver arriba
+2	inicio
+3	Menú principal
+4	Idioma
+5	Buscar
+6	Buscar (/)
+7	Apariencia
+8	Solicitud de presupuesto
+9	Menú
+10	Búsqueda
+11	Buscar obras, artículos, páginas…
+12	Cerrar
+13	Tamaño del texto
+14	Obra
+15	Saltar al contenido
+16	solicitud de presupuesto
+17	© Eugen Demetercă. Las obras, los textos y los precios pertenecen al artista.
+18	Código: Apache-2.0
+19	sin rastreadores, sin cookies.
+20	↗ Compartir la página
+21	Privacidad y condiciones
+22	Calidad y seguridad
+23	Tema
+24	Atelier (blanco, como en edart.ro)
+25	Metamorfosis (animado)
+26	Galería (oscuro)
+27	Papel (claro)
+28	Alto contraste
+29	Fuente
+30	Verdana (muy legible)
+31	=
+32	Sistema
+33	Animaciones
+34	Imágenes de edart.ro (si no, portadas generadas)
+35	Actualización automática (comprueba cada {0} min si hay una versión nueva)
+36	Buscar actualizaciones
+37	Actualizar ahora
+38	Las traducciones se han hecho con inteligencia artificial, sin revisión por hablantes nativos. Los idiomas marcados con ◐ tienen menor fiabilidad.
+39	Pasión por el arte
+40	Artista visual multidisciplinar y director de fotografía (operador de cámara) de televisión. Trabaja el arte tradicional y digital, el cine, la fotografía y el blogging, y enseña gráficos asistidos por inteligencia artificial.
+41	Cursó estudios en una escuela de artes en paralelo a la escuela primaria, luego el liceo de arte, y se graduó en la Facultad de Cine de la UNATC, en la especialidad de Imagen de cine y televisión. Siguió aprendiendo herramientas de imagen digital y domina varios programas de gráficos {0}D, {1}D y de IA.
+42	Saber más…
+43	Portafolio
+44	Retrato de Eugen Demetercă
+45	Serie limitada
+46	Serie abierta
+47	Fotografía
+48	Tazas de cerámica
+49	Tazas de metal
+50	Camisetas
+51	Relojes
+52	Calendarios
+53	Cursos
+54	Sígueme en las redes sociales:
+55	Inicio
+56	Artículos
+57	En las redes
+58	Sobre mí
+59	Contacto
+60	Rumano
+61	el arte de Eugen Demetercă
+62	Todas
+81	Divinidad
+82	Mar de nubes
+83	Kayaks en el Neajlov
+84	Amanecer en Capadocia
+85	Bahía de Kotor
+86	El molino de sal
+87	Rocío de la mañana
+88	Vacaciones
+89	Las vacaciones te esperan
+90	Gatos traviesos
+91	Perros simpáticos
+92	Flores silvestres
+93	Flores abstractas
+94	Kayaks entre las estrellas (negro)
+95	Gatos pintados
+96	{0} gatos alegres
+97	Flores de acuarela
+98	Gatos en las ventanas
+99	Flores con olas abstractas
+100	Cachorros en las ventanas
+101	Perros de colores
+102	Gatos buenos
+103	Mariposas
+104	Mariposas con flores silvestres
+105	Mariposas con flores
+106	Taza de metal esmaltada
+107	Kayaks entre las estrellas
+112	Cat lover (versión blanca)
+114	Gatos alegres
+115	Cachorros pequeños
+116	Cachorros y gatos
+117	Cachorros grandes
+118	Calendario fenWOMENall
+120	Calendario de escritorio pequeño
+121	Todas las categorías
+122	Lo que dicen los clientes
+123	Testimonio {0}
+124	Descuentos por cantidad
+125	Con {0} unidades del mismo producto obtienes un <1>{1}%</1> de descuento, y con {2} unidades un <2>{3}%</2>.
+126	La calculadora usa las mismas reglas que la <1>solicitud de presupuesto</1>.
+127	Cantidad
+128	Precio unitario (RON)
+129	Artículos útiles
+130	¿Quieres hacer las mejores fotografías? Es sencillo
+131	La buena fotografía nace de decisiones tomadas conscientemente, no de un equipo caro.
+132	La fotografía: ¿procesada o sin procesar?
+133	Ni el ojo ni la cámara dan la «realidad» pura
+134	ambos construyen una representación.
+135	Making of «Fire Punk», o cómo pasar del huevo a la ilustración
+136	Cómo nació el retrato digital «Fire Punk»: no es el programa lo que hace al artista, sino el conocimiento de la composición, el color, la luz y la anatomía.
+137	Escríbeme para pedir un presupuesto, una impresión personalizada de una obra de Facebook o Instagram, o para los cursos.
+138	Nombre
+139	Correo electrónico
+140	Mensaje
+141	Enviar por correo electrónico
+142	El formulario abre tu aplicación de correo; no enviamos datos a ningún servidor. Si no se abre, escribe directamente a <1>eugen@edart.ro</1> (selecciona y copia la dirección).
+143	{0} RON ({1}% de descuento)
+144	Elige una categoría o explora todas las obras.
+145	{0} RON
+146	desde {0} RON
+147	Más ({0})
+148	precio en la tabla
+149	🔊 Escuchar
+150	Artículo completo en edart.ro
+151	Texto íntegro importado de edart.ro, © Eugen Demetercă.
+152	Ilustraciones del artículo ({0})
+153	Página no encontrada
+154	La dirección no existe o se ha movido.
+155	Volver al inicio
+156	Indicadores de rendimiento y seguridad de este sitio: mediciones hechas al compilar y comprobaciones hechas ahora mismo, en tu navegador.
+157	Puntuaciones de Lighthouse
+158	Rendimiento: {0}/{1}
+159	Rendimiento
+160	Accesibilidad: {0}/{1}
+161	Accesibilidad
+162	Buenas prácticas: {0}/{1}
+163	Buenas prácticas
+166	Medido el {0}-{1}-{2} · Lighthouse {3} · emulación móvil, red {4}G ralentizada, CPU ×{5}, JS/CSS minificados, servidor local sin compresión · FCP {6} s · LCP {7} s · TBT {8} ms · CLS {9} · medido tras el prerrenderizado
+167	Rendimiento en directo (esta visita)
+168	Midiendo…
+169	Seguridad comprobada ahora, en tu navegador
+170	Comprobando…
+171	Medidas aplicadas
+172	Política de seguridad de contenido (CSP): scripts solo de este dominio, sin scripts en línea
+173	Sin cookies, sin seguimiento, sin análisis, sin scripts ni fuentes de terceros
+174	Referrer: strict-origin-when-cross-origin; los enlaces externos llevan rel=noopener
+175	base-uri y form-action limitados a este dominio; iframes solo hacia Facebook, Instagram y YouTube (nocookie), cargados bajo demanda
+176	Imágenes en formato WebP, miniaturas para las listas, carga diferida; los textos sociales y los artículos se cargan tras la primera visualización
+177	Accesibilidad: enlace «Saltar al contenido», navegación con teclado, temas de alto contraste, tamaño de texto ajustable, lectura en voz alta, animaciones opcionales
+178	Sin dependencias en tiempo de ejecución, sin paso de compilación para el sitio (solo para la variante de un único archivo)
+179	Notificación de vulnerabilidades: <1>GitHub</1> ·
+181	Contenido: {0} obras, {1} artículos, {2} publicaciones de redes sociales.
+182	Tiempo hasta el primer byte
+183	Primera visualización (FCP)
+184	Elemento más grande (LCP)
+185	Cambios de diseño (CLS)
+186	Carga completa
+187	Datos transferidos
+188	ℹ {0} KiB (sin caché; {1} significa desde la caché del navegador)
+189	Solicitudes de red
+190	Conexión cifrada (HTTPS)
+191	Política de seguridad de contenido (CSP)
+192	✓ activa (scripts solo de este dominio)
+193	Cookies
+194	✓ ninguna
+195	Scripts y estilos de terceros
+196	✓ ninguno (todo el código procede de este dominio)
+197	Hosts externos contactados
+198	ℹ ninguno
+199	Datos guardados localmente
+200	ℹ {0} ajustes de apariencia (solo en tu navegador)
+201	Seguimiento y análisis
+202	✓ sin análisis, sin píxeles de seguimiento, sin fingerprinting
+203	Publicaciones de Facebook, Instagram y YouTube.
+204	Aún no se han importado publicaciones. Sigue al artista en <1>Facebook</1> e <2>Instagram</2>.
+205	Redes sociales
+206	Abrir la imagen
+207	Abrir el original →
+208	↗ Compartir
+209	Cargar la publicación de Facebook
+210	publicación con foto/vídeo
+211	Reproducir el vídeo
+212	La solicitud está vacía. <1>Elige obras del portafolio</1>.
+213	Baja resolución (miniatura) · <1>Ver el original en Facebook ↗</1>
+214	Cerrar el menú
+215	=
+216	Copiar enlace
+217	Copiar el enlace:
+218	⏹ Detener
+219	Escribe al menos dos letras.
+220	Cada obra se imprime en un número limitado de ejemplares, sobre lienzo montado en un bastidor de madera maciza. La notación n/N indica el lugar de la impresión en la serie, y el precio sube a medida que la serie se acerca al final. Certificado de autenticidad. Tamaños desde {0} cm en el lado corto (se recomienda un mínimo de {1} cm), hasta {2} cm.
+221	Obras sin límite de tirada. Lienzo sintético o de algodón (el algodón cuesta un {0}% más), sobre bastidor de madera maciza. Cada obra incluye un certificado de autenticidad. También se pueden pedir como fotografías en papel fotográfico, {1}×{2} o {3}×{4} cm, enmarcadas con cristal. También se pueden imprimir otras obras de las páginas de Facebook e Instagram del artista.
+222	Fotografías hechas a lo largo de los años, en viajes de trabajo y personales. Lienzo sobre bastidor de madera o fotografías de {0}×{1} / {2}×{3} cm enmarcadas con cristal. El algodón cuesta un {4}% más que el lienzo sintético.
+223	Tazas con gráficos hechos especialmente para ellas: blancas, negras o térmicas (el dibujo aparece solo cuando la taza contiene un líquido hirviendo). Negras y térmicas: +{0} RON. Un nombre o un texto breve: +{1} RON.
+224	Casi cualquier modelo de taza de cerámica también se puede hacer en taza de metal esmaltada; el dibujo será más estrecho en altura por la forma. Nombre o texto breve: +{0} RON.
+225	Camisetas de algodón con gráficos artED, blancas o negras, tallas S, M, L, XL (no todas las tallas existen para cada modelo). Los precios están en una tabla, en una imagen, en el sitio original.
+226	Relojes con caja de aluminio y gráficos artED creados para ellos. Dos tamaños: {0} cm — {1} RON, {2} cm — {3} RON. Un nombre o un texto breve: +{4} RON.
+227	Calendario de pared con {0} hojas en color, festivos en rojo y el mes anterior, el actual y el siguiente en cada página (A3 o A3 oversize). El calendario de escritorio tiene {1} hojas en color, tres meses por página, {2} × {3} mm, imágenes cuadradas. Personalizable con texto, nombre o logotipo; pedido mínimo de {4} uds. (grande) / {5} uds. (pequeño).
+228	Ningún resultado.
+229	Categoría
+230	Todas las publicaciones ({0})
+231	Artista visual, director de fotografía
+232	Artículos sobre fotografía, gráficos digitales y la creación de obras, de Eugen Demetercă.
+233	El artículo en edart.ro
+234	Puntuaciones de Lighthouse, accesibilidad y seguridad del sitio artED.
+235	Calidad
+236	Sitio estático, sin cookies de seguimiento, sin recursos de terceros. <1>Ver el informe completo</1>.
+237	Elige las obras que quieras y envía una solicitud de presupuesto a Eugen Demetercă.
+238	Añade obras a la cesta desde el portafolio y envía la solicitud por correo electrónico.
+239	Abrir el formulario
+240	El portafolio
+241	Publicaciones recientes de Eugen Demetercă en Facebook, Instagram y YouTube.
+242	Publicaciones de Eugen Demetercă en Facebook.
+243	Publicaciones de Eugen Demetercă en Instagram.
+244	Publicaciones de Eugen Demetercă en YouTube.
+245	artED: el portafolio y la tienda del artista visual Eugen Demetercă — cuadros en serie limitada y abierta, fotografía, tazas, camisetas, relojes, calendarios y cursos de gráficos asistidos por IA.
+246	(imágenes/incrustaciones, bajo demanda)
+247	Artículo
+248	No disponible
+249	🔇 Sonido
+250	✓ Enlace copiado
+251	Enlace copiado ✓
+252	✓ Copiado
+253	No se pudo copiar
+254	Cuadros
+255	serie limitada
+256	Esta sección del sitio está dedicada a las obras que existen en un número finito de impresiones sobre lienzo (tela especial) sintético o de algodón, montado sobre un bastidor de madera maciza. La notación {0}/{1} indica que la serie va por la primera obra de las {2} disponibles, mientras que {3}/{4} significa que ya se han impreso cuatro obras de la serie de {5}. A medida que la serie se acerca al final, el precio subirá. Estas obras están disponibles en tamaños desde {6} cm en el lado corto, pero mi recomendación es de al menos {7} cm para disfrutar del espectáculo visual. El precio indicado corresponde a las dimensiones señaladas con impresión sobre lienzo sintético; el de algodón es más caro. Las dimensiones de la impresión pueden ir desde {8} cm hasta {9} cm. Cada obra va acompañada de un certificado de autenticidad que contiene todos los datos de identificación.
+257	También podemos hablar de una impresión de cualquier obra de mi cuenta de Facebook o Instagram.
+258	ATENCIÓN: debido a las diferencias entre la tecnología de visualización en pantalla y la de impresión, es posible que los colores del lienzo/papel no coincidan al {0}% con los que se muestran en pantalla.
+259	Galería de fotos
+260	Serie limitada {0}
+261	Los colores en pantalla pueden diferir ligeramente de los impresos. No hay pago en línea: añade las obras a tu <1>solicitud de presupuesto</1> y envíasela al artista. Página original: <2>edart.ro/portfolio/tablouri-serie-limitata/</2>.
+262	serie abierta
+263	Esta sección del sitio está dedicada a las obras cuyo número de impresiones no está limitado. Además de las impresiones sobre lienzo (tela especial) sintético o de algodón, montado sobre un bastidor de madera maciza, la mayoría también se pueden pedir como impresiones de {0}×{1} cm o {2}×{3} cm sobre papel fotográfico, enmarcadas con cristal. Los precios indicados corresponden a las dos variantes de tamaño del papel fotográfico y a la impresión sobre lienzo sintético; el de algodón cuesta un {4}% más. Cada obra va acompañada de un certificado de autenticidad que contiene todos los datos de identificación.
+264	Serie abierta {0}
+265	Los colores en pantalla pueden diferir ligeramente de los impresos. No hay pago en línea: añade las obras a tu <1>solicitud de presupuesto</1> y envíasela al artista. Página original: <2>edart.ro/portfolio/serie-deschisa/</2>.
+266	Esta sección del sitio está dedicada a las fotografías que he hecho a lo largo de los años en mis distintos viajes, de trabajo o de placer. Además de las impresiones sobre lienzo (tela especial) sintético o de algodón, montado sobre un bastidor de madera maciza, la mayoría también se pueden pedir como impresiones de {0}×{1} cm o {2}×{3} cm sobre papel fotográfico, enmarcadas con cristal. Los precios indicados corresponden a las dos variantes de tamaño del papel fotográfico y a la impresión sobre lienzo sintético; el de algodón cuesta un {4}% más. Cada obra va acompañada de un certificado de autenticidad que contiene todos los datos de identificación.
+267	Fotografía {0}
+268	Los colores en pantalla pueden diferir ligeramente de los impresos. No hay pago en línea: añade las obras a tu <1>solicitud de presupuesto</1> y envíasela al artista. Página original: <2>edart.ro/portfolio/fotografie/</2>.
+269	Tazas de cerámica
+270	¡Este es el lugar donde las tazas de cerámica se lucen con unos gráficos nunca vistos que he hecho especialmente para ellas! 🙂
+271	Las tazas de cerámica pueden ser blancas o negras. Además de estas, que muestran el dibujo todo el tiempo, hay también unas tazas más tímidas, térmicas, que muestran el dibujo solo cuando se emocionan (cuando tienen líquido caliente/hirviendo). La taza negra y la térmica cuestan {0} RON más que la versión blanca.
+272	Cualquier taza se puede personalizar con un nombre o un texto breve por {0} RON más sobre el precio indicado.
+273	ATENCIÓN: debido a las diferencias entre la tecnología de visualización en pantalla y la de impresión, es posible que los colores de la taza no coincidan al {0}% con los que se muestran en pantalla.
+274	Tazas de cerámica {0}
+275	Los colores en pantalla pueden diferir ligeramente de los impresos. No hay pago en línea: añade las obras a tu <1>solicitud de presupuesto</1> y envíasela al artista. Página original: <2>edart.ro/portfolio/cani-ceramica/</2>.
+276	¡Este es el lugar donde las tazas de metal se lucen con unos gráficos extraordinarios, dedicados a ellas!
+277	Y no dije «dedicados» en vano. Para las tazas de metal puedes elegir casi cualquier imagen de las de cerámica pero, al ser el formato distinto, los dibujos serán más estrechos en altura.
+278	Tazas de metal {0}
+279	Los colores en pantalla pueden diferir ligeramente de los impresos. No hay pago en línea: añade las obras a tu <1>solicitud de presupuesto</1> y envíasela al artista. Página original: <2>edart.ro/portfolio/cani-metalice/</2>.
+280	Las camisetas están disponibles con imágenes y diseños exclusivos artED, en blanco o en negro, en tallas S, M, L, XL.
+281	Según el modelo, es posible que no estén disponibles todas las tallas.
+282	ATENCIÓN: debido a las diferencias entre la tecnología de visualización en pantalla y la de impresión, es posible que los colores de la camiseta no coincidan al {0}% con los que se muestran en pantalla.
+283	Los precios dependen del modelo.
+284	Camisetas {0}
+285	Los colores en pantalla pueden diferir ligeramente de los impresos. No hay pago en línea: añade las obras a tu <1>solicitud de presupuesto</1> y envíasela al artista. Página original: <2>edart.ro/portfolio/tricouri-bumbac/</2>.
+286	Relojes de pared
+287	Los relojes de pared tienen caja de aluminio y gráficos artED que he hecho especialmente para ellos. Están disponibles en dos tamaños, con un diámetro de {0} o {1} cm. Los de {2} cm cuestan {3} RON y los de {4} cm, {5} RON.
+288	Por {0} RON más, se pueden personalizar con un nombre o un texto breve.
+289	ATENCIÓN: debido a las diferencias entre la tecnología de visualización en pantalla y la de impresión, es posible que los colores del reloj no coincidan al {0}% con los que se muestran en pantalla.
+290	Relojes {0}
+291	Los colores en pantalla pueden diferir ligeramente de los impresos. No hay pago en línea: añade las obras a tu <1>solicitud de presupuesto</1> y envíasela al artista. Página original: <2>edart.ro/portfolio/ceasuri-perete/</2>.
+292	El calendario de pared tiene {0} hojas impresas en color. Todos los festivos están marcados en rojo y en cada página aparecen tanto el mes anterior como el siguiente, además del actual. El calendario de pared está disponible en dos formatos: A3 y A3 oversize.
+293	El calendario de escritorio también tiene {0} hojas en color, con los festivos marcados en rojo y tres meses en cada página. Solo cambian el tamaño ({1} x {2} mm) y el formato de las imágenes, que es cuadrado.
+294	Cada calendario se puede personalizar con texto, nombre o logotipo de empresa para pedidos de al menos {0} unidades del calendario grande y {1} unidades del pequeño.
+295	ATENCIÓN: debido a las diferencias entre la tecnología de visualización en pantalla y la de impresión, es posible que los colores del papel no coincidan al {0}% con los que se muestran en pantalla.
+296	Calendarios {0}
+297	Los colores en pantalla pueden diferir ligeramente de los impresos. No hay pago en línea: añade las obras a tu <1>solicitud de presupuesto</1> y envíasela al artista. Página original: <2>edart.ro/portfolio/calendare/</2>.
+298	talleres
+299	Cursos de gráficos y de música asistidos por inteligencia artificial.
+300	Los colores en pantalla pueden diferir ligeramente de los impresos. No hay pago en línea: añade las obras a tu <1>solicitud de presupuesto</1> y envíasela al artista. Página original: <2>edart.ro/portfolio/cursuri/</2>.
+301	Presentación de imágenes
+302	Anterior
+303	Siguiente
+304	▶ Reproducir
+305	🔊 Sonido
+306	🗣 Leer en voz alta
+307	=
+308	Alejar
+309	=
+310	Acercar
+311	=
+312	▦ Galería
+313	⛶ Pantalla completa
+314	Zoom {0}%, restablecer
+315	Variante
+316	lienzo sintético
+317	ej. {0}/{1}
+318	algodón +{0}%
+319	🛒 La quiero
+320	añadir a la solicitud
+321	Ver la solicitud
+322	Detalles
+323	{0} RON (-{1}%)
+324	✓ Añadido
+325	¡gracias!
+326	Galería
+327	Imagen {0}
+328	{0} imágenes
+329	✕ Cerrar la galería
+330	{0} × {1} cm (papel fotográfico, marco)
+331	Lienzo {0} × {1} cm (sintético)
+332	Lienzo de algodón (+{0}%)
+333	Texto
+334	nombre personalizado (opcional, +{0} RON donde se aplique)
+335	← Anterior
+336	Siguiente →
+337	Taza blanca
+338	Negra
+339	térmica +{0} RON
+340	nombre +{0} RON
+341	Taza de metal
+342	Nombre o texto +{0} RON
+343	casi cualquier modelo de taza de cerámica
+344	Precio según la tabla de la página
+345	bajo pedido
+346	Blanco o negro
+347	Precio: ver la tabla de la categoría
+348	Reloj Ø {0} cm
+349	Mín. {0} uds. para personalizar
+350	Cuadros en serie limitada y abierta, fotografías, tazas, camisetas, relojes y calendarios con obras de Eugen Demetercă.
+351	Logotipo de artED
+352	· desde {0} RON
+353	Abrir el portafolio interactivo
+354	Serie limitada de Eugen Demetercă, desde {0} RON.
+355	Variantes y precios
+356	Elegir y pedir presupuesto
+357	Todo el portafolio
+358	Serie abierta de Eugen Demetercă, desde {0} RON.
+359	Fotografía de Eugen Demetercă, desde {0} RON.
+360	Tazas de cerámica de Eugen Demetercă, desde {0} RON.
+361	Tazas de metal de Eugen Demetercă, desde {0} RON.
+362	Camisetas de Eugen Demetercă.
+363	Relojes de Eugen Demetercă, desde {0} RON.
+364	Calendarios de Eugen Demetercă, desde {0} RON.
+365	Abrir en modo interactivo
+366	Cursos y talleres
+367	¡Lo más importante en la vida es aprender!
+368	Al menos, eso creo yo.
+369	Y aquí no me refiero al aprendizaje por obligación de la escuela rumana. Hablo del aprendizaje por puro placer de descubrir cosas nuevas que nos interesan, que nos enriquecen por dentro e incluso por fuera, cuando se nos recompensa por usar esos conocimientos.
+370	Por desgracia, la escuela rumana de hoy no destaca a la hora de inspirar a los alumnos ese deseo de conocimiento; es más, muchas veces logra apagar la llama de la curiosidad en los más pequeños y en los mayores.
+371	Por eso es todavía más importante buscar oportunidades alternativas de aprendizaje, con personas apasionadas y excelentes en lo que hacen.
+372	Considero que yo también encajo en esa categoría y, como me gusta compartir los conocimientos reunidos con pasión, a lo largo del tiempo he impartido en Bucarest y en el resto del país varios cursos en los ámbitos en que me formé: fotografía, gráficos {0}D, educación financiera.
+373	Como el campo de la inteligencia artificial es muy nuevo y no hay muchos que lo conozcan, y mucho menos que lo enseñen, últimamente me he especializado en cursos de gráficos asistidos por inteligencia artificial para principiantes y avanzados.
+374	También imparto cursos introductorios de música asistida por inteligencia artificial.
+375	Como puedes ver en la sección «Sobre mí», no soy profesor de oficio, sino que enseño por pasión, porque sé que el aprendizaje nos da acceso a más oportunidades.
+376	Aunque no soy profesor a tiempo completo, eso no significa que no tenga ninguna formación especializada: en la universidad hice la asignatura optativa de pedagogía y, más recientemente, me gradué en la «Escuela de formadores Profit Point».
+377	Los cursos de gráficos asistidos por IA pueden ser sencillos o complejos, según el nivel de conocimientos y los deseos de los alumnos. Pueden ser cursos introductorios de una sesión de {0}/{1} horas o de profundización, de varias sesiones.
+378	¿Por qué podría interesarte un curso así?
+379	Porque la inteligencia artificial está cada vez más presente en nuestra vida y cada vez más empresas valoran los conocimientos de IA al contratar
+380	Porque la inteligencia artificial puede ayudarte a sacar a la luz mundos nunca vistos y presentarte personajes extraordinarios. O igualmente a «captar» momentos de la realidad cotidiana o de una paralela.
+381	Porque puedes explorar a voluntad tus temas favoritos en distintos movimientos artísticos y jugar a tu antojo con las diversas técnicas de dibujo, pintura o escultura sin ensuciarte.
+382	Si tu impulso creativo es fuerte, puedes combinar diversas corrientes y técnicas con resultados espectaculares, nunca vistos y extraordinarios.
+383	Porque este método generativo de creación puede ayudarte a aclarar rápidamente tus preferencias visuales y a cristalizar tu estilo (o estilos) de creación favorito.
+384	Porque puedes imprimir tus creaciones en papel fotográfico, en lienzo, en tazas, imanes, etc., y disfrutarlas en un soporte físico y no solo en la pantalla del ordenador o del teléfono. Estas impresiones pueden ser un regalo personalizado de gran efecto, o incluso puedes venderlas
+385	Porque es una extraordinaria fuente de inspiración cuando buscas ideas para creaciones en papel/cartón/lienzo/paredes, etc.
+386	Porque puede ayudarte a crear imágenes para publicaciones en redes sociales, blog, artículos, etc.
+387	¿Qué aprenderás en este curso?
+388	Cómo crear imágenes con ayuda de la inteligencia artificial a partir de un texto (prompt)
+389	Cuál es la mejor estructura del prompt, cómo redactar el texto para obtener los resultados deseados
+390	Cómo trabajar gratis con varias IA generadoras de imágenes
+391	Cómo influir en el resultado final con ayuda de módulos especializados
+392	Cómo crear una imagen a partir de otra imagen
+393	Cómo editar una imagen con ayuda de la IA
+394	Cómo editar una imagen con programas de edición clásicos (tipo Photoshop)
+395	Cómo modificar solo partes de una imagen
+396	Cómo preparar para imprimir una imagen generada por IA
+397	Gráficos asistidos por inteligencia artificial
+398	Principiantes y avanzados
+399	Una sesión introductoria de {0}–{1} horas o un curso de profundización en varias sesiones.
+400	redacción de prompts
+401	trabajo con varios generadores de imágenes gratuitos
+402	creación de imagen a imagen (image-to-image)
+403	IA junto con edición tipo Photoshop
+404	edición de solo una parte de la imagen
+405	preparación de imágenes de IA para imprenta
+406	Música asistida por inteligencia artificial
+407	Introductorio
+408	Cursos introductorios sobre la creación de música con ayuda de herramientas de inteligencia artificial.
+409	No se han anunciado fechas ni precios para próximas sesiones. Para inscribirte o pedir un presupuesto, escribe a <1>eugen@edart.ro</1> o a través de la <2>página de contacto</2>. Talleres anteriores: SpaceFest {0}, Focșani {1}.
+410	Cursos artED
+411	De los talleres
+412	Taller {0}
+413	Soy un artista visual multidisciplinar, director de fotografía en televisión, apasionado del arte tradicional y digital, el cine, la fotografía y el blogging, y formador en gráficos asistidos por inteligencia artificial.
+414	Tengo pasión por lo visual desde tiempos remotísimos (los míos, claro :)), por lo que cursé la Escuela de Artes en paralelo a la escuela primaria, continué con el Liceo de Arte y culminé apoteósicamente en la Facultad de Cine de la UNATC, en la especialidad de «Imagen de Cine y Televisión».
+415	Como tengo una mente curiosa, seguí aprendiendo tras terminar la facultad, sobre todo tecnología y herramientas digitales para crear imágenes, hasta llegar a dominar muy bien varios programas de gráficos {0}D, {1}D y de inteligencia artificial.
+416	He tenido varias exposiciones individuales y colectivas, he participado en festivales y he recibido varios premios a lo largo del tiempo, entre ellos la Medalla de Oro de la Asociación de Artistas Fotógrafos y el Premio National Geographic Rumanía.
+417	En marzo de este año tuve en Timișoara la exposición individual de arte digital «fenWOMENall», con {0} impresiones sobre lienzo creadas con ayuda de la inteligencia artificial; en agosto tuve la segunda exposición, «transFIGURES», con {1} obras asistidas por IA en la Academia de Verano de Atlantykron, en Capidava, y en octubre fui uno de los {2} artistas seleccionados para exponer en el Collage Festival {3}.
+418	Exposiciones y eventos
+419	marzo
+420	Exposición individual de arte digital «fenWOMENall», Timișoara — {0} obras asistidas por IA, impresas sobre lienzo.
+421	agosto
+422	Exposición individual «transFIGURES», Academia de Verano de Atlantykron, Capidava
+423	{0} obras asistidas por IA.
+424	octubre
+425	Seleccionado entre los {0} artistas del Collage Festival {1}.
+426	diciembre
+427	Entrevistas en la Revista Cultura y en Formula AS.
+428	Premios
+429	Medalla de Oro de la Asociación de Artistas Fotógrafos
+430	Premio National Geographic Rumanía
+431	En la prensa
+435	entrevista
+436	Han aparecido además tres vídeos en YouTube y uno en Facebook; consulta la <1>página original</1>.
+437	Sobre Eugen Demetercă
+438	Sobre
+439	Trayectoria
+440	<1>{0} · marzo</1> — Exposición individual de arte digital «fenWOMENall», Timișoara — {1} obras asistidas por IA, impresas sobre lienzo.
+441	<1>{0} · agosto</1> — Exposición individual «transFIGURES», Academia de Verano de Atlantykron, Capidava — {1} obras asistidas por IA.
+442	<1>{0} · octubre</1> — Seleccionado entre los {1} artistas del Collage Festival {2}.
+443	<1>{0} · diciembre</1> — Entrevistas en la Revista Cultura y en Formula AS.
+444	Cursos de gráficos asistidos por IA
+445	¡Lo más importante en la vida es aprender! Al menos, eso creo yo.
+446	Pedir presupuesto
+447	Escribe a Eugen Demetercă para pedir un presupuesto, una impresión personalizada o un curso.
+448	Correo electrónico: <1>eugen@edart.ro</1>
+449	Formulario de contacto
+450	Privacidad
+451	Privacidad, cookies, condiciones
+452	Esta reimplementación no usa cookies, no tiene estadísticas externas y no envía datos a ningún servidor. La apariencia elegida y la solicitud de presupuesto se guardan solo en el espacio local de tu navegador y se pueden borrar en cualquier momento desde los ajustes del navegador.
+453	Los formularios abren tu aplicación de correo. Las imágenes se cargan desde edart.ro si la opción de «Apariencia» está marcada; en ese caso el servidor de edart.ro ve la petición de la imagen.
+454	La política de privacidad, las cookies y los términos y condiciones oficiales de la tienda son los de <1>edart.ro</1>.
+455	Textos del sitio original
+456	Política de cookies
+457	De conformidad con la Directiva «ePrivacy» de la UE, en vigor desde el {0} de mayo de {1}, y con lo dispuesto en la Ley n.º {2} del {3} de noviembre de {4} sobre el tratamiento de los datos personales y la protección de la vida privada en el sector de las comunicaciones electrónicas, se solicita el consentimiento de todos los visitantes del sitio web antes de enviar cookies a sus ordenadores.
+458	Para garantizar el buen funcionamiento de un sitio, a veces se colocan en el ordenador del visitante pequeños archivos de datos, conocidos como cookies. La mayoría de los sitios grandes lo hacen.
+459	¿Qué son las cookies?
+460	Una cookie es un pequeño archivo de texto que un sitio guarda en su ordenador o dispositivo móvil cuando lo visita. Gracias a las cookies, el sitio recuerda durante un tiempo sus acciones y preferencias (inicio de sesión, idioma, tamaño de los caracteres y otras preferencias de visualización). Así no tiene que volver a introducirlas cada vez que regresa al sitio o navega de una página a otra.
+461	¡Las cookies NO son virus! Utilizan formatos de texto plano. No están formadas por fragmentos de código, por lo que no pueden ejecutarse ni ejecutarse solas. En consecuencia, no pueden duplicarse o replicarse en otras redes para ejecutarse o replicarse de nuevo.
+462	¿Qué son las cookies de terceros?
+463	Algunas secciones de contenido de ciertos sitios pueden ser proporcionadas por terceros / proveedores (p. ej.: un cuadro de noticias, un vídeo o un anuncio). Estos terceros pueden colocar cookies a través de otro sitio web y se denominan «third party cookies» porque no las coloca el propietario del sitio web en cuestión. Estas cookies pueden proceder de terceros como facebook.com o twitter.com.
+464	¿Cómo puede controlar las cookies?
+465	Puede controlar y/o eliminar las cookies como desee – para más detalles, consulte el sitio aboutcookies.org. Puede eliminar todas las cookies de su ordenador y configurar la mayoría de los navegadores para que bloqueen su colocación. Si lo hace, es posible que tenga que ajustar manualmente algunas preferencias cada vez que visite el sitio.
+466	Términos y condiciones
+467	{0}. Aceptación de las condiciones de uso: el uso de este sitio es gratuito, siempre que los visitantes respeten estos términos y condiciones. El sitio puede suspender su funcionamiento con o sin aviso previo, y las reglas de uso pueden modificarse en cualquier momento. Las relaciones o los posibles problemas que puedan surgir se rigen por las leyes aplicables en Rumanía.
+468	{0}. Derecho de propiedad: las imágenes/fotografías publicadas en este sitio están protegidas por las leyes sobre derechos de propiedad intelectual (Ley n.º {1} del {2}). Queda terminantemente prohibida la reproducción de cualquier material escrito o ilustrativo de estos artículos sin el consentimiento del autor.
+469	Privacidad y cookies
+470	La política de privacidad y de cookies del sitio artED.
+471	Aviso legal

@@ -1,0 +1,441 @@
+1	Başa dön
+2	ana sayfa
+3	Ana menü
+4	Dil
+5	Ara
+6	Ara (/)
+7	Görünüm
+8	Teklif isteği
+9	Menü
+10	Arama
+11	Eser, makale, sayfa ara…
+12	Kapat
+13	Metin boyutu
+14	Eser
+15	İçeriğe geç
+16	teklif isteği
+17	© Eugen Demetercă. Eserler, metinler ve fiyatlar sanatçıya aittir.
+18	Kod: Apache-2.0
+19	izleyici yok, çerez yok.
+20	↗ Sayfayı paylaş
+21	Gizlilik ve koşullar
+22	Kalite ve güvenlik
+23	Tema
+24	Atelier (beyaz, edart.ro'daki gibi)
+25	Başkalaşım (animasyonlu)
+26	Galeri (koyu)
+27	Kâğıt (açık)
+28	Yüksek karşıtlık
+29	Yazı tipi
+30	Verdana (çok okunaklı)
+31	=
+32	Sistem
+33	Animasyonlar
+34	edart.ro görselleri (aksi halde üretilmiş kapaklar)
+35	Otomatik güncelleme (her {0} dakikada yeni sürüm olup olmadığını denetler)
+36	Güncellemeleri denetle
+37	Şimdi güncelle
+38	Çeviriler yapay zekâ ile yapılmıştır, ana dili konuşanlar tarafından gözden geçirilmemiştir. ◐ ile işaretli diller daha az güvenilirdir.
+39	Sanat tutkusu
+40	Çok yönlü görsel sanatçı ve televizyon görüntü yönetmeni (kameraman). Geleneksel ve dijital sanat, sinema, fotoğraf ve blog yazarlığıyla uğraşır; yapay zekâ destekli grafik öğretir.
+41	İlkokulla eş zamanlı olarak bir sanat okuluna, ardından sanat lisesine gitti ve UNATC Film Fakültesi'nden Sinema ve Televizyon Görüntüsü bölümünden mezun oldu. Dijital görüntü araçlarını öğrenmeyi sürdürdü ve birkaç {0}B, {1}B grafik ve yapay zekâ programını iyi derecede kullanıyor.
+42	Daha fazlasını öğren…
+43	Portfolyo
+44	Eugen Demetercă portresi
+45	Sınırlı seri
+46	Açık seri
+47	Fotoğraf
+48	Seramik kupalar
+49	Metal kupalar
+50	Tişörtler
+51	Saatler
+52	Takvimler
+53	Kurslar
+54	Beni sosyal ağlarda takip et:
+55	Ana sayfa
+56	Makaleler
+57	Ağlarda
+58	Hakkımda
+59	İletişim
+60	Rumence
+61	Eugen Demetercă'nın sanatı
+62	Tümü
+81	İlahlık
+82	Bulut denizi
+83	Neajlov'da kanolar
+84	Kapadokya'da gün doğumu
+85	Kotor Körfezi
+86	Tuz değirmeni
+87	Sabah çiyi
+88	Tatil
+89	Tatil seni bekliyor
+90	Yaramaz kediler
+91	Sevimli köpekler
+92	Kır çiçekleri
+93	Soyut çiçekler
+94	Yıldızlar arasında kanolar (siyah)
+95	Boyalı kediler
+96	{0} neşeli kedi
+97	Suluboya çiçekler
+98	Pencerelerde kediler
+99	Soyut dalgalı çiçekler
+100	Pencerelerde yavru köpekler
+101	Renkli köpekler
+102	Uslu kediler
+103	Kelebekler
+104	Kır çiçekli kelebekler
+105	Çiçekli kelebekler
+106	Emaye metal kupa
+107	Yıldızlar arasında kanolar
+112	Cat lover (beyaz sürüm)
+114	Neşeli kediler
+115	Küçük yavru köpekler
+116	Yavru köpekler ve kediler
+117	Büyük yavru köpekler
+118	fenWOMENall takvimi
+120	Küçük masa takvimi
+121	Tüm kategoriler
+122	Müşteriler ne diyor
+123	Yorum {0}
+124	Adet indirimleri
+125	Aynı üründen {0} adette <1>%{1}</1>, {2} adette <2>%{3}</2> indirim alırsınız.
+126	Hesaplayıcı, <1>teklif isteği</1> ile aynı kuralları kullanır.
+127	Adet
+128	Birim fiyat (RON)
+129	Faydalı makaleler
+130	En iyi fotoğrafları çekmek ister misiniz? Çok basit
+131	İyi fotoğraf, pahalı ekipmandan değil, bilinçli verilen kararlardan doğar.
+132	Fotoğraf: işlenmiş mi, işlenmemiş mi?
+133	Ne göz ne de kamera saf “gerçekliği” verir
+134	ikisi de bir temsil oluşturur.
+135	“Fire Punk”ın yapım hikâyesi, ya da yumurtadan illüstrasyona nasıl gidilir
+136	“Fire Punk” dijital portresi nasıl doğdu: sanatçıyı yapan program değil, kompozisyon, renk, ışık ve anatomi bilgisidir.
+137	Teklif, Facebook veya Instagram'daki bir eserin kişiselleştirilmiş baskısı ya da kurslar için bana yazın.
+138	Ad
+139	E-posta
+140	İleti
+141	E-posta ile gönder
+142	Form e-posta uygulamanızı açar; hiçbir sunucuya veri göndermiyoruz. Açılmazsa doğrudan <1>eugen@edart.ro</1> adresine yazın (adresi seçip kopyalayın).
+143	{0} RON (%{1} indirim)
+144	Bir kategori seçin veya tüm eserlere göz atın.
+145	{0} RON
+146	{0} RON'dan başlayan
+147	Daha fazla ({0})
+148	fiyat tabloda
+149	🔊 Dinle
+150	Makalenin tamamı edart.ro'da
+151	Metnin tamamı edart.ro'dan alınmıştır, © Eugen Demetercă.
+152	Makale görselleri ({0})
+153	Sayfa bulunamadı
+154	Adres mevcut değil veya taşınmış.
+155	Ana sayfaya dön
+156	Bu sitenin performans ve güvenlik göstergeleri: derleme sırasında yapılan ölçümler ve az önce tarayıcınızda yapılan denetimler.
+157	Lighthouse puanları
+158	Performans: {0}/{1}
+159	Performans
+160	Erişilebilirlik: {0}/{1}
+161	Erişilebilirlik
+162	En iyi uygulamalar: {0}/{1}
+163	En iyi uygulamalar
+166	{0}-{1}-{2} tarihinde ölçüldü · Lighthouse {3} · mobil emülasyon, yavaşlatılmış {4}G ağ, CPU ×{5}, küçültülmüş JS/CSS, sıkıştırmasız yerel sunucu · FCP {6} sn · LCP {7} sn · TBT {8} ms · CLS {9} · önceden oluşturmadan sonra ölçüldü
+167	Canlı performans (bu ziyaret)
+168	Ölçülüyor…
+169	Az önce tarayıcınızda denetlenen güvenlik
+170	Denetleniyor…
+171	Uygulanan önlemler
+172	İçerik Güvenliği Politikası (CSP): betikler yalnızca bu alan adından, satır içi betik yok
+173	Çerez yok, izleme yok, analiz yok, üçüncü taraf betik ve yazı tipi yok
+174	Referrer: strict-origin-when-cross-origin; dış bağlantılarda rel=noopener var
+175	base-uri ve form-action bu alan adıyla sınırlı; iframe'ler yalnızca Facebook, Instagram ve YouTube (nocookie) için, isteğe bağlı yüklenir
+176	WebP biçiminde görseller, listelerde küçük resimler, ertelenmiş yükleme; sosyal metinler ve makaleler ilk görüntülemeden sonra yüklenir
+177	Erişilebilirlik: “İçeriğe geç” bağlantısı, klavye ile gezinme, yüksek karşıtlıklı temalar, ayarlanabilir metin boyutu, sesli okuma, isteğe bağlı animasyonlar
+178	Çalışma zamanı bağımlılığı yok, site için derleme adımı yok (yalnızca tek dosyalı sürüm için)
+179	Güvenlik açığı bildirimi: <1>GitHub</1> ·
+181	İçerik: {0} eser, {1} makale, {2} sosyal ağ gönderisi.
+182	İlk bayta kadar süre
+183	İlk görüntüleme (FCP)
+184	En büyük öğe (LCP)
+185	Yerleşim kaymaları (CLS)
+186	Tam yükleme
+187	Aktarılan veri
+188	ℹ {0} KiB (önbelleksiz; {1} tarayıcı önbelleğinden anlamına gelir)
+189	Ağ istekleri
+190	Şifreli bağlantı (HTTPS)
+191	İçerik Güvenliği Politikası (CSP)
+192	✓ etkin (betikler yalnızca bu alan adından)
+193	Çerezler
+194	✓ yok
+195	Üçüncü taraf betikler ve stiller
+196	✓ yok (tüm kod bu alan adından geliyor)
+197	Erişilen dış sunucular
+198	ℹ yok
+199	Yerel olarak saklanan veriler
+200	ℹ {0} görünüm ayarı (yalnızca tarayıcınızda)
+201	İzleme ve analiz
+202	✓ analiz yok, izleme pikseli yok, parmak izi çıkarma yok
+203	Facebook, Instagram ve YouTube gönderileri.
+204	Henüz gönderi içe aktarılmadı. Sanatçıyı <1>Facebook</1> ve <2>Instagram</2>'da takip edin.
+205	Sosyal ağlar
+206	Görseli aç
+207	Aslını aç →
+208	↗ Paylaş
+209	Facebook gönderisini yükle
+210	fotoğraflı/videolu gönderi
+211	Videoyu oynat
+212	İstek boş. <1>Portfolyodan eser seçin</1>.
+213	Düşük çözünürlük (küçük resim) · <1>Aslını Facebook'ta gör ↗</1>
+214	Menüyü kapat
+215	=
+216	Bağlantıyı kopyala
+217	Bağlantıyı kopyalayın:
+218	⏹ Durdur
+219	En az iki harf yazın.
+220	Her eser, masif ahşap bir şasiye gerilmiş tuval üzerine sınırlı sayıda basılır. n/N gösterimi, baskının seri içindeki yerini belirtir; seri sona yaklaştıkça fiyat artar. Özgünlük belgesi. Kısa kenarda {0} cm'den ({1} cm asgari önerilir) {2} cm'ye kadar boyutlar.
+221	Tiraj sınırı olmayan eserler. Sentetik veya pamuklu tuval (pamuk %{0} daha pahalı), masif ahşap şasi üzerinde. Her eser özgünlük belgesiyle gelir. Ayrıca fotoğraf kâğıdına {1}×{2} veya {3}×{4} cm fotoğraf olarak, camlı çerçeveyle sipariş edilebilir. Sanatçının Facebook ve Instagram sayfalarındaki diğer eserler de basılabilir.
+222	Yıllar içinde iş ve kişisel gezilerde çekilmiş fotoğraflar. Ahşap şasi üzerinde tuval veya camlı çerçeveli {0}×{1} / {2}×{3} cm fotoğraflar. Pamuk, sentetik tuvalden %{4} daha pahalıdır.
+223	Onlar için özel yapılmış grafiklerle kupalar: beyaz, siyah veya termal (çizim yalnızca kupada kaynar sıvı olduğunda belirir). Siyah ve termal: +{0} RON. Bir ad veya kısa metin: +{1} RON.
+224	Seramik kupa modellerinin neredeyse tamamı emaye metal kupa olarak da yapılabilir; biçim nedeniyle çizim yükseklikte daha dar olur. Ad veya kısa metin: +{0} RON.
+225	artED grafikli pamuklu tişörtler, beyaz veya siyah, S, M, L, XL bedenleri (her modelde her beden yoktur). Fiyatlar özgün sitede bir tabloda, görsel olarak yer alır.
+226	Alüminyum kasalı ve onlar için oluşturulmuş artED grafikli saatler. İki boyut: {0} cm — {1} RON, {2} cm — {3} RON. Bir ad veya kısa metin: +{4} RON.
+227	{0} renkli yapraklı, tatiller kırmızı, her sayfada önceki, geçerli ve sonraki ayın yer aldığı duvar takvimi (A3 veya A3 oversize). Masa takvimi {1} renkli yapraklıdır, sayfa başına üç ay, {2} × {3} mm, kare görseller. Metin, ad veya logoyla kişiselleştirilebilir; asgari sipariş {4} adet (büyük) / {5} adet (küçük).
+228	Sonuç yok.
+229	Kategori
+230	Tüm gönderiler ({0})
+231	Görsel sanatçı, görüntü yönetmeni
+232	Eugen Demetercă'dan fotoğraf, dijital grafik ve eser yaratımı üzerine makaleler.
+233	edart.ro'daki makale
+234	artED sitesinin Lighthouse puanları, erişilebilirliği ve güvenliği.
+235	Kalite
+236	Statik site, izleme çerezi yok, üçüncü taraf kaynak yok. <1>Tam raporu gör</1>.
+237	İstediğiniz eserleri seçin ve Eugen Demetercă'ya bir teklif isteği gönderin.
+238	Portfolyodan eserleri sepete ekleyin ve isteği e-postayla gönderin.
+239	Formu aç
+240	Portfolyo
+241	Eugen Demetercă'nın Facebook, Instagram ve YouTube'daki son gönderileri.
+242	Eugen Demetercă'nın Facebook gönderileri.
+243	Eugen Demetercă'nın Instagram gönderileri.
+244	Eugen Demetercă'nın YouTube gönderileri.
+245	artED: görsel sanatçı Eugen Demetercă'nın portfolyosu ve mağazası — sınırlı ve açık seri tablolar, fotoğraf, kupalar, tişörtler, saatler, takvimler ve yapay zekâ destekli grafik kursları.
+246	(görseller/gömülü içerik, isteğe bağlı)
+247	Makale
+248	Mevcut değil
+249	🔇 Ses
+250	✓ Bağlantı kopyalandı
+251	Bağlantı kopyalandı ✓
+252	✓ Kopyalandı
+253	Kopyalanamadı
+254	Tablolar
+255	sınırlı seri
+256	Sitenin bu bölümü, masif ahşap bir şasiye gerilmiş sentetik veya pamuklu tuval (özel kumaş) üzerinde sınırlı sayıda baskısı bulunan eserlere ayrılmıştır. {0}/{1} gösterimi, serinin mevcut {2} eserden ilkinde olduğunu, {3}/{4} ise {5} baskılık serinin dört eserinin zaten basıldığını belirtir. Seri sona yaklaştıkça fiyat artacaktır. Bu eserler kısa kenarda {6} cm'den itibaren boyutlarda mevcuttur, ancak görsel şölenin tadını çıkarmak için en az {7} cm öneririm. Belirtilen fiyat, sentetik tuvale baskılı belirtilen boyutlar içindir; pamuklu daha pahalıdır. Baskı boyutları {8} cm ile {9} cm arasında olabilir. Her esere, tüm kimlik bilgilerini içeren bir özgünlük belgesi eşlik eder.
+257	Facebook veya Instagram hesabımdaki herhangi bir eserin baskısı hakkında da konuşabiliriz.
+258	DİKKAT: ekranda görüntüleme teknolojisi ile baskı teknolojisi arasındaki farklar nedeniyle tuval/kâğıt üzerindeki renklerin ekranda gösterilenlerle %{0} örtüşmemesi mümkündür!
+259	Fotoğraf galerisi
+260	Sınırlı seri {0}
+261	Ekrandaki renkler basılı olanlardan biraz farklı olabilir. Çevrimiçi ödeme yoktur: eserleri <1>teklif isteğinize</1> ekleyin ve sanatçıya gönderin. Özgün sayfa: <2>edart.ro/portfolio/tablouri-serie-limitata/</2>.
+262	açık seri
+263	Sitenin bu bölümü, baskı sayısı sınırlı olmayan eserlere ayrılmıştır. Masif ahşap şasiye gerilmiş sentetik veya pamuklu tuval (özel kumaş) üzerine baskıların yanı sıra çoğu, fotoğraf kâğıdına {0}×{1} cm veya {2}×{3} cm baskılar olarak, camlı çerçeveyle de sipariş edilebilir. Belirtilen fiyatlar, fotoğraf kâğıdının iki boyut seçeneği ve sentetik tuval baskısı içindir; pamuklu %{4} daha pahalıdır. Her esere, tüm kimlik bilgilerini içeren bir özgünlük belgesi eşlik eder.
+264	Açık seri {0}
+265	Ekrandaki renkler basılı olanlardan biraz farklı olabilir. Çevrimiçi ödeme yoktur: eserleri <1>teklif isteğinize</1> ekleyin ve sanatçıya gönderin. Özgün sayfa: <2>edart.ro/portfolio/serie-deschisa/</2>.
+266	Sitenin bu bölümü, yıllar içinde farklı gezilerimde, iş veya keyif amaçlı çektiğim fotoğraflara ayrılmıştır. Masif ahşap şasiye gerilmiş sentetik veya pamuklu tuval (özel kumaş) üzerine baskıların yanı sıra çoğu, fotoğraf kâğıdına {0}×{1} cm veya {2}×{3} cm baskılar olarak, camlı çerçeveyle de sipariş edilebilir. Belirtilen fiyatlar, fotoğraf kâğıdının iki boyut seçeneği ve sentetik tuval baskısı içindir; pamuklu %{4} daha pahalıdır. Her esere, tüm kimlik bilgilerini içeren bir özgünlük belgesi eşlik eder.
+267	Fotoğraf {0}
+268	Ekrandaki renkler basılı olanlardan biraz farklı olabilir. Çevrimiçi ödeme yoktur: eserleri <1>teklif isteğinize</1> ekleyin ve sanatçıya gönderin. Özgün sayfa: <2>edart.ro/portfolio/fotografie/</2>.
+269	Seramik kupalar
+270	Seramik kupaların, onlar için özel yaptığım daha önce görülmemiş grafiklerle parladığı yer burası! 🙂
+271	Seramik kupalar beyaz veya siyah olabilir. Çizimi her zaman gösterenlerin yanı sıra, yalnızca heyecanlandıklarında (içlerinde sıcak/kaynar sıvı olduğunda) çizimi gösteren daha utangaç, termal kupalar da vardır. Siyah ve termal kupa, beyaz sürümden {0} RON daha pahalıdır.
+272	Her kupa, belirtilen fiyata {0} RON ekleyerek ad/kısa metinle kişiselleştirilebilir.
+273	DİKKAT: ekranda görüntüleme teknolojisi ile baskı teknolojisi arasındaki farklar nedeniyle kupadaki renklerin ekranda gösterilenlerle %{0} örtüşmemesi mümkündür!
+274	Seramik kupalar {0}
+275	Ekrandaki renkler basılı olanlardan biraz farklı olabilir. Çevrimiçi ödeme yoktur: eserleri <1>teklif isteğinize</1> ekleyin ve sanatçıya gönderin. Özgün sayfa: <2>edart.ro/portfolio/cani-ceramica/</2>.
+276	Metal kupaların, kendilerine adanmış olağanüstü grafiklerle parladığı yer burası!
+277	“Adanmış” dememin bir nedeni var. Metal kupalar için seramik olanlardan neredeyse herhangi bir görseli seçebilirsiniz, ancak biçim farklı olduğundan çizimler yükseklikte daha dar olacaktır.
+278	Metal kupalar {0}
+279	Ekrandaki renkler basılı olanlardan biraz farklı olabilir. Çevrimiçi ödeme yoktur: eserleri <1>teklif isteğinize</1> ekleyin ve sanatçıya gönderin. Özgün sayfa: <2>edart.ro/portfolio/cani-metalice/</2>.
+280	Tişörtler, özel artED görselleri ve tasarımlarıyla, beyaz veya siyah, S, M, L, XL bedenlerinde mevcuttur.
+281	Modele bağlı olarak tüm bedenler mevcut olmayabilir.
+282	DİKKAT: ekranda görüntüleme teknolojisi ile baskı teknolojisi arasındaki farklar nedeniyle tişörtteki renklerin ekranda gösterilenlerle %{0} örtüşmemesi mümkündür!
+283	Fiyatlar modele göre değişir.
+284	Tişörtler {0}
+285	Ekrandaki renkler basılı olanlardan biraz farklı olabilir. Çevrimiçi ödeme yoktur: eserleri <1>teklif isteğinize</1> ekleyin ve sanatçıya gönderin. Özgün sayfa: <2>edart.ro/portfolio/tricouri-bumbac/</2>.
+286	Duvar saatleri
+287	Duvar saatlerinin alüminyum kasası ve onlar için özel yaptığım artED grafikleri vardır. İki boyutta, {0} veya {1} cm çapında mevcuttur. {2} cm olanlar {3} RON, {4} cm olanlar {5} RON'dur.
+288	{0} RON ek ücretle ad veya kısa metinle kişiselleştirilebilirler.
+289	DİKKAT: ekranda görüntüleme teknolojisi ile baskı teknolojisi arasındaki farklar nedeniyle saatteki renklerin ekranda gösterilenlerle %{0} örtüşmemesi mümkündür!
+290	Saatler {0}
+291	Ekrandaki renkler basılı olanlardan biraz farklı olabilir. Çevrimiçi ödeme yoktur: eserleri <1>teklif isteğinize</1> ekleyin ve sanatçıya gönderin. Özgün sayfa: <2>edart.ro/portfolio/ceasuri-perete/</2>.
+292	Duvar takviminde {0} renkli basılı yaprak vardır. Tüm tatiller kırmızıyla işaretlidir ve her sayfada geçerli ayın yanı sıra önceki ve sonraki ay da görünür. Duvar takvimi iki boyutta mevcuttur: A3 ve A3 oversize.
+293	Masa takviminde de {0} renkli yaprak vardır; tatiller kırmızıyla işaretlidir ve her sayfada üç ay yer alır. Yalnızca boyut ({1} x {2} mm) ve kare olan görsel biçimi değişir.
+294	Her takvim, büyük takvimden en az {0} adet ve küçük takvimden {1} adet siparişlerde metin, ad veya şirket logosuyla kişiselleştirilebilir.
+295	DİKKAT: ekranda görüntüleme teknolojisi ile baskı teknolojisi arasındaki farklar nedeniyle kâğıttaki renklerin ekranda gösterilenlerle %{0} örtüşmemesi mümkündür!
+296	Takvimler {0}
+297	Ekrandaki renkler basılı olanlardan biraz farklı olabilir. Çevrimiçi ödeme yoktur: eserleri <1>teklif isteğinize</1> ekleyin ve sanatçıya gönderin. Özgün sayfa: <2>edart.ro/portfolio/calendare/</2>.
+298	atölyeler
+299	Yapay zekâ destekli grafik ve müzik kursları.
+300	Ekrandaki renkler basılı olanlardan biraz farklı olabilir. Çevrimiçi ödeme yoktur: eserleri <1>teklif isteğinize</1> ekleyin ve sanatçıya gönderin. Özgün sayfa: <2>edart.ro/portfolio/cursuri/</2>.
+301	Görsel gösterisi
+302	Önceki
+303	Sonraki
+304	▶ Oynat
+305	🔊 Ses
+306	🗣 Sesli oku
+307	=
+308	Uzaklaştır
+309	=
+310	Yakınlaştır
+311	=
+312	▦ Galeri
+313	⛶ Tam ekran
+314	Yakınlaştırma %{0}, sıfırla
+315	Seçenek
+316	sentetik tuval
+317	örn. {0}/{1}
+318	pamuk +%{0}
+319	🛒 İstiyorum
+320	isteğe ekle
+321	İsteği gör
+322	Ayrıntılar
+323	{0} RON (-%{1})
+324	✓ Eklendi
+325	teşekkürler!
+326	Galeri
+327	Görsel {0}
+328	{0} görsel
+329	✕ Galeriyi kapat
+330	{0} × {1} cm (fotoğraf kâğıdı, çerçeve)
+331	Tuval {0} × {1} cm (sentetik)
+332	Pamuklu tuval (+%{0})
+333	Metin
+334	kişiselleştirilmiş ad (isteğe bağlı, uygulanabildiği yerde +{0} RON)
+335	← Önceki
+336	Sonraki →
+337	Beyaz kupa
+338	Siyah
+339	termal +{0} RON
+340	ad +{0} RON
+341	Metal kupa
+342	Ad veya metin +{0} RON
+343	seramik kupa modellerinin neredeyse tamamı
+344	Fiyat sayfadaki tabloya göre
+345	sipariş üzerine
+346	Beyaz veya siyah
+347	Fiyat: kategori tablosuna bakın
+348	Saat Ø {0} cm
+349	Kişiselleştirme için en az {0} adet
+350	Eugen Demetercă'nın eserleriyle sınırlı ve açık seri tablolar, fotoğraflar, kupalar, tişörtler, saatler ve takvimler.
+351	artED logosu
+352	· {0} RON'dan başlayan
+353	Etkileşimli portfolyoyu aç
+354	Eugen Demetercă'dan sınırlı seri, {0} RON'dan başlayan.
+355	Seçenekler ve fiyatlar
+356	Seç ve teklif iste
+357	Tüm portfolyo
+358	Eugen Demetercă'dan açık seri, {0} RON'dan başlayan.
+359	Eugen Demetercă'dan fotoğraf, {0} RON'dan başlayan.
+360	Eugen Demetercă'dan seramik kupalar, {0} RON'dan başlayan.
+361	Eugen Demetercă'dan metal kupalar, {0} RON'dan başlayan.
+362	Eugen Demetercă'dan tişörtler.
+363	Eugen Demetercă'dan saatler, {0} RON'dan başlayan.
+364	Eugen Demetercă'dan takvimler, {0} RON'dan başlayan.
+365	Etkileşimli modda aç
+366	Kurslar ve atölyeler
+367	Hayatta en önemli şey öğrenmektir!
+368	En azından ben öyle düşünüyorum.
+369	Ve burada Rumen okulunun zorunlu öğrenmesinden söz etmiyorum. İlgimizi çeken yeni şeyleri keşfetmenin saf zevkiyle öğrenmekten söz ediyorum; bu bilgileri kullandığımız için ödüllendirildiğimizde bizi içeriden, hatta dışarıdan da zenginleştiren bir öğrenme.
+370	Ne yazık ki bugünün Rumen okulu, öğrencilerde bu bilgi arzusunu uyandırmasıyla öne çıkmıyor; tersine, çoğu zaman hem küçüklerde hem büyüklerde merak ateşini söndürmeyi başarıyor.
+371	Bu nedenle, yaptığı işe tutkulu ve işinde mükemmel insanların yanında alternatif öğrenme olanakları aramak daha da önemlidir.
+372	Ben de bu kategoriye girdiğimi düşünüyorum ve tutkuyla biriktirdiğim bilgileri paylaşmayı sevdiğim için zaman içinde Bükreş'te ve ülke genelinde eğitim aldığım alanlarda birkaç kurs verdim: fotoğraf, {0}B grafik, finansal eğitim.
+373	Yapay zekâ alanı çok yeni olduğundan ve onu bilen çok az kişi, öğreten ise daha da az olduğundan, son zamanlarda yeni başlayanlar ve ileri düzey için yapay zekâ destekli grafik kurslarında uzmanlaştım.
+374	Ayrıca yapay zekâ destekli müzik üzerine giriş kursları da veriyorum.
+375	“Hakkımda” bölümünde görebileceğiniz gibi, meslek olarak öğretmen değilim; tutkuyla öğretiyorum, çünkü öğrenmenin bize daha fazla olanak açtığını biliyorum.
+376	Tam zamanlı öğretmen olmasam da bu, ilgili bir eğitimim olmadığı anlamına gelmez: üniversitede pedagoji seçmeli dersini aldım ve son olarak “Profit Point Eğitmenler Okulu”nu bitirdim.
+377	Yapay zekâ destekli grafik kursları, katılımcıların bilgi düzeyine ve isteklerine göre basit veya karmaşık olabilir. {0}/{1} saatlik tek oturumluk giriş kursları ya da birden çok oturumluk derinleştirme kursları olabilir.
+378	Böyle bir kurs size neden ilginç gelebilir?
+379	Çünkü yapay zekâ hayatımızda giderek daha fazla yer alıyor ve giderek daha çok şirket işe alımda yapay zekâ bilgisine değer veriyor
+380	Çünkü yapay zekâ, daha önce hiç görülmemiş dünyaları gün ışığına çıkarmanıza ve size olağanüstü karakterler sunmanıza yardımcı olabilir. Ya da aynı şekilde gündelik veya paralel bir gerçekliğin anlarını “yakalamanıza”.
+381	Çünkü sevdiğiniz konuları farklı sanat akımlarında istediğiniz gibi keşfedebilir, kirlenmeden çizim, resim veya heykel tekniklerinin keyfini sürebilirsiniz.
+382	Yaratıcı itkiniz güçlüyse, farklı akımları ve teknikleri harika, daha önce görülmemiş ve olağanüstü sonuçlarla birleştirebilirsiniz.
+383	Çünkü bu üretken yaratım yöntemi, görsel tercihlerinizi hızla netleştirmenize ve en sevdiğiniz yaratım stilini (veya stillerini) billurlaştırmanıza yardımcı olabilir.
+384	Çünkü yaratımlarınızı fotoğraf kâğıdına, tuvale, kupalara, mıknatıslara vb. basabilir ve onlardan yalnızca bilgisayar veya telefon ekranında değil, fiziksel bir ortamda da keyif alabilirsiniz. Bu baskılar büyük etki yaratan kişiselleştirilmiş bir hediye olabilir, hatta onları satabilirsiniz
+385	Çünkü kâğıt/karton/tuval/duvar vb. üzerine çalışmalar için fikir ararken olağanüstü bir ilham kaynağıdır.
+386	Çünkü sosyal ağ gönderileri, blog, makaleler vb. için görseller oluşturmanıza yardımcı olabilir.
+387	Bu kursta neler öğreneceksiniz?
+388	Yapay zekâ yardımıyla bir metinden (prompt) görsel nasıl oluşturulur
+389	En iyi prompt yapısı nedir, istenen sonuçları almak için metin nasıl hazırlanır
+390	Birkaç görsel üreten yapay zekâyla ücretsiz nasıl çalışılır
+391	Nihai sonuç, özel modüller yardımıyla nasıl etkilenir
+392	Bir görselden başka bir görsel nasıl oluşturulur
+393	Bir görsel yapay zekâ yardımıyla nasıl düzenlenir
+394	Bir görsel klasik düzenleme programlarıyla (Photoshop türü) nasıl düzenlenir
+395	Bir görselin yalnızca belirli kısımları nasıl değiştirilir
+396	Yapay zekâyla üretilmiş bir görsel baskıya nasıl hazırlanır
+397	Yapay zekâ destekli grafik
+398	Yeni başlayanlar ve ileri düzey
+399	{0}–{1} saatlik bir giriş oturumu veya birden çok oturumluk derinleştirme kursu.
+400	prompt yazımı
+401	birkaç ücretsiz görsel üreticiyle çalışma
+402	görselden görsele oluşturma (image-to-image)
+403	Photoshop tarzı düzenlemeyle birlikte yapay zekâ
+404	görselin yalnızca bir kısmını düzenleme
+405	yapay zekâ görsellerinin baskıya hazırlanması
+406	Yapay zekâ destekli müzik
+407	Giriş
+408	Yapay zekâ araçları yardımıyla müzik yapımı üzerine giriş kursları.
+409	Gelecek oturumlar için tarih veya fiyat duyurulmadı. Kayıt olmak veya teklif istemek için <1>eugen@edart.ro</1> adresine ya da <2>iletişim sayfası</2> üzerinden yazın. Önceki atölyeler: SpaceFest {0}, Focșani {1}.
+410	artED kursları
+411	Atölyelerden
+412	Atölye {0}
+413	Ben çok yönlü bir görsel sanatçı, televizyonda görüntü yönetmeni, geleneksel ve dijital sanata, sinemaya, fotoğrafa ve blog yazarlığına tutkulu biriyim ve yapay zekâ destekli grafik eğitmeniyim.
+414	Görsele karşı tutkum çok eski zamanlardan (tabii ki benim zamanlarımdan :)) gelir; bu yüzden ilkokulla eş zamanlı olarak Sanat Okulu'na gittim, Sanat Lisesi'yle sürdürdüm ve UNATC Film Fakültesi'nde “Sinema ve Televizyon Görüntüsü” bölümüyle ihtişamlı biçimde taçlandırdım.
+415	Meraklı bir zihnim olduğundan fakülteyi bitirdikten sonra da öğrenmeyi sürdürdüm, özellikle görüntü yaratmak için teknoloji ve dijital araçları, ta ki birkaç {0}B, {1}B grafik ve yapay zekâ programına çok iyi hâkim olana dek.
+416	Birkaç kişisel ve karma sergim oldu, festivallere katıldım ve zaman içinde birkaç ödül aldım; bunların arasında Sanatçı Fotoğrafçılar Derneği Altın Madalyası ve National Geographic Romanya Ödülü de var.
+417	Bu yılın mart ayında Timișoara'da, yapay zekâ yardımıyla oluşturulmuş {0} tuval baskıdan oluşan “fenWOMENall” dijital sanat kişisel sergim oldu; ağustosta Capidava'daki Atlantykron Yaz Akademisi'nde yapay zekâ destekli {1} eserle ikinci sergim “transFIGURES” açıldı ve ekimde Collage Festival {3}'te sergilemek üzere seçilen {2} sanatçıdan biri oldum.
+418	Sergiler ve etkinlikler
+419	mart
+420	“fenWOMENall” dijital sanat kişisel sergisi, Timișoara — tuvale basılmış, yapay zekâ destekli {0} eser.
+421	ağustos
+422	“transFIGURES” kişisel sergisi, Atlantykron Yaz Akademisi, Capidava
+423	Yapay zekâ destekli {0} eser.
+424	ekim
+425	Collage Festival {1}'in {0} sanatçısı arasından seçildi.
+426	aralık
+427	Cultura Dergisi'nde ve Formula AS'ta röportajlar.
+428	Ödüller
+429	Sanatçı Fotoğrafçılar Derneği Altın Madalyası
+430	National Geographic Romanya Ödülü
+431	Basında
+435	röportaj
+436	Ayrıca YouTube'da üç, Facebook'ta bir video yayımlandı; <1>özgün sayfaya</1> bakın.
+437	Eugen Demetercă hakkında
+438	Hakkında
+439	Yol
+440	<1>{0} · mart</1> — “fenWOMENall” dijital sanat kişisel sergisi, Timișoara — tuvale basılmış, yapay zekâ destekli {1} eser.
+441	<1>{0} · ağustos</1> — “transFIGURES” kişisel sergisi, Atlantykron Yaz Akademisi, Capidava — yapay zekâ destekli {1} eser.
+442	<1>{0} · ekim</1> — Collage Festival {2}'nin {1} sanatçısı arasından seçildi.
+443	<1>{0} · aralık</1> — Cultura Dergisi'nde ve Formula AS'ta röportajlar.
+444	Yapay zekâ destekli grafik kursları
+445	Hayatta en önemli şey öğrenmektir! En azından ben öyle düşünüyorum.
+446	Teklif iste
+447	Teklif, kişiselleştirilmiş baskı veya kurs için Eugen Demetercă'ya yazın.
+448	E-posta: <1>eugen@edart.ro</1>
+449	İletişim formu
+450	Gizlilik
+451	Gizlilik, çerezler, koşullar
+452	Bu yeniden uygulama çerez kullanmaz, harici istatistiği yoktur ve hiçbir sunucuya veri göndermez. Seçilen görünüm ve teklif isteği yalnızca tarayıcınızın yerel alanında saklanır ve tarayıcı ayarlarından istediğiniz zaman silinebilir.
+453	Formlar e-posta uygulamanızı açar. “Görünüm” bölümündeki seçenek işaretliyse görseller edart.ro'dan yüklenir; bu durumda edart.ro sunucusu görsel isteğini görür.
+454	Mağazanın resmî gizlilik politikası, çerezleri ve genel koşulları <1>edart.ro</1>'dakilerdir.
+455	Özgün sitenin metinleri
+456	Çerez politikası
+457	{0} Mayıs {1} tarihinden bu yana yürürlükte olan AB “ePrivacy” Direktifi ve elektronik iletişim sektöründe kişisel verilerin işlenmesi ve özel hayatın korunmasına ilişkin {3} Kasım {4} tarihli {2} sayılı Kanun hükümleri uyarınca, bilgisayarlarına çerez gönderilmeden önce web sitesinin tüm ziyaretçilerinin onayı istenir.
+458	Bir sitenin düzgün çalışmasını sağlamak için bazen ziyaretçinin bilgisayarına çerez olarak bilinen küçük veri dosyaları yerleştirilir. Büyük sitelerin çoğu bunu yapar.
+459	Çerezler nedir?
+460	Çerez, bir sitenin onu ziyaret ettiğinizde bilgisayarınıza veya mobil cihazınıza kaydettiği küçük bir metin dosyasıdır. Çerezler sayesinde site bir süre boyunca eylemlerinizi ve tercihlerinizi (oturum açma, dil, yazı boyutu ve diğer görüntüleme tercihleri) hatırlar. Böylece siteye her döndüğünüzde veya bir sayfadan diğerine geçtiğinizde bunları yeniden girmeniz gerekmez.
+461	Çerezler virüs DEĞİLDİR! Düz metin biçimleri kullanırlar. Kod parçalarından oluşmazlar, bu nedenle çalıştırılamazlar ve kendi kendilerine çalışamazlar. Sonuç olarak, yeniden çalıştırılmak veya çoğaltılmak üzere kendilerini kopyalayamaz veya diğer ağlarda çoğaltamazlar.
+462	Üçüncü taraf çerezleri nedir?
+463	Bazı sitelerin belirli içerik bölümleri üçüncü taraflarca / sağlayıcılarca sunulabilir (örn. bir haber kutusu, bir video veya bir reklam). Bu üçüncü taraflar başka bir web sitesi üzerinden çerez yerleştirebilir ve söz konusu web sitesinin sahibi tarafından yerleştirilmedikleri için “third party cookies” olarak adlandırılırlar. Bu çerezler facebook.com veya twitter.com gibi üçüncü taraflardan gelebilir.
+464	Çerezleri nasıl kontrol edebilirsiniz?
+465	Çerezleri istediğiniz gibi kontrol edebilir ve/veya silebilirsiniz — ayrıntılar için aboutcookies.org sitesine bakın. Bilgisayarınızdaki tüm çerezleri silebilir ve çoğu tarayıcıyı yerleştirilmelerini engelleyecek şekilde ayarlayabilirsiniz. Bunu yaparsanız, siteyi her ziyaret ettiğinizde bazı tercihleri elle ayarlamanız gerekebilir.
+466	Genel koşullar
+467	{0}. Kullanım koşullarının kabulü: bu sitenin kullanımı, ziyaretçilerin bu genel koşullara uyması şartıyla ücretsizdir. Site, önceden bildirimle veya bildirimsiz olarak çalışmasını durdurabilir ve kullanım kuralları her zaman değiştirilebilir. Ortaya çıkabilecek ilişkiler veya olası sorunlar Romanya'da yürürlükte olan yasalara tabidir.
+468	{0}. Mülkiyet hakkı: bu sitede yayımlanan görseller/fotoğraflar fikrî mülkiyet haklarına ilişkin yasalarla korunmaktadır ({2} tarihli {1} sayılı Kanun). Bu makalelerdeki herhangi bir yazılı veya resimli materyalin yazarın onayı olmadan çoğaltılması kesinlikle yasaktır.
+469	Gizlilik ve çerezler
+470	artED sitesinin gizlilik ve çerez politikası.
+471	Yasal bilgiler

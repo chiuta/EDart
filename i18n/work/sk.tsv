@@ -1,0 +1,441 @@
+1	Hore
+2	domov
+3	Hlavná ponuka
+4	Jazyk
+5	Hľadať
+6	Hľadať (/)
+7	Vzhľad
+8	Dopyt na ponuku
+9	Ponuka
+10	Vyhľadávanie
+11	Hľadať diela, články, stránky…
+12	Zavrieť
+13	Veľkosť textu
+14	Dielo
+15	Preskočiť na obsah
+16	dopyt na ponuku
+17	© Eugen Demetercă. Diela, texty a ceny patria umelcovi.
+18	Kód: Apache-2.0
+19	bez sledovačov, bez cookies.
+20	↗ Zdieľať stránku
+21	Súkromie a podmienky
+22	Kvalita a zabezpečenie
+23	Motív
+24	Atelier (biely, ako na edart.ro)
+25	Metamorfóza (animovaný)
+26	Galéria (tmavý)
+27	Papier (svetlý)
+28	Vysoký kontrast
+29	Písmo
+30	Verdana (veľmi čitateľné)
+31	=
+32	Systémové
+33	Animácie
+34	Obrázky z edart.ro (inak generované obálky)
+35	Automatická aktualizácia (každých {0} min kontroluje, či existuje nová verzia)
+36	Skontrolovať aktualizácie
+37	Aktualizovať teraz
+38	Preklady boli vytvorené pomocou umelej inteligencie, bez kontroly rodenými hovorcami. Jazyky označené ◐ sú menej spoľahlivé.
+39	Vášeň pre umenie
+40	Multidisciplinárny vizuálny umelec a televízny kameraman (director of photography). Pracuje s tradičným a digitálnym umením, filmom, fotografiou a blogovaním a učí grafiku podporovanú umelou inteligenciou.
+41	Súbežne so základnou školou navštevoval umeleckú školu, potom umelecké lýceum a vyštudoval Filmovú fakultu UNATC, odbor Filmový a televízny obraz. Ďalej sa učil digitálne nástroje na tvorbu obrazu a ovláda niekoľko programov na {0}D, {1}D grafiku a AI.
+42	Zistiť viac…
+43	Portfólio
+44	Portrét Eugena Demetercă
+45	Limitovaná edícia
+46	Otvorená edícia
+47	Fotografia
+48	Keramické hrnčeky
+49	Kovové hrnčeky
+50	Tričká
+51	Hodiny
+52	Kalendáre
+53	Kurzy
+54	Sleduj ma na sociálnych sieťach:
+55	Domov
+56	Články
+57	Na sieťach
+58	O mne
+59	Kontakt
+60	Rumunsky
+61	umenie Eugena Demetercă
+62	Všetko
+81	Božstvo
+82	More mrakov
+83	Kajaky na Neajlove
+84	Východ slnka v Kapadócii
+85	Kotorský záliv
+86	Soľný mlyn
+87	Ranná rosa
+88	Dovolenka
+89	Dovolenka na teba čaká
+90	Zlé mačky
+91	Milí psi
+92	Lúčne kvety
+93	Abstraktné kvety
+94	Kajaky medzi hviezdami (čierny)
+95	Maľované mačky
+96	{0} veselých mačiek
+97	Akvarelové kvety
+98	Mačky v oknách
+99	Kvety s abstraktnými vlnami
+100	Šteňatá v oknách
+101	Farební psi
+102	Dobré mačky
+103	Motýle
+104	Motýle s lúčnymi kvetmi
+105	Motýle s kvetmi
+106	Smaltovaný kovový hrnček
+107	Kajaky medzi hviezdami
+112	Cat lover (biela verzia)
+114	Veselé mačky
+115	Malé šteňatá
+116	Šteňatá a mačky
+117	Veľké šteňatá
+118	Kalendár fenWOMENall
+120	Malý stolový kalendár
+121	Všetky kategórie
+122	Čo hovoria zákazníci
+123	Referencia {0}
+124	Množstevné zľavy
+125	Pri {0} kusoch toho istého produktu získate zľavu <1>{1} %</1>, pri {2} kusoch <2>{3} %</2>.
+126	Kalkulačka používa rovnaké pravidlá ako <1>dopyt na ponuku</1>.
+127	Množstvo
+128	Cena za kus (RON)
+129	Užitočné články
+130	Chcete robiť najlepšie fotografie? Je to jednoduché
+131	Dobrá fotografia vzniká z vedome urobených rozhodnutí, nie z drahého vybavenia.
+132	Fotografia: upravená, alebo neupravená?
+133	Ani oko, ani fotoaparát nepodávajú čistú „realitu“
+134	obe vytvárajú zobrazenie.
+135	Making of „Fire Punk“, alebo ako sa dostať od vajca k ilustrácii
+136	Ako vznikol digitálny portrét „Fire Punk“: umelca nerobí program, ale znalosť kompozície, farby, svetla a anatómie.
+137	Napíšte mi kvôli ponuke, individuálnej tlači diela z Facebooku alebo Instagramu či kvôli kurzom.
+138	Meno
+139	E-mail
+140	Správa
+141	Odoslať e-mailom
+142	Formulár otvorí vašu e-mailovú aplikáciu; žiadne údaje neodosielame na žiadny server. Ak sa neotvorí, napíšte priamo na <1>eugen@edart.ro</1> (adresu označte a skopírujte).
+143	{0} RON (zľava {1} %)
+144	Vyberte kategóriu alebo prezerajte všetky diela.
+145	{0} RON
+146	od {0} RON
+147	Viac ({0})
+148	cena v tabuľke
+149	🔊 Vypočuť
+150	Celý článok na edart.ro
+151	Úplný text prevzatý z edart.ro, © Eugen Demetercă.
+152	Ilustrácie k článku ({0})
+153	Stránka sa nenašla
+154	Adresa neexistuje alebo bola presunutá.
+155	Späť na úvodnú stránku
+156	Ukazovatele výkonu a zabezpečenia tohto webu: merania vykonané pri zostavení a kontroly vykonané práve teraz vo vašom prehliadači.
+157	Skóre Lighthouse
+158	Výkon: {0}/{1}
+159	Výkon
+160	Prístupnosť: {0}/{1}
+161	Prístupnosť
+162	Osvedčené postupy: {0}/{1}
+163	Osvedčené postupy
+166	Zmerané {0}-{1}-{2} · Lighthouse {3} · mobilná emulácia, spomalená sieť {4}G, CPU ×{5}, minifikované JS/CSS, lokálny server bez kompresie · FCP {6} s · LCP {7} s · TBT {8} ms · CLS {9} · zmerané po prerenderovaní
+167	Výkon naživo (táto návšteva)
+168	Meranie…
+169	Zabezpečenie overené práve teraz vo vašom prehliadači
+170	Kontrola…
+171	Použité opatrenia
+172	Content Security Policy (CSP): skripty iba z tejto domény, bez vložených skriptov
+173	Bez cookies, bez sledovania, bez analytiky, bez skriptov a písiem tretích strán
+174	Referrer: strict-origin-when-cross-origin; externé odkazy majú rel=noopener
+175	base-uri a form-action obmedzené na túto doménu; iframy len na Facebook, Instagram a YouTube (nocookie), načítané na požiadanie
+176	Obrázky vo formáte WebP, miniatúry v zoznamoch, lenivé načítanie; sociálne texty a články sa načítavajú po prvom zobrazení
+177	Prístupnosť: odkaz „Preskočiť na obsah“, ovládanie klávesnicou, motívy s vysokým kontrastom, nastaviteľná veľkosť textu, čítanie nahlas, voliteľné animácie
+178	Bez závislostí za behu, bez kroku zostavenia pre web (len pre jednosúborový variant)
+179	Hlásenie zraniteľností: <1>GitHub</1> ·
+181	Obsah: {0} diel, {1} článkov, {2} príspevkov zo sociálnych sietí.
+182	Čas do prvého bajtu
+183	Prvé zobrazenie (FCP)
+184	Najväčší prvok (LCP)
+185	Posuny rozloženia (CLS)
+186	Úplné načítanie
+187	Prenesené údaje
+188	ℹ {0} KiB (bez vyrovnávacej pamäte; {1} znamená z vyrovnávacej pamäte prehliadača)
+189	Sieťové požiadavky
+190	Šifrované spojenie (HTTPS)
+191	Content Security Policy (CSP)
+192	✓ aktívna (skripty len z tejto domény)
+193	Súbory cookie
+194	✓ žiadne
+195	Skripty a štýly tretích strán
+196	✓ žiadne (všetok kód pochádza z tejto domény)
+197	Kontaktované externé hostiteľské servery
+198	ℹ žiadne
+199	Lokálne uložené údaje
+200	ℹ {0} nastavení vzhľadu (len vo vašom prehliadači)
+201	Sledovanie a analytika
+202	✓ bez analytiky, bez sledovacích pixelov, bez fingerprintingu
+203	Príspevky z Facebooku, Instagramu a YouTube.
+204	Zatiaľ neboli importované žiadne príspevky. Sledujte umelca na <1>Facebooku</1> a <2>Instagrame</2>.
+205	Sociálne siete
+206	Otvoriť obrázok
+207	Otvoriť originál →
+208	↗ Zdieľať
+209	Načítať príspevok z Facebooku
+210	príspevok s fotografiou/videom
+211	Prehrať video
+212	Dopyt je prázdny. <1>Vyberte diela z portfólia</1>.
+213	Nízke rozlíšenie (miniatúra) · <1>Zobraziť originál na Facebooku ↗</1>
+214	Zavrieť ponuku
+215	=
+216	Kopírovať odkaz
+217	Skopírujte odkaz:
+218	⏹ Zastaviť
+219	Zadajte aspoň dve písmená.
+220	Každé dielo sa tlačí v obmedzenom počte kusov na plátno napnuté na rám z masívneho dreva. Zápis n/N udáva poradie odtlačku v edícii a cena rastie s približovaním sa ku koncu edície. Certifikát pravosti. Rozmery od {0} cm na kratšej strane (odporúčané minimum {1} cm) až do {2} cm.
+221	Diela bez obmedzenia nákladu. Syntetické alebo bavlnené plátno (bavlna je o {0} % drahšia), na ráme z masívneho dreva. Každé dielo sa dodáva s certifikátom pravosti. Dajú sa objednať aj ako fotografie na fotopapieri, {1}×{2} alebo {3}×{4} cm, v ráme so sklom. Tlačiť sa dajú aj ďalšie diela zo stránok umelca na Facebooku a Instagrame.
+222	Fotografie urobené v priebehu rokov na služobných aj súkromných cestách. Plátno na drevenom ráme alebo fotografie {0}×{1} / {2}×{3} cm v ráme so sklom. Bavlna je o {4} % drahšia ako syntetické plátno.
+223	Hrnčeky s grafikou vytvorenou priamo pre ne: biele, čierne alebo termo (kresba sa objaví len vtedy, keď je v hrnčeku vriaca tekutina). Čierne a termo: +{0} RON. Meno alebo krátky text: +{1} RON.
+224	Takmer každý model keramického hrnčeka sa dá vyrobiť aj ako smaltovaný kovový hrnček; kresba bude kvôli tvaru užšia na výšku. Meno alebo krátky text: +{0} RON.
+225	Bavlnené tričká s grafikou artED, biele alebo čierne, veľkosti S, M, L, XL (nie každá veľkosť existuje pre každý model). Ceny sú v tabuľke, na obrázku, na pôvodnom webe.
+226	Hodiny s hliníkovým puzdrom a grafikou artED vytvorenou pre ne. Dve veľkosti: {0} cm — {1} RON, {2} cm — {3} RON. Meno alebo krátky text: +{4} RON.
+227	Nástenný kalendár s {0} farebnými listami, sviatkami červenou a predchádzajúcim, aktuálnym a nasledujúcim mesiacom na každej strane (A3 alebo A3 oversize). Stolový kalendár má {1} farebných listov, tri mesiace na strane, {2} × {3} mm, štvorcové obrázky. Dá sa personalizovať textom, menom alebo logom; minimálna objednávka {4} ks (veľký) / {5} ks (malý).
+228	Žiadne výsledky.
+229	Kategória
+230	Všetky príspevky ({0})
+231	Vizuálny umelec, kameraman
+232	Články o fotografii, digitálnej grafike a vzniku diel od Eugena Demetercă.
+233	Článok na edart.ro
+234	Skóre Lighthouse, prístupnosť a zabezpečenie webu artED.
+235	Kvalita
+236	Statický web, bez sledovacích cookies, bez zdrojov tretích strán. <1>Zobraziť úplnú správu</1>.
+237	Vyberte si diela, ktoré chcete, a pošlite dopyt Eugenovi Demetercă.
+238	Pridajte diela z portfólia do košíka a pošlite dopyt e-mailom.
+239	Otvoriť formulár
+240	Portfólio
+241	Najnovšie príspevky Eugena Demetercă na Facebooku, Instagrame a YouTube.
+242	Príspevky Eugena Demetercă na Facebooku.
+243	Príspevky Eugena Demetercă na Instagrame.
+244	Príspevky Eugena Demetercă na YouTube.
+245	artED: portfólio a obchod vizuálneho umelca Eugena Demetercă — obrazy v limitovanej a otvorenej edícii, fotografia, hrnčeky, tričká, hodiny, kalendáre a kurzy grafiky s pomocou AI.
+246	(obrázky/vloženia, na požiadanie)
+247	Článok
+248	Nedostupné
+249	🔇 Zvuk
+250	✓ Odkaz skopírovaný
+251	Odkaz skopírovaný ✓
+252	✓ Skopírované
+253	Kopírovanie sa nepodarilo
+254	Obrazy
+255	limitovaná edícia
+256	Táto časť webu je venovaná dielam, ktoré existujú v obmedzenom počte odtlačkov na syntetickom alebo bavlnenom plátne (špeciálna tkanina), napnutom na rám z masívneho dreva. Zápis {0}/{1} znamená, že edícia je pri prvom z {2} dostupných diel, zatiaľ čo {3}/{4} znamená, že z edície s {5} kusmi boli vytlačené už štyri diela. S približovaním sa ku koncu edície bude cena rásť. Tieto diela sú dostupné v rozmeroch od {6} cm na kratšej strane, ale odporúčam aspoň {7} cm, aby ste si vizuálny zážitok užili. Uvedená cena platí pre uvedené rozmery s tlačou na syntetické plátno; bavlnené je drahšie. Rozmery odtlačku môžu byť od {8} cm do {9} cm. Každé dielo sprevádza certifikát pravosti obsahujúci všetky identifikačné údaje.
+257	Môžeme sa tiež porozprávať o tlači ktoréhokoľvek diela z môjho účtu na Facebooku alebo Instagrame.
+258	POZOR: kvôli rozdielom medzi technológiou zobrazenia na obrazovke a technológiou tlače sa môže stať, že farby na plátne/papieri nebudú z {0} % zodpovedať tým, ktoré vidíte na obrazovke!
+259	Fotogaléria
+260	Limitovaná edícia {0}
+261	Farby na obrazovke sa môžu mierne líšiť od vytlačených. Online platba neexistuje: pridajte diela do svojho <1>dopytu na ponuku</1> a pošlite ho umelcovi. Pôvodná stránka: <2>edart.ro/portfolio/tablouri-serie-limitata/</2>.
+262	otvorená edícia
+263	Táto časť webu je venovaná dielam, ktorých počet odtlačkov nie je obmedzený. Okrem tlače na syntetické alebo bavlnené plátno (špeciálna tkanina), napnuté na rám z masívneho dreva, sa väčšina dá objednať aj ako odtlačky {0}×{1} cm alebo {2}×{3} cm na fotopapieri, v ráme so sklom. Uvedené ceny platia pre dva veľkostné varianty fotopapiera a pre tlač na syntetické plátno; bavlnené je o {4} % drahšie. Každé dielo sprevádza certifikát pravosti obsahujúci všetky identifikačné údaje.
+264	Otvorená edícia {0}
+265	Farby na obrazovke sa môžu mierne líšiť od vytlačených. Online platba neexistuje: pridajte diela do svojho <1>dopytu na ponuku</1> a pošlite ho umelcovi. Pôvodná stránka: <2>edart.ro/portfolio/serie-deschisa/</2>.
+266	Táto časť webu je venovaná fotografiám, ktoré som v priebehu rokov urobil na svojich rôznych cestách, pracovných či pre radosť. Okrem tlače na syntetické alebo bavlnené plátno (špeciálna tkanina), napnuté na rám z masívneho dreva, sa väčšina dá objednať aj ako odtlačky {0}×{1} cm alebo {2}×{3} cm na fotopapieri, v ráme so sklom. Uvedené ceny platia pre dva veľkostné varianty fotopapiera a pre tlač na syntetické plátno; bavlnené je o {4} % drahšie. Každé dielo sprevádza certifikát pravosti obsahujúci všetky identifikačné údaje.
+267	Fotografia {0}
+268	Farby na obrazovke sa môžu mierne líšiť od vytlačených. Online platba neexistuje: pridajte diela do svojho <1>dopytu na ponuku</1> a pošlite ho umelcovi. Pôvodná stránka: <2>edart.ro/portfolio/fotografie/</2>.
+269	Keramické hrnčeky
+270	Tu je miesto, kde keramické hrnčeky žiaria nevídanou grafikou, ktorú som vytvoril priamo pre ne! 🙂
+271	Keramické hrnčeky môžu byť biele alebo čierne. Okrem nich, ktoré kresbu ukazujú stále, existujú aj plachšie, termo hrnčeky, ktoré kresbu ukážu len vtedy, keď sa „rozcítia“ (keď je v nich horúca/vriaca tekutina). Čierny a termo hrnček sú o {0} RON drahšie ako biela verzia.
+272	Ktorýkoľvek hrnček sa dá personalizovať menom/krátkym textom za príplatok {0} RON k uvedenej cene.
+273	POZOR: kvôli rozdielom medzi technológiou zobrazenia na obrazovke a technológiou tlače sa môže stať, že farby na hrnčeku nebudú z {0} % zodpovedať tým, ktoré vidíte na obrazovke!
+274	Keramické hrnčeky {0}
+275	Farby na obrazovke sa môžu mierne líšiť od vytlačených. Online platba neexistuje: pridajte diela do svojho <1>dopytu na ponuku</1> a pošlite ho umelcovi. Pôvodná stránka: <2>edart.ro/portfolio/cani-ceramica/</2>.
+276	Tu je miesto, kde kovové hrnčeky žiaria mimoriadnou grafikou, venovanou práve im!
+277	A nepovedal som „venovanou“ nadarmo. Pre kovové hrnčeky sa dá vybrať takmer ktorýkoľvek obrázok z keramických, ale keďže je formát iný, budú kresby užšie na výšku.
+278	Kovové hrnčeky {0}
+279	Farby na obrazovke sa môžu mierne líšiť od vytlačených. Online platba neexistuje: pridajte diela do svojho <1>dopytu na ponuku</1> a pošlite ho umelcovi. Pôvodná stránka: <2>edart.ro/portfolio/cani-metalice/</2>.
+280	Tričká sú dostupné s exkluzívnymi obrázkami a dizajnmi artED, v bielej alebo čiernej farbe, vo veľkostiach S, M, L, XL.
+281	Podľa modelu nemusia byť dostupné všetky veľkosti.
+282	POZOR: kvôli rozdielom medzi technológiou zobrazenia na obrazovke a technológiou tlače sa môže stať, že farby na tričku nebudú z {0} % zodpovedať tým, ktoré vidíte na obrazovke!
+283	Ceny závisia od modelu.
+284	Tričká {0}
+285	Farby na obrazovke sa môžu mierne líšiť od vytlačených. Online platba neexistuje: pridajte diela do svojho <1>dopytu na ponuku</1> a pošlite ho umelcovi. Pôvodná stránka: <2>edart.ro/portfolio/tricouri-bumbac/</2>.
+286	Nástenné hodiny
+287	Nástenné hodiny majú hliníkové puzdro a grafiku artED, ktorú som vytvoril priamo pre ne. Sú dostupné v dvoch veľkostiach s priemerom {0} alebo {1} cm. Tie s {2} cm stoja {3} RON a tie s {4} cm {5} RON.
+288	Za príplatok {0} RON ich možno personalizovať menom alebo krátkym textom.
+289	POZOR: kvôli rozdielom medzi technológiou zobrazenia na obrazovke a technológiou tlače sa môže stať, že farby na hodinách nebudú z {0} % zodpovedať tým, ktoré vidíte na obrazovke!
+290	Hodiny {0}
+291	Farby na obrazovke sa môžu mierne líšiť od vytlačených. Online platba neexistuje: pridajte diela do svojho <1>dopytu na ponuku</1> a pošlite ho umelcovi. Pôvodná stránka: <2>edart.ro/portfolio/ceasuri-perete/</2>.
+292	Nástenný kalendár má {0} farebne potlačených listov. Všetky sviatky sú označené červenou a na každej strane je okrem aktuálneho mesiaca vidieť aj predchádzajúci a nasledujúci. Nástenný kalendár je dostupný v dvoch formátoch: A3 a A3 oversize.
+293	Stolový kalendár má tiež {0} farebných listov, sviatky označené červenou a tri mesiace na každej strane. Mení sa iba veľkosť ({1} x {2} mm) a formát obrázkov, ktorý je štvorcový.
+294	Každý kalendár sa dá personalizovať textom, menom alebo logom firmy pri objednávkach najmenej {0} kusov veľkého a {1} kusov malého kalendára.
+295	POZOR: kvôli rozdielom medzi technológiou zobrazenia na obrazovke a technológiou tlače sa môže stať, že farby na papieri nebudú z {0} % zodpovedať tým, ktoré vidíte na obrazovke!
+296	Kalendáre {0}
+297	Farby na obrazovke sa môžu mierne líšiť od vytlačených. Online platba neexistuje: pridajte diela do svojho <1>dopytu na ponuku</1> a pošlite ho umelcovi. Pôvodná stránka: <2>edart.ro/portfolio/calendare/</2>.
+298	workshopy
+299	Kurzy grafiky a hudby s pomocou umelej inteligencie.
+300	Farby na obrazovke sa môžu mierne líšiť od vytlačených. Online platba neexistuje: pridajte diela do svojho <1>dopytu na ponuku</1> a pošlite ho umelcovi. Pôvodná stránka: <2>edart.ro/portfolio/cursuri/</2>.
+301	Prezentácia obrázkov
+302	Predchádzajúci
+303	Ďalší
+304	▶ Prehrať
+305	🔊 Zvuk
+306	🗣 Čítať nahlas
+307	=
+308	Oddialiť
+309	=
+310	Priblížiť
+311	=
+312	▦ Galéria
+313	⛶ Celá obrazovka
+314	Priblíženie {0} %, obnoviť
+315	Variant
+316	syntetické plátno
+317	napr. {0}/{1}
+318	bavlna +{0} %
+319	🛒 Chcem
+320	pridať do dopytu
+321	Zobraziť dopyt
+322	Podrobnosti
+323	{0} RON (-{1} %)
+324	✓ Pridané
+325	ďakujem!
+326	Galéria
+327	Obrázok {0}
+328	{0} obrázkov
+329	✕ Zavrieť galériu
+330	{0} × {1} cm (fotopapier, rám)
+331	Plátno {0} × {1} cm (syntetické)
+332	Bavlnené plátno (+{0} %)
+333	Text
+334	personalizované meno (voliteľné, +{0} RON tam, kde sa uplatní)
+335	← Predchádzajúci
+336	Ďalší →
+337	Biely hrnček
+338	Čierny
+339	termo +{0} RON
+340	meno +{0} RON
+341	Kovový hrnček
+342	Meno alebo text +{0} RON
+343	takmer každý model keramického hrnčeka
+344	Cena podľa tabuľky na stránke
+345	na objednávku
+346	Biele alebo čierne
+347	Cena: pozri tabuľku kategórie
+348	Hodiny Ø {0} cm
+349	Min. {0} ks na personalizáciu
+350	Obrazy v limitovanej a otvorenej edícii, fotografie, hrnčeky, tričká, hodiny a kalendáre s dielami Eugena Demetercă.
+351	Logo artED
+352	· od {0} RON
+353	Otvoriť interaktívne portfólio
+354	Limitovaná edícia Eugena Demetercă, od {0} RON.
+355	Varianty a ceny
+356	Vybrať a požiadať o ponuku
+357	Celé portfólio
+358	Otvorená edícia Eugena Demetercă, od {0} RON.
+359	Fotografia Eugena Demetercă, od {0} RON.
+360	Keramické hrnčeky Eugena Demetercă, od {0} RON.
+361	Kovové hrnčeky Eugena Demetercă, od {0} RON.
+362	Tričká Eugena Demetercă.
+363	Hodiny Eugena Demetercă, od {0} RON.
+364	Kalendáre Eugena Demetercă, od {0} RON.
+365	Otvoriť v interaktívnom režime
+366	Kurzy a workshopy
+367	Najdôležitejšie v živote je učiť sa!
+368	Aspoň si to myslím.
+369	A tým nemyslím učenie z povinnosti rumunskej školy. Hovorím o učení z čistej radosti z objavovania nových vecí, ktoré nás zaujímajú, ktoré nás obohacujú vo vnútri aj navonok, keď sme odmenení za využitie týchto vedomostí.
+370	Žiaľ, dnešná rumunská škola sa nevyznačuje tým, že by žiakom vštepovala túto túžbu po poznaní; naopak, často dokáže zhasnúť plamienok zvedavosti u malých aj veľkých.
+371	Preto je o to dôležitejšie hľadať alternatívne možnosti učenia u ľudí, ktorí sú zapálení a vynikajúci v tom, čo robia.
+372	Považujem sa tiež za človeka z tejto kategórie, a keďže rád zdieľam vedomosti nazbierané s vášňou, viedol som v priebehu času v Bukurešti aj po celej krajine niekoľko kurzov v odboroch, v ktorých som sa vzdelával: fotografia, {0}D grafika, finančná gramotnosť.
+373	Keďže oblasť umelej inteligencie je veľmi nová a nepozná ju veľa ľudí, tým menej ju učí, v poslednom čase som sa špecializoval na kurzy grafiky s pomocou umelej inteligencie pre začiatočníkov aj pokročilých.
+374	Vediem tiež úvodné kurzy hudby s pomocou umelej inteligencie.
+375	Ako vidíte v časti „O mne“, nie som učiteľ povolaním, ale učím z vášne, pretože viem, že učenie nám otvára viac možností.
+376	Aj keď nie som učiteľ na plný úväzok, neznamená to, že nemám žiadnu odbornú prípravu: na univerzite som absolvoval voliteľný predmet pedagogika a nedávno som dokončil „Školu lektorov Profit Point“.
+377	Kurzy grafiky s pomocou AI môžu byť jednoduché alebo zložité, podľa úrovne vedomostí a prianí účastníkov. Môžu to byť úvodné kurzy o jednom stretnutí v dĺžke {0}/{1} hodín alebo prehlbujúce kurzy o viacerých stretnutiach.
+378	Prečo by vás mohol taký kurz zaujímať?
+379	Pretože umelá inteligencia je v našom živote čoraz prítomnejšia a čoraz viac firiem pri prijímaní zamestnancov oceňuje znalosti z oblasti AI
+380	Pretože vám umelá inteligencia môže pomôcť vyniesť na svetlo nikdy nevídané svety a predstaviť vám mimoriadne postavy. Alebo rovnako „zachytiť“ okamihy každodennej či paralelnej reality.
+381	Pretože môžete podľa ľubovôle skúmať svoje obľúbené témy v rôznych umeleckých smeroch a hrať sa podľa chuti s rôznymi technikami kresby, maľby či sochárstva, bez toho aby ste sa zašpinili.
+382	Ak je váš tvorivý vzmach silný, môžete kombinovať rôzne prúdy a techniky so spektakulárnymi, nevídanými a mimoriadnymi výsledkami.
+383	Pretože vám táto generatívna metóda tvorby môže pomôcť rýchlo si ujasniť svoje vizuálne preferencie a vykryštalizovať váš obľúbený štýl (alebo štýly) tvorby.
+384	Pretože svoje výtvory môžete tlačiť na fotopapier, plátno, hrnčeky, magnety atď. a užívať si ich na fyzickom nosiči, nielen na obrazovke počítača či telefónu. Tieto tlače môžu byť personalizovaným darčekom s veľkým efektom, alebo ich dokonca môžete predávať
+385	Pretože je to mimoriadny zdroj inšpirácie, keď hľadáte nápady pre práce na papieri/kartóne/plátne/stenách atď.
+386	Pretože vám môže pomôcť vytvárať obrázky pre príspevky na sociálnych sieťach, blog, články atď.
+387	Čo sa na tomto kurze naučíte?
+388	Ako vytvárať obrázky s pomocou umelej inteligencie z textu (promptu)
+389	Aká je najlepšia štruktúra promptu, ako text formulovať, aby ste získali požadované výsledky
+390	Ako zadarmo pracovať s viacerými AI generátormi obrázkov
+391	Ako ovplyvniť konečný výsledok pomocou špecializovaných modulov
+392	Ako vytvoriť obrázok z iného obrázka
+393	Ako upraviť obrázok s pomocou AI
+394	Ako upraviť obrázok v klasických editačných programoch (typu Photoshop)
+395	Ako upraviť len časti obrázka
+396	Ako pripraviť na tlač obrázok vygenerovaný AI
+397	Grafika s pomocou umelej inteligencie
+398	Začiatočníci aj pokročilí
+399	Jedno úvodné stretnutie v dĺžke {0}–{1} hodín alebo prehlbujúci kurz o viacerých stretnutiach.
+400	písanie promptov
+401	práca s viacerými bezplatnými generátormi obrázkov
+402	tvorba z obrázka do obrázka (image-to-image)
+403	AI spolu s úpravami v štýle Photoshopu
+404	úprava len časti obrázka
+405	príprava obrázkov z AI na tlač
+406	Hudba s pomocou umelej inteligencie
+407	Úvodný
+408	Úvodné kurzy tvorby hudby s pomocou nástrojov umelej inteligencie.
+409	Termíny ani ceny ďalších stretnutí nie sú oznámené. Na prihlásenie alebo dopyt píšte na <1>eugen@edart.ro</1> alebo cez <2>kontaktnú stránku</2>. Skoršie workshopy: SpaceFest {0}, Focșani {1}.
+410	Kurzy artED
+411	Z workshopov
+412	Workshop {0}
+413	Som multidisciplinárny vizuálny umelec, televízny kameraman, vášnivý pre tradičné a digitálne umenie, film, fotografiu a blogovanie, a lektor grafiky s pomocou umelej inteligencie.
+414	Pre vizuálnu stránku mám vášeň od pradávna (mojich čias, samozrejme :)), preto som súbežne so základnou školou chodil do Umeleckej školy, pokračoval na Umeleckom lýceu a zavŕšil to apoteózou na Filmovej fakulte UNATC, v odbore „Filmový a televízny obraz“.
+415	Keďže mám zvedavú myseľ, učil som sa ďalej aj po dokončení fakulty, najmä technológie a digitálne nástroje na tvorbu obrazu, až som veľmi dobre ovládol niekoľko programov na {0}D, {1}D grafiku a umelú inteligenciu.
+416	Mal som niekoľko samostatných aj spoločných výstav, zúčastňoval som sa festivalov a v priebehu času som získal niekoľko ocenení, medzi nimi Zlatú medailu Asociácie umelcov fotografov a cenu National Geographic Rumunsko.
+417	V marci tohto roka som mal v Timișoare samostatnú výstavu digitálneho umenia „fenWOMENall“ s {0} potlačami na plátne vytvorenými s pomocou umelej inteligencie; v auguste prebehla druhá výstava, „transFIGURES“, s {1} dielami s pomocou AI na Letnej akadémii Atlantykron v Capidave a v októbri som bol jedným z {2} umelcov vybraných na vystavovanie na Collage Festival {3}.
+418	Výstavy a udalosti
+419	marec
+420	Samostatná výstava digitálneho umenia „fenWOMENall“, Timișoara — {0} diel s pomocou AI, vytlačených na plátne.
+421	august
+422	Samostatná výstava „transFIGURES“, Letná akadémia Atlantykron, Capidava
+423	{0} diel s pomocou AI.
+424	október
+425	Vybraný medzi {0} umelcov Collage Festival {1}.
+426	december
+427	Rozhovory v časopise Cultura a vo Formula AS.
+428	Ocenenia
+429	Zlatá medaila Asociácie umelcov fotografov
+430	Cena National Geographic Rumunsko
+431	V tlači
+435	rozhovor
+436	Objavili sa aj tri videá na YouTube a jedno na Facebooku; pozri <1>pôvodnú stránku</1>.
+437	O Eugenovi Demetercă
+438	O
+439	Dráha
+440	<1>{0} · marec</1> — Samostatná výstava digitálneho umenia „fenWOMENall“, Timișoara — {1} diel s pomocou AI, vytlačených na plátne.
+441	<1>{0} · august</1> — Samostatná výstava „transFIGURES“, Letná akadémia Atlantykron, Capidava — {1} diel s pomocou AI.
+442	<1>{0} · október</1> — Vybraný medzi {1} umelcov Collage Festival {2}.
+443	<1>{0} · december</1> — Rozhovory v časopise Cultura a vo Formula AS.
+444	Kurzy grafiky s pomocou AI
+445	Najdôležitejšie v živote je učiť sa! Aspoň si to myslím.
+446	Požiadať o ponuku
+447	Napíšte Eugenovi Demetercă kvôli ponuke, individuálnej tlači alebo kurzu.
+448	E-mail: <1>eugen@edart.ro</1>
+449	Kontaktný formulár
+450	Súkromie
+451	Súkromie, cookies, podmienky
+452	Táto reimplementácia nepoužíva cookies, nemá externé štatistiky a neodosiela údaje na žiadny server. Zvolený vzhľad a dopyt sa ukladajú iba do lokálneho úložiska vášho prehliadača a možno ich kedykoľvek vymazať v nastaveniach prehliadača.
+453	Formuláre otvárajú vašu e-mailovú aplikáciu. Obrázky sa načítavajú z edart.ro, ak je zaškrtnutá voľba v časti „Vzhľad“; v takom prípade server edart.ro vidí požiadavku na obrázok.
+454	Oficiálne zásady ochrany súkromia, cookies a obchodné podmienky obchodu sú tie na <1>edart.ro</1>.
+455	Texty z pôvodného webu
+456	Zásady používania cookies
+457	V súlade so smernicou EÚ „ePrivacy“, platnou od {0}. mája {1}, a s ustanoveniami zákona č. {2} zo dňa {3}. novembra {4} o spracúvaní osobných údajov a ochrane súkromia v odvetví elektronických komunikácií sa pred odoslaním cookies do počítačov všetkých návštevníkov webu vyžaduje ich súhlas.
+458	Aby bola zabezpečená správna prevádzka webu, ukladajú sa niekedy do počítača návštevníka malé dátové súbory, známe ako cookies. Väčšina veľkých webov to robí.
+459	Čo sú cookies?
+460	Cookie je malý textový súbor, ktorý web ukladá do vášho počítača alebo mobilného zariadenia, keď ho navštívite. Vďaka cookies si web na určitý čas pamätá vaše akcie a preferencie (prihlásenie, jazyk, veľkosť písma a ďalšie preferencie zobrazenia). Nemusíte ich tak zadávať znova pri každom návrate na web alebo pri prechode z jednej stránky na druhú.
+461	Cookies NIE SÚ vírusy! Používajú obyčajné textové formáty. Nie sú tvorené časťami kódu, takže sa nemôžu spustiť ani sa samy spúšťať. V dôsledku toho sa nemôžu duplikovať ani replikovať v iných sieťach, aby sa znova spustili alebo replikovali.
+462	Čo sú cookies tretích strán?
+463	Niektoré časti obsahu na určitých weboch môžu poskytovať tretie strany / poskytovatelia (napr. okno so správami, video alebo reklama). Tieto tretie strany môžu ukladať cookies prostredníctvom iného webu a nazývajú sa „third party cookies“, pretože ich neukladá vlastník príslušného webu. Tieto cookies môžu pochádzať od tretích strán, ako je facebook.com alebo twitter.com.
+464	Ako môžete cookies kontrolovať?
+465	Cookies môžete kontrolovať a/alebo mazať podľa ľubovôle — podrobnosti nájdete na webe aboutcookies.org. Môžete vymazať všetky cookies uložené vo svojom počítači a nastaviť väčšinu prehliadačov tak, aby ich ukladanie blokovali. Ak to urobíte, možno budete musieť pri každej návšteve webu ručne nastaviť niektoré preferencie.
+466	Obchodné podmienky
+467	{0}. Prijatie podmienok používania: používanie tohto webu je bezplatné za predpokladu, že návštevníci dodržiavajú tieto obchodné podmienky. Web môže pozastaviť prevádzku s upozornením aj bez neho a pravidlá používania sa môžu kedykoľvek zmeniť. Vzťahy alebo prípadné problémy, ktoré môžu vzniknúť, sa riadia právnymi predpismi platnými v Rumunsku.
+468	{0}. Vlastnícke právo: obrázky/fotografie zverejnené na tomto webe sú chránené zákonmi o právach duševného vlastníctva (zákon č. {1} zo dňa {2}). Kopírovanie akéhokoľvek písomného alebo ilustračného materiálu z týchto článkov bez súhlasu autora je prísne zakázané.
+469	Súkromie a cookies
+470	Zásady ochrany súkromia a cookies webu artED.
+471	Právne informácie

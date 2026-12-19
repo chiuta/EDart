@@ -1,0 +1,217 @@
+1	Torna su
+2	home
+3	Menu principale
+4	Lingua
+5	Cerca
+6	Cerca (/)
+7	Aspetto
+8	Richiesta di preventivo
+9	Menu
+10	Ricerca
+11	Cerca opere, articoli, pagine…
+12	Chiudi
+13	Dimensione del testo
+14	Opera
+15	Vai al contenuto
+16	richiesta di preventivo
+17	© Eugen Demetercă. Le opere, i testi e i prezzi appartengono all'artista.
+18	Codice: Apache-2.0
+19	senza tracciamento, senza cookie.
+20	↗ Condividi la pagina
+21	Privacy e termini
+22	Qualità e sicurezza
+23	Tema
+24	Atelier (bianco, come su edart.ro)
+25	Metamorfosi (animato)
+26	Galleria (scuro)
+27	Carta (chiaro)
+28	Contrasto elevato
+29	Carattere
+30	Verdana (molto leggibile)
+31	=
+32	Sistema
+33	Animazioni
+34	Immagini da edart.ro (altrimenti, copertine generate)
+35	Aggiornamento automatico (controlla ogni {0} min se c'è una nuova versione)
+36	Verifica aggiornamenti
+37	Aggiorna ora
+38	Le traduzioni sono realizzate con l'intelligenza artificiale, senza revisione da parte di madrelingua. Le lingue contrassegnate con ◐ hanno un'affidabilità inferiore.
+39	Passione per l'arte
+40	Artista visivo multidisciplinare e direttore della fotografia (operatore) televisivo. Lavora con l'arte tradizionale e digitale, il cinema, la fotografia e il blogging, e insegna grafica assistita dall'intelligenza artificiale.
+41	Ha frequentato una scuola d'arte parallelamente alla scuola elementare, poi il liceo artistico, e si è diplomato alla Facoltà di Cinema dell'UNATC, sezione Immagine per il cinema e la televisione. Ha continuato a imparare gli strumenti dell'immagine digitale e padroneggia diversi programmi di grafica {0}D, {1}D e di IA.
+42	Scopri di più…
+43	Portfolio
+44	Ritratto di Eugen Demetercă
+45	Serie limitata
+46	Serie aperta
+47	Fotografia
+48	Tazze in ceramica
+49	Tazze in metallo
+50	Magliette
+51	Orologi
+52	Calendari
+53	Corsi
+54	Seguimi sui social:
+55	Home
+56	Articoli
+57	Dai social
+58	Chi sono
+59	Contatti
+60	Rumeno
+61	l'arte di Eugen Demetercă
+62	Tutte
+81	Divinità
+82	Mare di nuvole
+83	Kayak sul Neajlov
+84	Alba in Cappadocia
+85	Baia di Cattaro
+86	Il mulino del sale
+87	Rugiada del mattino
+88	Vacanza
+89	La vacanza ti aspetta
+90	Gatti dispettosi
+91	Cani simpatici
+92	Fiori di campo
+93	Fiori astratti
+94	Kayak tra le stelle (nero)
+95	Gatti dipinti
+96	{0} gatti allegri
+97	Fiori ad acquerello
+98	Gatti alle finestre
+99	Fiori con onde astratte
+100	Cuccioli alle finestre
+101	Cani colorati
+102	Gatti bravi
+103	Farfalle
+104	Farfalle con fiori di campo
+105	Farfalle con fiori
+106	Tazza in metallo smaltato
+107	Kayak tra le stelle
+112	Cat lover (versione bianca)
+114	Gatti allegri
+115	Cuccioli piccoli
+116	Cuccioli e gatti
+117	Cuccioli grandi
+118	Calendario fenWOMENall
+120	Piccolo calendario da scrivania
+121	Tutte le categorie
+122	Cosa dicono i clienti
+123	Testimonianza {0}
+124	Sconti per quantità
+125	Con {0} pezzi dello stesso prodotto ottieni il <1>{1}%</1> di sconto, e con {2} pezzi il <2>{3}%</2>.
+126	Il calcolatore usa le stesse regole della <1>richiesta di preventivo</1>.
+127	Quantità
+128	Prezzo unitario (RON)
+129	Articoli utili
+130	Vuoi scattare le foto più belle? È semplice
+131	Una bella fotografia nasce da decisioni prese consapevolmente, non da un'attrezzatura costosa.
+132	La fotografia: elaborata o non elaborata?
+133	Né l'occhio né la fotocamera restituiscono la “realtà” pura
+134	entrambi costruiscono una rappresentazione.
+135	Making of “Fire Punk”, ovvero come si arriva dall'uovo all'illustrazione
+136	Come è nato il ritratto digitale “Fire Punk”: non è il programma a fare l'artista, ma la conoscenza di composizione, colore, luce e anatomia.
+137	Scrivimi per un preventivo, una stampa personalizzata di un'opera vista su Facebook o Instagram, oppure per i corsi.
+138	Nome
+139	E-mail
+140	Messaggio
+141	Invia per e-mail
+142	Il modulo apre la tua app di posta; non inviamo dati a nessun server. Se non si apre, scrivi direttamente a <1>eugen@edart.ro</1> (seleziona e copia l'indirizzo).
+143	{0} RON (sconto {1}%)
+144	Scegli una categoria o sfoglia tutte le opere.
+145	{0} RON
+146	da {0} RON
+147	Altre ({0})
+148	prezzo in tabella
+149	🔊 Ascolta
+150	Articolo completo su edart.ro
+151	Testo integrale importato da edart.ro, © Eugen Demetercă.
+152	Illustrazioni dell'articolo ({0})
+153	Pagina non trovata
+154	L'indirizzo non esiste o è stato spostato.
+155	Torna alla home
+156	Indicatori di prestazioni e sicurezza di questo sito: misurazioni effettuate in fase di compilazione e verifiche eseguite proprio ora, nel tuo browser.
+157	Punteggi Lighthouse
+158	Prestazioni: {0}/{1}
+159	Prestazioni
+160	Accessibilità: {0}/{1}
+161	Accessibilità
+162	Buone pratiche: {0}/{1}
+163	Buone pratiche
+166	Misurato il {0}-{1}-{2} · Lighthouse {3} · emulazione mobile, rete {4}G rallentata, CPU ×{5}, JS/CSS minificati, server locale senza compressione · FCP {6} s · LCP {7} s · TBT {8} ms · CLS {9} · misurato dopo il prerendering
+167	Prestazioni in tempo reale (questa visita)
+168	Misurazione in corso…
+169	Sicurezza verificata ora, nel tuo browser
+170	Verifica in corso…
+171	Misure applicate
+172	Content Security Policy (CSP): script solo da questo dominio, nessuno script inline
+173	Niente cookie, niente tracciamento, niente analisi, niente script o font di terze parti
+174	Referrer: strict-origin-when-cross-origin; i link esterni hanno rel=noopener
+175	base-uri e form-action limitati a questo dominio; iframe solo verso Facebook, Instagram e YouTube (nocookie), caricati su richiesta
+176	Immagini in formato WebP, miniature per gli elenchi, caricamento differito; i testi social e gli articoli si caricano dopo la prima visualizzazione
+177	Accessibilità: link «Vai al contenuto», navigazione da tastiera, temi ad alto contrasto, dimensione del testo regolabile, lettura vocale, animazioni facoltative
+178	Nessuna dipendenza in esecuzione, nessuna fase di compilazione per il sito (solo per la variante a file singolo)
+179	Segnalazione di vulnerabilità: <1>GitHub</1> ·
+181	Contenuto: {0} opere, {1} articoli, {2} post dai social.
+182	Tempo al primo byte
+183	Primo rendering (FCP)
+184	Elemento più grande (LCP)
+185	Spostamenti del layout (CLS)
+186	Caricamento completo
+187	Dati trasferiti
+188	ℹ {0} KiB (senza cache; {1} significa dalla cache del browser)
+189	Richieste di rete
+190	Connessione cifrata (HTTPS)
+191	Content Security Policy (CSP)
+192	✓ attiva (script solo da questo dominio)
+193	Cookie
+194	✓ nessuno
+195	Script e stili di terze parti
+196	✓ nessuno (tutto il codice proviene da questo dominio)
+197	Host esterni contattati
+198	ℹ nessuno
+199	Dati salvati in locale
+200	ℹ {0} impostazioni di aspetto (solo nel tuo browser)
+201	Tracciamento e analisi
+202	✓ niente analisi, niente pixel di tracciamento, niente fingerprinting
+203	Post da Facebook, Instagram e YouTube.
+204	Non è stato ancora importato alcun post. Segui l'artista su <1>Facebook</1> e <2>Instagram</2>.
+205	Social network
+206	Apri l'immagine
+207	Apri l'originale →
+208	↗ Condividi
+209	Carica il post di Facebook
+210	post con foto/video
+211	Riproduci il video
+212	La richiesta è vuota. <1>Scegli le opere dal portfolio</1>.
+213	Bassa risoluzione (miniatura) · <1>Vedi l'originale su Facebook ↗</1>
+214	Chiudi il menu
+215	=
+216	Copia il link
+217	Copia il link:
+218	⏹ Ferma
+219	Scrivi almeno due lettere.
+220	Ogni opera è stampata in un numero limitato di esemplari, su tela montata su telaio in legno massello. La notazione n/N indica la posizione della stampa nella serie, e il prezzo sale man mano che la serie si avvicina alla fine. Certificato di autenticità. Dimensioni da {0} cm sul lato corto (consigliato minimo {1} cm), fino a {2} cm.
+221	Opere senza limite di tiratura. Tela sintetica o in cotone (il cotone costa il {0}% in più), su telaio in legno massello. Ogni opera è accompagnata da un certificato di autenticità. Si possono ordinare anche come fotografie su carta fotografica, {1}×{2} o {3}×{4} cm, in cornice con vetro. Si possono stampare anche altre opere dalle pagine Facebook e Instagram dell'artista.
+222	Fotografie scattate nel corso degli anni, in trasferte di lavoro e personali. Tela su telaio in legno oppure fotografie {0}×{1} / {2}×{3} cm in cornice con vetro. Il cotone costa il {4}% in più rispetto alla tela sintetica.
+223	Tazze con grafiche realizzate appositamente per loro: bianche, nere o termiche (il disegno compare solo quando nella tazza c'è un liquido bollente). Nere e termiche: +{0} RON. Un nome o un breve testo: +{1} RON.
+224	Quasi ogni modello di tazza in ceramica si può realizzare anche su tazza in metallo smaltato; il disegno sarà più stretto in altezza a causa della forma. Nome o breve testo: +{0} RON.
+225	Magliette in cotone con grafiche artED, bianche o nere, taglie S, M, L, XL (non tutte le taglie esistono per ogni modello). I prezzi sono in una tabella in un'immagine sul sito originale.
+226	Orologi con cassa in alluminio e grafiche artED create per loro. Due misure: {0} cm — {1} RON, {2} cm — {3} RON. Un nome o un breve testo: +{4} RON.
+227	Calendario da parete con {0} fogli a colori, festività in rosso e mese precedente, corrente e successivo su ogni pagina (A3 o A3 oversize). Il calendario da scrivania ha {1} fogli a colori, tre mesi per pagina, {2} × {3} mm, immagini quadrate. Personalizzabile con testo, nome o logo; ordine minimo {4} pz. (grande) / {5} pz. (piccolo).
+228	Nessun risultato.
+229	Categoria
+230	Tutti i post ({0})
+231	Artista visivo, direttore della fotografia
+232	Articoli su fotografia, grafica digitale e realizzazione di opere, di Eugen Demetercă.
+233	L'articolo su edart.ro
+234	Punteggi Lighthouse, accessibilità e sicurezza del sito artED.
+235	Qualità
+236	Sito statico, senza cookie di tracciamento, senza risorse di terze parti. <1>Vedi il rapporto completo</1>.
+237	Scegli le opere che desideri e invia una richiesta di preventivo a Eugen Demetercă.
+238	Aggiungi le opere al carrello dal portfolio e invia la richiesta per e-mail.
+239	Apri il modulo
+240	Il portfolio
+241	Post recenti di Eugen Demetercă da Facebook, Instagram e YouTube.
+242	Post di Eugen Demetercă da Facebook.
+243	Post di Eugen Demetercă da Instagram.
+244	Post di Eugen Demetercă da YouTube.
