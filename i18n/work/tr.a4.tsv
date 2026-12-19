@@ -1,0 +1,100 @@
+771	Instagram'daki bazı profillere bir göz at.
+772	Birbirinin aynısı iki tane bulursan… demek ki biri kopyalanmış, “inşa edilmemiş”! 😉
+773	Ve en başta sorduğum soruya dönüyorum:
+774	Kim haklı? Görüntüyü az ya da çok işleyenler mi, yoksa ona hiçbir şey yapmayanlar mı?
+775	Cevap şu: Hiç sonradan işlemeyen de, aşırı işleyen de aynı ölçüde haklı!
+776	Çünkü bu, kişisel tercihlerin, kendi vizyonunun meselesi!
+777	Sana ise dünyaya dair o kişisel bakış hoş gelebilir de gelmeyebilir de.
+778	Zaten işlenmiş bir görüntüyü işleyerek dış gerçekliği hiçbir şekilde değiştirmediğin sonucuna vardıysan, hadi bakalım…
+779	Bir görüntüyü ne zaman sonradan işlemek uygun olur?
+780	Bir görüntünün makineden mükemmel çıkması için, deklanşöre basıldığı anda makinenin tüm parametrelerinin fotoğrafı çekilecek sahnenin özelliklerine uygun ayarlanmış olması gerekir.
+781	Bu, çeşitli nedenlerle her zaman olmaz; bu yüzden bazı fotoğraflar daha açık (aşırı pozlanmış), daha koyu (az pozlanmış), daha mavi ya da daha sarı çıkar; beyaz dengesinin (white balance) ne kadar iyi ayarlandığına bağlı olarak. Bu durumda, çekim sırasındaki bu kusurları düzeltmek için sonradan işleme yapmak uygundur.
+782	Bu, düzeltme amaçlı işlemedir; yazının kapak fotoğrafında yaptığım gibi.
+783	Bir başka işleme türü ise “yorumlayıcı” olandır; burada programların parametreleriyle oynayarak daha önce görülmemiş görüntüler ve efektler yaratırsın!
+784	İşlemeden söz açılmışken, bazı görüntü formatlarının bu işlem için diğerlerinden daha uygun olduğunu bilmekte fayda var.
+785	Neredeyse tüm dijital makinelerin verdiği .JPEG formatındaki görüntüye gelince, o zaten sıkıştırılmış ve makinenin algoritmalarıyla epeyce işlenmiştir. Hemen kullanılabilmesi avantajıdır ve görüntüyü özel bir programda sonradan işlemek istemediğinde en iyi seçimdir.
+786	Sonradan işleme ilgini çekiyorsa, RAW formatındaki (kaydedilen verinin ham, işlenmemiş biçimi) görüntü en uygunudur; çünkü görsel bilgiyi sensörün kaydettiği haliyle korur. Kartta .JPEG'den daha fazla yer kaplar ama işleme sırasında sana en büyük esnekliği sunar. RAW formatındaki bir görüntü, karşılığı olan .JPEG'den daha az çekici görünür; tam da işlenmemiş olduğu ve işleme sırasında sana çok daha fazla esneklik sağladığı için.
+787	RAW görüntü
+788	Doğrudan makineden JPEG görüntü
+789	JPEG formatının aksine, RAW'da pozlamayı, kontrastı, beyaz dengesini, netliği çok daha geniş bir aralıkta ayarlayabilirsin. Kullandığın programa bağlı olarak, yalnızca görüntünün belirli öğeleriyle (parlak bölgeler, gölgeler ya da siyah bölge) inceden inceye oynayabilir veya sanal bir fırça yardımıyla yalnızca belirli bölgeleri değiştirebilirsin.
+790	Tam olarak anlaman için, hadi nasıl göründüğüne bakalım…
+791	RAW görüntünün işlenmesi
+792	Gördüğün gibi, konu olarak muhteşem ama görsel olarak pek çekici değil: kontrastsız, doygunluksuz ve bulutların olduğu bölgede neredeyse ayrıntısız.
+793	Hadi ona neler yapabileceğimize bakalım. Ayarları şöyle değiştirdim:
+794	• -{0} Parlak bölgeler (highlights)
+795	• +{0} Gölgeler (shadows)
+796	• +{0} Beyazlar (whites)
+797	• +{0} Berraklık (clarity)
+798	• +{0} Doygunluk (saturation)
+799	Görüntüye hiçbir şey eklemediğimi ve çıkarmadığımı fark etmeni istiyorum. Ama işlemenin getirdiği iyileştirmeler ortada, değil mi?
+800	Bulutların olduğu bölgeyi daha da iyi çözmek için aşağıdaki ayarlarla degrade nötr yoğunluk filtresi kullandım:
+801	• -{0} Pozlama (exposure)
+802	• -{0} Doygunluk (saturation)
+803	Renklerin doygunluğunu ayrıca seçici olarak şöyle artırdım:
+804	• +{0} Sarı (yellow)
+805	• +{0} Yeşil (green)
+806	• +{0} Mavi (blue)
+807	Netliği değiştirme bölümüne de girdim:
+808	• +{0} Keskinlik (sharpening)
+809	Gürültü azaltma (noise reduction) bölümünde ise şöyle değiştirdim:
+810	• {0} Parlaklık (luminance)
+811	• {0} Renk (color)
+812	Bu değişiklikleri %{0} büyütülmüş görüntü üzerinde yapmak iyidir.
+813	Kadrajın kenarlarını da vinyet seçeneğiyle, parlaklık önceliğine (highlight priority) ayarlayıp Amount'ta -{0} vererek biraz karardım.
+814	Yukarıdaki değişiklikler bazı bölgeleri çözerken bazılarını değiştirdiği için ilk ayarlara döndüm ve son değişiklikleri yaptım:
+815	• +{0} Parlak bölgeler (highlights)
+816	• +{0} Siyahlar (blacks)
+817	Başladığım görüntüyle son görüntü arasında sanki bir fark var, değil mi? 😀
+818	DİKKAT: İşleme adımları bu görüntüye ve benim zevklerime özgüdür. Diğer görüntüler kişiselleştirilmiş bir yaklaşım gerektirir.
+819	İşleme seçenekleri .JPEG olarak çekilmiş fotoğraflar için de aynıdır; yalnız işleme aralığı çok daha dardır ve aşırı pozlanmış ya da az pozlanmış bölgelerde çabucak ayrıntısız kalırsın.
+820	Sonradan işlemeye girişmeye değeceğini düşünüyorsan, elinin altında birkaç…
+821	İşleme programları
+822	En bilinen ve en performanslı programlardan biri Lightroom. Adobe'nin programı ihtiyacın olan her şeye (fotoğraf yönetimi kısmı dahil) ve üstüne daha birçok şeye sahip; bunlar arasında fırça kullanarak görüntünün belirli bölümlerinde yapabileceğin ayarlamalar da var. Ticari bir program olduğu için ödeme yaparsın, hem de aylık olarak, {0} avrodan başlayarak.
+823	Kumbaradan para çıkarmak istemiyorsan, ücretsiz programlar da var. .RAW en iyi seçim olduğu için, bu formatla iyi çalışan iki bedava program öneriyorum: RawTherapee ve LightZone.
+824	LightZone'u indirebilmek için önce sitede kayıt olman gerekiyor.
+825	Her iki program da .RAW formatıyla mükemmel iş çıkarıyor; sana da hangisinin sana uyduğunu görmek için ikisini de denemek kalıyor.
+826	Elbette bunlar sana uymazsa başka programlar da var. Bu durumda bir Google araması sorununu çabucak çözer.
+827	Başta Cristian'ın andığı için, kısaca bir bakalım…
+828	HDR nedir?
+829	HDR, High Dynamic Range'in (Geniş Dinamik Aralık) kısaltmasıdır ve birçok fotoğraf makinesi ile cep telefonunda bulunan bir işlevdir.
+830	Kısacası HDR seçeneği, art arda farklı pozlamalarla birkaç fotoğraf çekilmesini, ardından bunların tek bir fotoğrafta birleştirilmesini içerir.
+831	Nihai fotoğraf hem gölge hem de aydınlık bölgelerde ayrıntı içerir; ilk fotoğraf setinden doğru pozlanmış bölgeleri korur. Bir HDR fotoğraf için çekilen görüntü sayısı değişir ama genellikle üç fotoğraftır.
+832	Bu, açıkça farklı türden bir görüntü; hoşuna gidip gitmemesi ise yalnızca kendi zevklerine bağlı. 😉
+833	Son söz
+834	Bu yazıyla sana, ne gözün ne de fotoğraf makinesinin gerçekliği olduğu gibi yeniden üretmediğini, yalnızca ona dair özel ve kişisel bir temsil oluşturduğunu göstermek istedim. Gözlerinle ya da görüntüyü fotoğraf makinesiyle yakalayarak, kökeni çevreleyen gerçeklikte yatan ama onunla özdeş olmayan kendi dünyanı yaratırsın.
+835	Görüntünün bir fotoğraf makinesiyle kaydedilme süreci büyük bir yaratıcı potansiyele sahiptir; sana uygun bir seçenek olduğunu hissediyorsan bu potansiyel sonradan işlemeyle artırılabilir.
+836	Akılda tutmanı istediğim şey, fotoğrafta “doğru” ya da “yanlış” diye bir şey olmadığı, yalnızca sana uyan ya da uymayan seçeneklerin olduğu.
+837	Bu yüzden olabildiğince keşfet ve sana en çok uyan yolu seç!
+838	Genel olarak bu hayattaki birçok şey basittir. Ta ki onları yapmaya girişene kadar; o zaman çabucak karmaşıklaşır ve birçok yönü ortaya çıkar.
+839	Dijital grafikte de durum böyle; ister iki ister üç boyutlu olsun.
+840	Kağıt ya da tuval üzerinde değilse, bilgisayarda görsel bir işin çok kolay ve süper hızlı yapıldığını düşünen epeyce insan var.
+841	Peki, gerçekten öyle!
+842	Yalnız bu, az sayıda durum için ve basit şeyler için geçerli. Aksi halde karmaşık görünen şey gerçekten karmaşıktır. Hatta basit görünen birçok şey bile aslında karmaşıktır.
+843	Bilgisayarda bir grafik programında herhangi bir şey yapabilmek için önce onu tanımalı, ne yaptığını bilmelisin. Ve düzgün bir şey elde edebileceğin her program… resmen karmaşık!
+844	Hayatında bir kez bile Photoshop'u duymamış biri var mı?
+845	Bir ara internette bir yerde, programda yapabileceğin {0} işlemden fazla olduğunu söyleyen bir yazı gördüm. İşlemlerin sırasının sonunda elde ettiğin şey için çok önemli olduğunu da hesaba katarsam, sonsuz sayıda olasılığa varıyorum.
+846	Photoshop hakkında bir şeyler bildiğimi düşünmek hoşuma gidiyor ama hiçbir şekilde yapabildiği her şeyi öğrendiğimi söyleyemem. Hep yeni bir şeyle karşılaşıyorum.
+847	Photoshop ise {0}D grafik için özel bir program. Söz konusu {1}D olduğunda karmaşıklık birdenbire artıyor. Haklı olup olmadığımı görmek için {2}DMax'e, Maya'ya ya da ZBrush'a bir göz atın.
+848	Sonuç?
+849	Herhangi bir programdan tatmin edici sonuçlar almak istiyorsan, onunla basit bir dostluğun ötesine geçmeli, çalışma biçimine, arayüzüne ve komutlarına iyice aşina olmalısın.
+850	Ama bu yetmez!
+851	Herhangi bir programı ne kadar iyi tanırsan tanı, bu mutlaka WOW dedirten sonuçlara ulaşacağın anlamına gelmez!
+852	Söz konusu programlar özünde birer araçtır; yani biraz daha karmaşık fırçalar ya da keskiler. Ne yaptıklarını bilsen bile, onları yetkin biçimde kullandığın anlamına gelmez.
+853	Örneğin, hemen hemen herkes gibi ben de bisturinin ne olduğunu bilirim. Bir sapı ve çok iyi bilenmiş bir bıçağı olduğunu bilirim. Onunla rahatça çeşitli şeyleri kesebilirim, dikkatli olmazsam kendimi bile. Ama bu bilgilerin hiçbiri beni cerraha dönüştürmez. Anatomi öğrenimi yıllarından (uygulama yıllarından hiç söz etmiyorum) tamamen yoksunum ve ihtiyaç içindeki biri için benim cerrahlık yapmam hiç de iyi olmaz.
+854	Görsel yaratımda da durum aynı. Kompozisyon, renk, ritim, ışık, anatomi (cerrahlar için olan tıbbi değil, sanatsal anatomi) bilgin yoksa herhangi bir programı kusursuz bilmenin faydası yok. Bence son söylediklerim, bir usta ile bir üstat arasındaki farkı yaratır.
+855	Beni arada sırada görsel alanda bir şeyler yapma isteği tutuyor. Yakın geçmişte fraktallar beni sardı ve biçimlerle, renklerle, ritimlerle oynadım. Yani biraz soyuttum.
+856	Daha da yakın geçmişte, gerçekliğe dökülmeyi isteyen figüratif bir ihtiyaç sızdı içeri. Figüratif ise figürden gelir, o da karakter demektir; bu yüzden anatominin önemli bir rolü var. Anatomi bilgilerim kötü paslanmış olduğundan onları tazelemem gerekiyordu; bu yüzden kemikler, kaslar ve tendonlar arasındaki dalışlarımla birlikte, organik modelleme söz konusu olduğunda PROGRAM olan “ZBrush {0}” öğreticilerini de hevesle izledim.
+857	Keşiflerimin sonucu aşağıda, ateş saçlı punk karakterde ve bir bilimkurgu hikayesinde somutlaştı.
+858	Peki beni buraya getiren adımlar nelerdi?
+859	Hemen görelim!
+860	Yumurta
+861	Bizim dünyamızda birçok köken bir… yumurtayla başlar.
+862	İster timsah, ister devekuşu yumurtası olsun, ister bir yumurta hücresi, adı yine yumurtadır; benim punk karakterim de dünyaya ancak bir yumurtadan çıkabilirdi, bu durumda sanal bir yumurtadan.
+863	ZBrush, sanal uzaydaki geometriyi “brush”lar, yani fırçalar aracılığıyla işler ve değiştirir. Her fırçanın kullanıcının değiştirebildiği belirli bir etkisi vardır. Çok sayıdaki fırça arasından çoğunlukla “move“, “standard“, “claybuildup“, “claytubes“, “smooth“, “pinch” fırçalarını kullandım ve neredeyse tamamen programla birlikte geldikleri haliyle. Bunlar, hızlı erişim için yerleştirdiğim arayüzün alt kısmındaki simgelerdir.
+864	Modelleme
+865	Figüratif bir heykele yaklaşırken, ister atölyede kille ister sanal ortamda yap, yaklaşım aynıdır.
+866	Önce büyük birincil biçimlerle ve aralarındaki oranlarla, yani başın, gövdenin, kolların ve bacakların hacimleriyle ilgilenirsin. Bunların üzerine burun, kulaklar, dudaklar vb. ikincil biçimler oturtulur, en sonunda da üçüncül olanlara geçilir: gözeneklerin, kırışıkların, yara izlerinin, benlerin, damarların ince ayrıntıları.
+867	Evet, doğal eğilimin, ZBrush'ın bu kadar tanındığı üçüncül ayrıntı düzeyine mümkün olduğunca çabuk ulaşmak olduğunu biliyorum; ama ilk iki düzeyde çözülmemiş bir heykel, ne kadar ayrıntılandırılmış olursa olsun, kötü bir heykeldir.
+868	ZBrush'ta birincil biçimlere az sayıda poligonla (modelin kurulduğu yüzeyciklerle), ikincil olanlara orta sayıda, üçüncül olanlara ise modelde istediğin en ince ayrıntıları verebilecek kadar çok poligonla yaklaşmak iyidir.
+869	Yukarıdaki ilkeleri izleyerek, bir yanda yapılan işlemleri orta eksen boyunca kusursuzca kopyalayan yansıtma işlevini (“symmetry”) kullanabilmek için karakterin modellemesine nötr bir pozisyonda başladım.
+870	Bu tatmin edici aşamaya geldikten sonra ifade üzerinde çalışmaya başladım ve karaktere daha fazla inandırıcılık kazandırmak için simetri modundan çıktım; çünkü gerçekte kusursuz simetrik yüzler yoktur.

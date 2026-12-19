@@ -1,0 +1,56 @@
+871	Ardından kafanın döndürülmesi geldi; bunu birkaç adımda yaptım ve her adımda kaçınılmaz olarak ortaya çıkan geometri kusurlarını düzelttim.
+872	Birincil ve ikincil aşamalar tamamlanınca, gözenek ve cilt dokusu içeren çeşitli görüntülerden yararlanarak ayrıntılandırmaya geçtim; ama gerek duyduğum yerlerde elle de müdahale ettim.
+873	Cildin dokulandırılması
+874	Modelleme ayrıntıları bitince, tekstürleme aşamasına, yani cilde renk eklemeye ve maddesellik kazandırmaya geçtim.
+875	Portre söz konusu olduğunda, yüzü üç bölgeye ayıran, kromatik bölgeler kuramı denen bir kuram vardır:
+876	• kafatasının üst kısmının ve alnın, kemiklerin cildin yüzeyine yakın olduğu sarı bölgesi
+877	• alından dudaklara kadar uzanan, damardan daha zengin kırmızı yüz bölgesi
+878	• rengini cilt yüzeyindeki kıl köklerinden alan, çenenin ve çene kemiğinin mavi bölgesi
+879	Bu, gözlemden doğmuş bir kuram olduğundan, yalnızca dijital grafikte değil, büyük ustaların birçok resminde de görülebilir.
+880	Öte yandan cildin ışıkla kendine özgü bir biçimde etkileşen birkaç katmanı vardır. Cildin doğal biçimde yansıtılması sanatçılar için her zaman bir meydan okuma olmuştur; özellikle de bilgisayarı ifade aracı olarak kullananlar için.
+881	Cilt birkaç katmandan oluştuğu için ben de onu böyle boyamaya çalıştım. Temel rengin doygunluğu azaltılmış sarı katmanının üzerine, bölgeler kuramına göre doygun renkler uyguladım.
+882	Korkmayın, biliyorsunuz ki böyle kalmayacak! 🙂
+883	Bölgelere uygun renkleri uyguladıktan sonra fırçayla gelip düzgünlüğü, cildin yüzeyinin altındaki kan damarlarını taklit eden çeşitli izlerle “bozdum”. Bunların hepsinin üzerine, renk farklarını yumuşatacak ve dengeleyecek, düşük opaklıkta temel renkten bir katman daha ekledim.
+884	Yukarıdaki dokuyu programın “skin shade4” malzemesiyle birleştirdim; bazı parametrelerini de ben değiştirdim.
+885	Doku ile malzeme de aşağıda görüldüğü gibi birleşti.
+886	Saç, dövme ve devreler
+887	Bir punk denince akla ilk gelen şey saç kesimidir. Ateşli arkadaşım başını dik tutmak istediğine göre, saçlarının da buna uygun olması gerekiyordu. ZBrush o kadar becerikli ki saç oluşturmak için mükemmel olan “FiberMesh” seçeneğini sunuyor. Üstelik o kadar esnek ki rahatlıkla çimen, yaprak ya da tüy de yapabilirsin.
+888	İşin güzel yanı, FiberMesh'in her saç teli için gerçekten poligonlar oluşturması ve bunları ihtiyacına göre değiştirebilmen. Bu, ilk seferde mükemmel çıktığı anlamına gelmez.
+889	İlk ayarlarla arkadaşımı başında küçük bir süpürgeyle süsledim.
+890	Bu aşamadan itibaren “move“, “smooth” fırçalarının ve programdaki saça özgü fırçaların (grooming brushes) yardımıyla, biraz çabadan sonra şuraya vardım:
+891	Kendine saygısı olan hiçbir punk en az bir dövme olmadan var olmadığı için, Photoshop'ta ona stilize ejderhalardan oluşan bir dövme yapmaya koyuldum.
+892	En yüksek ayrıntı düzeyinde, ihtiyacım olduğu gibi oturması için ayarladıktan sonra onu ZBrush'taki ZAppLink yardımıyla geometri üzerine yansıttım.
+893	Kafatasındaki devre izleriyle de aynısını yaptım: önce Photoshop'ta çizdim, sonra ZBrush'ta kullandım.
+894	Görsel çekiciliğe bir artı katmak için alevler içindeki arkadaşıma bir hediye yaptım: kuru kafa biçimli bir küpe kılığında bir mikro bilgisayar.
+895	Işık ve render
+896	Dövmeyi ve devre izlerini nihai görüntüde ışık yayan öğeler olarak “gördüğüm” için, punk karakterin izleyiciye bakan tarafının gölgede olması gerekiyordu. Bu yüzden ZBrush'taki ana ışığı karakterin arkasına yerleştirdim, ortam ışığını ise oldukça düşük bir yoğunlukta tuttum.
+897	Tüm bu aşamalardan sonra son render için hazırdım. Ayarlarla şu şekilde oynadım:
+898	Ve ondan çok iyi kalitede yüksek çözünürlük istediğim için nihai görüntünün çıkması epey sürdü!
+899	Yuhuu! 🙂
+900	Photoshop'ta son dokunuşlar
+901	Ona “nihai” demiş olsam da, render görüntü oluşturmanın son adımı değil, ikinci bir çalışma turunun, yani Photoshop'taki turun ilk adımıydı.
+902	Bu render'a ek olarak, işleme sırasında yardımıma koşacak, görüntünün başka varyantlarını da ZBrush'tan kaydettim.
+903	Bunlardan bazılarını ZBrush, belirli düğmeleri etkinleştirip ona söylersen render sırasında kendisi üretebilir.
+904	Diğerlerini ise daha fazla esneklik için ayrıca ben çıkardım.
+905	Photoshop'ta nihai render temel katman oldu; üzerine doygunluğu biraz artırmak için “overlay” modunda “flat color” (yalnızca renk, gölgesiz) katmanını koydum.
+906	Bunların üzerine “screen” modunda kontur ışığı katmanını koydum ve renksiz gölge katmanının yardımıyla biraz yumuşatarak şuraya vardım:
+907	“AmbientOcclusion” katmanı, gölgedeki bölgeleri daha da vurgulamak için işime yaradı; sonraki ışık efekti için yararlı bir adım.
+908	Görünen gözün biraz gerçekçilik kazanması gerekiyordu; ben de buna uydum ve bu vesileyle ona biraz da makyaj ekledim.
+909	Işık efekti için devreleri vurgulayarak başladım, dövmeyi ve devreleri saçla birlikte elle “aydınlatarak” devam ettim ve saçın ve devrelerin üzerine, karışım modu olarak “color burn” ile kırmızı-turuncu bir katman ekleyerek bitirdim.
+910	Punk arkadaşımı siyah arka planda bırakabilirdim ama tamamlayıcı renklerde bir arka planda daha iyi görüneceği aklımdan geçti. Oynamak için üç görüntü seçtim.
+911	Onları “duplicate” ve çeşitli karışım modlarıyla, bildiğiniz sonuca varana kadar birleştirdim.
+912	Kapanış
+913	Bunlar, somut bir fikre görsel bir kisve giydirebilmek için attığım tüm adımlardı.
+914	Yukarıda onları sürekli bir ilerleme içinde anlattıysam da gerçekte çeşitli nedenlerle epeyce aksama oldu. Bazen programın hangi işlevinin ihtiyacım olanı yaptığını (ya da nasıl yaptığını) bilmiyordum, bazen basit görünen bir şey aslında karmaşık çıkıyordu, bazen de bir aşamayı bitiriyordum ve nihai sonuç hoşuma gitmiyordu, o yüzden baştan alıyordum.
+915	Bunların yanı sıra, sona doğru, projenin bazı kayıtları (.ZPR) programda artık açılmak istemedi. İnternette çözümü telaşla aradım ve… çözümün olmadığını öğrendim! Neyse ki yinelemeli kaydetme alışkanlığım var, bu yüzden çok fazla emek kaybetmedim. Ama en azından en iyisinin tüm projeyi değil nesneyi (.ZTL) kaydetmek olduğunu öğrendim.
+916	Yine de projeyi sonuna kadar götürebildiğime ve kafamdaki zihinsel imgeye yaklaştırabildiğime sevindim.
+917	Ve şimdi, madem biraz bilgi biriktirdim, bir sonraki görsel cisimleşmenin nasıl görüneceğini görmek için sabırsızlanıyorum!
+918	Ucuz ve güçlü telefonlar fotoğrafı evrensel bir alışkanlığa dönüştürdü, ama herkes, neyin bir görüntüyü unutulmaz kıldığını bilmeden bir düğmeye basabilir. Yazar, yeni başlayanlara teknik ayarları otomatikte bırakmalarını ve zaten sahip oldukları en iyi makineyi kullanmalarını öneriyor.
+919	Bir fotoğraf, seçilmiş bir gerçeklik dilimidir: fotoğrafçı, kadrajın dışında neyin kalacağına ve nedenine karar verir. Her görüntü iki soruya yanıt vermelidir — konu nedir ve onu kontrast, renk, ışık, çizgiler veya konum aracılığıyla nasıl öne çıkarırsın.
+920	Yazı; üçler kuralını, geometrik yapıları (üçgen, spiral, daire, çapraz), açık ve kapalı kompozisyonu ele alıyor ve dokuz hızlı öneriyle bitiyor: birden fazla kare, bakış yönünde boşluk, RAW formatında çekim.
+921	Beyin, gözün ona gönderdiğini yeniden kurar; fotoğraf makinesi ise sensörün, objektifin ve işlemenin seçimlerini uygular. Sensör türü ve üreticinin algoritmaları bile nihai görüntüyü biçimlendirir.
+922	İşleme, pozlamayı ve beyaz dengesini düzeltmek için haklı bir gerekçeye sahiptir, ama aynı zamanda yaratıcı bir araçtır. RAW dosyaları, JPEG'lerden daha fazla düzenlenebilir veri korur.
+923	Yazar bir RAW görüntünün düzenlenmesini adım adım gösteriyor, Lightroom'u, RawTherapee'yi ve LightZone'u öneriyor, HDR'yi açıklıyor ve “doğru” bir düzenleme düzeyi olmadığı, yalnızca kişisel tercihler olduğu sonucuna varıyor.
+924	Punk karakter ZBrush'ta heykel gibi şekillendirildi: önce büyük biçimler, sonra ikincil olanlar, ardından ince ayrıntılar. Cilt için renk bölgelerine dayanan bir yaklaşım kullanıldı; yüzeyin altında taklit edilmiş kan damarlarıyla.
+925	Lif tabanlı saç FiberMesh ile yapıldı; ejderha dövmesi ve devre desenleri yüze yansıtıldı. Son rötuşlar Photoshop'ta, renk, ışık ve parlama katmanlarıyla, tamamlayıcı renkte bir arka plan üzerinde yapıldı.
+926	Pratik bir ders: kaybolan bir proje dosyası, dosyalarını sık sık kaydetmeyi öğretir.

@@ -1,0 +1,100 @@
+771	Bazı Instagram profillerine baqıñız.
+772	Eger eki aynısını tapsañız... demek ki, olardan biri kopiyalanğan ve "yapılğan" degil! 😉
+773	Başta sorğanıma qaytayım:
+774	Kimniñ aqqı bar? Resimni daa çoq ya da daa az işlegenlermi, yoqsa oña iç bir şey yapmağanlarmı?
+775	Cevap şu ki: ve bir şeyni soñuna qadar işlemeycek kişi, çoqtan işleycek insan kibi haqlı!
+776	Çünki bu şahsiy tercihleriñizniñ, öz baqışlarıñıznıñ meselesidir!
+777	Ve siz bu şahsiy dünya baqışını seçe bilesiñiz ya da yoq.
+778	İşlenilgen resimni işlep çıqaruv tış kerçeklikni deñiştirmey, dep tüşünseñiz...
+779	Bir resimni ne vaqıt işlep çıqarmaq doğru olur edi?
+780	Bir resim kameradan mükemmel çıqması içün, ateş açılğanda kamera parametrleriniñ episi fotoresim sahnasınıñ hususiyetlerine uyğun şekilde ayarlanmaq kerek.
+781	Bu er vaqıt bir sıra sebeplerden olmay, şunıñ içün bazı fotoresimler beyaz balansı ne qadar yahşı olğanına köre daa açıq (aşırı açılğan), qara (aşağı açılğan), mavı ya da sarı çıqa. Bu vaziyette, fotoresimdeki bu qusurlarnı tüzetmek içün nevbetteki işleme kerek.
+782	Bu, maqalemizniñ qapalı fotoresiminde yapqanım kibi teşkerüv işlevidir.
+783	Diger bir degerlendirme türü ise "tercime etüv"dir, anda siz programlarnıñ parametrleri ile oynayıp, körmegen resim ve effektlerni yaratacaqsıñız!
+784	İşlep çıqaruv aqqında laf ketken olsaq, bazı resim formatları digerlerinden daa yahşı ola bile.
+785	Çoqusı dijital cihazlar çıqarğan .JPEG formatındaki resim aqqında aytsaq, o endi sıqıştırılğan ve apparatnıñ algoritmleri tarafından bayağı işlenilgen bir resimdir. Onıñ faydası şimdiki vaqıtta qullanıla bile, ve resimni mahsus bir programmağa soñra işlep çıqarmağa istemeycek olğanda eñ yahşı saylavdır.
+786	Soñra işlenüvde meraqlanğanıñızda, RAW formatında (yazılğan malümatnıñ doğrusı, işlenmegen formatı) bir resim eñ yahşı ola, çünki o, vizual malümatnı sensor tarafından qayd etilgen kibi saqlay. .JPEG-ge köre kartta daa çoq yer ala, amma eñ büyük işlev çevikligini bere. RAW formatındaki bir resim .JPEG-den daa çekici körünmey, çünki işlenilmey ve işlemek içün pek çoq çeviklik bere.
+787	RAW resim
+788	Birden-bir kameradan alınğan JPEG resmi
+789	Şekilden farqlı olaraq. JPEG, RAW formatında ise daa büyük bir sıñırda köstere bilesiñiz -- aydınlatma, kontrast, beyaz balansı, açıqlıq. Qullanılğan programmağa köre, resimniñ yalıñız belli bir elementlerini (parlaqlıq, kölge ya da qara zona) inceliknen oynap olasıñız ya da virtual fırça yardımınen yalıñız belli yerlerni deñiştire bilesiñiz.
+790	Tam olaraq añlamaq içün, onıñ nasıl olğanını köremiz...
+791	Bir RAW resimniñ işlenüvi
+792	Körgeniñiz kibi, mündericesi diqqatqa lâyıq, amma vizual ceetten pek çekici degil, kontrastı yoq, tolulığı yoq ve bulutlı yerde tafsilât az.
+793	Onı ne yapacağımıznı baqayıq. Düzenlemelerni böyle deñiştirdim:
+794	• {0} Şığarmaşılıq (highlights)
+795	• +{0} Kölgeler (shadows)
+796	• +{0} Aqlar (Whites)
+797	• +{0} Açlıq (Clarity)
+798	• +{0} Doymuşlıq (Saturation)
+799	Diqqatıñıznı çekmek isteyim ki, men resimge bir şey qoşmadım ve almadım. Amma işlep çıqaruvnıñ eyileşüvi körüne, öylemi?
+800	Bulut alanını daa yahşı çezmek içün net degradatsiya filtrini aşağıdaki ayarlarınen qullanğan edim:
+801	• -{0} Tanıtım (Tanıtım)
+802	• -{0} Doymuş (Saturation)
+803	Böyle etip, renklerniñ tolulığını artırdıq.
+804	• +{0} Sarı (Yellow)
+805	• +{0} Yeşil (Yeşil)
+806	• +{0} Mavi (Mavi)
+807	Men de açıqlıqnı deñiştirüv bölügine kirdim:
+808	• +{0} Açıqlıq (Sharpening)
+809	Ve gürültüni eksiltüv bölüginde ise şunı deñiştirdim:
+810	• {0} Aydınlıq (Aydınlıq)
+811	• {0} Rengi (Reng)
+812	Bu deñiştirmelerni büyükleştirilgen {0} % resimde yapmaq yahşı.
+813	Çerçiveniñ kenarlarını biraz daa yaqınlaştırdım, -{0}nen "Highlight priority"ge qoyulğan şablon ile.
+814	Çünki yuqarıdaki deñiştirmeler bazı yerlerni tüzetken, amma digerlerini deñiştirgenler, biz başlanğıç ayarlarğa qayttıq ve soñki deñiştirmelerni yaptıq:
+815	• +{0} Yıqıntılar (highlights)
+816	• +{0} Qaralar (Blacks)
+817	Başlağan ve bitken resim arasında bir farq bar, öylemi? 😀
+818	QAYDET: İşlenüv adımları bu resimge ve menim tercemege has. Diger resimler şahsiy yanaşuvnı talap ete.
+819	İşlenme variantları .JPEG-de çıqarılğan fotoresimler içün aynıdır, yalıñız işlenme aralığı bayağı sıñırlı ve siz tez sürette aşayt ya da aşayt yerlerinde tafsilâtsız qalasıñız.
+820	Soñra işke başlamağa lâyıq olğanını körseñiz, daa çoq...
+821	İşlenüv programmaları
+822	Eñ belli ve eñ yahşı programmalardan biri Lightroom. Adobe-nıñ programması er şeyni taşıy (süret idare etüv qısmı da bar) ve daa çoqını, resimniñ qısımlarını fırça ile deñiştirmek kibi. Ticaret programması olğanı içün, aylıq tölep, bunı yapasıñız. {0} eurodan başlap.
+823	Eger tüfekten para çıqarmağa istemeycek olsañız, bedava programmalar da bar. .RAW eñ yahşı saylav olğanı içün, bu formatnen yahşı çalışqan eki programmanı tevsiye etecem: RawTherapee ve LightZone.
+824	LightZone içün onı endirmek içün saytta qayd olmaq kerek.
+825	Ekisi de .RAW formatı ile ğayet yahşı çalışalar, ve sizge ne kelişkenini körmek içün er ekisini sınamaq kerek.
+826	Elbette, başqa programmalar da bar, eger olar sizge kelişmese. Bu vaziyette Google qıdıruvı meseleni tez çezir.
+827	Ve başta Cristian onı añlatqanı sebebinden, qısqadan baqayıq...
+828	HDR degen ne?
+829	HDR - Yüksek dinamik aralıqnıñ qısqaruvıdır ve bir çoq kamera ve cep telefonlarında bar.
+830	Qısqası, HDR seçimi bir qaç fotoresimni bir-birinden soñ yapıp, farqlı açıqlamalarnen beraber birleştirmege talap ete.
+831	Soñki fotoresimde em kölge, em de yarıq olğan yerlerde tafsilât bar, asıl fotoresim taqımından doğru aydınlatılğan yerlerni saqlap qala. HDR fotoresim içün yapılğan resimlerniñ sayısı çeşit ola, amma adet üzre üç foto.
+832	Belli ki, bu başqa türlü bir resim, ve bunı sevseniz de, istemeseñiz de - er kesniñ öz tercihi. 😉
+833	Soñunda
+834	Bu maqaleniñ maqsadı, ne közniñ, ne de fotoapparatnıñ kerçeklikni kerçek kibi köstermegenini kösterecek edim, yalıñız onıñ şahsiy ve hususiy tasvirini yapalar. közlernen ya da kamera ile resim çıqarıp, etrafıñızdaki kerçeklikten peyda olğan, amma aynı olmağan öz dünyanı yaratasıñız.
+835	Kamera ile resimniñ qayd etilüvi esnasında büyük icadiy ihtimalı bar, onı soñ işlenüvnen arttırmaq mümkün, eger bu sizge kelişken bir variant olsa.
+836	Şunı hatırlamaq isteyim ki, fotoresimde "doğru" ya da "yanlış" yoq, sizge kelişken ya da kelişmegen saylavlar bar.
+837	Onıñ içün, ne qadar keşf etseñiz de ve sizge eñ kelişken yolnı saylasañız da!
+838	Umumen alğanda, bu ayatta çoq şey sade. Olarnı yapmağa başlağanıñızdan soñra, olar tez bir zamanda mürekkep ve çoq taraflı olalar.
+839	Digital grafikada da aynı şey, em 2D, em de 3D.
+840	Çoqusı insanlar, kâğıt ya da boya üzerinde olmasa, kompyuterde vizual iş pek qolay ve ğayet tez yapıla, dep tüşüneler.
+841	Ebet, öyle de oldı!
+842	Bu pek az vaziyette ve adiy şeyler içün ola. Diger taraftan, qıyın körüngen şey kerçek. Asılında sade körüngen bir çoq şey kerçekten de mürekkep ola.
+843	Kompyuter grafik programmasında er şeyni yapmaq içün, başta onı tanımalısıñız, ne yapqanını bilmeli. Ve böyle bir şeyge irişmek mümkün olğan er angi programma... ğayet mürekkep!
+844	Photoshop aqqında iç bir vaqıt eşitmegen adam barmı?
+845	Bir kere internette bir yerde, programda yapabilecegiñ {0} areketten ziyade olğanını aytqan bir yazı kördim. Areketlerniñ tertibi soñunda ne alğanıñ içün pek ehemiyetli olğanını da hesapqa alsam, sonsuz imkanlarğa yetem.
+846	Men Photoshop aqqında bir şeyler bilgenimni tüşünmege isteyim, amma o yapqan er şeyni añlağanımnı aytıp olamayım. Er vaqıt yañı bir şeyge rast kelem.
+847	Photoshop ise {0}D grafika içün ayrı bir programdır. Mesele {1}D olğanda ise murekkeplik birden artadır. Men haqlımı olğanımnı körmek içün {2}DMax'qa, Maya'ğa yaki ZBrush'qa bir közüñizni taşlañız.
+848	Qısqası?
+849	Er angi bir programmadan qanaatlendirici neticeler elde etmege isteseñiz, onıñnen dostlaşmaqtan ögüne ketip, nasıl çalışqanını, arayüzini ve emirlerini yahşı bilmelisiñiz.
+850	Amma bu yeterli degil!
+851	Er angi programmanı ne qadar yahşı bilseñ de, bu seniñ WOW derecede muvafaqiyetli olacaqsıñ demek degil!
+852	Bu programmalar esasen aletlerdir, yani biraz daa mürekkep fırçalar ya da tırnaqlar. Ne yapqanlarını bilseñiz de, olarnı yahşı qullana bilesiñiz demek degil.
+853	Meselâ, er kes kibi men de terekniñ ne olğanını bilem. Qolunda yahşı keskinleştirilgen bir qoltuq ve saplı bilek olğanını bilem. Men diqqat etmesem, er şeyni kesip ala bilem, atta özümni de. Amma bu bilgilerden iç biri meni cerrah yapmay. Anatomiya ögrenüv yıllarımnıñ eksikligi pek büyüktir, ve ameliyatnı yapmağa mecbur olğan birisi içün bu yahşı olmazdı.
+854	Aynı şey vizual yaratıcılıqnen de ola. Kompozitsiya, renk, ritm, yarıq, anatomiya aqqında bilmeseñiz, programmanı yahşı bilesiñiz. Menim fikrimce, bu soñki şeyler ustalıq ve ustalıq arasındaki farqlılıqnı köstere.
+855	Bir de-bir kere meni vizual taraftan bir şey yapmaq keyfi ketire. Yaqın zamanda men fraktallarnen oğraştım ve şekiller, renkler ve ritmlernen oynadım. Yani, men biraz soyutlandım.
+856	Daa yaqın keçmişte, kerçekten kösterilmesini talap etken mecaziy ihtiyac peyda oldı. Ve mecazi olaraq şekilden kelip çıqa, yani şahsiyet, onıñ içün anatomiya müim bir rol oynay. Anatomiya bilgim pastanıp ketken edi, olarnı tazelemege mecbur oldım, kemikler arasındaki dalışlarğa parallel olaraq, kas ve tendonlar, ⁇ ZBrush {0} tarafından zor ve ögretmeler sürdim, organik modelleşüv meselesinde PROGRAM.
+857	Araştıruvlarnıñ neticesi aşağıda, yanğın saçlı punkerde ve SF ikâyesinde şekillendi.
+858	Amma meni bu yerge ketirgen adımlar ne edi?
+859	Birazdan körermiz!
+860	Yumurta
+861	Bizim dünyamızda çoqusı tamırlar... yumurta ile başlana.
+862	Bu timsah, burıç ya da yumurta olsun, yumurtanıñ adı er şey, ve punkerim dünyanı tek birinden peyda ola bile edi, bu vaziyette virtual.
+863	ZBrush  ⁇ brushler, yani fırçalar vastasınen virtual alemdeki geometriyanı deñiştirir. Er fırça qullanıcınıñ deñiştire bilecek muayyen bir tesirine maliktir. Bir çoq fırçalarımızdan, esasen  ⁇ move ⁇ ,  ⁇ standard ⁇ ,  ⁇ claybuildup ⁇ ,  ⁇ claytubes ⁇ ,  ⁇ smooth ⁇ ,  ⁇ pinch ⁇  ve aman-aman yalıñız programma ile kelgenleri kibi qullanamız. Bu interfeysniñ tübünde ikonalar, olarnı tez kirsetmek içün yerleştirdim.
+864	Modeller yapuv
+865	Bir figurativ heykelge yanaşqanda, onı ustahanede ya da virtual müitte çamurnen yapsañız, yanaşma aynıdır.
+866	Birinciden, büyük esas şekiller ve olarnıñ arasındaki nisbetlernen oğraşasıñız, meselâ, başnıñ, göbekniñ, qol ve ayaqlarnıñ miqdarı. Bularnıñ üstüne burun, qulaq, dudak ve ilâhre ekinci şekiller qoyula, soñra ise üçünci şekiller baqıla: porlerniñ ince tafsilâtları, qırışlar, yaralar, alçıqlar, damarlar.
+867	Ebet, tabiiy tendentsiya ZBrsush belli olğan üçünci detallıq seviyesine tezce irişmek olğanını bilem, amma birinci eki seviyede çezilmegen bir heykel, ne qadar tafsilâtlı olsa da, yaramaydır.
+868	ZBrush-de esas şekillerni az sayılı poligonlarnen (model qurulğan yüzler), ekinci şekillerni orta sayılı ve üçünci şekillerni modelde istegen tafsilâtlarnı köstermek içün yeterli qadar çoq yapmaq yahşıdır.
+869	Yuqarıdaki printsiplerge riayet etip, şahsiyetni neytral yerde şekillendirmege başladım ki,  ⁇ symmetry ⁇  funktsiyasını qullanıp, bir taraftan yapılğan areketlerni tam orta oçıq boyunca kopye etebileyim.
+870	O qadar memnün olğan soñ, ifade üzerinde çalışmağa başladım ve simetrik rejimden çıqtım ki, qaramanğa daa çoq inandırıcılıq bereyim, çünki kerçekte mükemmel simetrik yüzler yoq.

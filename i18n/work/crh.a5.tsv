@@ -1,0 +1,56 @@
+871	Bundan soñ başnı çevirdim, bunı bir qaç basamaqta yaptım, qaçınılmaz olaraq peyda olğan geometriya hatalarını er seferinde tüzetip.
+872	Birinci ve ekinci basamaqlar bitken soñ, tafsilâtlı yapmağa başladıq, çeşit poroslı resimlerni ve deri urbalarını qullanıp, lâkin kerek olğan yerlerge qolnen kiriştik.
+873	Deriniñ teksturatsiyası
+874	Moda tafsilâtları bitken soñ, biz tekstura aşamasına keçtik, yani tilimizge renk ve maddiyyat qoydıq.
+875	Portret aqqında söz ketkende, yüzni üç bölükke bölegen renk zonaları nazariyesi bar:
+876	• kafatasınıñ ve alnıñ sarı alanında, kemikler deriniñ yüzeyine yaqın olğan yerde
+877	• betiniñ qırmızı yeri, alnından dodaqlarına qadar, daa çoq damarlaşqan
+878	• teriniñ üstündeki saç folüküllerinden renk alğan mavi, çen ve çene alanı
+879	Bu nazariyeniñ közetüvden çıqqanı tek dijital grafikada degil, büyük ustalarnıñ resimlerinde de körüne.
+880	Bundan ğayrı, deriniñ bir qaç qatı bar ve olar yarıqnen özara tesir ete. Teriniñ tabiiy şekilde ğayrıdan yaratılması sanatçılar içün daima zor edi, amma hususan kompyüterlerni ifade vastası olaraq qullanğanlar içün.
+881	Teriniñ qatları çoq olğanı içün men de onı böyle yapmağa tırıştım. Temel renkniñ tolu olmağan sarı qatlamına, bölükler nazariyesi esasında tolu renkler qoyuldı.
+882	Qorqmañız, yalıñız böyle qalmaycağını bilesiñiz! 🙂
+883	Yerlerge uyğun renkleri qoyğan soñ, fırça ile keldim ve deriniñ üstündeki qan damarlarını numayış etmek içün çeşit yollarnen birdemlikni bozdım. Bütün bunen beraber, temel renkniñ daa bir qatını qoydıq. Bu ise renk farqlılıqlarını körmemezlikke ketirmek ve aynılaştırmaq içün.
+884	Yuqarıdaki tekstürni programmamıznıñ  ⁇ skin shade4 ⁇  maddesinen birleştirdim, onıñ parametrlerini de deñiştirdim.
+885	Temizlik ve malzemeler aşağıda körüngeni kibi birleştirildi.
+886	Saç, tatu ve devreler
+887	Bir punker aqqında tüşüngen soñ, birinci aqılğa saç şekli kele. Qızğançlı dostum ögüni tutmağa istegeninden, saç bezegi kelişmeli edi. ZBrush o qadar aqıllı ki,  ⁇ FiberMesh ⁇  variantını taqdim ete ki, saç yaratmaq içün mükemmeldir. Amma o qadar çevik ki, ot, yapraq ya da tüylerni de rahatlıqnen yapa bilesiñiz.
+888	Eñ güzel tarafı şunda ki, FiberMesh saç telleriniñ er biri içün poligonlar yarata, olarnı keregi kibi deñiştire bilesiñiz. Bu birinci seferden yahşı çıqqanını köstermey.
+889	Alğaşqı orındarmen men dosımnıñ basına küpir saldım.
+890	Bu basamaqtan  ⁇ move ⁇ ,  ⁇ smooth ⁇  ve  ⁇ grooming brushes programmasındaki fırçalarnıñ yardımınen biraz ğayretten soñ mında keldim:
+891	Özüni ürmet etken iç bir punker tatuatsız olmağanından sebep, oña Photoshopta şekillendirilgen ejderhalarnen bir tane yapmağa başladım.
+892	Eñ yüksek detallıq seviyesinde, men onı ZBrush'deki ZAppLink yardımınen geometriya boyunca azırladım, kerekli şekilde uyğunlaşqan soñ.
+893	Aynı şekilde kafatasımızdaki devrelerniñ yollarını da yaptım: başta olarnı Photoshop ile çizdim, soñra Zbrushnen qullandım.
+894	Daa bir vizual çekicilik qoşmaq içün, yanğan dostumğa bir bahşış berdim: qafatlı küpür şeklinde gizlengen mikrokompyüter.
+895	Yarıq ve kösterme
+896	Tatü ve şeritlerniñ yollarını soñki resimde yarıq çıqarıcı olaraq körgenimiz içün, punkerniñ közleri kölgede olmalı edi. ZBrush-nıñ esas yarıqlarını şahısnıñ artına qoydım ve etrafı aydınlatılmasını pek alçaq tuttım.
+897	Bütün bu basamaqlardan soñ, soñki kösterüv içün azır edim. Qayd etilgenine köre, tüzlemlerge keçtim:
+898	Ve biz ondan pek yahşı keyfiyetli yüksek qararnı talap etkenimiz içün, soñki resim çıqqanına qadar bir qaç vaqıt keçti!
+899	Uhuuu! - Ne içün öyle? 🙂
+900	Photoshop-ta yekünleme
+901	Onı "soñki" dep aytsaq da, kösterüv resim yaratılmasınıñ soñki basamağı degil edi, Photoshopnıñ ekinci tur işiniñ birinci basamağı edi.
+902	Bu kösterüvden ğayrı men ZBrush ve diger resim çeşitlerini de saqladım, olar işlep çıqarmaq içün yardım ete bileler.
+903	Bularnıñ bazılarını ZBrush kösterüvnen beraber yapa bile, eger oña mahsus düymelerni çalıştırıp aytsañız.
+904	Digerlerini ise çeviklik içün ayrı-ayrı çıqardım.
+905	Photoshop'ta, soñki kösterüv temel qatlama oldı, ve onıñ üstüne  ⁇ süretini biraz arttırmaq içün  ⁇ overlay ⁇  üstündeki "flat color" qatlamını qoydım.
+906	Üstine  ⁇ screen ⁇  üstündeki şemalı ışıq qatlamını qoydım, soñ onı renksiz kölge qatlamınen biraz sımarladım ve mında keldim:
+907	"AmbientOcclusion" qatlamı, kölgelerniñ yerlerini daa ziyade aydınlatmaq içün faydalı edi.
+908	Körüngen közge biraz kerçeklik kerek edi, şunıñ içün men buña riayet ettim ve bu sefer oña biraz makyaj qoydım.
+909	Işıq tesiri içün şeritlerni aydınlatmağa başladım, tatu ve şeritlerniñ saçnen beraber qol ile aydınlatılmasına devam ettim ve saç ve şeritler üzerinde qırmızı-narıncı bir qat qoşıp bitirdim, moda qarışması olaraq.
+910	Men punker dostumnı qara tışında qaldırıp ola edim, amma aqlıma kele edi ki, tamamlayıcı renkli tışında daa yahşı körünecek. Men oynamaq içün üç resim sayladım.
+911	Olarnı "duplikat" ve çeşit qarışıq usullarnen birleştirdim, soñra bu neticege keldim.
+912	Qamaçav
+913	Bütün bu adımlar men, küçük bir ğayege vizual mantar bermek içün yaptım.
+914	Yuqarıda olarnı devamlı bir ilerlemede tasvirlesem de, kerçekte çeşit sebeplerden pek çoq gürültü oldı. Programmanıñ qaysı funktsiyası kerekli olğanımnı yapacağını bilmey edim (ya da nasıl), sade körüngen şey kerçekten mürekkep ola edi, bir basamaqtı bitire edim ve neticeni begenmeyim.
+915	Bundan da ğayrı, soñunda leyhanıñ bazı qurtarıcıları (.ZPR) programmada açılmağa istemey ediler. Men internette qızçıqnıñ çezilüvini qıdırdım ve tapqanım kibi... o yoq! Yahşı ki, menim iterativ qurtaruv alım bar, bu sebepten çoq işni coymadım. Amma eñ azından ögrendim ki, bütün leyhanı degil de, obyektni (.ZTL) saqlamaq daa yahşı.
+916	Amma, leyhanı soñuna qadar alıp barıp, aqılımda olğan resimge yaqınlaştırğanım içün memnünim.
+917	Ve şimdi, biraz bilgi toplağan soñ, nevbetteki vizual şeklini körmek içün sabırsızlanam!
+918	Ucuz ve quvetli telefonlar fotoresimni universal bir alışuvğa çevirdi, amma er kes hatıralı resimni ne yapqanını bilmegen bir dögme basıp ola bile. Müellif, başlanğıçlarğa tehnikiy ayarlarnı avtomatqa qaldırıp, ellerinde olğan eñ yahşı cihaznı qullanmağa tevsiye ete.
+919	Fotoresim - kerçeklikniñ saylanğan bir parçasıdır: fotoressam çerçivesinden ne ve ne içün çıqqanını belgiley. Er bir resim eki sualge cevap bermek kerek: mevzu ne ve onı kontrast, renk, yarıq, sızıqlar ya da yerleşüvnen nasıl köstereceksiñiz.
+920	Maqale üçlük qaidesi, geometrik qurulışlar (üçgen, spiral, tögerek, diagonal), açıq ve qapalı kompozitsiya boyunca keçe ve doquz tez tevsiyelernen yekünlene: daa çoq çerçeve, baqış yönelişinde boşluq, RAW fotoresimleri.
+921	Beyni közüniñ yollağanlarını ğayrıdan tikley, maşna ise sensor, lens ve işlep çıqarıcı saylavlarnı qullana. Sensor türü ve istisalcı algoritmleri bile soñki resimni şekillendire.
+922	İşlenme, aydınlatma ve beyaz balansnı tüzetmek içün sebep ola, amma aynı zamanda icadiy bir alettir. RAW fayllar JPEG-lerden daa çoq deñiştirilebilgen malümatnı saqlay.
+923	Müellif RAW resimni deñiştirüvniñ adım-adımını köstere, Lightroom, RawTherapee ve LightZone tavsiye ete, HDRni añlata ve "doğru" deñiştirüv seviyesi yoq, yalıñız şahsiy tercihleri bar dep neticeley.
+924	Punk karakteri ZBrush ile oyulğan edi: başta büyük şekiller, soñ ekinci şekiller, soñ ince tafsilâtlar. Deride ise, yüzü altında simulâtsiya etilgen qan damarları ile renkli yerlerge yanaşuv qullanıldı.
+925	Fiber saçları FiberMesh ile yapılğan edi, ve ejderha tatuatı ve devrelerniñ şekilleri figürge tasdıqlanğan edi. Soñra ise Photoshop ile yapıldı, renk, yarıq ve parlaqlıq qatları ile tamamlayıcı renkli tışında.
+926	Bir ders: ğayıp olğan leyha dosyası siziñ fayllarıñıznı sıq-sıq saqlamağa ögrete.

@@ -4,6 +4,7 @@ window.I18N.boot(function () {
   /* note de limbă: în română nu apar; în modul de colectare apar mereu, ca să intre în inventar */
   function recMode() { return !!(I.state && I.state.rec); }
   function artNote() { var c = I.cur().c; return (recMode() || (c !== 'ro' && I.ARTL.indexOf(c) < 0)) ? '<p class="note artro">Acest articol este disponibil integral doar în limba română; textul de mai jos este cel original.</p>' : ''; }
+  function artMt(id) { var c = I.cur().c; return (recMode() || (c !== 'ro' && I.ARTM && I.ARTM.indexOf(c) > -1)) ? '<p class="note artmt">Acest articol a fost tradus automat (model NLLB-200, cu completări de la Claude) și nu a fost revizuit de un vorbitor nativ; pot exista greșeli.</p><p class="note artmt"><a href="' + esc(langHref('ro')) + '" data-lgro="1">Citește originalul în română</a></p>' : ''; }
   function legNote() { return (recMode() || I.cur().c !== 'ro') ? '<p class="note legro">Traducerea are caracter informativ; în caz de diferențe, prevalează versiunea în limba română.</p>' : ''; }
   var D = window.EDART, S = D.site;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -213,7 +214,7 @@ window.I18N.boot(function () {
   function pagePost(id) {
     var p = D.posts.filter(function (x) { return x.id === id; })[0]; if (!p) return page404();
     var roA = artNote() ? ' lang="ro" dir="ltr"' : '';
-    return '<section><div class="wrap prose"><div class="crumbs"><a href="#/">Acasă</a> › <a href="#/blog">Articole</a></div><h1' + roA + '>' + esc(p.title) + '</h1><p class="mut">' + esc(p.date) + ' · Eugen Demetercă</p>' + artNote() + '<p class="row"><button class="btn" data-read="1">🔊 Ascultă</button><a class="btn" href="' + p.orig + '" rel="noopener">Articolul complet pe edart.ro</a></p><div class="post-hero">' + img(p.img, p.title) + '</div><div id="readable"' + roA + '>' + (p.full ? p.full.map(function (b) { return b.h ? '<h2>' + esc(b.t) + '</h2>' : b.li ? '<p class="li">• ' + esc(b.t) + '</p>' : '<p>' + esc(b.t) + '</p>'; }) : p.body.map(function (t) { return '<p>' + esc(t) + '</p>'; })).join('') + '</div><p class="note">' + (p.full ? 'Text integral importat de pe edart.ro, © Eugen Demetercă.' : 'Rezumat pe scurt al articolului; textul integral, cu toate ilustrațiile, este pe site-ul original.') + '</p></div>' + (p.imgs ? '<h2>Ilustrațiile articolului (' + p.imgs.length + ')</h2><div class="pgal">' + p.imgs.map(function (u, k) { return '<figure class="gimg" data-full="' + esc(u) + '" role="button" tabindex="0">' + img(u, p.title + ' · ' + (k + 1)) + '</figure>'; }).join('') + '</div>' : '') + '</section>';
+    return '<section><div class="wrap prose"><div class="crumbs"><a href="#/">Acasă</a> › <a href="#/blog">Articole</a></div><h1' + roA + '>' + esc(p.title) + '</h1><p class="mut">' + esc(p.date) + ' · Eugen Demetercă</p>' + artNote() + artMt(p.id) + '<p class="row"><button class="btn" data-read="1">🔊 Ascultă</button><a class="btn" href="' + p.orig + '" rel="noopener">Articolul complet pe edart.ro</a></p><div class="post-hero">' + img(p.img, p.title) + '</div><div id="readable"' + roA + '>' + (p.full ? p.full.map(function (b) { return b.h ? '<h2>' + esc(b.t) + '</h2>' : b.li ? '<p class="li">• ' + esc(b.t) + '</p>' : '<p>' + esc(b.t) + '</p>'; }) : p.body.map(function (t) { return '<p>' + esc(t) + '</p>'; })).join('') + '</div><p class="note">' + (p.full ? 'Text integral importat de pe edart.ro, © Eugen Demetercă.' : 'Rezumat pe scurt al articolului; textul integral, cu toate ilustrațiile, este pe site-ul original.') + '</p></div>' + (p.imgs ? '<h2>Ilustrațiile articolului (' + p.imgs.length + ')</h2><div class="pgal">' + p.imgs.map(function (u, k) { return '<figure class="gimg" data-full="' + esc(u) + '" role="button" tabindex="0">' + img(u, p.title + ' · ' + (k + 1)) + '</figure>'; }).join('') + '</div>' : '') + '</section>';
   }
   function pageAbout() {
     var A = D.about;
@@ -924,6 +925,7 @@ window.I18N.boot(function () {
     var t = e.target.closest && e.target.closest('#btnLang,#pgLang,#navLang'); if (t) { e.preventDefault(); openLang(); return; }
     var la = e.target.closest && e.target.closest('#langList a[hreflang],#lgFoot a[hreflang],#lgsug a[hreflang]');
     if (la && !(e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); setLang(la.getAttribute('hreflang')); return; }
+    var lr = e.target.closest && e.target.closest('a[data-lgro]'); if (lr && !(e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); setLang('ro'); return; }
     if (STATIC) { var a = e.target.closest && e.target.closest('a[href^="#/"],a[href^="/#/"]'); if (a) save('lang', I.cur().c); }
   }, true);
   applyPrefs(); syncCart(); lgFoot();

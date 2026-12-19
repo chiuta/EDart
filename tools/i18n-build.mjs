@@ -89,10 +89,13 @@ if (wantReady) {
   j = j.replace(/var READY = \[[^\]]*\];/, 'var READY = [' + ok.map(c => "'" + c + "'").join(', ') + '];');
   const ar = ok.filter(c => c === 'ro' || (st[c] && st[c].cov && st[c].cov.articol && st[c].cov.articol.done / st[c].cov.articol.total >= MIN));
   j = j.replace(/var ARTL = \[[^\]]*\];/, 'var ARTL = [' + ar.map(c => "'" + c + "'").join(', ') + '];');
+  /* ARTM: limbile ale căror articole au fost traduse automat (tools/art-mt.py lasă i18n/work/art/<cod>.json) — site-ul afișează o notă vizibilă */
+  const am = ar.filter(c => c !== 'ro' && fs.existsSync(path.join(W, 'art', c + '.json')));
+  j = j.replace(/var ARTM = \[[^\]]*\];/, 'var ARTM = [' + am.map(c => "'" + c + "'").join(', ') + '];');
   /* SUG: traducerea unității „Vezi site-ul în limba ta” în fiecare limbă gata (banda de sugestie e scrisă în limba țintă) */
   const SUGSRC = 'Vezi site-ul în limba ta', sug = { ro: SUGSRC };
   for (const c of ok) if (c !== 'ro') { const t = fs.readFileSync(path.join(root, 'i18n', c + '.js'), 'utf8'), m = /=(\{[\s\S]*\});\s*$/.exec(t); const v = m && JSON.parse(m[1])[I.hk(SUGSRC)]; if (v) sug[c] = v; else console.log('   ! lipsește SUG pentru ' + c); }
   j = j.replace(/var SUG = \{.*\};\n/, () => 'var SUG = ' + JSON.stringify(sug) + ';\n');
-  fs.writeFileSync(f, j); console.log('READY =', ok.join(',')); console.log('ARTL  =', ar.join(',')); console.log('SUG   =', Object.keys(sug).length, 'limbi');
+  fs.writeFileSync(f, j); console.log('READY =', ok.join(',')); console.log('ARTL  =', ar.join(',')); console.log('ARTM  =', am.join(',')); console.log('SUG   =', Object.keys(sug).length, 'limbi');
 }
 process.exit(0);

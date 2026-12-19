@@ -88,5 +88,20 @@
   "t": "✗ neactivă în această variantă",
   "g": "#/calitate",
   "G": "interfata"
+ },
+ {
+  "t": "Acest articol a fost tradus automat (model NLLB-200, cu completări de la Claude) și nu a fost revizuit de un vorbitor nativ; pot exista greșeli.",
+  "g": "#/blog",
+  "G": "interfata"
+ },
+ {
+  "t": "Citește originalul în română",
+  "g": "#/blog",
+  "G": "interfata"
+ },
+ {
+  "t": "Traducere automată (NLLB-200), nerevizuită de un vorbitor nativ.",
+  "g": "#/social",
+  "G": "interfata"
  }
 ]

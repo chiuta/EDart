@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const base = (process.argv[2] || 'http://127.0.0.1:8791/').replace(/\/?$/, '/');
 const I18NJS = fs.readFileSync(new URL('../js/i18n.js', import.meta.url), 'utf8');
 const listOf = n => (new RegExp('var ' + n + ' = \\[([^\\]]*)\\]').exec(I18NJS) || [0, ''])[1].match(/[a-z]{2,3}/g) || [];
-const ARTL = listOf('ARTL'), READY = listOf('READY');
+const ARTL = listOf('ARTL'), READY = listOf('READY'), ARTM = listOf('ARTM'); // ARTM = limbi cu articole traduse automat (notă vizibilă)
 const NOART = READY.find(c => c !== 'ro' && !ARTL.includes(c)); // limbă fără articole scrise (None dacă toate le au)
 const res = []; const errs = [];
 const ok = (name, cond, extra) => { res.push([!!cond, name + (cond ? '' : '  ← ' + (extra === undefined ? '' : JSON.stringify(extra)))]); };
@@ -209,6 +209,31 @@ async function postId(p) { return p.evaluate(() => { const D = window.EDART; ret
     const h = await fetch(base + L + '/articol/fotografii-simple/').then(x => x.text());
     const own = ARTL.includes(L), hasNote = /class="note artro"/.test(h), roDiv = /<div id="readable" lang="ro"/.test(h), hl = new RegExp('<html lang="' + L + '"').test(h);
     ok('static /' + L + '/articol/…: ' + (own ? 'articol tradus (fără notă, fără lang=ro)' : 'rămâne în română, cu notă'), hl && (own ? !hasNote && !roDiv : hasNote && roDiv), { hl, hasNote, roDiv });
+  }
+}
+{ // articole traduse automat (ARTM): nota apare doar la ele, cu link spre originalul românesc; în aplicație și în paginile statice
+  for (const L of READY.filter(c => c !== 'ro' && ARTL.includes(c))) {
+    const h = await fetch(base + L + '/articol/fotografii-simple/').then(x => x.text()), mt = ARTM.includes(L);
+    const has = /<p class="note artmt">/.test(h) && /<a href="\/articol\/fotografii-simple\/" data-lgro="1">/.test(h);
+    ok('static /' + L + '/articol/…: ' + (mt ? 'notă „traducere automată” + link spre original' : 'fără notă de traducere automată'), mt === has, { mt, has });
+  }
+  const L = ARTM[0];
+  if (!L) ok('ARTM: nicio limbă cu articole traduse automat (testul omis)', true);
+  else {
+    { const { c, p } = await ctx({ lang: L, name: 'artmt-spa' });
+      await p.goto(base + '#/blog/fotografii-simple'); await p.waitForSelector('.note.artmt').catch(() => { }); await p.waitForTimeout(400);
+      const s = await p.evaluate(() => ({ n: document.querySelectorAll('.note.artmt').length, a: !!document.querySelector('.note.artmt a[data-lgro]'), lang: document.documentElement.lang, art: !!document.querySelector('#readable'), ro: !!document.querySelector('.note.artro') }));
+      ok('ARTM /' + L + ': în aplicație apare nota „traducere automată” + linkul spre original', s.n === 2 && s.a && s.lang === L && s.art && !s.ro, s);
+      await p.click('.note.artmt a[data-lgro]'); await p.waitForFunction(() => document.documentElement.lang === 'ro', null, { timeout: 6000 }).catch(() => { }); await p.waitForTimeout(600);
+      const t = await p.evaluate(() => ({ lang: document.documentElement.lang, hash: location.hash, n: document.querySelectorAll('.note.artmt').length, art: !!document.querySelector('#readable') }));
+      ok('ARTM: click pe „Citește originalul” (aplicație) → același articol în română, fără notă', t.lang === 'ro' && /blog\/fotografii-simple/.test(t.hash) && t.n === 0 && t.art, t);
+      await c.close(); }
+    { const { c, p } = await ctx({ lang: null, name: 'artmt-static' });
+      await p.goto(base + L + '/articol/fotografii-simple/'); await p.waitForSelector('.note.artmt a[data-lgro]').catch(() => { }); await p.waitForTimeout(400);
+      await p.click('.note.artmt a[data-lgro]'); await p.waitForFunction(() => document.documentElement.lang === 'ro', null, { timeout: 6000 }).catch(() => { }); await p.waitForTimeout(500);
+      const t = await p.evaluate(() => ({ path: location.pathname, lang: document.documentElement.lang, n: document.querySelectorAll('.note.artmt').length }));
+      ok('ARTM: click pe „Citește originalul” (pagină statică) → /articol/…/ în română', t.path === '/articol/fotografii-simple/' && t.lang === 'ro' && t.n === 0, t);
+      await c.close(); }
   }
 }
 { // static, articol rămas în română: nota, panoul de traducere locală, subsolul (doar dacă există o limbă fără articole)
