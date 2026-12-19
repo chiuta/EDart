@@ -22,6 +22,13 @@ SCRIPT = {'uk': r'\u0400-\u04FF', 'ru': r'\u0400-\u04FF', 'sr': r'\u0400-\u04FF'
 CJK = {'ja', 'ko', 'zh'}
 LANGID_OK = {'ro', 'en', 'es', 'fr', 'it', 'de', 'pt', 'hu', 'ru', 'uk', 'pl', 'tr', 'cs', 'sk', 'hr', 'bg', 'el', 'sq', 'mk', 'eo', 'sr'}
 PH = re.compile(r'\{\s*(\d+)\s*\}')
+LAT = r'[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]+'
+
+
+def fold(w):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if not unicodedata.combining(c))
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 W = os.path.join(ROOT, 'i18n', 'work')
 
@@ -64,34 +71,59 @@ def ok(code, s, t):
     if re.search(r'\b(\w+)(\s+\1){3,}', t, re.I): return None
     sc = SCRIPT.get(code)
     if sc:
-        letters = re.findall(r'[^\W\d_]', bare_t)
+        known = set(fold(w) for w in re.findall(LAT, bare_s))  # nume proprii etc. păstrate din sursă (cuvinte latine, fără diacritice)
+        letters = [c for w in re.findall(LAT + r'|[^\W\d_]', bare_t) if not (re.fullmatch(LAT, w) and fold(w) in known) for c in w]
         if len(letters) >= 12:
-            good = len(re.findall('[' + sc + ']', bare_t))
+            good = len(re.findall('[' + sc + ']', ''.join(letters)))
             if good / len(letters) < 0.6: return None
     if '\n' in t or '\t' in t: return None
     return t
 
 
 SURR = ['Zorvak', 'Mirlan', 'Tobiax', 'Quelnor', 'Vandrix', 'Jorvin', 'Kelmar', 'Pyrnok']  # nume proprii inventate, copiate de obicei neschimbate de model
+# în limbile cu alt alfabet modelul transcrie numele latine, așa că folosim nume inventate chiar în scrierea limbii țintă
+SURR_SCRIPT = {
+    'cyr': ['Зорвак', 'Мирлан', 'Тобиакс', 'Кельнор', 'Вандрикс', 'Йорвин', 'Кельмар', 'Пирнок'],
+    'el': ['Ζορβακ', 'Μιρλαν', 'Τομπιαξ', 'Κελνορ', 'Βαντρικς', 'Γιορβιν', 'Κελμαρ', 'Πιρνοκ'],
+    'yi': ['זורוואק', 'מירלאן', 'טאביאקס', 'קעלנאר', 'וואנדריקס', 'יארווין', 'קעלמאר', 'פירנאק'],
+    'hy': ['Զորվակ', 'Միրլան', 'Տոբիաքս', 'Քելնոր', 'Վանդրիքս', 'Յորվին', 'Քելմար', 'Փիրնոկ'],
+    'ja': ['ゾルバク', 'ミルラン', 'トビアクス', 'ケルノール', 'ヴァンドリクス', 'ヨルヴィン', 'ケルマル', 'ピルノク'],
+    'ko': ['조르바크', '미르란', '토비악스', '켈노르', '반드릭스', '요르빈', '켈마르', '피르녹'],
+    'zh': ['佐尔瓦克', '米尔兰', '托比亚克斯', '凯尔诺', '万德里克斯', '约尔文', '凯尔马', '皮尔诺克'],
+}
+SURR_OF = {'ru': 'cyr', 'uk': 'cyr', 'sr': 'cyr', 'bg': 'cyr', 'mk': 'cyr', 'el': 'el', 'hy': 'hy', 'yi': 'yi', 'ja': 'ja', 'ko': 'ko', 'zh': 'zh'}
 
 
-def with_surrogates(s):
+def surr_names(code): return SURR_SCRIPT[SURR_OF[code]] if code in SURR_OF else SURR
+
+
+def with_surrogates(s, code='en'):
+    names = surr_names(code)
     ids = sorted(set(int(x) for x in re.findall(r'\{(\d+)\}', s)))
-    if not ids or ids[-1] >= len(SURR): return None
-    return PH.sub(lambda m: SURR[int(m.group(1))], s)
+    if not ids or ids[-1] >= len(names): return None
+    return PH.sub(lambda m: names[int(m.group(1))], s)
 
 
-def from_surrogates(s, t):
-    """pune {n} la loc; None dacă vreun nume inventat lipsește, e repetat sau a fost transcris"""
+def from_surrogates(s, t, code='en'):
+    """pune {n} la loc; None dacă vreun nume inventat lipsește, e repetat sau a fost transcris.
+    În limbile cu declinări (rusă, greacă…) se recunoaște și numele cu terminație schimbată: rădăcina + restul cuvântului."""
+    names = surr_names(code); decl = SURR_OF.get(code) in ('cyr', 'el', 'hy')
     for i in sorted(set(int(x) for x in re.findall(r'\{(\d+)\}', s))):
-        if t.count(SURR[i]) != s.count('{%d}' % i): return None
-        t = t.replace(SURR[i], '{%d}' % i)
-    return None if any(n in t for n in SURR) else t
+        want = s.count('{%d}' % i)
+        if decl:
+            stem = names[i][:5] if len(names[i]) > 6 else names[i][:4]
+            rx = re.compile(re.escape(stem) + r'[^\W\d_]*')
+            if len(rx.findall(t)) != want: return None
+            t = rx.sub('{%d}' % i, t)
+        else:
+            if t.count(names[i]) != want: return None
+            t = t.replace(names[i], '{%d}' % i)
+    return None if any(n in t for n in surr_names(code)) else t
 
 
 def rescue(tr, sp, code, cand, src, done, fail):
     """a treia încercare, pentru unitățile cu {n}: marcajele devin nume proprii inventate; reușitele intră în done și ies din fail"""
-    work = [(u, z) for u in cand for z in [with_surrogates(u['s'])] if z]
+    work = [(u, z) for u in cand for z in [with_surrogates(u['s'], code)] if z]
     got = 0
     for i in range(0, len(work), 64):
         part = work[i:i + 64]
@@ -99,9 +131,53 @@ def rescue(tr, sp, code, cand, src, done, fail):
         res = tr.translate_batch(toks, target_prefix=[[NL[code]]] * len(toks), beam_size=5, max_decoding_length=256,
                                  repetition_penalty=1.2, max_batch_size=1024, batch_type='tokens')
         for (u, z), r in zip(part, res):
-            t = from_surrogates(u['s'], sp.decode(r.hypotheses[0][1:]))
+            t = from_surrogates(u['s'], sp.decode(r.hypotheses[0][1:]), code)
             t = ok(code, u['s'], t) if t is not None else None
             if t: done[u['k']] = t; fail.discard(u['k']); got += 1
+    return got
+
+
+def clauses(s):
+    """împarte o frază lungă la virgulă, punct și virgulă sau două puncte; bucățile prea scurte se lipesc de vecine"""
+    parts = [p for p in re.split(r'(?<=[,;:])\s+', s.strip()) if p.strip()]
+    out = []
+    for p in parts:
+        if out and len(out[-1]) < 30: out[-1] += ' ' + p
+        else: out.append(p)
+    if len(out) > 1 and len(out[-1]) < 20:
+        last = out.pop(); out[-1] += ' ' + last
+    return out
+
+
+def rescue_long(tr, sp, code, cand, src, done, fail):
+    """a patra încercare, pentru unități lungi eșuate (fără {n}): tradusă pe bucăți scurte, cu <unk> interzis, apoi lipită la loc"""
+    work = []
+    for u in cand:
+        s = u['s']
+        if PH.search(s): continue
+        cl = clauses(s) if len(s) >= 70 else [s]
+        work.append((u, cl if len(cl) > 1 else [s]))
+    flat = [(i, j, c) for i, (u, cl) in enumerate(work) for j, c in enumerate(cl)]
+    outs = {}
+    for b in range(0, len(flat), 48):
+        part = flat[b:b + 48]
+        toks = [[NL.get(src[work[i][0]['k']], 'ron_Latn')] + sp.encode(c, out_type=str) + ['</s>'] for i, j, c in part]
+        res = tr.translate_batch(toks, target_prefix=[[NL[code]]] * len(toks), beam_size=5, max_decoding_length=256,
+                                 repetition_penalty=1.2, disable_unk=True, max_batch_size=1024, batch_type='tokens')
+        for (i, j, c), r in zip(part, res): outs[(i, j)] = sp.decode(r.hypotheses[0][1:]).strip()
+    got = 0
+    for i, (u, cl) in enumerate(work):
+        pieces = [outs[(i, j)] for j in range(len(cl))]
+        if any((not p) or '\u2047' in p for p in pieces): continue
+        glue = '' if code in ('zh', 'ja') else ' '
+        t = ''
+        for j, p in enumerate(pieces):
+            if j < len(pieces) - 1:
+                sep = cl[j].rstrip()[-1] if cl[j].rstrip()[-1:] in ',;:' else ','
+                t += re.sub(r'[,;:.\u3001\uFF0C\uFF1B\uFF1A\u3002]+\s*$', '', p) + sep + glue
+            else: t += p
+        t = ok(code, u['s'], t)
+        if t: done[u['k']] = t; fail.discard(u['k']); got += 1
     return got
 
 
@@ -126,6 +202,10 @@ def main():
         if a.rescue:
             cand = [u for u in units if u['k'] in fail and src[u['k']] != code]; t0 = time.time()
             got = rescue(tr, sp, code, cand, src, done, fail)
+            cand2 = [u for u in units if u['k'] in fail and src[u['k']] != code]
+            got2 = rescue_long(tr, sp, code, cand2, src, done, fail)
+            print(f'[{code}] din care {got2} unități lungi recuperate pe bucăți', flush=True)
+            got += got2
             json.dump(done, open(fp + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(fp + '.tmp', fp)
             json.dump(sorted(fail), open(ff, 'w', encoding='utf-8'))
             print(f'[{code}] recuperate {got} din {len(cand)} unități eșuate ({time.time() - t0:.0f}s); rămase eșuate: {len(fail)}', flush=True); continue
