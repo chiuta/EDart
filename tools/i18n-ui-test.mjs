@@ -231,6 +231,14 @@ for (const L of ['fr', 'ro', 'en']) { // limbi cu dicționar de postări: traduc
   ok('social ' + L + ': „Arată traducerea” traduce din nou, inclusiv postările încărcate ulterior', b4.chg > a.chg && b4.langs.every(x => x === L) && b4.tg === trU(L, 'Arată originalul'), b4);
   await c.close();
 }
+{ // căutarea: după ce dicționarul de postări e încărcat, se potrivește și se afișează textul tradus (nu doar originalul)
+  const { c, p } = await ctx({ lang: 'fr', tr: 'none', name: 'soc-search' });
+  await p.goto(base + '#/social'); await p.waitForSelector('#infGrid .soc[data-xl]', { timeout: 15000 }).catch(() => { }); await p.waitForTimeout(300);
+  await p.click('#btnSearch'); await p.fill('#q', 'à la recherche de la lumière'); await p.waitForTimeout(300);
+  const q = await p.evaluate(() => [...document.querySelectorAll('#qres a')].map(a => ({ h: a.getAttribute('href'), t: a.textContent })));
+  ok('căutare: postarea se găsește după textul tradus și fragmentul e în limba interfeței', q.some(x => x.h === '#/social/instagram' && /^À la recherche de la lumière/.test(x.t)), q.slice(0, 3));
+  await c.close();
+}
 { // banda „Din social” de pe prima pagină: aceeași traducere, aceeași etichetă
   const { c, p } = await ctx({ lang: 'fr', tr: 'none', name: 'soc-dict-home' });
   await p.goto(base); await p.evaluate(() => { const e = document.querySelector('#socialHome'); e && e.scrollIntoView(); }); await p.waitForSelector('#socialHome .soc', { timeout: 20000 }).catch(() => { });

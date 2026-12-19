@@ -5,6 +5,8 @@ Folosire:
   python3 tools/social-mt.py --model /tmp/mt/nllb13 --langs pl,tr,cs [--limit 300] [--beam 3]
 
 Rezultat: i18n/work/social/<cod>.json  (cheie unitate -> traducere cu aceleași {n}); reia de unde a rămas.
+Unitățile cu marcaje {n} (hashtag, @mențiune, adresă, emoji) pe care modelul le strică primesc a treia încercare, cu marcajele
+înlocuite temporar prin nume proprii inventate (se aplică automat; --rescue o rulează și pe unitățile deja marcate ca eșuate).
 Limbile fără model NLLB (romani, rusină, latină) nu se traduc: postările rămân în original.
 Unitățile cu rezultat suspect (marcaje {n} pierdute, scriere greșită, repetiții, copiat fără traducere) se omit, nu se afișează."""
 import argparse, json, os, re, sys, time
@@ -70,11 +72,45 @@ def ok(code, s, t):
     return t
 
 
+SURR = ['Zorvak', 'Mirlan', 'Tobiax', 'Quelnor', 'Vandrix', 'Jorvin', 'Kelmar', 'Pyrnok']  # nume proprii inventate, copiate de obicei neschimbate de model
+
+
+def with_surrogates(s):
+    ids = sorted(set(int(x) for x in re.findall(r'\{(\d+)\}', s)))
+    if not ids or ids[-1] >= len(SURR): return None
+    return PH.sub(lambda m: SURR[int(m.group(1))], s)
+
+
+def from_surrogates(s, t):
+    """pune {n} la loc; None dacă vreun nume inventat lipsește, e repetat sau a fost transcris"""
+    for i in sorted(set(int(x) for x in re.findall(r'\{(\d+)\}', s))):
+        if t.count(SURR[i]) != s.count('{%d}' % i): return None
+        t = t.replace(SURR[i], '{%d}' % i)
+    return None if any(n in t for n in SURR) else t
+
+
+def rescue(tr, sp, code, cand, src, done, fail):
+    """a treia încercare, pentru unitățile cu {n}: marcajele devin nume proprii inventate; reușitele intră în done și ies din fail"""
+    work = [(u, z) for u in cand for z in [with_surrogates(u['s'])] if z]
+    got = 0
+    for i in range(0, len(work), 64):
+        part = work[i:i + 64]
+        toks = [[NL.get(src[u['k']], 'eng_Latn')] + sp.encode(z, out_type=str) + ['</s>'] for u, z in part]
+        res = tr.translate_batch(toks, target_prefix=[[NL[code]]] * len(toks), beam_size=5, max_decoding_length=256,
+                                 repetition_penalty=1.2, max_batch_size=1024, batch_type='tokens')
+        for (u, z), r in zip(part, res):
+            t = from_surrogates(u['s'], sp.decode(r.hypotheses[0][1:]))
+            t = ok(code, u['s'], t) if t is not None else None
+            if t: done[u['k']] = t; fail.discard(u['k']); got += 1
+    return got
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--model', required=True); ap.add_argument('--langs', required=True)
     ap.add_argument('--limit', type=int, default=0); ap.add_argument('--beam', type=int, default=3)
     ap.add_argument('--chunk', type=int, default=160); ap.add_argument('--out', default=os.path.join(W, 'social'))
+    ap.add_argument('--rescue', action='store_true', help='doar a treia încercare (nume inventate în loc de {n}) pentru unitățile deja eșuate')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     units = json.load(open(os.path.join(W, 'social-units.json'), encoding='utf-8'))['units']
@@ -87,6 +123,12 @@ def main():
         fp = os.path.join(a.out, code + '.json'); ff = os.path.join(a.out, code + '.fail.json')
         done = json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else {}
         fail = set(json.load(open(ff, encoding='utf-8'))) if os.path.exists(ff) else set()
+        if a.rescue:
+            cand = [u for u in units if u['k'] in fail and src[u['k']] != code]; t0 = time.time()
+            got = rescue(tr, sp, code, cand, src, done, fail)
+            json.dump(done, open(fp + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(fp + '.tmp', fp)
+            json.dump(sorted(fail), open(ff, 'w', encoding='utf-8'))
+            print(f'[{code}] recuperate {got} din {len(cand)} unități eșuate ({time.time() - t0:.0f}s); rămase eșuate: {len(fail)}', flush=True); continue
         todo = [u for u in units if u['k'] not in done and u['k'] not in fail and src[u['k']] != code]
         t0 = time.time(); ntok = 0; nfail = 0
         # lungime în subcuvinte, pentru loturi eficiente
@@ -108,10 +150,14 @@ def main():
                 toks = [[NL.get(src[u['k']], 'eng_Latn')] + enc[u['k']] + ['</s>'] for u in retry]
                 res = tr.translate_batch(toks, target_prefix=[[NL[code]]] * len(toks), beam_size=5, max_decoding_length=256,
                                          repetition_penalty=1.3, no_repeat_ngram_size=4, max_batch_size=1024, batch_type='tokens')
+                bad = []
                 for u, r in zip(retry, res):
                     t = ok(code, u['s'], sp.decode(r.hypotheses[0][1:]))
-                    if t is None: fail.add(u['k']); nfail += 1
+                    if t is None: bad.append(u)
                     else: done[u['k']] = t
+                if bad:  # a treia încercare, doar pentru unitățile cu {n}
+                    left = set(u['k'] for u in bad); rescue(tr, sp, code, bad, src, done, left)
+                    fail |= left; nfail += len(left)
             json.dump(done, open(fp + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(fp + '.tmp', fp)
             json.dump(sorted(fail), open(ff, 'w', encoding='utf-8'))
             el = time.time() - t0

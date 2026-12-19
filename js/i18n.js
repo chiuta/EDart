@@ -36,7 +36,7 @@
     ['ja', '日本語', 'ltr', 'ja-JP', 'ja-JP', 'ja_JP', 'high'],
     ['ko', '한국어', 'ltr', 'ko-KR', 'ko-KR', 'ko_KR', 'high'],
     ['zh', '中文', 'ltr', 'zh-CN', 'zh-CN', 'zh_CN', 'high']
-  ].map(function (a) { return { c: a[0], n: a[1], dir: a[2], loc: a[3], sp: a[4], og: a[5], conf: a[6], hb: a[0] === 'ro' || a[0] === 'en' }; });
+  ].map(function (a) { return { c: a[0], n: a[1], dir: a[2], loc: a[3], sp: a[4], og: a[5], conf: a[6], hb: true }; });
   var BY = {}; LANGS.forEach(function (l) { BY[l.c] = l; });
 
   var VQ = ''; try { var cs = G.document && G.document.currentScript; var mq = cs && /\?v=[^"&#]+/.exec(cs.src); VQ = mq ? mq[0] : ''; } catch (e) { }
@@ -68,7 +68,7 @@
   /* limbile cu textul articolelor lungi tradus (≥97%); pentru celelalte, articolele rămân în română cu o notă */
   var ARTL = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'uk', 'ru', 'bg', 'sr', 'mk', 'pl', 'cs', 'sk', 'hr', 'sq', 'el', 'hy', 'tr', 'crh', 'rmy', 'rue', 'yi', 'eo', 'la', 'ja', 'ko', 'zh'];
   var ARTM = ['mk', 'sq', 'hy', 'crh', 'yi']; /* limbi cu articole traduse automat (NLLB-200 + completări), cu notă vizibilă; actualizat de tools/i18n-build.mjs --ready */
-  var SOCL = ['ro', 'en', 'fr', 'de']; /* limbi cu postările sociale traduse automat (NLLB-200), din i18n/social/<cod>.json; actualizat de tools/i18n-build.mjs --ready */
+  var SOCL = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'ja', 'ko']; /* limbi cu postările sociale traduse automat (NLLB-200), din i18n/social/<cod>.json; actualizat de tools/i18n-build.mjs --ready */
   /* „Vezi site-ul în limba ta”, în fiecare limbă: textul benzii de sugestie, scris în limba țintă (generat de tools/i18n-build.mjs --ready) */
   var SUG = {"ro":"Vezi site-ul în limba ta","en":"View this site in your language","fr":"Voir le site dans votre langue","it":"Vedi il sito nella tua lingua","es":"Ver el sitio en tu idioma","pt":"Ver o site no seu idioma","de":"Diese Website in Ihrer Sprache ansehen","hu":"Az oldal megtekintése az Ön nyelvén","uk":"Переглянути сайт вашою мовою","ru":"Смотреть сайт на вашем языке","bg":"Вижте сайта на вашия език","sr":"Погледајте сајт на вашем језику","mk":"Погледнете ја страницата на вашиот јазик","pl":"Zobacz witrynę w Twoim języku","cs":"Zobrazit web ve vašem jazyce","sk":"Zobraziť web vo vašom jazyku","hr":"Pogledajte stranicu na svom jeziku","sq":"Shiheni sajtin në gjuhën tuaj","el":"Δείτε τον ιστότοπο στη γλώσσα σας","hy":"Դիտեք կայքը ձեր լեզվով","tr":"Siteyi kendi dilinizde görüntüleyin","crh":"Saytnı tiliñizde köriñiz","rmy":"Dikh o sajto ande tumari čhib","rue":"Зобачьте сторінку у вашім языку","yi":"זעט דעם סײַט אין אײַער שפּראַך","eo":"Rigardu la retejon en via lingvo","la":"Paginam tua lingua vide","ja":"お使いの言語でこのサイトを見る","ko":"내 언어로 사이트 보기","zh":"用你的语言查看本站"};
   var S = { L: LANGS[0], dict: null, dicts: {}, rec: G.__I18N_REC ? {} : null };

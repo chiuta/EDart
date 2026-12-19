@@ -2,3 +2,6 @@
 link: https://www.fontspace.com/hiatus-font-f58685
 
 Nota artED: fonturile Hiatus.woff2/Hiatus-ro.ttf contin in plus literele ă â î ș ț Ă Â Î Ș Ț, compuse din glifele originale (tools/hiatus_diacritice.py). Original: Khurasan, freeware.
+Nota artED (decembrie 2026): Hiatus.woff2 conține în plus, compuse din glifele originale cu tools/hiatus_extend.py, literele accentuate ale limbilor cu alfabet latin
+(à á â ã ä å ç è é ê ë ì í î ï ñ ò ó ô õ ö ù ú û ü ý ÿ ą ć č ď đ ę ě ğ ı İ ĺ ľ ł ń ň ő œ ř ś š ť ů ű ź ż ž ĉ ĝ ĥ ĵ ŝ ŭ ß æ ø și majusculele lor),
+ghilimelele « » „ ‚, ¿ ¡, liniuțele – — și punctele de suspensie. Pentru alte scripturi: vezi LICENSE-hb-fonts.txt.

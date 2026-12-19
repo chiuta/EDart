@@ -60,7 +60,9 @@ function page(rel, o) {
   if (o.img) h = h.replace(/<meta property="og:image:(type|width|height)"[^>]*>\n?/g, '').replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${esc(o.imgAlt || o.title)}`);
   if (o.noindex) h = h.replace(/(<meta name="robots" content=")[^"]*/, '$1noindex, follow');
   h = h.replace('<body>', '<body data-static="1">');
-  h = h.replace(/<main id="app"[^>]*>[\s\S]*?<\/main>/, () => `<main id="app" tabindex="-1">${o.body}</main>`);
+  /* titlurile h1/h2 primesc de la început fontul pensulat (ca în aplicație); h2.h3 rămân simple */
+  const hbBody = o.body.replace(/<(h[12])((?:\s[^>]*)?)>/g, (m, t, a) => /\bclass="[^"]*\bh3\b/.test(a) ? m : /\bclass="/.test(a) ? `<${t}${a.replace(/\bclass="/, 'class="hb ')}>` : `<${t} class="hb"${a}>`);
+  h = h.replace(/<main id="app"[^>]*>[\s\S]*?<\/main>/, () => `<main id="app" tabindex="-1">${hbBody}</main>`);
   if (LC !== 'ro') {
     /* legăturile interne către pagini statice rămân în limba curentă */
     h = h.replace(/(<a\s[^>]*?href=")([^"#][^"]*)(")/g, (m, a, href, z) => (/^(?:[a-z][a-z0-9+.-]*:|\/|\.\.)/i.test(href) ? m : a + LC + '/' + (href === './' ? '' : href.replace(/^\.\//, '')) + z));
@@ -175,9 +177,16 @@ if (LC === 'ro') page('404.html', { title: 'Pagină negăsită — artED', desc:
 // Pagina de start statică pentru limbile ≠ română (în română, rădăcina este aplicația interactivă)
 if (LC !== 'ro' || REC) {
   const A0 = D.about;
+  /* același hero ca în aplicație: canvas cu mozaic, litere animate, pătrățele în culorile siglei, sigla și banda de categorii */
+  const NM = 'Eugen Demetercă'; let ci = 0;
+  const letters = NM.split(' ').map(w => '<span class="wd">' + w.split('').map(ch => `<span class="lt" style="--i:${ci++}">${esc(ch)}</span>`).join('') + '</span>').join(' ');
+  const PAL = ['#ff9b3d', '#ffc247', '#ee6f72', '#c978c9', '#f29be9', '#ffb06b'];
+  const pxl = PAL.map((c, i) => `<i class="pxl" style="--c:${c};--d:${i * 1.3}s;--x:${[8, 86, 4, 92, 18, 78][i]}%;--y:${[14, 8, 72, 66, 92, 90][i]}%"></i>`).join('');
+  const mqNames = D.categories.map(c => c.short), mq = mqNames.concat(mqNames).map(t => `<span>${esc(t)}</span><b></b>`).join('');
   page('', {
     title: 'artED — arta lui Eugen Demetercă', desc: 'artED: portofoliul și magazinul artistului vizual Eugen Demetercă — tablouri în serie limitată și deschisă, fotografie, căni, tricouri, ceasuri, calendare și cursuri de grafică asistată de IA.', img: null, pri: '1.0',
-    body: `<section class="hero ath"><div class="wrap ath-grid"><div class="ath-tx"><p class="kick">Pasiune pentru artă</p><h1>Eugen Demetercă</h1><p class="lead">${esc(A0.lead)}</p><p class="mut sm">${esc(A0.studies)}</p><div class="cta"><a class="btn pill" href="despre/">Află mai multe…</a> <a class="btn pill" href="portofoliu/">Portofoliu</a> <a class="btn pill" href="cerere/">Cerere de ofertă</a></div></div><div class="ath-pic"><div class="blob cut"><img src="media/portret.webp" width="800" height="534" alt="Portretul lui Eugen Demetercă" fetchpriority="high" decoding="async"></div></div></div></section>` +
+    body: `<section class="hero ath"><canvas id="hero" aria-hidden="true"></canvas><div class="wrap ath-grid"><div class="ath-tx"><p class="kick">Pasiune pentru artă</p><h1 data-hb="1" aria-label="${NM}">${letters}</h1><p class="lead">${esc(A0.lead)}</p><p class="mut sm">${esc(A0.studies)}</p><div class="cta"><a class="btn pill mag" href="despre/">Află mai multe…</a> <a class="btn pill mag" href="portofoliu/">Portofoliu</a> <a class="btn pill mag" href="cerere/">Cerere de ofertă</a></div></div><div class="ath-pic"><div class="blob cut"><img src="media/portret.webp" width="800" height="534" alt="Portretul lui Eugen Demetercă" fetchpriority="high" decoding="async"></div>${pxl}<img class="hero-logo" src="icon-512.png" width="150" height="150" alt="artED" decoding="async"></div></div></section>` +
+      `<div class="marq" aria-hidden="true"><div class="marq-in">${mq}${mq}</div></div>` +
       `<section><div class="wrap"><h2>Portofoliu</h2><div class="grid">${D.categories.filter(c => c.kind !== 'page').map(c => `<article class="card"><a href="portofoliu/${c.id}/">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" loading="lazy" decoding="async">` : ''}</a><div class="tx"><h2 class="h3"><a href="portofoliu/${c.id}/">${esc(c.title)}</a></h2></div></article>`).join('')}</div><p><a class="btn pill" href="#/">Deschide portofoliul interactiv</a></p></div></section>` +
       `<section><div class="wrap"><h2>Articole utile</h2><div class="grid">${D.posts.map(p => `<article class="card"><a href="articol/${p.id}/">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" decoding="async">` : ''}</a><div class="tx"><h2 class="h3"><a href="articol/${p.id}/">${esc(p.title)}</a></h2><p>${esc(p.excerpt || '')}</p></div></article>`).join('')}</div></div></section>`
   });

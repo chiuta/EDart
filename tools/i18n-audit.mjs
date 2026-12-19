@@ -6,7 +6,7 @@ const args = process.argv.slice(2).filter(a => !a.startsWith('--')), flags = pro
 const ALL = 'en,fr,it,es,pt,de,hu,uk,ru,bg,sr,mk,pl,cs,sk,hr,sq,el,hy,tr,crh,rmy,rue,yi,eo,la,ja,ko,zh'.split(',');
 const langs = !args[0] || args[0] === 'all' ? ALL : args[0].split(',');
 const base = (args[1] || 'http://127.0.0.1:8791/').replace(/\/?$/, '/');
-const routes = ['#/', '#/portofoliu', '#/portofoliu/limitata', '#/portofoliu/cani-ceramica', '#/cursuri', '#/blog', '#/social', '#/despre', '#/contact', '#/cerere', '#/legal', '#/calitate', '#/zzz'];
+const routes = ['#/', '#/portofoliu', '#/portofoliu/limitata', '#/portofoliu/calendare', '#/cursuri', '#/blog', '#/social', '#/despre', '#/contact', '#/cerere', '#/legal', '#/calitate', '#/zzz'];
 const RO_STOP = new Set('pentru foarte sunt este această acest acesta aceasta dintre către după între fără lucrări lucrare mulțumesc poți vezi toate sau dar când cum unde unde încă numai dacă pentru nu-ți ți-e ție mă-ți aș'.split(' '));
 const MARK = /[ăĂ\u0218\u0219\u021A\u021B]/g;
 const b = await chromium.launch({ args: ['--no-sandbox'] });

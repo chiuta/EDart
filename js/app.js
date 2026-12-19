@@ -15,8 +15,8 @@ window.I18N.boot(function () {
   function load(k, d) { try { var v = localStorage.getItem('edart.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem('edart.' + k, JSON.stringify(v)); } catch (e) { } }
 
-  var prefs = { theme: load('theme', 'atelier'), font: load('font', 'verdana'), fs: load('fs', 100), motion: load('motion', !matchMedia('(prefers-reduced-motion:reduce)').matches), remote: load('remote', true), auto: load('auto', false) };
-  var cart = load('cart', []);
+  var prefs = { theme: load('theme', 'atelier'), font: load('font', 'verdana'), fs: load('fs', 100), motion: load('motion', !matchMedia('(prefers-reduced-motion:reduce)').matches), fx: load('motion', null) !== false, remote: load('remote', true), auto: load('auto', false) }; /* fx = mozaicul din hero (doar estompări, fără mișcare): rulează și când sistemul cere „mișcare redusă”, până când utilizatorul debifează explicit „Animații” */
+  var cart = load('cart', []).filter(function (l) { return l && itemOf(l.id); }); /* lucrările din secțiunile dezactivate temporar (window.EDART_OFF) ies din coș */
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function lei(n) { return n == null ? 'preț la cerere' : n.toLocaleString('ro-RO') + ' lei'; }
@@ -26,7 +26,7 @@ window.I18N.boot(function () {
     $$('input[name=theme]').forEach(function (i) { i.checked = i.value === prefs.theme; });
     $$('input[name=font]').forEach(function (i) { i.checked = i.value === prefs.font; });
     $('#fsize').value = prefs.fs; $('#optMotion').checked = prefs.motion; $('#optRemote').checked = prefs.remote;
-    if (prefs.motion && root.dataset.theme !== 'contrast') startHero(); else stopHero();
+    if (root.dataset.theme !== 'contrast') startHero(); else stopHero();
   }
 
   /* ---------- coperți generate ---------- */
@@ -116,9 +116,10 @@ window.I18N.boot(function () {
     var ci = 0, letters = name.split(' ').map(function (w) { return '<span class="wd">' + w.split('').map(function (c) { return '<span class="lt" style="--i:' + (ci++) + '">' + esc(c) + '</span>'; }).join('') + '</span>'; }).join(' ');
     var dur = '10s', vals = BL[0] + ';' + BL[1] + ';' + BL[2] + ';' + BL[0];
     var blob = '<div class="blob cut"><img src="media/portret.webp" width="800" height="534" alt="Portretul lui ' + name + '" fetchpriority="high" decoding="async"></div>';
-    var sq = ['#f26b3a', '#e8447a', '#4a6cf0', '#f6c445', '#35b6a3', '#b05ad6'].map(function (c, i) { return '<i class="pxl" style="--c:' + c + ';--d:' + (i * 1.3) + 's;--x:' + [8, 86, 4, 92, 18, 78][i] + '%;--y:' + [14, 8, 72, 66, 92, 90][i] + '%"></i>'; }).join('');
-    var hero = '<section class="hero ath"><canvas id="hero" aria-hidden="true"></canvas><div class="wrap ath-grid"><div class="ath-tx"><p class="kick">Pasiune pentru artă</p><h1 aria-label="' + name + '">' + letters + '</h1><p class="lead">' + esc(A.lead) + '</p><p class="mut sm">' + esc(A.studies) + '</p><div class="cta"><a class="btn pill mag" href="#/despre">Află mai multe…</a><a class="btn pill mag" href="#/portofoliu">Portofoliu</a><a class="btn pill mag" href="#/cerere">Cerere de ofertă</a></div></div><div class="ath-pic">' + blob + sq + '</div></div></section>';
-    var names = D.categories.map(function (c) { return c.short; }), mq = names.concat(names).map(function (t) { return '<span>' + esc(t) + '</span><b>✦</b>'; }).join('');
+    var logo = '<img class="hero-logo" src="icon-512.png" width="150" height="150" alt="artED" decoding="async">';
+    var sq = PAL.map(function (c, i) { return '<i class="pxl" style="--c:' + c + ';--d:' + (i * 1.3) + 's;--x:' + [8, 86, 4, 92, 18, 78][i] + '%;--y:' + [14, 8, 72, 66, 92, 90][i] + '%"></i>'; }).join('');
+    var hero = '<section class="hero ath"><canvas id="hero" aria-hidden="true"></canvas><div class="wrap ath-grid"><div class="ath-tx"><p class="kick">Pasiune pentru artă</p><h1 data-hb="1" aria-label="' + name + '">' + letters + '</h1><p class="lead">' + esc(A.lead) + '</p><p class="mut sm">' + esc(A.studies) + '</p><div class="cta"><a class="btn pill mag" href="#/despre">Află mai multe…</a><a class="btn pill mag" href="#/portofoliu">Portofoliu</a><a class="btn pill mag" href="#/cerere">Cerere de ofertă</a></div></div><div class="ath-pic">' + blob + sq + logo + '</div></div></section>';
+    var names = D.categories.map(function (c) { return c.short; }), mq = names.concat(names).map(function (t) { return '<span>' + esc(t) + '</span><b></b>'; }).join('');
     var marquee = '<div class="marq" aria-hidden="true"><div class="marq-in">' + mq + mq + '</div></div>';
     var rule = '<span class="rule"></span>';
     var social = '<section class="ath-soc"><div class="wrap">' + rule + '<h2 class="reveal">Urmărește-mă în social media:</h2><p class="row reveal"><a class="soc-i" href="' + S.facebook + '" rel="noopener" aria-label="Facebook">f</a><a class="soc-i" href="' + S.instagram + '" rel="noopener" aria-label="Instagram">◎</a><a class="soc-i" href="https://www.youtube.com/@eugend5463" rel="noopener" aria-label="YouTube">▶</a></p></div></section>';
@@ -321,7 +322,8 @@ window.I18N.boot(function () {
     var norm = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }, nq = norm(q), r = [];
     D.items.forEach(function (i) { if (norm(i.title + ' ' + TX(i.title) + ' ' + catOf(i.cat).title + ' ' + TX(catOf(i.cat).title)).indexOf(nq) > -1) r.push(['#/portofoliu/' + i.cat, TX(i.title), TX(catOf(i.cat).short)]); });
     D.posts.forEach(function (p) { if (norm(p.title + ' ' + TX(p.title) + ' ' + p.body.join(' ') + ' ' + p.body.map(function (b) { return TX(b); }).join(' ')).indexOf(nq) > -1) r.push(['#/blog/' + p.id, TX(p.title), TX('Articol')]); });
-    socialItems().forEach(function (x) { if (norm(x.text || '').indexOf(nq) > -1) r.push(['#/social/' + x.src, (x.text || '').slice(0, 70), SRC[x.src]]); });
+    var sd = socDict(); /* dacă dicționarul de postări e încărcat, se caută și în textul tradus, iar fragmentul arătat e cel tradus */
+    socialItems().forEach(function (x) { var t = x.text || '', tt = sd ? socFull(x, sd) : null; if (norm(t + ' ' + (tt || '')).indexOf(nq) > -1) r.push(['#/social/' + x.src, (tt || t).slice(0, 70), SRC[x.src]]); });
     D.categories.forEach(function (c) { if (norm(c.title + ' ' + TX(c.title) + ' ' + c.desc + ' ' + TX(c.desc)).indexOf(nq) > -1) r.push([c.id === 'cursuri' ? '#/cursuri' : '#/portofoliu/' + c.id, TX(c.title), TX('Categorie')]); });
     out.innerHTML = r.length ? r.slice(0, 40).map(function (x) { return '<a href="' + x[0] + '">' + esc(x[1]) + ' <small>· ' + esc(x[2]) + '</small></a>'; }).join('') : '<p class="mut">' + esc(TX('Niciun rezultat.')) + '</p>';
   }
@@ -404,26 +406,34 @@ window.I18N.boot(function () {
   /* ---------- hero animat ---------- */
   var raf = 0;
 
+  /* paleta siglei (portocaliu, chihlimbar, roșu, violet, roz), în variantă pastel; fără negru și fără nuanțe care nu apar în siglă */
+  var PAL = ['#ff9b3d', '#ffc247', '#ee6f72', '#c978c9', '#f29be9', '#ffb06b'];
+  var heroOff = null;
   function startMosaic(cv) {
-    var cx = cv.getContext('2d'), w, h, cols, rows, S = 54, t = 0, mx = -999, my = -999, C = ['#f26b3a', '#e8447a', '#4a6cf0', '#f6c445', '#35b6a3', '#b05ad6'];
-    function size() { var r = cv.getBoundingClientRect(); w = cv.width = r.width; h = cv.height = r.height; cols = Math.ceil(w / S); rows = Math.ceil(h / S); }
-    size(); addEventListener('resize', size);
-    cv.parentNode.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    var cx; try { cx = cv.getContext('2d'); } catch (e) { } if (!cx) return;
+    var w, h, cols, rows, S = 54, t = 0, mx = -999, my = -999, calm = !prefs.fx, C = PAL;
+    function size() { var r = cv.getBoundingClientRect(); w = cv.width = Math.max(1, Math.round(r.width)); h = cv.height = Math.max(1, Math.round(r.height)); cols = Math.ceil(w / S); rows = Math.ceil(h / S); }
+    function move(e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }
+    function off() { mx = my = -999; }
+    size(); addEventListener('resize', size); addEventListener('pointermove', move, { passive: true }); addEventListener('mousemove', move, { passive: true }); document.addEventListener('mouseleave', off);
+    heroOff = function () { removeEventListener('resize', size); removeEventListener('pointermove', move); removeEventListener('mousemove', move); document.removeEventListener('mouseleave', off); heroOff = null; };
     (function loop() {
-      if (!document.body.contains(cv)) { raf = 0; return; }
+      if (!document.body.contains(cv)) { raf = 0; if (heroOff) heroOff(); return; }
+      var rc = cv.getBoundingClientRect(); if (rc.bottom < 0 || rc.top > innerHeight) { raf = requestAnimationFrame(loop); return; } /* hero ieșit din ecran: nu se desenează */
       t += .012; cx.clearRect(0, 0, w, h);
       for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
         var n = Math.sin(x * .55 + t * 1.3) * Math.cos(y * .6 - t) + Math.sin((x + y) * .3 + t * .7), a = Math.max(0, n - .55) * .22;
         var dx = x * S + S / 2 - mx, dy = y * S + S / 2 - my, d = Math.sqrt(dx * dx + dy * dy); if (d < 170) a += (1 - d / 170) * .42;
-        if (a > .01) { cx.globalAlpha = Math.min(a, .6); cx.fillStyle = C[(x * 7 + y * 3) % C.length]; var k = 3 + (a > .2 ? 0 : 3); cx.fillRect(x * S + k, y * S + k, S - 2 * k, S - 2 * k); }
+        if (a > .01) { cx.globalAlpha = Math.min(a * 1.25, .72); cx.fillStyle = C[(x * 7 + y * 3) % C.length]; var k = 3 + (a > .2 ? 0 : 3); cx.fillRect(x * S + k, y * S + k, S - 2 * k, S - 2 * k); }
       }
       cx.globalAlpha = 1; raf = requestAnimationFrame(loop);
     })();
   }
-  function stopHero() { cancelAnimationFrame(raf); raf = 0; }
+  function stopHero() { cancelAnimationFrame(raf); raf = 0; if (heroOff) heroOff(); }
   function startHero() {
     var cv = $('#hero'); if (!cv || raf) return;
-    if (root.dataset.theme === 'atelier') { startMosaic(cv); return; }
+    if (root.dataset.theme === 'atelier') { if (prefs.fx) startMosaic(cv); return; }
+    if (!prefs.motion) return;
     var cx = cv.getContext('2d'), w, h, P = [], t = 0;
     function size() { w = cv.width = cv.clientWidth; h = cv.height = cv.clientHeight; P = []; for (var i = 0; i < 90; i++) P.push({ x: Math.random() * w, y: Math.random() * h, a: Math.random() * 6.28 }); cx.fillStyle = 'rgba(7,5,13,1)'; cx.fillRect(0, 0, w, h); }
     size(); addEventListener('resize', size);
@@ -460,7 +470,7 @@ window.I18N.boot(function () {
     var TT = { portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', social: 'Rețele sociale', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' };
     var known = !k || TT[k]; document.title = TX(!k ? 'artED — arta lui Eugen Demetercă' : (known ? TT[k] + ' — artED' : 'Pagină negăsită — artED'));
     var rb = document.querySelector('meta[name=robots]'); if (rb) rb.setAttribute('content', known ? 'index, follow, max-image-preview:large' : 'noindex, follow');
-    bindPage(); reveal(); try { xlScan(); } catch (e) { } if (HOME_REST) { var hr = HOME_REST; HOME_REST = null; setTimeout(function () { if (!/^#\/?$/.test(location.hash || '#/')) return; app.insertAdjacentHTML('beforeend', HT(hr)); bindPage(); reveal(); watchSocial(); }, 0); } if (k === 'calitate') runQuality(); if (prefs.motion && root.dataset.theme !== 'contrast') startHero();
+    bindPage(); reveal(); try { xlScan(); } catch (e) { } if (HOME_REST) { var hr = HOME_REST; HOME_REST = null; setTimeout(function () { if (!/^#\/?$/.test(location.hash || '#/')) return; app.insertAdjacentHTML('beforeend', HT(hr)); bindPage(); reveal(); watchSocial(); }, 0); } if (k === 'calitate') runQuality(); if (root.dataset.theme !== 'contrast') startHero(); /* startHero hotărăște singur: mozaicul din tema implicită rulează chiar și cu „reduce motion” din sistem, dacă vizitatorul nu a oprit explicit animațiile */
   }
   function reveal() {
     var els = $$('.reveal'); if (!('IntersectionObserver' in window) || !prefs.motion) { els.forEach(function (e) { e.classList.add('in'); }); return; }
@@ -733,7 +743,7 @@ window.I18N.boot(function () {
   (function () { if (!prefs.remote || !D.logo) return; var sv = $('.brand svg'); if (!sv) return; var im = new Image(); im.className = 'logo'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { sv.replaceWith(im); }; im.src = D.logo; })();
   function bindPage() {
     try { firstEager(); } catch (e) { }
-    try { document.querySelectorAll('main h1,main h2').forEach(function (h) { h.classList.toggle('hb', I.cur().hb && !h.classList.contains('h3')); }); } catch (e) { }
+    try { document.querySelectorAll('main h1,main h2').forEach(function (h) { h.classList.toggle('hb', (I.cur().hb || h.hasAttribute('data-hb')) && !h.classList.contains('h3')); }); } catch (e) { }
     $$('.fchips .chip').forEach(function (b) { b.onclick = function () { $$('.fchips .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); var f = b.dataset.f; $$('.tile').forEach(function (t) { t.hidden = !!f && t.dataset.c !== f; }); }; });
     if (prefs.motion) {
       $$('.mag').forEach(function (m) { m.onpointermove = function (e) { var r = m.getBoundingClientRect(); m.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)'; }; m.onpointerleave = function () { m.style.transform = ''; }; });
@@ -768,7 +778,7 @@ window.I18N.boot(function () {
   $$('input[name=theme]').forEach(function (i) { i.onchange = function () { prefs.theme = i.value; save('theme', prefs.theme); applyPrefs(); }; });
   $$('input[name=font]').forEach(function (i) { i.onchange = function () { prefs.font = i.value; save('font', prefs.font); applyPrefs(); }; });
   $('#fsize').oninput = function () { prefs.fs = +this.value; save('fs', prefs.fs); applyPrefs(); };
-  $('#optMotion').onchange = function () { prefs.motion = this.checked; save('motion', prefs.motion); applyPrefs(); };
+  $('#optMotion').onchange = function () { prefs.motion = prefs.fx = this.checked; save('motion', prefs.motion); applyPrefs(); };
   if ($('#optAuto')) { $('#optAuto').checked = prefs.auto; $('#optAuto').onchange = function () { prefs.auto = this.checked; save('auto', prefs.auto); setAuto(); }; $('#btnRefresh').onclick = function () { checkNew(true); }; $('#btnHard').onclick = function () { try { if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { caches.delete(n); }); }); } catch (e) {} location.reload(); }; setAuto(); }
   $('#optRemote').onchange = function () { prefs.remote = this.checked; save('remote', prefs.remote); route(); };
   document.addEventListener('keydown', function (e) {
@@ -934,16 +944,20 @@ window.I18N.boot(function () {
     if (ms) setTimeout(go, ms);
     SOCX.w.push(go);
     if (SOCX.c === c && SOCX.st === 'load') return;
-    SOCX.c = c; SOCX.st = 'load'; SOCX.d = null;
+    SOCX.c = c; SOCX.st = 'load'; SOCX.d = null; SOCX.tc = null;
     var done = function (ok, d) { if (SOCX.c !== c) return; SOCX.st = ok ? 'ok' : 'fail'; SOCX.d = ok ? d : null; var w = SOCX.w; SOCX.w = []; w.forEach(function (f) { f(); }); };
     var eng = window.SOCTR ? Promise.resolve() : new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'js/soctr.js'; sc.async = true; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
     Promise.all([eng, fetch('i18n/social/' + c + '.json').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })]).then(function (a) { done(!!window.SOCTR, a[1]); }, function () { done(false); });
   }
   function socById(id) { var a = socialItems(), m = SOCX.m; if (!m || m.n !== a.length) { m = SOCX.m = { n: a.length, o: {} }; a.forEach(function (x) { m.o[x.id] = x; }); } return m.o[id]; }
-  function socText(x, d, c) { /* textul postării, tradus din dicționar și scurtat ca în card; null dacă nicio frază nu are traducere */
-    var full = String(x.text || '').trim(); if (!full || !d || SOCTR.SKIP.test(full)) return null;
-    var r = SOCTR.render(full, d); if (!r.n) return null;
-    var lim = /^(ja|ko|zh)$/.test(c) ? 170 : 320, t = r.text;
+  function socFull(x, d) { /* textul întreg al postării, tradus din dicționar (păstrat în cache pe id); null dacă nicio frază nu are traducere */
+    var c = SOCX.tc || (SOCX.tc = {}), k = x.id;
+    if (!(k in c)) { var full = String(x.text || '').trim(), r = full && !SOCTR.SKIP.test(full) ? SOCTR.render(full, d) : null; c[k] = r && r.n ? r.text : null; }
+    return c[k];
+  }
+  function socText(x, d, c) { /* textul postării, tradus și scurtat ca în card; null dacă nicio frază nu are traducere */
+    var t = socFull(x, d); if (t == null) return null;
+    var lim = /^(ja|ko|zh)$/.test(c) ? 170 : 320;
     return t.length > lim ? t.slice(0, lim).replace(/\s+\S*$/, '') + '…' : t;
   }
   function xlSocial() {
@@ -978,7 +992,7 @@ window.I18N.boot(function () {
     if (STATIC) { var a = e.target.closest && e.target.closest('a[href^="#/"],a[href^="/#/"]'); if (a) save('lang', I.cur().c); }
   }, true);
   applyPrefs(); syncCart(); lgFoot();
-  if (document.body.dataset.static) { renderNav('#/' + (location.pathname.split('/')[1] || '').replace(/^articole?$/, 'blog').replace(/^lucrare$/, 'portofoliu')); try { xlScan(); } catch (e) { } } else route();
+  if (document.body.dataset.static) { renderNav('#/' + (location.pathname.split('/')[1] || '').replace(/^articole?$/, 'blog').replace(/^lucrare$/, 'portofoliu')); try { bindPage(); } catch (e) { } try { xlScan(); } catch (e) { } } else route();
   setTimeout(suggest, 700);
 });
 

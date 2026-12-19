@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import { chromium } from './pw.mjs';
 const langs = (process.argv[2] || 'en').split(','), widths = (process.argv[3] || '320,360,390,768,1024,1280').split(',').map(Number);
 const base = process.argv[4] || 'http://localhost:8790/';
-const routes = ['#/', '#/portofoliu', '#/portofoliu/limitata', '#/portofoliu/cani-ceramica', '#/cursuri', '#/despre', '#/contact', '#/cerere', '#/calitate', '#/legal', '#/blog', '#/social', '#/social/facebook'];
+const routes = ['#/', '#/portofoliu', '#/portofoliu/limitata', '#/portofoliu/calendare', '#/cursuri', '#/despre', '#/contact', '#/cerere', '#/calitate', '#/legal', '#/blog', '#/social', '#/social/facebook'];
 const shots = !!process.env.LAYOUT_SHOTS; if (shots) fs.mkdirSync('/tmp/i18n-shots', { recursive: true });
 const b = await chromium.launch({ args: ['--no-sandbox'] }); const bad = []; const errs = [];
 for (const L of langs) for (const w of widths) {
