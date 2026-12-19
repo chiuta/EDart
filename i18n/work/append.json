@@ -1,4 +1,77 @@
 [
- { "t": "Acest articol este disponibil integral doar în limba română; textul de mai jos este cel original.", "g": "#/blog/*", "G": "interfata" },
- { "t": "Traducerea are caracter informativ; în caz de diferențe, prevalează versiunea în limba română.", "g": "#/legal", "G": "legal" }
+ {
+  "t": "Vezi site-ul în limba ta",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Limbile site-ului",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Caută limba…",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Nicio limbă găsită",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "30 de limbi",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Interfața, meniurile, catalogul și paginile sunt traduse în toate limbile; textele lungi se pot traduce local, în browser.",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Tradu în browserul tău",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Postările se afișează în limba în care au fost scrise.",
+  "g": "#/social",
+  "G": "interfata"
+ },
+ {
+  "t": "Traducerea locală nu este disponibilă pentru această limbă în browserul tău.",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Se pregătește traducerea…",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Se traduce… 50%",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Traducere automată, făcută local în browserul tău; nu se trimite nimic pe internet.",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Arată originalul",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Arată traducerea",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Traducerea nu a reușit; textul rămâne în limba originală.",
+  "g": "#/",
+  "G": "interfata"
+ }
 ]

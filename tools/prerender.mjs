@@ -24,8 +24,12 @@ const LP = () => LC === 'ro' ? '' : LC + '/';
 const U = p => ORIGIN + '/' + LP() + p;                       // URL absolut al paginii în limba curentă
 const UL = (c, p) => ORIGIN + '/' + (c === 'ro' ? '' : c + '/') + p;
 const abs = p => p ? (p.startsWith('http') ? p : ORIGIN + '/' + encodeURI(p)) : ORIGIN + '/og-default.jpg';
+/* lista de limbi din subsol: linkuri reale către aceeași pagină în fiecare limbă disponibilă (completează <ul id="lgFoot">) */
+const lgList = rel => I.LANGS.filter(l => AVAIL.includes(l.c)).map(l => `<li><a href="/${l.c === 'ro' ? '' : l.c + '/'}${rel}" lang="${l.c}" hreflang="${l.c}"${l.c === LC ? ' aria-current="true"' : ''}>${esc(l.n)}</a></li>`).join('');
 const minP = it => Math.min(...(it.options || []).map(o => o.p).filter(Boolean));
-const cutW = (t, n) => { t = String(t || ''); if (t.length <= n) return t; return t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
+/* tăiere pentru meta description: în japoneză/coreeană/chineză (fără spații între cuvinte, litere de două ori mai late) tăiem la jumătate din lungime, fără a căuta spațiu */
+const CJKRE = /[\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/g;
+const cutW = (t, n) => { t = String(t || ''); const cj = (t.match(CJKRE) || []).length > t.length * 0.3; if (cj) n = Math.round(n * 0.55); if (t.length <= n) return t; const c = t.slice(0, n - 1); return (cj ? c.replace(/[\s,，、;；:：]+$/, '') : c.replace(/\s+\S*$/, '')) + '…'; };
 const tr = s => (LC === 'ro' && !REC) ? s : I.T(String(s));
 const urls = [{ rel: '', pri: '1.0' }];
 let curRel = '', GRP = {};
@@ -80,6 +84,7 @@ function page(rel, o) {
     tail += '\n' + AVAIL.map(c => `<link rel="alternate" hreflang="${c}" href="${UL(c, rel)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${UL('ro', rel)}">`;
   }
   h = h.replace('</head>', () => tail + '\n</head>');
+  h = h.replace('<ul id="lgFoot" data-notr></ul>', () => '<ul id="lgFoot" data-notr>' + lgList(!o.noindex && !o.nomap ? rel : '') + '</ul>');
   const orel = LP() + rel;
   const file = orel.endsWith('.html') ? path.join(out, orel) : path.join(out, orel, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, h);
@@ -112,11 +117,12 @@ page('articole/', {
   body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Articole'])}<h1>Articole</h1><div class="grid">${D.posts.map(p => `<article class="card"><a href="articol/${p.id}/">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">` : ''}</a><div class="tx"><h2 class="h3"><a href="articol/${p.id}/">${esc(p.title)}</a></h2><p class="mut">${esc(p.date)}</p><p>${esc(p.excerpt || '')}</p></div></article>`).join('')}</div></div></section>`
 });
 for (const p of D.posts) {
+  const roN = REC || (LC !== 'ro' && !I.ARTL.includes(LC));
   const paras = (p.full || []).map(b => b.h ? `<h2 class="h3">${esc(b.h)}</h2>` : b.t ? `<p>${esc(b.t)}</p>` : '').join('');
   page(`articol/${p.id}/`, {
     title: `${p.title} — artED`, desc: p.excerpt || p.title, img: p.img, type: 'article', pri: '0.7',
     ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, image: abs(p.img), author: { '@type': 'Person', name: 'Eugen Demetercă' }, mainEntityOfPage: U('articol/' + p.id + '/') },
-    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Articole', 'articole/'], [p.title])}<h1>${esc(p.title)}</h1><p class="mut">${esc(p.date)} · Eugen Demetercă</p>${(REC || (LC !== 'ro' && !I.ARTL.includes(LC))) ? '<p class="note artro">Acest articol este disponibil integral doar în limba română; textul de mai jos este cel original.</p>' : ''}${p.img ? `<p><img src="${esc(p.img)}" alt="${esc(p.title)}" style="max-width:100%;max-height:75vh;width:auto;height:auto"></p>` : ''}${paras}<p><a href="${esc(p.orig || '')}" rel="noopener">Articolul pe edart.ro</a></p></div></section>`
+    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Articole', 'articole/'], [p.title])}<h1${roN ? ' lang="ro" dir="ltr"' : ''}>${esc(p.title)}</h1><p class="mut">${esc(p.date)} · Eugen Demetercă</p>${roN ? '<p class="note artro">Acest articol este disponibil integral doar în limba română; textul de mai jos este cel original.</p>' : ''}${p.img ? `<p><img src="${esc(p.img)}" alt="${esc(p.title)}" style="max-width:100%;max-height:75vh;width:auto;height:auto"></p>` : ''}<div id="readable"${roN ? ' lang="ro" dir="ltr"' : ''}>${paras}</div><p><a href="${esc(p.orig || '')}" rel="noopener">Articolul pe edart.ro</a></p></div></section>`
   });
 }
 // Despre
@@ -186,6 +192,6 @@ const smItem = (c, u) => `<url><loc>${UL(c, u.rel)}</loc><lastmod>${today}</last
 fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + AVAIL.flatMap(c => urls.map(u => smItem(c, u))).join('\n') + '\n</urlset>\n');
 /* rădăcina (SPA) primește și ea alternativele hreflang */
 const rootF = path.join(out, 'index.html');
-if (fs.existsSync(rootF) && AVAIL.length > 1) { let r = fs.readFileSync(rootF, 'utf8'); if (!/hreflang/.test(r)) { r = r.replace('</head>', () => AVAIL.map(c => `<link rel="alternate" hreflang="${c}" href="${UL(c, '')}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${UL('ro', '')}">\n</head>`); fs.writeFileSync(rootF, r); } }
+if (fs.existsSync(rootF) && AVAIL.length > 1) { let r = fs.readFileSync(rootF, 'utf8'); const r0 = r; r = r.replace('<ul id="lgFoot" data-notr></ul>', () => '<ul id="lgFoot" data-notr>' + lgList('') + '</ul>'); if (!/<link rel="alternate" hreflang/.test(r)) { r = r.replace('</head>', () => AVAIL.map(c => `<link rel="alternate" hreflang="${c}" href="${UL(c, '')}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${UL('ro', '')}">\n</head>`); } if (r !== r0) fs.writeFileSync(rootF, r); }
 if (REC && process.env.I18N_REC_OUT) { fs.writeFileSync(process.env.I18N_REC_OUT, JSON.stringify({ rec: I.state.rec, grp: GRP })); }
 console.log('prerender:', urls.length, 'URL-uri ×', AVAIL.length, 'limbi:', AVAIL.join(','));

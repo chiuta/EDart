@@ -384,9 +384,9 @@ footer a,.foot a{display:inline-block;padding:.75rem .15rem}
 }
 .langdlg{max-width:min(94vw,640px)}
 .langlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.6rem,1fr));gap:.45rem}
-.langlist button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:start}
-.langlist button:hover{border-color:var(--a1)}
-.langlist button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.langlist a{width:100%;min-height:48px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.05rem .5rem;padding:.5rem .8rem;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:start;text-decoration:none}
+.langlist a:hover,.langlist a:focus-visible{border-color:var(--a1);color:var(--ink)}
+.langlist a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .langlist .lc{font-size:.7rem;opacity:.7;letter-spacing:.06em;white-space:nowrap}
 .langnote{font-size:.8rem;margin:.8rem 0 0}
 .lowc{display:inline-block;width:.78em;height:.78em;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);vertical-align:-.08em;margin-inline:.08em;box-sizing:border-box}
@@ -395,8 +395,8 @@ footer a,.foot a{display:inline-block;padding:.75rem .15rem}
 #pgLang b{font-weight:600}
 @media(max-width:700px){#dlgLang{margin:auto 0 0;max-width:none;width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(1rem + env(safe-area-inset-bottom))}.langlist{grid-template-columns:repeat(2,1fr)}}
 html[data-theme=atelier] .navlang{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700}
-html[data-theme=atelier] .langlist button[aria-current]{background:#1c1b1b;color:#fff;border-color:#1c1b1b}
-html[data-theme=contrast] .langlist button[aria-current]{background:#ffe600;color:#000;outline:2px solid #fff}
+html[data-theme=atelier] .langlist a[aria-current]{background:#1c1b1b;color:#fff;border-color:#1c1b1b}
+html[data-theme=contrast] .langlist a[aria-current]{background:#ffe600;color:#000;outline:2px solid #fff}
 /* limbi cu scriere de la dreapta la stânga (idiș) */
 html[dir=rtl] #nav{margin-left:0;margin-right:auto}
 html[dir=rtl] .cart span{right:auto;left:-6px}
@@ -405,3 +405,52 @@ html[dir=rtl] .tl li{padding:0 1.2rem 1.1rem 0}
 html[dir=rtl] .tl li:before{left:auto;right:-7px}
 html[dir=rtl] #nav a,html[dir=rtl] .chip,html[dir=rtl] .ssb2,html[dir=rtl] .btn{letter-spacing:0;text-transform:none}
 @media(max-width:860px){html[dir=rtl] .tools{margin-left:0;margin-right:auto}}
+/* japoneză, coreeană, chineză: corpuri de literă de sistem, fără spațiere între litere / majuscule / italic (nu au sens în aceste scrieri), tăiere de rânduri adecvată */
+html[lang=ja]{--ff:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif}
+html[lang=ko]{--ff:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;--serif:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Noto Serif CJK KR",serif}
+html[lang=zh]{--ff:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;--serif:"Songti SC","SimSun","Noto Serif SC","Noto Serif CJK SC",serif}
+html[lang=ja] body,html[lang=zh] body{line-break:strict;overflow-wrap:anywhere}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
+html[lang=ja] #nav a,html[lang=ja] .chip,html[lang=ja] .ssb2,html[lang=ja] .btn,html[lang=ko] #nav a,html[lang=ko] .chip,html[lang=ko] .ssb2,html[lang=ko] .btn,html[lang=zh] #nav a,html[lang=zh] .chip,html[lang=zh] .ssb2,html[lang=zh] .btn{letter-spacing:0;text-transform:none}
+html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3,html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3,html[lang=zh] h1,html[lang=zh] h2,html[lang=zh] h3{letter-spacing:0;hyphens:manual}
+html[lang=ja] em,html[lang=ja] i,html[lang=ja] blockquote,html[lang=ja] .marq-in,html[lang=ko] em,html[lang=ko] i,html[lang=ko] blockquote,html[lang=ko] .marq-in,html[lang=zh] em,html[lang=zh] i,html[lang=zh] blockquote,html[lang=zh] .marq-in{font-style:normal}
+
+/* ---- limbi: căutare, listă pe două rânduri, subsol, bandă de sugestie, traducere locală ---- */
+.langdlg[open]{display:flex;flex-direction:column;overflow:hidden}
+.langdlg .lcnt{margin-inline-start:auto;font-size:.8rem;white-space:nowrap}
+.langdlg .dform{flex:none}
+.lsrch{flex:none;margin:0 0 .6rem}
+.lsrch input{width:100%;min-height:44px;padding:.55rem .9rem;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit}
+.lsrch input:focus-visible{outline:2px solid var(--a1);outline-offset:1px}
+.langdlg .langlist{flex:1 1 auto;min-height:6rem;overflow-y:auto;overscroll-behavior:contain;padding:.1rem}
+.langlist li{display:flex}
+.langlist li>a{flex:1 1 auto}
+.langlist li[hidden]{display:none}
+.langlist .ln{font-weight:600;overflow-wrap:anywhere}
+.langlist .lx{grid-column:1/-1;font-size:.78rem;opacity:.78;overflow-wrap:anywhere}
+.langno{flex:none;margin:.6rem 0 0}
+.langhint{flex:none;font-size:.8rem;margin:.8rem 0 0}
+.langdlg .langnote{flex:none}
+.lg-foot{max-width:1140px;margin:1.2rem auto 0;padding:1rem 1rem 0;border-top:1px solid var(--line)}
+.lg-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 .25rem;justify-content:center}
+.lg-foot a{display:inline-flex;align-items:center;min-height:48px;padding:0 .7rem;border-radius:8px;font-size:.88rem;color:var(--mut);text-decoration:none}
+.lg-foot a:hover{color:var(--ink);text-decoration:underline}
+.lg-foot a[aria-current]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#lgsug{position:fixed;inset-inline:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));margin-inline:auto;max-width:36rem;z-index:60;display:flex;flex-wrap:nowrap;gap:.2rem .7rem;align-items:center;justify-content:center;padding:.35rem .4rem .35rem 1rem;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 8px 28px #0006;font-size:.95rem;line-height:1.3}
+#lgsug .lg-gl{width:1.2em;height:1.2em;flex:none}
+#lgsug>span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;text-align:start}
+#lgsug a.go,#lgsug button{flex:none}
+/* cât timp banda e vizibilă, subsolul are loc sub ea (ultimele linkuri nu rămân acoperite) și butonul „sus” urcă */
+html.has-sug .foot{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+html.has-sug #totop{bottom:calc(5.6rem + env(safe-area-inset-bottom))}
+@media(max-width:480px){#lgsug{gap:.2rem .5rem;padding-inline-start:.8rem;font-size:.9rem}#lgsug a.go{padding:.2rem .9rem}#lgsug button{min-width:44px}}
+#lgsug a.go{display:inline-flex;align-items:center;min-height:48px;padding:.2rem 1.1rem;border-radius:999px;background:var(--bg);color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--bg)}
+#lgsug a.go:hover{background:transparent;color:var(--bg)}
+#lgsug button{min-width:48px;min-height:48px;background:none;border:0;color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+html[data-theme=atelier] #lgsug a.go{background:#fff;color:#1c1b1b;border-color:#fff}
+html[data-theme=atelier] #lgsug a.go:hover{background:transparent;color:#fff}
+.xl{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.8rem 0}
+.xl .xl-h{flex:1 1 100%;margin:0}
+.xl .xl-st{font-size:.85rem}
+.xl .btn[hidden]{display:none}
+@media print{#lgsug,#dlgLang,.lg-foot,.xl,#btnLang{display:none!important}}

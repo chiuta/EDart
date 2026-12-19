@@ -15,24 +15,27 @@
     ['de', 'Deutsch', 'ltr', 'de-DE', 'de-DE', 'de_DE', 'high'],
     ['hu', 'Magyar', 'ltr', 'hu-HU', 'hu-HU', 'hu_HU', 'high'],
     ['uk', 'Українська', 'ltr', 'uk-UA', 'uk-UA', 'uk_UA', 'high'],
-    ['rmy', 'Romani čhib', 'ltr', 'ro-RO', 'ro-RO', 'ro_RO', 'low'],
+    ['ru', 'Русский', 'ltr', 'ru-RU', 'ru-RU', 'ru_RU', 'high'],
+    ['bg', 'Български', 'ltr', 'bg-BG', 'bg-BG', 'bg_BG', 'high'],
+    ['sr', 'Српски', 'ltr', 'sr-Cyrl-RS', 'sr-RS', 'sr_RS', 'high'],
+    ['mk', 'Македонски', 'ltr', 'mk-MK', 'mk-MK', 'mk_MK', 'medium'],
+    ['pl', 'Polski', 'ltr', 'pl-PL', 'pl-PL', 'pl_PL', 'high'],
+    ['cs', 'Čeština', 'ltr', 'cs-CZ', 'cs-CZ', 'cs_CZ', 'high'],
+    ['sk', 'Slovenčina', 'ltr', 'sk-SK', 'sk-SK', 'sk_SK', 'high'],
+    ['hr', 'Hrvatski', 'ltr', 'hr-HR', 'hr-HR', 'hr_HR', 'high'],
+    ['sq', 'Shqip', 'ltr', 'sq-AL', 'sq-AL', 'sq_AL', 'medium'],
+    ['el', 'Ελληνικά', 'ltr', 'el-GR', 'el-GR', 'el_GR', 'high'],
+    ['hy', 'Հայերեն', 'ltr', 'hy-AM', 'hy-AM', 'hy_AM', 'medium'],
     ['tr', 'Türkçe', 'ltr', 'tr-TR', 'tr-TR', 'tr_TR', 'high'],
     ['crh', 'Qırımtatarca', 'ltr', 'tr-TR', 'tr-TR', 'tr_TR', 'low'],
-    ['ru', 'Русский', 'ltr', 'ru-RU', 'ru-RU', 'ru_RU', 'high'],
-    ['sr', 'Српски', 'ltr', 'sr-Cyrl-RS', 'sr-RS', 'sr_RS', 'high'],
-    ['sk', 'Slovenčina', 'ltr', 'sk-SK', 'sk-SK', 'sk_SK', 'high'],
-    ['bg', 'Български', 'ltr', 'bg-BG', 'bg-BG', 'bg_BG', 'high'],
-    ['hr', 'Hrvatski', 'ltr', 'hr-HR', 'hr-HR', 'hr_HR', 'high'],
-    ['el', 'Ελληνικά', 'ltr', 'el-GR', 'el-GR', 'el_GR', 'high'],
-    ['yi', 'ייִדיש', 'rtl', 'en-GB', 'he-IL', 'yi_DE', 'low'],
-    ['cs', 'Čeština', 'ltr', 'cs-CZ', 'cs-CZ', 'cs_CZ', 'high'],
-    ['pl', 'Polski', 'ltr', 'pl-PL', 'pl-PL', 'pl_PL', 'high'],
-    ['hy', 'Հայերեն', 'ltr', 'hy-AM', 'hy-AM', 'hy_AM', 'medium'],
+    ['rmy', 'Romani čhib', 'ltr', 'ro-RO', 'ro-RO', 'ro_RO', 'low'],
     ['rue', 'Русиньскый язык', 'ltr', 'uk-UA', 'uk-UA', 'uk_UA', 'low'],
-    ['sq', 'Shqip', 'ltr', 'sq-AL', 'sq-AL', 'sq_AL', 'medium'],
-    ['mk', 'Македонски', 'ltr', 'mk-MK', 'mk-MK', 'mk_MK', 'medium'],
+    ['yi', 'ייִדיש', 'rtl', 'en-GB', 'he-IL', 'yi_DE', 'low'],
     ['eo', 'Esperanto', 'ltr', 'eo', 'it-IT', 'eo_EO', 'medium'],
-    ['la', 'Latina', 'ltr', 'it-IT', 'it-IT', 'la_VA', 'medium']
+    ['la', 'Latina', 'ltr', 'it-IT', 'it-IT', 'la_VA', 'medium'],
+    ['ja', '日本語', 'ltr', 'ja-JP', 'ja-JP', 'ja_JP', 'high'],
+    ['ko', '한국어', 'ltr', 'ko-KR', 'ko-KR', 'ko_KR', 'high'],
+    ['zh', '中文', 'ltr', 'zh-CN', 'zh-CN', 'zh_CN', 'high']
   ].map(function (a) { return { c: a[0], n: a[1], dir: a[2], loc: a[3], sp: a[4], og: a[5], conf: a[6], hb: a[0] === 'ro' || a[0] === 'en' }; });
   var BY = {}; LANGS.forEach(function (l) { BY[l.c] = l; });
 
@@ -61,9 +64,11 @@
   var SEP = /( · | — | \/ )/;
 
   /* ---------- stare ---------- */
-  var READY = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'uk', 'rmy', 'tr', 'crh', 'ru', 'sr', 'sk', 'bg', 'hr', 'el', 'yi', 'cs', 'pl', 'hy', 'rue', 'sq', 'mk', 'eo', 'la'];
+  var READY = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'uk', 'ru', 'bg', 'sr', 'mk', 'pl', 'cs', 'sk', 'hr', 'sq', 'el', 'hy', 'tr', 'crh', 'rmy', 'rue', 'yi', 'eo', 'la', 'ja', 'ko', 'zh'];
   /* limbile cu textul articolelor lungi tradus (≥97%); pentru celelalte, articolele rămân în română cu o notă */
   var ARTL = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'uk', 'ru'];
+  /* „Vezi site-ul în limba ta”, în fiecare limbă: textul benzii de sugestie, scris în limba țintă (generat de tools/i18n-build.mjs --ready) */
+  var SUG = {"ro":"Vezi site-ul în limba ta","en":"View this site in your language","fr":"Voir le site dans votre langue","it":"Vedi il sito nella tua lingua","es":"Ver el sitio en tu idioma","pt":"Ver o site no seu idioma","de":"Diese Website in Ihrer Sprache ansehen","hu":"Az oldal megtekintése az Ön nyelvén","uk":"Переглянути сайт вашою мовою","ru":"Смотреть сайт на вашем языке","bg":"Вижте сайта на вашия език","sr":"Погледајте сајт на вашем језику","mk":"Погледнете ја страницата на вашиот јазик","pl":"Zobacz witrynę w Twoim języku","cs":"Zobrazit web ve vašem jazyce","sk":"Zobraziť web vo vašom jazyku","hr":"Pogledajte stranicu na svom jeziku","sq":"Shiheni sajtin në gjuhën tuaj","el":"Δείτε τον ιστότοπο στη γλώσσα σας","hy":"Դիտեք կայքը ձեր լեզվով","tr":"Siteyi kendi dilinizde görüntüleyin","crh":"Saytnı tiliñizde köriñiz","rmy":"Dikh o sajto ande tumari čhib","rue":"Зобачьте сторінку у вашім языку","yi":"זעט דעם סײַט אין אײַער שפּראַך","eo":"Rigardu la retejon en via lingvo","la":"Paginam tua lingua vide","ja":"お使いの言語でこのサイトを見る","ko":"내 언어로 사이트 보기","zh":"用你的语言查看本站"};
   var S = { L: LANGS[0], dict: null, dicts: {}, rec: G.__I18N_REC ? {} : null };
   if (G.__I18N_REC) G.__I18N_REC = S.rec;
   function dictOf(c) { return S.dicts[c] || (G.EDART_I18N && G.EDART_I18N[c]) || null; }
@@ -264,5 +269,5 @@
     for (var i = 0; i < (list || []).length; i++) { var c = String(list[i]).toLowerCase().split('-')[0]; if (c === 'nb' || c === 'nn') c = 'no'; if (c === 'sh') c = 'hr'; if (c === 'iw') c = 'he'; if (c === 'ji') c = 'yi'; if (BY[c]) return c; }
     return null;
   }
-  return { LANGS: LANGS, BY: BY, READY: READY, ARTL: ARTL, use: use, add: add, load: load, boot: boot, cur: cur, detect: detect, H: H, T: T, tDOM: tDOM, hk: hk, normText: normText, plan: plan, worth: worth, num: num, fmtNum: fmtNum, dec: dec, encT: encT, encA: encA, state: S, active: active, VQ: VQ, TOK: TOK, INLINE: INLINE, RAW: RAW };
+  return { LANGS: LANGS, BY: BY, READY: READY, ARTL: ARTL, SUG: SUG, use: use, add: add, load: load, boot: boot, cur: cur, detect: detect, H: H, T: T, tDOM: tDOM, hk: hk, normText: normText, plan: plan, worth: worth, num: num, fmtNum: fmtNum, dec: dec, encT: encT, encA: encA, state: S, active: active, VQ: VQ, TOK: TOK, INLINE: INLINE, RAW: RAW };
 });

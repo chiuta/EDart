@@ -15,8 +15,10 @@ const srcTsv = fs.readFileSync(path.join(W, 'src.tsv'), 'utf8').split('\n').filt
 const args = process.argv.slice(2), wantReady = args.includes('--ready'), only = args.filter(a => !a.startsWith('--'));
 const MIN = +(process.env.INTERFATA_MIN || 0.97);
 
-const SCRIPT = { uk: 'Cyrillic', ru: 'Cyrillic', sr: 'Cyrillic', bg: 'Cyrillic', mk: 'Cyrillic', rue: 'Cyrillic', el: 'Greek', hy: 'Armenian', yi: 'Hebrew' };
-const STRIPR = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?:\/\/\S+|artED|Eugen\p{L}* Demeterc\p{L}*|Facebook|Instagram|YouTube|WhatsApp|Telegram|Pinterest|LinkedIn|Threads|Bluesky|Mastodon|Messenger|edart\.ro|fediverse\.ro|Lighthouse|Apache|Verdana|SpaceFest|National Geographic|Reddit|Photoshop|WebP|HTTPS?|CSP|LCP|FCP|CLS|TTFB|KiB|MB|ms|cm|mm|px|RON|XL|AI|IA|UNATC|Timișoa\p{L}*|Capidav\p{L}*|Atlantykron|Focșan\p{L}*|fenWOMENall|transFIGURES|Collage Festival|Revista Cultura|Formula AS|Profit Point|Donos\p{L}*|Dumb\p{L}*r\p{L}*|V\p{L}*c\p{L}*rescu|Tamcocsonhanoitour|Phototraveler|Veni,Vivi, Amo|Be Free, Be Zen|Tango Photography|That Traveling Heart|DreamCome2Life|Munay Life|Tra Son|Andrei Iliescu|Carmen Roxana Canceu|Izabella Miklós|Lucian Botez|Ana Dumb\p{L}*r\p{L}*|Elena Scutaru|Charged Coupled Devices|Complementary Metal-Oxide Semiconductor|[A-Za-z0-9.\-/_]+\.(?:ro|org|com|txt)\b/gu;
+const SCRIPT = { uk: 'Cyrillic', ru: 'Cyrillic', sr: 'Cyrillic', bg: 'Cyrillic', mk: 'Cyrillic', rue: 'Cyrillic', el: 'Greek', hy: 'Armenian', yi: 'Hebrew',
+  ja: '[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\u30FC]', ko: '[\\p{Script=Hangul}\\p{Script=Han}]', zh: '[\\p{Script=Han}]' };
+const CJK = new Set(['ja', 'ko', 'zh']); /* scriere compactă: raportul de lungime față de română e mult mai mic */
+const STRIPR = /strict-origin-when-cross-origin|rel=noopener|base-uri|form-action|nocookie|aboutcookies\.org|facebook\.com|twitter\.com|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?:\/\/\S+|artED|Eugen\p{L}* Demeterc\p{L}*|Facebook|Instagram|YouTube|WhatsApp|Telegram|Pinterest|LinkedIn|Threads|Bluesky|Mastodon|Messenger|edart\.ro|fediverse\.ro|Lighthouse|Apache|Verdana|SpaceFest|National Geographic|Reddit|Photoshop|WebP|HTTPS?|CSP|LCP|FCP|CLS|TTFB|KiB|MB|ms|cm|mm|px|RON|XL|AI|IA|UNATC|Timișoa\p{L}*|Capidav\p{L}*|Atlantykron|Focșan\p{L}*|fenWOMENall|transFIGURES|Collage Festival|Revista Cultura|Formula AS|Profit Point|Donos\p{L}*|Dumb\p{L}*r\p{L}*|V\p{L}*c\p{L}*rescu|Tamcocsonhanoitour|Phototraveler|Veni,Vivi, Amo|Be Free, Be Zen|Tango Photography|That Traveling Heart|DreamCome2Life|Munay Life|Tra Son|Andrei Iliescu|Carmen Roxana Canceu|Izabella Miklós|Lucian Botez|Ana Dumb\p{L}*r\p{L}*|Elena Scutaru|Charged Coupled Devices|Complementary Metal-Oxide Semiconductor|[A-Za-z0-9.\-/_]+\.(?:ro|org|com|txt)\b/gu;
 const SYM = ['•', '✓', 'ℹ', '🔊', '🔇', '⏹', '▶', '🗣', '🛒', '✕', '▦', '⛶', '←', '→', '↗', '·'];
 const tagsOf = s => (s.match(/<\/?\d+\/?>/g) || []).slice().sort().join();
 const phOf = s => (s.match(/\{\d+\}/g) || []).slice().sort().join();
@@ -31,13 +33,13 @@ function check(code, i, s, t) {
   const lt = bare.replace(STRIPR, ' ');
   const letters = (lt.match(/\p{L}/gu) || []).length;
   if (SCRIPT[code]) {
-    const re = new RegExp('\\p{Script=' + SCRIPT[code] + '}', 'gu'), n = (lt.match(re) || []).length;
+    const re = new RegExp(SCRIPT[code].startsWith('[') ? SCRIPT[code] : '\\p{Script=' + SCRIPT[code] + '}', 'gu'), n = (lt.match(re) || []).length;
     if (letters >= 4 && n === 0) return 'scriere greșită (nu e ' + SCRIPT[code] + ')';
-    if (letters >= 30 && n / letters < 0.6) return 'scriere amestecată (' + Math.round(100 * n / letters) + '% ' + SCRIPT[code] + ')';
+    if (letters >= 30 && n / letters < (CJK.has(code) ? 0.2 : 0.6)) return 'scriere amestecată (' + Math.round(100 * n / letters) + '% ' + SCRIPT[code] + ')';
   } else if (/[\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Armenian}\p{Script=Hebrew}\p{Script=Arabic}]/u.test(lt)) return 'scriere străină într-o limbă latină';
   if (code !== 'ro' && /[ăĂțȚșȘ]/.test(lt) && !['la'].includes(code)) return 'rămășițe românești (ă/ț/ș)';
   const sl = s.replace(/<\/?\d+\/?>|\{\d+\}/g, '').replace(STRIPR, '').length;
-  if (sl >= 14) { const r = t.length / s.length; if (r < 0.22 || r > 5.5) return 'raport de lungime ' + r.toFixed(2) + ' (posibilă nealiniere)'; }
+  if (sl >= 14) { const r = t.length / s.length; if (r < (CJK.has(code) ? 0.05 : 0.22) || r > 5.5) return 'raport de lungime ' + r.toFixed(2) + ' (posibilă nealiniere)'; }
   const st = s.trim(), tt = t.trim();
   for (const y of SYM) { if (st.startsWith(y) !== tt.startsWith(y)) return 'simbol de început „' + y + '” nepăstrat'; if (st.endsWith(y) !== tt.endsWith(y)) return 'simbol de sfârșit „' + y + '” nepăstrat'; }
   return null;
@@ -87,6 +89,10 @@ if (wantReady) {
   j = j.replace(/var READY = \[[^\]]*\];/, 'var READY = [' + ok.map(c => "'" + c + "'").join(', ') + '];');
   const ar = ok.filter(c => c === 'ro' || (st[c] && st[c].cov && st[c].cov.articol && st[c].cov.articol.done / st[c].cov.articol.total >= MIN));
   j = j.replace(/var ARTL = \[[^\]]*\];/, 'var ARTL = [' + ar.map(c => "'" + c + "'").join(', ') + '];');
-  fs.writeFileSync(f, j); console.log('READY =', ok.join(',')); console.log('ARTL  =', ar.join(','));
+  /* SUG: traducerea unității „Vezi site-ul în limba ta” în fiecare limbă gata (banda de sugestie e scrisă în limba țintă) */
+  const SUGSRC = 'Vezi site-ul în limba ta', sug = { ro: SUGSRC };
+  for (const c of ok) if (c !== 'ro') { const t = fs.readFileSync(path.join(root, 'i18n', c + '.js'), 'utf8'), m = /=(\{[\s\S]*\});\s*$/.exec(t); const v = m && JSON.parse(m[1])[I.hk(SUGSRC)]; if (v) sug[c] = v; else console.log('   ! lipsește SUG pentru ' + c); }
+  j = j.replace(/var SUG = \{.*\};\n/, () => 'var SUG = ' + JSON.stringify(sug) + ';\n');
+  fs.writeFileSync(f, j); console.log('READY =', ok.join(',')); console.log('ARTL  =', ar.join(',')); console.log('SUG   =', Object.keys(sug).length, 'limbi');
 }
 process.exit(0);

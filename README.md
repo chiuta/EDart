@@ -23,12 +23,25 @@ Tot conținutul este în `js/data.js` (prețuri, lucrări, articole). Prețurile
 ## Publicare
 `.github/workflows/pages.yml` publică pe GitHub Pages (Ubuntu 26.04, Node.js cel mai recent). Identitate git: `alexio@trom.tf`.
 
-## Limbi (27)
-Site-ul se poate citi în 27 de limbi: română (originalul), engleză, franceză, italiană, spaniolă, portugheză, germană, maghiară, ucraineană, romani (rmy), turcă, tătară crimeeană (crh), rusă, sârbă (chirilică), slovacă, bulgară, croată, greacă, idiș (de la dreapta la stânga), cehă, poloneză, armeană, rusină, albaneză, macedoneană, esperanto și latină. Alegerea se face din meniu (pe mobil, rândul „Limba” din meniul ☰; pe desktop, butonul cu glob din antet) și se reține în browser; paginile statice au adrese proprii `/<cod>/…`, cu `hreflang`, `canonical` și `og:locale`.
+## Limbi (30)
+Site-ul se poate citi în 30 de limbi, în aceeași ordine ca pe string.fediverse.ro: română (originalul), engleză, franceză, italiană, spaniolă, portugheză, germană, maghiară, ucraineană, rusă, bulgară, sârbă (chirilică), macedoneană, poloneză, cehă, slovacă, croată, albaneză, greacă, armeană, turcă, tătară crimeeană (crh), romani (rmy), rusină (rue), idiș (de la dreapta la stânga), esperanto, latină, japoneză, coreeană și chineză (simplificată).
 
-Traducerile sunt făcute cu ajutorul IA, **fără verificare de către vorbitori nativi**; în selector, limbile cu încredere mai mică (romani, tătară crimeeană, idiș, rusină) au semnul ◐. Textul legal tradus are caracter informativ, iar versiunea în limba română prevalează. Articolele lungi (3 texte, ≈62 000 de caractere) sunt traduse doar în limbile din `ARTL` (`js/i18n.js`; la ultima actualizare: română, engleză, franceză, italiană, spaniolă, portugheză, germană, maghiară, ucraineană și rusă, fișiere `i18n/work/<cod>.a1…a6.tsv`); în celelalte 17 limbi textul articolelor rămâne în română, cu o notă. Textele postărilor din Facebook, Instagram și YouTube rămân în limba originală (română), fiind conținutul propriu al artistului.
+**Cum se alege limba**
+- *Meniul de limbi* (pe desktop, butonul cu glob din antet; pe mobil, rândul „Limba” din meniul ☰): fereastră cu căutare (după numele nativ, numele din limba interfeței sau cod), numărul limbilor și, la fiecare, numele nativ plus numele în limba interfeței. Alegerea se reține în browser.
+- *Lista din subsol*: toate cele 30 de limbi ca linkuri reale (`<a href="/<cod>/…" hreflang>`), vizibile și fără JavaScript; pe paginile statice duc la aceeași pagină în altă limbă.
+- *Banda „Vezi site-ul în limba ta”*: discretă, fixă (fără salt de aspect), fără redirecționare. Apare doar dacă nu s-a ales o limbă și prima limbă recunoscută a browserului e una dintre cele 30, diferită de a paginii; textul e în limba propusă, iar închiderea se reține. Textele benzii (`SUG` din `js/i18n.js`) se generează cu `node tools/i18n-build.mjs --ready`.
+- Paginile statice au adrese proprii `/<cod>/…`, cu `hreflang` (30 + `x-default`), `canonical`, `og:locale` și intrare în `sitemap.xml`.
 
-Mecanism: `js/i18n.js` traduce „unități” de text (cheie = hash al textului românesc normalizat) din dicționarele `i18n/<cod>.js`, generate din `i18n/work/<cod>*.tsv` cu `node tools/i18n-build.mjs [coduri] [--ready]` (validează caracterele, substituenții `{n}` și etichetele). Inventarul `i18n/work/src.json` are numerotare înghețată; unitățile noi se adaugă doar la sfârșit, cu `node tools/i18n-append.mjs`. Teste de aspect: `node tools/i18n-layout.mjs fr,de 320,390,1280`.
+**Ce este tradus și cum**
+Interfața, meniurile, catalogul, paginile și textele legale sunt traduse în toate cele 30 de limbi. Traducerile sunt făcute cu ajutorul IA, **fără verificare de către vorbitori nativi**; în meniu, limbile cu încredere mai mică (romani, tătară crimeeană, idiș, rusină) au semnul ◐, iar armeana, albaneza, macedoneana, esperanto și latina sunt de încredere medie. Textul legal tradus are caracter informativ; versiunea în limba română prevalează.
+
+Articolele lungi (3 texte, ≈62 000 de caractere) sunt traduse în scris doar în limbile din `ARTL` (`js/i18n.js`: română, engleză, franceză, italiană, spaniolă, portugheză, germană, maghiară, ucraineană și rusă; fișiere `i18n/work/<cod>.a1…a6.tsv`). În celelalte limbi, articolele rămân în română, cu o notă, și apare butonul **„Tradu în browserul tău”**. La fel, postările din Facebook, Instagram și YouTube rămân în limba în care au fost scrise (conținutul propriu al artistului), iar pagina „Din social” oferă același buton când există postări într-o altă limbă decât cea a interfeței.
+
+Butonul folosește API-ul `Translator` al browserului (de exemplu Chrome sau Edge recente): traducerea se face local și nu se trimite nimic pe internet; la prima folosire browserul poate descărca modelul de limbă (cu indicator de progres). Dacă browserul sau perechea de limbi nu e acceptată, apare un mesaj, iar textul rămâne în original; se poate reveni oricând la original. Calitatea acestei traduceri depinde de browser.
+
+**Mecanism**: `js/i18n.js` traduce „unități” de text (cheie = hash al textului românesc normalizat) din dicționarele `i18n/<cod>.js`, generate din `i18n/work/<cod>*.tsv` cu `node tools/i18n-build.mjs [coduri] [--ready]` (validează caracterele, substituenții `{n}` și etichetele; `--ready` actualizează `READY`, `ARTL` și `SUG`). Inventarul `i18n/work/src.json` are numerotare înghețată; unitățile noi se adaugă doar la sfârșit, cu `node tools/i18n-append.mjs`. Pentru japoneză, coreeană și chineză există reguli tipografice proprii (CJK) în `css/style.css`.
+
+**Teste**: aspect (depășiri orizontale, antet) — `node tools/i18n-layout.mjs fr,de,ja 320,390,1280 [url]`; interfață (meniu, căutare, subsol, bandă, traducere locală, simulată cu un traducător fals) — `node tools/i18n-ui-test.mjs [url]` pe un site construit cu `node tools/prerender.mjs <dir>` și servit static.
 
 ## Licență
 Codul: Apache-2.0. Conținutul artistic: © Eugen Demetercă.
