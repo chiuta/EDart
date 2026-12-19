@@ -4,7 +4,7 @@ Site static modern pentru portofoliul și magazinul artistului **Eugen Demeterc�
 
 ## Ce conține
 - Acasă animată (câmp de particule), bio, categorii, reduceri, articole, contact.
-- Portofoliu pe 8 categorii (tablouri serie limitată/deschisă, fotografie, căni ceramice și metalice, tricouri, ceasuri, calendare) + pagina de cursuri IA.
+- Portofoliu pe 8 categorii (tablouri serie limitată/deschisă, fotografie, căni ceramice și metalice, tricouri, ceasuri, calendare) + pagina de cursuri IA. La cererea artistului, categoriile **căni, tricouri și ceasuri sunt dezactivate temporar** (lista `OFF` din `js/data.js`, ascunse și din bandă, căutare, coș și paginile statice); se reactivează scoțând id-urile `cani-ceramica`, `cani-metal`, `tricouri`, `ceasuri` din listă. Descrierile pentru motoarele de căutare le mai amintesc.
 - Lightbox cu variante, pânză de bumbac (+30%), cantitate și reduceri (5 buc. = 5%, 10 buc. = 10%), text personalizat.
 - **Cerere de ofertă** (în locul unui coș de plată, ca pe site-ul original): total estimat, trimitere prin e-mail sau copiere text.
 - Căutare (tasta `/`), 3 articole, despre mine, contact, cititor audio (Web Speech API, `ro-RO`).
