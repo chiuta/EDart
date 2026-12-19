@@ -143,7 +143,7 @@
 169	Bezpieczeństwo sprawdzone przed chwilą w Twojej przeglądarce
 170	Sprawdzanie…
 171	Zastosowane środki
-172	Content Security Policy (CSP): skrypty tylko z tej domeny, bez skryptów inline
+172	Polityka bezpieczeństwa treści (CSP): skrypty tylko z tej domeny, bez skryptów inline
 173	Bez plików cookie, bez śledzenia, bez analityki, bez skryptów i czcionek stron trzecich
 174	Referrer: strict-origin-when-cross-origin; linki zewnętrzne mają rel=noopener
 175	base-uri i form-action ograniczone do tej domeny; iframe tylko do Facebooka, Instagrama i YouTube (nocookie), ładowane na żądanie
@@ -161,7 +161,7 @@
 188	ℹ {0} KiB (bez pamięci podręcznej; {1} oznacza z pamięci podręcznej przeglądarki)
 189	Żądania sieciowe
 190	Połączenie szyfrowane (HTTPS)
-191	Content Security Policy (CSP)
+191	Polityka bezpieczeństwa treści (CSP)
 192	✓ aktywna (skrypty tylko z tej domeny)
 193	Pliki cookie
 194	✓ brak

@@ -143,7 +143,7 @@
 169	Az imént, a böngészőjében ellenőrzött biztonság
 170	Ellenőrzés…
 171	Alkalmazott intézkedések
-172	Content Security Policy (CSP): szkriptek csak erről a domainről, beágyazott szkriptek nélkül
+172	Tartalombiztonsági irányelv (CSP): szkriptek csak erről a domainről, beágyazott szkriptek nélkül
 173	Nincsenek sütik, nyomkövetés, elemzés, harmadik féltől származó szkriptek vagy betűtípusok
 174	Referrer: strict-origin-when-cross-origin; a külső hivatkozások rel=noopener attribútumot kapnak
 175	A base-uri és a form-action erre a domainre korlátozva; az iframe-ek csak a Facebook, az Instagram és a YouTube (nocookie) felé, igény szerint betöltve
@@ -161,7 +161,7 @@
 188	ℹ {0} KiB (gyorsítótár nélkül; a(z) {1} azt jelenti: a böngésző gyorsítótárából)
 189	Hálózati kérések
 190	Titkosított kapcsolat (HTTPS)
-191	Content Security Policy (CSP)
+191	Tartalombiztonsági irányelv (CSP)
 192	✓ aktív (szkriptek csak erről a domainről)
 193	Sütik
 194	✓ nincs

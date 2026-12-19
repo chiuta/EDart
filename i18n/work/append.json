@@ -73,5 +73,20 @@
   "t": "Traducerea nu a reușit; textul rămâne în limba originală.",
   "g": "#/",
   "G": "interfata"
+ },
+ {
+  "t": "ℹ din cache sau fără măsurare",
+  "g": "#/calitate",
+  "G": "interfata"
+ },
+ {
+  "t": "ℹ nimic",
+  "g": "#/calitate",
+  "G": "interfata"
+ },
+ {
+  "t": "✗ neactivă în această variantă",
+  "g": "#/calitate",
+  "G": "interfata"
  }
 ]

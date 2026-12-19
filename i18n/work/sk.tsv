@@ -143,7 +143,7 @@
 169	Zabezpečenie overené práve teraz vo vašom prehliadači
 170	Kontrola…
 171	Použité opatrenia
-172	Content Security Policy (CSP): skripty iba z tejto domény, bez vložených skriptov
+172	Zásady zabezpečenia obsahu (CSP): skripty iba z tejto domény, bez vložených skriptov
 173	Bez cookies, bez sledovania, bez analytiky, bez skriptov a písiem tretích strán
 174	Referrer: strict-origin-when-cross-origin; externé odkazy majú rel=noopener
 175	base-uri a form-action obmedzené na túto doménu; iframy len na Facebook, Instagram a YouTube (nocookie), načítané na požiadanie
@@ -161,7 +161,7 @@
 188	ℹ {0} KiB (bez vyrovnávacej pamäte; {1} znamená z vyrovnávacej pamäte prehliadača)
 189	Sieťové požiadavky
 190	Šifrované spojenie (HTTPS)
-191	Content Security Policy (CSP)
+191	Zásady zabezpečenia obsahu (CSP)
 192	✓ aktívna (skripty len z tejto domény)
 193	Súbory cookie
 194	✓ žiadne

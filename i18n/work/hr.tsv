@@ -143,7 +143,7 @@
 169	Sigurnost provjerena upravo sada u vašem pregledniku
 170	Provjera…
 171	Primijenjene mjere
-172	Content Security Policy (CSP): skripte samo s ove domene, bez ugrađenih skripti
+172	Politika sigurnosti sadržaja (CSP): skripte samo s ove domene, bez ugrađenih skripti
 173	Bez kolačića, bez praćenja, bez analitike, bez skripti i fontova trećih strana
 174	Referrer: strict-origin-when-cross-origin; vanjske veze imaju rel=noopener
 175	base-uri i form-action ograničeni su na ovu domenu; iframeovi samo prema Facebooku, Instagramu i YouTubeu (nocookie), učitavaju se na zahtjev
@@ -161,7 +161,7 @@
 188	ℹ {0} KiB (bez predmemorije; {1} znači iz predmemorije preglednika)
 189	Mrežni zahtjevi
 190	Šifrirana veza (HTTPS)
-191	Content Security Policy (CSP)
+191	Politika sigurnosti sadržaja (CSP)
 192	✓ aktivna (skripte samo s ove domene)
 193	Kolačići
 194	✓ nema
