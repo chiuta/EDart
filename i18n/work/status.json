@@ -1,6 +1,6 @@
 {
  "en": {
-  "n": 433,
+  "n": 922,
   "same": 40,
   "drop": 0,
   "dup": 0,
@@ -28,8 +28,8 @@
    },
    "articol": {
     "total": 489,
-    "done": 0,
-    "miss": 489
+    "done": 489,
+    "miss": 0
    }
   },
   "nonArt": {

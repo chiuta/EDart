@@ -1,0 +1,56 @@
+871	Next came the rotation of the head, which I did in several steps, correcting at each one the geometry flaws that inevitably appeared.
+872	With the primary and secondary phases complete, I moved on to detailing, using various images of pores and skin textures, but I also intervened by hand wherever I felt the need.
+873	Skin texturing
+874	Once the modeling details were finished, I moved on to the texturing phase, that is, adding color and giving the skin materiality.
+875	When it comes to portraits, there is the so-called theory of chromatic zones, which divides the face into three regions:
+876	• the yellow zone of the cranial vault and the forehead, where the bones are close to the surface of the skin
+877	• the red zone of the face, from the forehead to the lips, which is more strongly vascularized
+878	• the blue zone, of the chin and the jaw, which takes its color from the hair follicles at the surface of the skin
+879	As this is a theory that arose from observation, it can be seen not only in digital graphics but also in many paintings by the great masters.
+880	On the other hand, the skin has several layers, which interact with light in a specific way. Rendering skin naturally has always been a challenge for artists, but especially for those who use the computer as a means of expression.
+881	Because the skin is made of several layers, that is how I tried to paint it too. Over a layer of desaturated yellow base color, I applied saturated colors, following the zone theory.
+882	Don't be scared, you know it doesn't stay like this! 🙂
+883	After applying the colors corresponding to the zones, I came in with the brush and “broke” the uniformity with various strokes that simulate the blood vessels under the surface of the skin. Over all this I added another layer of the base color, at low opacity, to blur the color differences and even everything out.
+884	I combined the texture above with the program's “skin shade4” material, whose parameters I modified a little.
+885	And the texture and the material combined as you can see below.
+886	The hair, the tattoo and the circuits
+887	When you think of a punk, the first thing that comes to mind is the hairstyle. Since my fiery friend wants to keep his head high, the hair had to be up to the task. ZBrush is so clever that it offers the “FiberMesh” option, which is perfect for creating hair. But it is so flexible that you can just as well make grass, leaves or feathers.
+888	The cool part is that FiberMesh actually creates polygons for every strand of hair, which you can modify as needed. That doesn't mean it comes out perfect the first time.
+889	With the initial settings I adorned my friend with a little broom on his head.
+890	From that stage, with the help of “move”, “smooth” and the program's hair-specific brushes (grooming brushes), after some effort I got here:
+891	Because no self-respecting punk exists without at least one tattoo, I set to work making him one with stylized dragons, in Photoshop.
+892	At the highest level of detail, I projected it onto the geometry with the help of ZBrush's ZAppLink, after adjusting it to fit as I needed.
+893	I did the same with the circuit traces on the skull: first I drew them in Photoshop, then I used them in ZBrush.
+894	To add more visual appeal, I gave my flaming friend a gift: a microcomputer, disguised as a skull-shaped earring.
+895	Lighting and rendering
+896	Because I “saw” the tattoo and the circuit traces as light emitters in the final image, I needed the side of the punk facing the viewer to be in shadow. So I placed ZBrush's main light behind the character and kept the ambient light at a fairly low intensity.
+897	After all these stages, I was ready for the final render. I fiddled with the settings as you can see:
+898	And because I asked it for a high resolution at very good quality, it took a while for the final image to come out!
+899	Woohoo! 🙂
+900	Finishing in Photoshop
+901	Even though I called it “final”, the render was not the last step in creating the image, but the first of a second round of work, the one in Photoshop.
+902	Besides this render, I also saved from ZBrush other variants of the image that I could use to help with processing.
+903	ZBrush can produce some of these at the same time as the render, if you tell it to by activating specific buttons.
+904	Others I exported separately, for more flexibility.
+905	In Photoshop, the final render became the base layer, over which I put the “flat color” layer (color only, without shadows) on “overlay”, to intensify the saturation a little.
+906	Over these I put the rim-light layer on “screen”, which I softened a little with the help of the layer with colorless shadows until I got here:
+907	The “AmbientOcclusion” layer was useful for emphasizing the shadow areas even more, a useful step for the later light effect.
+908	The visible eye needed a bit of realism, so I obliged, and while I was at it I added a bit of makeup too.
+909	For the light effect I started by accentuating the circuits, continued with manually “illuminating” the tattoo and the circuits together with the hair, and finished by adding a red-orange layer over the hair and circuits, with “color burn” as the blend mode.
+910	I could have left my punk friend on the black background, but it crossed my mind that he would look better on a background in complementary colors. I chose three images to play with.
+911	I combined them with “duplicate” and various blend modes until I arrived at the result you know.
+912	Conclusion
+913	These were all the steps I took to dress a concrete idea in a visual garment.
+914	Although I described them above in a steady progression, in reality there were plenty of stumbles, for various reasons. Sometimes I didn't know which function of the program did what I needed (or how), sometimes something that seemed simple turned out to be complicated, sometimes I finished a stage and didn't like the final result, so I started over.
+915	On top of that, towards the end, some saves of the project (.ZPR) refused to open in the program. I searched the net feverishly for a solution and discovered that… there isn't one! Fortunately I have the habit of saving iteratively, so I didn't lose too much work. But at least I learned that it is best to save the object (.ZTL) rather than the whole project.
+916	Even so, I am glad I managed to carry the project through to the end and bring it close to the mental image I had.
+917	And now that I have accumulated some knowledge, I can't wait to see what the next visual incarnation will look like!
+918	Cheap, powerful phones have made photography a universal habit, but anyone can press a button without knowing what makes a memorable image. The author advises beginners to leave the technical settings on automatic and to use the best camera they already have.
+919	A photograph is a chosen slice of reality: the photographer decides what stays outside the frame and why. Every image must answer two questions — what the subject is, and how you make it stand out through contrast, color, light, lines or position.
+920	The article goes through the rule of thirds, geometric structures (triangle, spiral, circle, diagonal), open and closed composition, and ends with nine quick recommendations: several shots, space in the direction of the gaze, shooting in RAW.
+921	The brain reconstructs what the eye sends it, while the camera applies the choices of the sensor, the lens and the processing. Even the type of sensor and the manufacturer's algorithms shape the final image.
+922	Processing is justified for correcting exposure and white balance, but it is also a creative tool. RAW files keep more editable data than JPEGs.
+923	The author presents the editing of a RAW image step by step, recommends Lightroom, RawTherapee and LightZone, explains HDR and concludes that there is no “right” level of editing, only personal preferences.
+924	The punk character was sculpted in ZBrush: first the large forms, then the secondary ones, then the fine details. For the skin, an approach based on color zones was used, with blood vessels simulated under the surface.
+925	The fiber hair was made with FiberMesh, while the dragon tattoo and the circuit patterns were projected onto the figure. Finishing was done in Photoshop, with color, light and glow layers, on a complementary-colored background.
+926	A practical lesson: a lost project file teaches you to save your files often.

@@ -1,0 +1,100 @@
+771	Look at some profiles on Instagram.
+772	If you find two identical ones… it means one of them is copied and not “built”! 😉
+773	And I return to what I asked at the beginning:
+774	Who is right? Those who process the image more or less, or those who do nothing to it?
+775	The answer is: the one who doesn't post-process at all is just as right as the one who over-processes!
+776	Because it is a matter of personal preference, of one's own vision!
+777	And you may or may not like that personal perspective on the world.
+778	If you have reached the conclusion that processing an already processed image doesn't alter the outside reality in any way, let's see…
+779	When is it advisable to post-process an image?
+780	For an image to come perfectly out of the camera, it is advisable that at the moment of the shot all the camera's parameters be adjusted in line with the characteristics of the scene being photographed.
+781	This doesn't always happen, for various reasons, so some photos will come out lighter (overexposed), darker (underexposed), bluer or yellower depending on how well the white balance was set. In this case, later processing is advisable to correct these shooting flaws.
+782	This is corrective processing, like the one I did on the cover photograph of the article.
+783	Another type of processing is the “interpretive” one, in which you play with the programs' parameters to create never-before-seen images and effects!
+784	Since we have gotten to talking about processing, it is good to know that some image formats are better suited to this operation than others.
+785	As for the .JPEG image that almost all digital cameras produce, it is one that is already compressed and quite heavily processed by the camera's algorithms. It has the advantage that it can be used right away, and it is the best choice when you don't want to post-process the image in a dedicated program.
+786	When you are interested in post-processing, an image in RAW format (the raw, unprocessed format of the recorded data) is the most advisable, because it keeps the visual information just as the sensor recorded it. It takes up more space on the card than .JPEG but gives you the greatest flexibility in processing. A RAW image looks less attractive than the corresponding .JPEG precisely because it is unprocessed and because it gives you much greater flexibility when processing.
+787	RAW image
+788	JPEG image straight from the camera
+789	Unlike the .JPEG format, in RAW you can adjust exposure, contrast, white balance and sharpness over a much wider range. Depending on the program used, you can fine-tune only certain elements of the image (the highlights, the shadows or the blacks) or, with the help of a virtual brush, you can modify only certain areas.
+790	To make it perfectly clear, let's see how it looks…
+791	Processing a RAW image
+792	As you can see, it is spectacular as a subject but not very attractive visually: no contrast, no saturation and almost no detail in the area of the clouds.
+793	Let's see what we can do with it. I changed the settings as follows:
+794	• -{0} Highlights
+795	• +{0} Shadows
+796	• +{0} Whites
+797	• +{0} Clarity
+798	• +{0} Saturation
+799	I want you to notice that I haven't added or removed anything from the image. But the improvements brought by processing are obvious, right?
+800	To fix the cloud area even better, I used a neutral graduated filter with the following settings:
+801	• -{0} Exposure
+802	• -{0} Saturation
+803	I also selectively increased the color saturation as follows:
+804	• +{0} Yellow
+805	• +{0} Green
+806	• +{0} Blue
+807	I also went into the sharpening section:
+808	• +{0} Sharpening
+809	And in the noise reduction section I made these changes:
+810	• {0} Luminance
+811	• {0} Color
+812	It is best to make these changes on the image enlarged to {0}%.
+813	I also darkened the edges of the frame a little with the vignette option set to Highlight priority, with -{0} on Amount.
+814	Because the changes above fixed some areas but changed others, I went back to the initial settings and made the final modifications:
+815	• +{0} Highlights
+816	• +{0} Blacks
+817	There seems to be a difference between the image I started with and the final one, doesn't there? 😀
+818	ATTENTION: The processing steps are specific to this image and to my tastes. Other images require a personalized approach.
+819	The processing options are the same for photographs shot in .JPEG, only the processing range is much narrower and you quickly run out of detail in the overexposed or underexposed areas.
+820	If you think it is worth getting into post-processing, you have several…
+821	Editing programs
+822	One of the best-known and most powerful programs is Lightroom. Adobe's program has everything you need (including a photo management part) and plenty more besides, including adjustments you can make to portions of the image using brushes. Being a commercial program, you pay, and you do it monthly, starting at {0} euros.
+823	If you don't want to dip into your piggy bank, there are also free programs. Since .RAW is the best choice, I will recommend two freebie programs that work well with this format: RawTherapee and LightZone.
+824	For LightZone you need to register on the site first in order to download it.
+825	Both programs handle the .RAW format excellently, and all you have to do is try both to see which one suits you.
+826	Of course there are other programs too, if these don't suit you. In that case a Google search will quickly solve your problem.
+827	And because Cristian mentioned it at the start, let's take a brief look at…
+828	What is HDR?
+829	HDR is short for High Dynamic Range, and it is a function that many cameras and mobile phones are equipped with.
+830	In short, the HDR option involves taking several photographs one after another, with different exposures, which are then combined into a single one.
+831	The final photograph has detail in both the shadow and the bright areas, keeping the correctly exposed areas from the initial set of photographs. The number of images taken for an HDR photograph varies, but usually it is three photographs.
+832	It is obviously a different kind of image, and whether you like it or not is only a matter of your own taste. 😉
+833	In the end
+834	With this article I intended to show you that neither the eye nor the camera reproduces reality as it is, but only creates a particular, personal representation of it. With the help of your eyes, or by capturing the image with a camera, you create a world of your own that originates in the surrounding reality but is not identical to it.
+835	The process of recording an image with a camera has great creative potential, which can be augmented through post-processing, if you feel it is an option that suits you.
+836	What I want you to take away is that in photography there is no “right” or “wrong”, only options that suit you or don't.
+837	So explore as much as you can and choose the path that suits you best!
+838	In general, many things in this life are simple. That is, until you start doing them, and then they quickly become complex and present many aspects.
+839	It is the same with digital graphics, be they two- or three-dimensional.
+840	There are quite a few people who think that, if it isn't on paper or canvas, a visual work on the computer is done very easily and super-fast.
+841	Well, it really is!
+842	Only it holds for few cases and for simple stuff. Otherwise, what seems complicated really is. In fact, even many things that seem simple are actually complicated.
+843	To do anything in a computer graphics program, you first have to know it, to know what it does. And any program in which you can get something decent is… downright complex!
+844	Is there anyone who hasn't heard of Photoshop at least once in their life?
+845	I once saw, somewhere on the net, an article saying that there are more than {0} actions you can perform in the program. If I also factor in that the order of operations matters enormously for what you get at the end, I arrive at something close to an infinity of possibilities.
+846	I like to think I know a thing or two about Photoshop, but I certainly can't say I have found out everything it can do. I keep coming across something new all the time.
+847	And Photoshop is a program dedicated to {0}D graphics. When it comes to {1}D, the complexity rises sharply. Take a quick look at {2}DMax, Maya or ZBrush to see if I'm right.
+848	The conclusion?
+849	If you want to get any satisfying results from any program, you have to go beyond mere friendship with it, and become thoroughly familiar with how it works, with its interface and commands.
+850	But that is not enough!
+851	No matter how well you know any program, that doesn't mean you will necessarily get WOW results!
+852	Those programs are, in essence, tools, that is, slightly more complicated brushes or chisels. Even if you know what they do, that doesn't mean you also use them competently.
+853	For example, like almost everybody, I know what a scalpel is. I know it has a handle and a blade that is sharpened to a razor edge. I can cut various things with it without a worry, even myself if I'm not careful. But none of this knowledge turns me into a surgeon. I completely lack the years of study of anatomy (not to mention the years of practice), and it wouldn't be good at all for someone in need if I played the surgeon.
+854	It is the same with visual creation. Knowing any program perfectly is pointless if you have no knowledge of composition, color, rhythm, light, anatomy (the artistic kind, not the medical one, which is for surgeons). In my view, the latter make the difference between a craftsman and a maestro.
+855	Every now and then I get the urge to do something on the visual side. In the recent past fractals took hold of me, and I played with shapes, colors and rhythms. That is, I was slightly abstract.
+856	In the even more recent past, a figurative need crept in that demanded to be manifested in reality. And figurative comes from figure, which means character, so anatomy plays an important role. As my anatomical knowledge was badly eaten by rust, I had to refresh it, so, in parallel with diving among bones, muscles and tendons, I also eagerly worked my way through tutorials for “ZBrush {0}”, which is THE PROGRAM when it comes to organic modeling.
+857	The result of the explorations took shape below, in the punk with the fiery hair and a sci-fi story.
+858	But what were the steps that brought me here?
+859	We'll see right away!
+860	The egg
+861	In our world, many origins begin with… an egg.
+862	Whether it is a crocodile's, an ostrich's or an ovum, it is still called an egg, and my punk could not appear in the world except from one, a virtual one in this case.
+863	ZBrush manipulates and modifies geometry in virtual space through “brushes”. Each brush has a specific effect, which the user can modify. Out of the multitude of brushes, I mostly used “move”, “standard”, “claybuildup”, “claytubes”, “smooth” and “pinch”, almost exclusively as they come with the program. They are the icons at the bottom of the interface, where I placed them for quick access.
+864	Modeling
+865	When you approach a figurative sculpture, whether you make it with clay in a studio or in a virtual environment, the approach is the same.
+866	First you deal with the large primary forms and the proportions between them, such as the volumes of the head, the torso, the hands and the legs. Over these you lay the secondary forms of the nose, ears, lips, etc., and finally you tackle the tertiary ones: the fine details of pores, wrinkles, scars, moles, veins.
+867	Yes, I know the natural tendency is to get as quickly as possible to the tertiary level of detail for which ZBrush is so well known, but a sculpture that isn't resolved at the first two levels is a poor one no matter how detailed it is.
+868	In ZBrush it is good to approach the primary forms with a small number of polygons (the facets the model is built from), the secondary ones with a medium number, and the tertiary ones with enough of them to render the finest details you want on the model.
+869	Following the principles above, I began modeling the character in a neutral pose so that I could use the mirroring function (“symmetry”), which perfectly copies, along the median axis, the actions made on one side.
+870	After reaching this satisfying stage, I began working on the expression and left symmetry mode to give the character more credibility, since in reality there are no perfectly symmetrical faces.
