@@ -1,0 +1,100 @@
+771	Nézz meg néhány Instagram-profilt.
+772	Ha találsz kettőt, amelyik egyforma… az azt jelenti, hogy az egyik le van másolva, és nem „felépítve”! 😉
+773	És visszatérek ahhoz, amit az elején kérdeztem:
+774	Kinek van igaza? Azoknak, akik többé-kevésbé feldolgozzák a képet, vagy azoknak, akik nem csinálnak vele semmit?
+775	A válasz: annak is igaza van, aki egyáltalán nem utófeldolgoz, és annak is, aki túlfeldolgoz!
+776	Mert ez személyes preferencia, saját látásmód kérdése!
+777	És neked tetszhet vagy nem tetszhet a világnak az a személyes nézőpontja.
+778	Ha arra a következtetésre jutottál, hogy egy már feldolgozott kép átdolgozásával nem változtatsz meg semmit a külső valóságon, nézzük meg…
+779	Mikor érdemes utófeldolgozni egy képet?
+780	Ahhoz, hogy egy kép tökéletesen jöjjön ki a gépből, jó, ha az exponáláskor a gép összes paramétere a lefényképezendő jelenet jellemzőinek megfelelően van beállítva.
+781	Ez nem mindig történik meg, különféle okok miatt, így egyes fényképek világosabbak (túlexponáltak), sötétebbek (alulexponáltak), kékebbek vagy sárgábbak lesznek attól függően, mennyire jól volt beállítva a fehéregyensúly (white balance). Ebben az esetben a későbbi feldolgozás javasolt a felvétel hibáinak javítására.
+782	Ez a korrekciós feldolgozás, olyan, mint amilyet a cikk borítóképén végeztem.
+783	Egy másik típusa az „értelmező” feldolgozás, amelyben a programok paramétereivel játszol, hogy még sosem látott képeket és hatásokat hozz létre!
+784	Ha már a feldolgozásról beszélünk, jó tudni, hogy egyes képformátumok alkalmasabbak erre a műveletre, mint mások.
+785	A .JPEG formátumú kép, amelyet szinte minden digitális gép készít, már tömörített, és a gép algoritmusai elég sokat feldolgoztak rajta. Előnye, hogy azonnal használható, és ez a legjobb választás, ha nem akarod egy dedikált programban utófeldolgozni a képet.
+786	Ha az utófeldolgozás érdekel, a RAW formátumú kép (a rögzített adatok nyers, feldolgozatlan formátuma) a legalkalmasabb, mert a vizuális információt úgy őrzi meg, ahogy az érzékelő rögzítette. Több helyet foglal a kártyán, mint a .JPEG, de a legnagyobb rugalmasságot nyújtja a szerkesztésben. Egy RAW formátumú kép kevésbé vonzónak tűnik, mint a megfelelő .JPEG, éppen mert nincs feldolgozva, és mert sokkal nagyobb rugalmasságot ad a feldolgozáskor.
+787	RAW kép
+788	JPEG kép közvetlenül a gépből
+789	A .JPEG formátummal ellentétben a RAW-ban sokkal nagyobb tartományban állíthatod az expozíciót, a kontrasztot, a fehéregyensúlyt, az élességet. A használt programtól függően finoman dolgozhatsz csak a kép bizonyos elemein (a csúcsfényeken, az árnyékokon vagy a feketék zónáján), vagy egy virtuális ecset segítségével csak bizonyos zónákat módosíthatsz.
+790	Hogy pontosan megértsd, nézzük meg, hogyan néz ki…
+791	Egy RAW kép feldolgozása
+792	Mint látod, témaként látványos, de vizuálisan nem túl vonzó, kontraszt nélküli, telítettség nélküli, és a felhők zónájában szinte részletek nélküli.
+793	Nézzük meg, mit tehetünk vele. A beállításokat így módosítottam:
+794	• -{0} Csúcsfények (highlights)
+795	• +{0} Árnyékok (shadows)
+796	• +{0} Fehérek (whites)
+797	• +{0} Tisztaság (clarity)
+798	• +{0} Telítettség (saturation)
+799	Szeretném, ha észrevennéd, hogy nem adtam hozzá a képhez semmit, és nem is vettem el belőle. De a feldolgozás hozta javulások nyilvánvalóak, ugye?
+800	Hogy a felhők zónáját még jobban megoldjam, egy átmenetes semleges szürkeszűrőt (graduated ND) használtam a következő beállításokkal:
+801	• -{0} Expozíció (exposure)
+802	• -{0} Telítettség (saturation)
+803	Szelektíven növeltem a színek telítettségét is, így:
+804	• +{0} Sárga (yellow)
+805	• +{0} Zöld (green)
+806	• +{0} Kék (blue)
+807	Beléptem az élesség módosítási szakaszába is:
+808	• +{0} Élesítés (sharpening)
+809	A zajcsökkentés (noise reduction) szakaszában pedig így módosítottam:
+810	• {0} Luminancia
+811	• {0} Szín (color)
+812	Ezeket a módosításokat érdemes olyan képen végezni, amelynek nagyítása {0} %.
+813	Kicsit besötétítettem a képkivágás széleit a vignettálási opcióval, amelyet csúcsfény-prioritásra (Highlight priority) állítottam, -{0} értékkel az Amount mezőben.
+814	Mivel a fenti módosítások néhány zónát megoldottak, de másokat megváltoztattak, visszatértem a kezdeti beállításokhoz, és elvégeztem a végső módosításokat:
+815	• +{0} Csúcsfények (highlights)
+816	• +{0} Feketék (blacks)
+817	Van különbség a kép között, amellyel kezdtem, és a végső között, ugye? 😀
+818	FIGYELEM: A feldolgozás lépései erre a képre és az én ízlésemre jellemzőek. Más képek személyre szabott megközelítést igényelnek.
+819	A feldolgozási lehetőségek ugyanezek a .JPEG-ben készült fényképeknél is, csak a feldolgozási tartomány sokkal szűkebb, és hamar elfogynak a részletek a túl- vagy alulexponált zónákban.
+820	Ha úgy gondolod, hogy megéri belevágnod az utófeldolgozásba, a rendelkezésedre áll több…
+821	Szerkesztőprogramok
+822	Az egyik legismertebb és legnagyobb teljesítményű program a Lightroom. Az Adobe programja mindent tud, amire szükség van (a fényképek kezelésének egy részét is beleértve), és még sok mást, többek között olyan beállításokat, amelyeket a kép részein végezhetsz ecsetekkel. Mivel kereskedelmi program, fizetni kell érte, havonta, {0} eurótól kezdve.
+823	Ha nem akarsz a perselyhez nyúlni, vannak ingyenes programok is. Mivel a .RAW a legjobb választás, két ingyenes programot ajánlok, amelyek jól dolgoznak ezzel a formátummal: a RawTherapee-t és a LightZone-t.
+824	A LightZone-hoz először regisztrálnod kell az oldalon, hogy letölthesd.
+825	Mindkét program kiválóan boldogul a .RAW formátummal, neked pedig csak ki kell próbálnod mindkettőt, hogy lásd, melyik illik hozzád.
+826	Természetesen vannak más programok is, ha ezek nem felelnek meg. Ebben az esetben egy Google-keresés gyorsan megoldja a problémát.
+827	És mivel Cristian az elején megemlítette, nézzük meg röviden…
+828	Mi az a HDR?
+829	A HDR a High Dynamic Range (nagy dinamikatartomány) rövidítése, és sok fényképezőgép és mobiltelefon rendelkezik ezzel a funkcióval.
+830	Röviden, a HDR opció azt jelenti, hogy több fényképet készítesz egymás után, különböző expozícióval, amelyeket aztán egyetlen képpé egyesítenek.
+831	A végső fényképen részletek vannak az árnyékos és a világos zónákban is, mert a kezdeti fényképsorozatból a helyesen exponált zónákat tartja meg. A HDR fényképhez készített képek száma változó, de általában három fénykép.
+832	Nyilvánvalóan más fajta kép, és hogy tetszik-e vagy sem, csak a saját ízlésed dönti el. 😉
+833	Végül
+834	Ezzel a cikkel azt akartam megmutatni neked, hogy sem a szem, sem a fényképezőgép nem a valóságot adja vissza úgy, ahogy van, hanem csak egy sajátos és személyes ábrázolását hozzák létre. A szemed segítségével vagy a kép fényképezőgéppel való rögzítésével saját világot teremtesz magadnak, amelynek forrása a körülvevő valóság, de nem azonos vele.
+835	A kép fényképezőgéppel való rögzítésének folyamata nagy kreatív potenciállal bír, amelyet az utófeldolgozás tovább bővíthet, ha úgy érzed, hogy ez neked megfelelő lehetőség.
+836	Azt szeretném, ha megjegyeznéd, hogy a fényképezésben nincs „helyes” vagy „helytelen”, csak olyan lehetőségek, amelyek megfelelnek neked vagy sem.
+837	Ezért fedezz fel, amennyit csak akarsz, és válaszd azt az utat, amelyik a legjobban megfelel neked!
+838	Általában sok minden egyszerű ebben az életben. Amíg bele nem kezdesz, és akkor gyorsan bonyolulttá válik, és sok oldala van.
+839	Így van ez a digitális grafikával is, legyen két- vagy háromdimenziós.
+840	Elég sokan úgy gondolják, hogy ha nem papíron vagy vásznon van, a számítógépes vizuális munka nagyon könnyen és szuper gyorsan elkészül.
+841	Nos, valóban így van!
+842	Csak hogy ez kevés esetre és egyszerű dolgokra igaz. Egyébként ami bonyolultnak tűnik, az az is. Sőt, sok egyszerűnek tűnő dolog valójában bonyolult.
+843	Ahhoz, hogy bármit megcsinálj egy számítógépes grafikai programban, először ismerned kell, tudnod kell, mit csinál. És bármelyik program, amellyel valami tisztességeset el lehet érni, egyenesen… összetett!
+844	Van valaki, aki még soha életében nem hallott a Photoshopról?
+845	Valamikor láttam valahol a neten egy cikket, amely azt mondta, hogy több mint {0} művelet végezhető a programban. Ha még azt is beszámítom, hogy a műveletek sorrendje óriási jelentőségű abban, amit végül kapsz, a lehetőségek végtelenségéhez jutok.
+846	Szeretem azt hinni, hogy tudok valamit a Photoshopról, de semmiképp sem mondhatom, hogy megtudtam mindent, amit csinálni tud. Mindig belebotlom valami újba.
+847	A Photoshop pedig a {0}D grafikára szolgáló program. Ha a {1}D-ről van szó, a bonyolultság meredeken nő. Vessetek egy pillantást a {2}DMaxra, a Mayára vagy a ZBrushra, hogy lássátok, igazam van-e.
+848	A következtetés?
+849	Ha bármelyik programból elégedettségre okot adó eredményeket akarsz kapni, túl kell lépned az egyszerű barátságon vele, jól meg kell ismerkedned a munkamódjával, a felületével és a parancsaival.
+850	De ez még nem elég!
+851	Bármilyen jól ismered is a programot, ez nem jelenti azt, hogy feltétlenül WOW eredményekig jutsz!
+852	Ezek a programok lényegében eszközök, vagyis valamivel bonyolultabb ecsetek vagy vésők. Még ha tudod is, mit csinálnak, nem jelenti azt, hogy hozzáértően használod őket.
+853	Például, mint szinte mindenki, én is tudom, mi az a szike. Tudom, hogy van nyele és nagyon éles pengéje. Nyugodtan vághatok vele különféle dolgokat, sőt magamat is, ha nem vagyok óvatos. De ezek közül a tudások közül egyik sem tesz sebésszé. Teljesen hiányoznak az anatómiatanulmányok évei (a gyakorlatiakról nem is beszélve), és egyáltalán nem lenne jó egy rászorulónak, ha én játszanám a sebészt.
+854	A vizuális alkotással is így van. Hiába ismersz tökéletesen bármilyen programot, ha nincsenek ismereteid a kompozícióról, a színről, a ritmusról, a fényről, az anatómiáról (a művészeti anatómiáról, nem az orvosiról, az a sebészeknek való). Szerintem az utóbbiak teszik a különbséget az iparos és a mester között.
+855	Engem időnként elfog a kedv, hogy valamit csináljak a vizuális téren. A közelmúltban a fraktálok kötöttek le, és játszottam formákkal, színekkel és ritmusokkal. Vagyis kissé absztrakt voltam.
+856	Még közelebbi múltban beférkőzött egy figuratív igény, amely azt kérte, hogy a valóságban nyilvánuljon meg. A figuratív pedig a figurából jön, ami szereplőt jelent, így az anatómiának fontos szerepe van. Mivel az anatómiai ismereteim csúnyán berozsdásodtak, fel kellett frissítenem őket, így a csontok, izmok és inak közötti alámerüléseimmel párhuzamosan buzgón végigrágtam a „ZBrush {0}” tutoriáljait is, ami A PROGRAM, ha organikus modellezésről van szó.
+857	A felfedezések eredménye lejjebb öltött testet, a tűzhajú punkban és egy sci-fi történetben.
+858	De melyek voltak azok a lépések, amelyek idevezettek?
+859	Mindjárt meglátjuk!
+860	A tojás
+861	A mi világunkban sok eredet… egy tojással kezdődik.
+862	Legyen krokodilé, strucce vagy petesejt, tojásnak hívják, és az én punkom nem jelenhetett meg a világban másból, mint egyből, ebben az esetben virtuálisból.
+863	A ZBrush a virtuális térben „brush”-okkal, vagyis ecsetekkel manipulálja és módosítja a geometriát. Minden ecsetnek sajátos hatása van, amelyet a felhasználó módosíthat. A brushok sokasága közül főleg a „move”, „standard”, „claybuildup”, „claytubes”, „smooth” és „pinch” ecseteket használtam, és szinte kizárólag úgy, ahogy a programmal jönnek. Ezek az ikonok a felület alsó részén vannak, ahová a gyors elérés érdekében helyeztem őket.
+864	A modellezés
+865	Amikor figuratív szoborhoz nyúlsz, akár agyaggal csinálod műhelyben, akár a virtuális környezetben, a megközelítés ugyanaz.
+866	Először a nagy elsődleges formákkal és a köztük levő arányokkal foglalkozol, például a fej, a törzs, a kezek és a lábak térfogataival. Ezekre ülnek rá az orr, a fülek, az ajkak stb. másodlagos formái, és a végén jönnek a harmadlagosak: a pórusok, ráncok, hegek, anyajegyek, erek finom részletei.
+867	Igen, tudom, hogy a természetes hajlam az, hogy minél előbb eljussunk a harmadlagos részletességi szintre, amelyről a ZBrush annyira híres, de az az első két szinten megoldatlan szobor, bármilyen részletes is, rossz szobor.
+868	A ZBrushban érdemes az elsődleges formákat kis számú sokszöggel (a modellt alkotó lapokkal) kezelni, a másodlagosakat közepes számúval, a harmadlagosakat pedig annyival, hogy visszaadják a modellen kívánt legfinomabb részleteket.
+869	A fenti elveket követve semleges testtartásban kezdtem el modellezni a szereplőt, hogy használhassam a tükrözés („symmetry”) funkciót, amely tökéletesen másolja a középtengely mentén az egyik oldalon végzett műveleteket.
+870	Miután elértem ezt a kielégítő szakaszt, elkezdtem dolgozni a kifejezésen, és kiléptem a szimmetriamódból, hogy hitelesebbé tegyem a szereplőt, mert a valóságban nincsenek tökéletesen szimmetrikus arcok.

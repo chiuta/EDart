@@ -1,0 +1,56 @@
+871	Következett a fej forgatása, amelyet több lépésben végeztem el, és mindegyiknél kijavítottam a geometriai hibákat, amelyek elkerülhetetlenül megjelentek.
+872	Az elsődleges és a másodlagos szakasz befejezése után rátértem a részletezésre, különféle pórus- és bőrtextúra-képeket használva, de ott is beavatkoztam kézzel, ahol szükségét éreztem.
+873	A bőr textúrája
+874	Miután a modellezési részletekkel végeztem, áttértem a textúrázás szakaszára, vagyis a szín hozzáadására és a bőr anyagszerűségének megadására.
+875	Portrék esetében létezik az úgynevezett színzónák elmélete, amely az arcot három régióra osztja:
+876	• a koponyatető és a homlok sárga zónája, ahol a csontok közel vannak a bőr felszínéhez
+877	• az arc vörös zónája, a homloktól az ajkakig, amely erősebben vérellátott
+878	• a kék zóna, az állé és az állkapocsé, amely a bőr felszínén levő szőrtüszőktől kapja a színét
+879	Mivel ez megfigyelésből született elmélet, nemcsak a digitális grafikában látható, hanem a nagy mesterek számos festményén is.
+880	Másrészt a bőrnek több rétege van, amelyek sajátos módon lépnek kölcsönhatásba a fénnyel. A bőr természetes visszaadása mindig is kihívás volt a művészeknek, de különösen azoknak, akik a számítógépet használják kifejezőeszközként.
+881	Mivel a bőr több rétegből áll, én is így próbáltam megfesteni. Az alapszín telítetlen sárga rétegére telített színeket vittem fel a zónák elmélete szerint.
+882	Ne ijedjetek meg, tudjátok, hogy nem marad így! 🙂
+883	A zónáknak megfelelő színek felvitele után elővettem az ecsetet, és különféle vonalakkal „megtörtem” az egyöntetűséget, amelyek a bőr felszíne alatti ereket szimulálják. Mindezek fölé még egy réteget tettem az alapszínből, alacsony átlátszatlansággal, hogy elmossa a színkülönbségeket és egységesítsen.
+884	A fenti textúrát összekombináltam a program „skin shade4” anyagával, amelynek módosítottam néhány paraméterét.
+885	És a textúra és az anyag úgy kombinálódott, ahogy lent látszik.
+886	A haj, a tetoválás és az áramkörök
+887	Amikor egy punkra gondolsz, az első, ami eszedbe jut, a frizura. Mivel lángoló barátom fennen akarja tartani a homlokát, a hajkoronának is méltónak kellett lennie. A ZBrush olyan agyafúrt, hogy rendelkezésre bocsátja a „FiberMesh” opciót, amely tökéletes a haj létrehozásához. De olyan rugalmas, hogy vele nyugodtan lehet füvet, leveleket vagy tollakat is csinálni.
+888	A jó az, hogy a FiberMesh valóban poligonokat hoz létre minden hajszálhoz, amelyeket szükség szerint módosíthatsz. Ez nem jelenti azt, hogy elsőre tökéletes lesz.
+889	A kezdeti beállításokkal egy seprűvel díszítettem fel a barátom fejét.
+890	Ebből a szakaszból a „move”, a „smooth” és a program hajra specializált ecsetei (grooming brushes) segítségével némi erőfeszítés után ide jutottam:
+891	Mivel egyetlen magára valamit adó punk sem létezik legalább egy tetoválás nélkül, nekiláttam, hogy stilizált sárkányokkal csináljak neki egyet, a Photoshopban.
+892	A legmagasabb részletességi szinten rávetítettem a geometriára a ZBrush ZAppLinkjének segítségével, miután úgy igazítottam, hogy illeszkedjen, ahogy szükségem volt rá.
+893	Ugyanezt tettem a koponya áramköri nyomvonalaival: előbb megrajzoltam őket a Photoshopban, aztán a ZBrushban használtam őket.
+894	Hogy még több vizuális vonzerőt adjak, ajándékot csináltam lángoló barátomnak: egy mikroszámítógépet, koponya alakú fülbevalónak álcázva.
+895	A fény és a renderelés
+896	Mivel a tetoválást és az áramkörök nyomvonalait fényt kibocsátóknak „láttam” a végső képen, szükségem volt arra, hogy a punknak a néző felé néző része árnyékban legyen. Ezért a ZBrush főfényét a szereplő mögé helyeztem, a környezeti fényt pedig elég alacsony intenzitáson tartottam.
+897	Mindezek a szakaszok után készen álltam a végső renderelésre. Babráltam a beállításokkal, ahogy látszik:
+898	És mivel nagy felbontást kértem nagyon jó minőségben, eltartott egy ideig, mire kijött a végső kép!
+899	Juhúú! 🙂
+900	A befejezés a Photoshopban
+901	Bár azt mondtam róla, hogy „végső”, a renderelés nem a kép létrehozásának utolsó lépése volt, hanem egy második munkamenet első lépése, a Photoshopé.
+902	Ezen a renderelésen kívül a ZBrushból más képváltozatokat is elmentettem, amelyek segítségemre lehetnek a feldolgozásban.
+903	Ezek közül néhányat a ZBrush a rendereléssel egy időben is elő tud állítani, ha megmondod neki bizonyos gombok aktiválásával.
+904	Másokat külön exportáltam, a nagyobb rugalmasság kedvéért.
+905	A Photoshopban a végső renderelés lett az alapréteg, amelyre „overlay” módban ráraktam a „flat color” réteget (csak a szín, árnyékok nélkül), hogy kicsit felerősítsem a telítettséget.
+906	Fölé „screen” módban ráraktam a kontúrfényes réteget, amelyet az árnyékok színtelen rétegének segítségével kicsit tompítottam, amíg ide nem jutottam:
+907	Az „AmbientOcclusion” réteg hasznos volt abban, hogy az árnyékos zónákat még jobban hangsúlyozzam, ami hasznos lépés a későbbi fényhatáshoz.
+908	A látható szemnek kicsit realisztikusabbnak kellett lennie, így hozzáidomultam, és már úgyis ott tartottam, egy kis sminket is felraktam rá.
+909	A fényhatáshoz az áramkörök hangsúlyozásával kezdtem, folytattam a tetoválás és az áramkörök kézi „megvilágításával” a hajjal együtt, és azzal fejeztem be, hogy a haj és az áramkörök fölé egy vörösesnarancs réteget tettem „color burn” keverési móddal.
+910	Hagyhattam volna a punk barátomat a fekete háttéren, de eszembe jutott, hogy jobban mutatna kiegészítő színekből álló háttéren. Három képet választottam, hogy játsszak velük.
+911	Összekombináltam őket a „duplicate” funkcióval és különféle keverési módokkal, amíg el nem jutottam az eredményhez, amelyet ismertek.
+912	Összegzés
+913	Ezek voltak mindazok a lépések, amelyeket megtettem, hogy vizuális ruhát adhassak egy konkrét ötletnek.
+914	Bár fent állandó fejlődésként írtam le őket, a valóságban elég sok botladozás volt, különféle okokból. Hol nem tudtam, a program melyik funkciója csinálja azt, amire szükségem volt (vagy hogyan), hol valami, ami egyszerűnek tűnt, bonyolultnak bizonyult, hol befejeztem egy szakaszt, és nem tetszett a végeredmény, így előlről kezdtem.
+915	Ezenkívül a vége felé a projekt néhány mentése (.ZPR) nem akart megnyílni a programban. Lázasan kerestem a megoldást a neten, és rájöttem, hogy… nincs! Szerencsére szokásom iteratívan menteni, így nem veszítettem túl sok munkát. De legalább megtanultam, hogy a legjobb az objektumot (.ZTL) menteni a teljes projekt helyett.
+916	Ennek ellenére örülök, hogy sikerült a projektet végigvinnem, és közelebb hoznom ahhoz a mentális képhez, amelyet elképzeltem.
+917	És most, hogy felhalmoztam némi tudást, alig várom, hogy lássam, milyen lesz a következő vizuális megtestesülés!
+918	Az olcsó és nagy teljesítményű telefonok a fényképezést általános szokássá tették, de bárki megnyomhat egy gombot anélkül, hogy tudná, mitől emlékezetes egy kép. A szerző azt tanácsolja a kezdőknek, hogy hagyják a technikai beállításokat automatán, és használják a legjobb gépet, amellyel már rendelkeznek.
+919	Egy fénykép a valóság egy kiválasztott szelete: a fényképész dönti el, mi marad a képkivágáson kívül, és miért. Minden képnek két kérdésre kell válaszolnia: mi a téma, és hogyan emeled ki kontraszttal, színnel, fénnyel, vonalakkal vagy elhelyezéssel.
+920	A cikk végigveszi a harmadok szabályát, a geometriai szerkezeteket (háromszög, spirál, kör, átló), a nyitott és zárt kompozíciót, és kilenc gyors ajánlással zárul: több képkivágás, hely a tekintet irányában, RAW-ban fényképezés.
+921	Az agy újraépíti, amit a szem küld neki, a gép pedig az érzékelő, az objektív és a feldolgozás döntéseit alkalmazza. Még az érzékelő típusa és a gyártó algoritmusai is formálják a végső képet.
+922	Az utómunka indokolt az expozíció és a fehéregyensúly korrigálására, de egyben kreatív eszköz is. A RAW fájlok több szerkeszthető adatot őriznek meg, mint a JPEG-ek.
+923	A szerző lépésről lépésre bemutatja egy RAW kép szerkesztését, ajánlja a Lightroomot, a RawTherapee-t és a LightZone-t, elmagyarázza a HDR-t, és arra jut, hogy nincs „helyes” szerkesztési szint, csak személyes preferenciák.
+924	A punk szereplőt ZBrushban szobrászták meg: először a nagy formákat, aztán a másodlagosakat, majd a finom részleteket. A bőrhöz színzónás megközelítést használtak, a felszín alatt szimulált erekkel.
+925	A szálas hajat a FiberMesh-sel készítették, a sárkány tetoválást és az áramköri mintákat pedig rávetítették az alakra. A befejezés Photoshopban készült, szín-, fény- és fényfoltrétegekkel, kiegészítő színű háttéren.
+926	Gyakorlati tanulság: az elveszett projektfájl megtanít arra, hogy gyakran mentsd a fájljaidat.
