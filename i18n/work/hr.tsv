@@ -1,0 +1,441 @@
+1	Na vrh
+2	početna
+3	Glavni izbornik
+4	Jezik
+5	Traži
+6	Traži (/)
+7	Izgled
+8	Upit za ponudu
+9	Izbornik
+10	Pretraživanje
+11	Traži radove, članke, stranice…
+12	Zatvori
+13	Veličina teksta
+14	Rad
+15	Preskoči na sadržaj
+16	upit za ponudu
+17	© Eugen Demetercă. Radovi, tekstovi i cijene pripadaju umjetniku.
+18	Kôd: Apache-2.0
+19	bez pratilaca, bez kolačića.
+20	↗ Podijeli stranicu
+21	Privatnost i uvjeti
+22	Kvaliteta i sigurnost
+23	Tema
+24	Atelier (bijela, kao na edart.ro)
+25	Metamorfoza (animirana)
+26	Galerija (tamna)
+27	Papir (svijetla)
+28	Visoki kontrast
+29	Font
+30	Verdana (vrlo čitljiv)
+31	=
+32	Sustavni
+33	Animacije
+34	Slike s edart.ro (inače generirane naslovnice)
+35	Automatsko ažuriranje (svakih {0} min provjerava postoji li nova verzija)
+36	Provjeri ažuriranja
+37	Ažuriraj sada
+38	Prijevodi su napravljeni umjetnom inteligencijom, bez provjere izvornih govornika. Jezici označeni znakom ◐ manje su pouzdani.
+39	Strast prema umjetnosti
+40	Multidisciplinarni vizualni umjetnik i televizijski direktor fotografije (snimatelj). Bavi se tradicionalnom i digitalnom umjetnošću, filmom, fotografijom i blogiranjem te podučava grafiku potpomognutu umjetnom inteligencijom.
+41	Usporedno s osnovnom školom pohađao je likovnu školu, zatim likovnu gimnaziju, a diplomirao je na Filmskom fakultetu UNATC, smjer Filmska i televizijska slika. Nastavio je učiti digitalne alate za slike i vlada s nekoliko programa za {0}D, {1}D grafiku i UI.
+42	Saznaj više…
+43	Portfolio
+44	Portret Eugena Demetercă
+45	Ograničena serija
+46	Otvorena serija
+47	Fotografija
+48	Keramičke šalice
+49	Metalne šalice
+50	Majice
+51	Satovi
+52	Kalendari
+53	Tečajevi
+54	Prati me na društvenim mrežama:
+55	Početna
+56	Članci
+57	Na mrežama
+58	O meni
+59	Kontakt
+60	Rumunjski
+61	umjetnost Eugena Demetercă
+62	Sve
+81	Božanstvo
+82	More oblaka
+83	Kajaci na Neajlovu
+84	Izlazak sunca u Kapadokiji
+85	Bokokotorski zaljev
+86	Mlin soli
+87	Jutarnja rosa
+88	Odmor
+89	Odmor te čeka
+90	Nestašne mačke
+91	Simpatični psi
+92	Poljsko cvijeće
+93	Apstraktno cvijeće
+94	Kajaci među zvijezdama (crna)
+95	Naslikane mačke
+96	{0} veselih mačaka
+97	Akvarelno cvijeće
+98	Mačke na prozorima
+99	Cvijeće s apstraktnim valovima
+100	Štenci na prozorima
+101	Šareni psi
+102	Dobre mačke
+103	Leptiri
+104	Leptiri s poljskim cvijećem
+105	Leptiri s cvijećem
+106	Emajlirana metalna šalica
+107	Kajaci među zvijezdama
+112	Cat lover (bijela verzija)
+114	Vesele mačke
+115	Mali štenci
+116	Štenci i mačke
+117	Veliki štenci
+118	Kalendar fenWOMENall
+120	Mali stolni kalendar
+121	Sve kategorije
+122	Što kažu kupci
+123	Preporuka {0}
+124	Popusti za količinu
+125	Uz {0} komada istog proizvoda dobivate popust od <1>{1} %</1>, a uz {2} komada <2>{3} %</2>.
+126	Kalkulator primjenjuje ista pravila kao i <1>upit za ponudu</1>.
+127	Količina
+128	Jedinična cijena (RON)
+129	Korisni članci
+130	Želite praviti najbolje fotografije? Jednostavno je
+131	Dobra fotografija nastaje iz svjesno donesenih odluka, a ne iz skupe opreme.
+132	Fotografija: obrađena ili neobrađena?
+133	Ni oko ni fotoaparat ne daju čistu „stvarnost“
+134	oboje grade prikaz.
+135	Making of „Fire Punk“, ili kako od jajeta doći do ilustracije
+136	Kako je nastao digitalni portret „Fire Punk“: umjetnika ne čini program, nego znanje o kompoziciji, boji, svjetlu i anatomiji.
+137	Pišite mi za ponudu, personalizirani tisak rada s Facebooka ili Instagrama ili za tečajeve.
+138	Ime
+139	E-pošta
+140	Poruka
+141	Pošalji e-poštom
+142	Obrazac otvara vašu aplikaciju za e-poštu; ne šaljemo nikakve podatke ni na jedan poslužitelj. Ako se ne otvori, pišite izravno na <1>eugen@edart.ro</1> (označite i kopirajte adresu).
+143	{0} RON (popust {1} %)
+144	Odaberite kategoriju ili pregledajte sve radove.
+145	{0} RON
+146	od {0} RON
+147	Više ({0})
+148	cijena u tablici
+149	🔊 Poslušaj
+150	Cijeli članak na edart.ro
+151	Cijeli tekst preuzet s edart.ro, © Eugen Demetercă.
+152	Ilustracije uz članak ({0})
+153	Stranica nije pronađena
+154	Adresa ne postoji ili je premještena.
+155	Natrag na početnu
+156	Pokazatelji performansi i sigurnosti ove stranice: mjerenja izvršena pri izradi i provjere izvršene upravo sada u vašem pregledniku.
+157	Rezultati Lighthousea
+158	Performanse: {0}/{1}
+159	Performanse
+160	Pristupačnost: {0}/{1}
+161	Pristupačnost
+162	Najbolje prakse: {0}/{1}
+163	Najbolje prakse
+166	Izmjereno {0}-{1}-{2} · Lighthouse {3} · mobilna emulacija, usporena {4}G mreža, CPU ×{5}, minificirani JS/CSS, lokalni poslužitelj bez kompresije · FCP {6} s · LCP {7} s · TBT {8} ms · CLS {9} · izmjereno nakon predrenderiranja
+167	Performanse uživo (ovaj posjet)
+168	Mjerenje…
+169	Sigurnost provjerena upravo sada u vašem pregledniku
+170	Provjera…
+171	Primijenjene mjere
+172	Content Security Policy (CSP): skripte samo s ove domene, bez ugrađenih skripti
+173	Bez kolačića, bez praćenja, bez analitike, bez skripti i fontova trećih strana
+174	Referrer: strict-origin-when-cross-origin; vanjske veze imaju rel=noopener
+175	base-uri i form-action ograničeni su na ovu domenu; iframeovi samo prema Facebooku, Instagramu i YouTubeu (nocookie), učitavaju se na zahtjev
+176	Slike u formatu WebP, sličice na popisima, odgođeno učitavanje; društveni tekstovi i članci učitavaju se nakon prvog prikaza
+177	Pristupačnost: poveznica „Preskoči na sadržaj“, navigacija tipkovnicom, teme visokog kontrasta, podesiva veličina teksta, čitanje naglas, neobavezne animacije
+178	Bez ovisnosti u vrijeme izvođenja, bez koraka izgradnje za stranicu (samo za jednodatotečnu varijantu)
+179	Prijava ranjivosti: <1>GitHub</1> ·
+181	Sadržaj: {0} radova, {1} članaka, {2} objava s društvenih mreža.
+182	Vrijeme do prvog bajta
+183	Prvi prikaz (FCP)
+184	Najveći element (LCP)
+185	Pomaci rasporeda (CLS)
+186	Potpuno učitavanje
+187	Preneseni podaci
+188	ℹ {0} KiB (bez predmemorije; {1} znači iz predmemorije preglednika)
+189	Mrežni zahtjevi
+190	Šifrirana veza (HTTPS)
+191	Content Security Policy (CSP)
+192	✓ aktivna (skripte samo s ove domene)
+193	Kolačići
+194	✓ nema
+195	Skripte i stilovi trećih strana
+196	✓ nema (sav kôd dolazi s ove domene)
+197	Kontaktirani vanjski poslužitelji
+198	ℹ nema
+199	Lokalno pohranjeni podaci
+200	ℹ {0} postavki izgleda (samo u vašem pregledniku)
+201	Praćenje i analitika
+202	✓ bez analitike, bez piksela za praćenje, bez fingerprintinga
+203	Objave s Facebooka, Instagrama i YouTubea.
+204	Objave još nisu uvezene. Pratite umjetnika na <1>Facebooku</1> i <2>Instagramu</2>.
+205	Društvene mreže
+206	Otvori sliku
+207	Otvori izvornik →
+208	↗ Podijeli
+209	Učitaj objavu s Facebooka
+210	objava s fotografijom/videom
+211	Reproduciraj video
+212	Upit je prazan. <1>Odaberite radove iz portfolija</1>.
+213	Niska razlučivost (sličica) · <1>Pogledaj izvornik na Facebooku ↗</1>
+214	Zatvori izbornik
+215	=
+216	Kopiraj poveznicu
+217	Kopirajte poveznicu:
+218	⏹ Zaustavi
+219	Upišite barem dva slova.
+220	Svaki se rad tiska u ograničenom broju primjeraka na platno napeto na okvir od masivnog drva. Oznaka n/N pokazuje mjesto otiska u seriji, a cijena raste kako se serija bliži kraju. Certifikat o autentičnosti. Veličine od {0} cm na kraćoj strani (preporučeni minimum {1} cm) do {2} cm.
+221	Radovi bez ograničenja naklade. Sintetičko ili pamučno platno (pamuk je {0} % skuplji), na okviru od masivnog drva. Svaki rad dolazi s certifikatom o autentičnosti. Mogu se naručiti i kao fotografije na fotopapiru, {1}×{2} ili {3}×{4} cm, u okviru sa staklom. Mogu se tiskati i drugi radovi sa stranica umjetnika na Facebooku i Instagramu.
+222	Fotografije snimljene tijekom godina na poslovnim i osobnim putovanjima. Platno na drvenom okviru ili fotografije {0}×{1} / {2}×{3} cm u okviru sa staklom. Pamuk je {4} % skuplji od sintetičkog platna.
+223	Šalice s grafikama izrađenima posebno za njih: bijele, crne ili termo (crtež se pojavljuje samo kad je u šalici kipuća tekućina). Crne i termo: +{0} RON. Ime ili kratak tekst: +{1} RON.
+224	Gotovo svaki model keramičke šalice može se izraditi i kao emajlirana metalna šalica; zbog oblika će crtež biti uži po visini. Ime ili kratak tekst: +{0} RON.
+225	Pamučne majice s grafikama artED, bijele ili crne, veličine S, M, L, XL (ne postoji svaka veličina za svaki model). Cijene su u tablici, u obliku slike, na izvornoj stranici.
+226	Satovi s aluminijskim kućištem i grafikama artED izrađenima za njih. Dvije veličine: {0} cm — {1} RON, {2} cm — {3} RON. Ime ili kratak tekst: +{4} RON.
+227	Zidni kalendar s {0} listova u boji, blagdanima crvenom bojom te prethodnim, tekućim i sljedećim mjesecom na svakoj stranici (A3 ili A3 oversize). Stolni kalendar ima {1} listova u boji, tri mjeseca po stranici, {2} × {3} mm, kvadratne slike. Može se personalizirati tekstom, imenom ili logotipom; minimalna narudžba {4} kom (veliki) / {5} kom (mali).
+228	Nema rezultata.
+229	Kategorija
+230	Sve objave ({0})
+231	Vizualni umjetnik, direktor fotografije
+232	Članci o fotografiji, digitalnoj grafici i nastanku radova, Eugena Demetercă.
+233	Članak na edart.ro
+234	Rezultati Lighthousea, pristupačnost i sigurnost stranice artED.
+235	Kvaliteta
+236	Statična stranica, bez kolačića za praćenje, bez resursa trećih strana. <1>Pogledaj cijelo izvješće</1>.
+237	Odaberite radove koje želite i pošaljite upit za ponudu Eugenu Demetercă.
+238	Dodajte radove iz portfolija u košaricu i pošaljite upit e-poštom.
+239	Otvori obrazac
+240	Portfolio
+241	Najnovije objave Eugena Demetercă na Facebooku, Instagramu i YouTubeu.
+242	Objave Eugena Demetercă na Facebooku.
+243	Objave Eugena Demetercă na Instagramu.
+244	Objave Eugena Demetercă na YouTubeu.
+245	artED: portfolio i trgovina vizualnog umjetnika Eugena Demetercă — slike u ograničenoj i otvorenoj seriji, fotografija, šalice, majice, satovi, kalendari i tečajevi grafike uz pomoć UI-ja.
+246	(slike/ugradnje, na zahtjev)
+247	Članak
+248	Nedostupno
+249	🔇 Zvuk
+250	✓ Poveznica kopirana
+251	Poveznica kopirana ✓
+252	✓ Kopirano
+253	Kopiranje nije uspjelo
+254	Slike
+255	ograničena serija
+256	Ovaj dio stranice posvećen je radovima koji postoje u konačnom broju otisaka na sintetičkom ili pamučnom platnu (posebna tkanina), napetom na okvir od masivnog drva. Oznaka {0}/{1} znači da je serija na prvom od {2} dostupnih radova, dok {3}/{4} znači da su već otisnuta četiri rada iz serije od {5}. Kako se serija bude bližila kraju, cijena će rasti. Ovi su radovi dostupni u veličinama od {6} cm na kraćoj strani, ali preporučujem najmanje {7} cm da biste uživali u vizualnom doživljaju. Navedena cijena odnosi se na navedene dimenzije s tiskom na sintetičkom platnu; pamučno je skuplje. Dimenzije otiska mogu biti od {8} cm do {9} cm. Svaki rad prati certifikat o autentičnosti sa svim identifikacijskim podacima.
+257	Možemo razgovarati i o tisku bilo kojeg rada s mog računa na Facebooku ili Instagramu.
+258	PAŽNJA: zbog razlika između tehnologije prikaza na zaslonu i tehnologije tiska moguće je da se boje na platnu/papiru ne podudaraju {0} % s onima prikazanima na zaslonu!
+259	Foto galerija
+260	Ograničena serija {0}
+261	Boje na zaslonu mogu se neznatno razlikovati od otisnutih. Nema online plaćanja: dodajte radove u svoj <1>upit za ponudu</1> i pošaljite ga umjetniku. Izvorna stranica: <2>edart.ro/portfolio/tablouri-serie-limitata/</2>.
+262	otvorena serija
+263	Ovaj dio stranice posvećen je radovima čiji broj otisaka nije ograničen. Uz tisak na sintetičko ili pamučno platno (posebna tkanina), napeto na okvir od masivnog drva, većina se može naručiti i kao otisci {0}×{1} cm ili {2}×{3} cm na fotopapiru, u okviru sa staklom. Navedene cijene odnose se na dvije varijante veličine fotopapira i tisak na sintetičkom platnu; pamučno je {4} % skuplje. Svaki rad prati certifikat o autentičnosti sa svim identifikacijskim podacima.
+264	Otvorena serija {0}
+265	Boje na zaslonu mogu se neznatno razlikovati od otisnutih. Nema online plaćanja: dodajte radove u svoj <1>upit za ponudu</1> i pošaljite ga umjetniku. Izvorna stranica: <2>edart.ro/portfolio/serie-deschisa/</2>.
+266	Ovaj dio stranice posvećen je fotografijama koje sam tijekom godina snimio na svojim raznim putovanjima, poslovnim ili iz užitka. Uz tisak na sintetičko ili pamučno platno (posebna tkanina), napeto na okvir od masivnog drva, većina se može naručiti i kao otisci {0}×{1} cm ili {2}×{3} cm na fotopapiru, u okviru sa staklom. Navedene cijene odnose se na dvije varijante veličine fotopapira i tisak na sintetičkom platnu; pamučno je {4} % skuplje. Svaki rad prati certifikat o autentičnosti sa svim identifikacijskim podacima.
+267	Fotografija {0}
+268	Boje na zaslonu mogu se neznatno razlikovati od otisnutih. Nema online plaćanja: dodajte radove u svoj <1>upit za ponudu</1> i pošaljite ga umjetniku. Izvorna stranica: <2>edart.ro/portfolio/fotografie/</2>.
+269	Keramičke šalice
+270	Ovo je mjesto na kojem keramičke šalice blistaju neviđenim grafikama koje sam napravio posebno za njih! 🙂
+271	Keramičke šalice mogu biti bijele ili crne. Osim njih, koje crtež pokazuju cijelo vrijeme, postoje i sramežljivije, termo šalice koje crtež pokazuju samo kad se „uzbude“ (kad imaju vruću/kipuću tekućinu). Crna i termo šalica skuplje su {0} RON od bijele verzije.
+272	Svaka se šalica može personalizirati imenom/kratkim tekstom za {0} RON povrh navedene cijene.
+273	PAŽNJA: zbog razlika između tehnologije prikaza na zaslonu i tehnologije tiska moguće je da se boje na šalici ne podudaraju {0} % s onima prikazanima na zaslonu!
+274	Keramičke šalice {0}
+275	Boje na zaslonu mogu se neznatno razlikovati od otisnutih. Nema online plaćanja: dodajte radove u svoj <1>upit za ponudu</1> i pošaljite ga umjetniku. Izvorna stranica: <2>edart.ro/portfolio/cani-ceramica/</2>.
+276	Ovo je mjesto na kojem metalne šalice blistaju izvanrednim grafikama, posvećenima baš njima!
+277	I nisam uzalud rekao „posvećenima“. Za metalne šalice možete odabrati gotovo bilo koju sliku s keramičkih, ali kako je format drukčiji, crteži će biti uži po visini.
+278	Metalne šalice {0}
+279	Boje na zaslonu mogu se neznatno razlikovati od otisnutih. Nema online plaćanja: dodajte radove u svoj <1>upit za ponudu</1> i pošaljite ga umjetniku. Izvorna stranica: <2>edart.ro/portfolio/cani-metalice/</2>.
+280	Majice su dostupne s ekskluzivnim slikama i dizajnima artED, u bijeloj ili crnoj boji, u veličinama S, M, L, XL.
+281	Ovisno o modelu, moguće je da nisu dostupne sve veličine.
+282	PAŽNJA: zbog razlika između tehnologije prikaza na zaslonu i tehnologije tiska moguće je da se boje na majici ne podudaraju {0} % s onima prikazanima na zaslonu!
+283	Cijene ovise o modelu.
+284	Majice {0}
+285	Boje na zaslonu mogu se neznatno razlikovati od otisnutih. Nema online plaćanja: dodajte radove u svoj <1>upit za ponudu</1> i pošaljite ga umjetniku. Izvorna stranica: <2>edart.ro/portfolio/tricouri-bumbac/</2>.
+286	Zidni satovi
+287	Zidni satovi imaju aluminijsko kućište i grafike artED koje sam napravio posebno za njih. Dostupni su u dvije veličine, promjera {0} ili {1} cm. Oni od {2} cm koštaju {3} RON, a oni od {4} cm {5} RON.
+288	Za {0} RON više mogu se personalizirati imenom ili kratkim tekstom.
+289	PAŽNJA: zbog razlika između tehnologije prikaza na zaslonu i tehnologije tiska moguće je da se boje na satu ne podudaraju {0} % s onima prikazanima na zaslonu!
+290	Satovi {0}
+291	Boje na zaslonu mogu se neznatno razlikovati od otisnutih. Nema online plaćanja: dodajte radove u svoj <1>upit za ponudu</1> i pošaljite ga umjetniku. Izvorna stranica: <2>edart.ro/portfolio/ceasuri-perete/</2>.
+292	Zidni kalendar ima {0} listova otisnutih u boji. Svi su blagdani označeni crvenom bojom, a na svakoj se stranici uz tekući mjesec vide i prethodni i sljedeći. Zidni kalendar dostupan je u dva formata: A3 i A3 oversize.
+293	Stolni kalendar također ima {0} listova u boji, blagdani su označeni crvenom bojom, a na svakoj su stranici tri mjeseca. Mijenjaju se samo veličina ({1} x {2} mm) i format slika, koji je kvadratni.
+294	Svaki se kalendar može personalizirati tekstom, imenom ili logotipom tvrtke za narudžbe od najmanje {0} komada velikog i {1} komada malog kalendara.
+295	PAŽNJA: zbog razlika između tehnologije prikaza na zaslonu i tehnologije tiska moguće je da se boje na papiru ne podudaraju {0} % s onima prikazanima na zaslonu!
+296	Kalendari {0}
+297	Boje na zaslonu mogu se neznatno razlikovati od otisnutih. Nema online plaćanja: dodajte radove u svoj <1>upit za ponudu</1> i pošaljite ga umjetniku. Izvorna stranica: <2>edart.ro/portfolio/calendare/</2>.
+298	radionice
+299	Tečajevi grafike i glazbe uz pomoć umjetne inteligencije.
+300	Boje na zaslonu mogu se neznatno razlikovati od otisnutih. Nema online plaćanja: dodajte radove u svoj <1>upit za ponudu</1> i pošaljite ga umjetniku. Izvorna stranica: <2>edart.ro/portfolio/cursuri/</2>.
+301	Prikaz slika
+302	Prethodna
+303	Sljedeća
+304	▶ Reproduciraj
+305	🔊 Zvuk
+306	🗣 Čitaj naglas
+307	=
+308	Smanji
+309	=
+310	Povećaj
+311	=
+312	▦ Galerija
+313	⛶ Cijeli zaslon
+314	Zumiranje {0} %, poništi
+315	Varijanta
+316	sintetičko platno
+317	npr. {0}/{1}
+318	pamuk +{0} %
+319	🛒 Želim
+320	dodaj u upit
+321	Pogledaj upit
+322	Pojedinosti
+323	{0} RON (-{1} %)
+324	✓ Dodano
+325	hvala!
+326	Galerija
+327	Slika {0}
+328	{0} slika
+329	✕ Zatvori galeriju
+330	{0} × {1} cm (fotopapir, okvir)
+331	Platno {0} × {1} cm (sintetičko)
+332	Pamučno platno (+{0} %)
+333	Tekst
+334	personalizirano ime (neobavezno, +{0} RON gdje je primjenjivo)
+335	← Prethodna
+336	Sljedeća →
+337	Bijela šalica
+338	Crna
+339	termo +{0} RON
+340	ime +{0} RON
+341	Metalna šalica
+342	Ime ili tekst +{0} RON
+343	gotovo svaki model keramičke šalice
+344	Cijena prema tablici na stranici
+345	po narudžbi
+346	Bijela ili crna
+347	Cijena: vidi tablicu kategorije
+348	Sat Ø {0} cm
+349	Min. {0} kom za personalizaciju
+350	Slike u ograničenoj i otvorenoj seriji, fotografije, šalice, majice, satovi i kalendari s radovima Eugena Demetercă.
+351	Logotip artED
+352	· od {0} RON
+353	Otvori interaktivni portfolio
+354	Ograničena serija Eugena Demetercă, od {0} RON.
+355	Varijante i cijene
+356	Odaberi i zatraži ponudu
+357	Cijeli portfolio
+358	Otvorena serija Eugena Demetercă, od {0} RON.
+359	Fotografija Eugena Demetercă, od {0} RON.
+360	Keramičke šalice Eugena Demetercă, od {0} RON.
+361	Metalne šalice Eugena Demetercă, od {0} RON.
+362	Majice Eugena Demetercă.
+363	Satovi Eugena Demetercă, od {0} RON.
+364	Kalendari Eugena Demetercă, od {0} RON.
+365	Otvori u interaktivnom načinu
+366	Tečajevi i radionice
+367	Najvažnije u životu je učiti!
+368	Barem ja tako mislim.
+369	I ovdje ne mislim na učenje po obvezi rumunjske škole. Govorim o učenju iz čistog užitka otkrivanja novih stvari koje nas zanimaju, koje nas obogaćuju iznutra, pa i izvana, kad smo nagrađeni za primjenu tog znanja.
+370	Nažalost, današnja rumunjska škola ne odlikuje se time da u učenicima budi tu želju za znanjem; naprotiv, često uspijeva ugasiti plamen znatiželje i kod malih i kod velikih.
+371	Zato je još važnije tražiti alternativne mogućnosti učenja kod ljudi koji su strastveni i izvrsni u onome što rade.
+372	Smatram da i ja spadam u tu kategoriju, a budući da rado dijelim znanje prikupljeno sa strašću, s vremenom sam u Bukureštu i po zemlji održao nekoliko tečajeva u područjima u kojima sam se školovao: fotografija, {0}D grafika, financijsko obrazovanje.
+373	Budući da je područje umjetne inteligencije vrlo novo i nije mnogo onih koji ga poznaju, a još manje onih koji ga podučavaju, u posljednje sam se vrijeme specijalizirao za tečajeve grafike uz pomoć umjetne inteligencije za početnike i napredne.
+374	Održavam i uvodne tečajeve glazbe uz pomoć umjetne inteligencije.
+375	Kao što se vidi u odjeljku „O meni“, nisam učitelj po zanimanju, nego podučavam iz strasti, jer znam da nam učenje otvara više mogućnosti.
+376	Iako nisam učitelj s punim radnim vremenom, to ne znači da nemam nikakvu stručnu pripremu: na fakultetu sam pohađao izborni predmet pedagogije, a nedavno sam završio „Školu trenera Profit Point“.
+377	Tečajevi grafike uz pomoć UI-ja mogu biti jednostavni ili složeni, ovisno o razini znanja i željama polaznika. Mogu biti uvodni tečajevi od jednog susreta od {0}/{1} sati ili produbljeni, od više susreta.
+378	Zašto bi vas takav tečaj mogao zanimati?
+379	Zato što je umjetna inteligencija sve prisutnija u našem životu, a sve više tvrtki pri zapošljavanju cijeni znanje o UI-ju
+380	Zato što vam umjetna inteligencija može pomoći iznijeti na vidjelo neviđene svjetove i predstaviti vam izvanredne likove. Ili jednako tako „uhvatiti“ trenutke svakodnevne ili paralelne stvarnosti.
+381	Zato što možete po volji istraživati svoje omiljene teme u raznim umjetničkim pravcima i igrati se do mile volje različitim tehnikama crtanja, slikanja ili kiparstva, a da se ne zaprljate.
+382	Ako je vaš stvaralački zanos jak, možete kombinirati razne struje i tehnike sa spektakularnim, neviđenim i izvanrednim rezultatima.
+383	Zato što vam ova generativna metoda stvaranja može pomoći da brzo razjasnite svoje vizualne sklonosti i iskristalizirate svoj omiljeni stil (ili stilove) stvaranja.
+384	Zato što svoje radove možete tiskati na fotopapir, platno, šalice, magnete itd. i uživati u njima na fizičkom nosaču, a ne samo na zaslonu računala ili telefona. Ti otisci mogu biti personaliziran dar velikog učinka, a možete ih čak i prodavati
+385	Zato što je izvanredan izvor inspiracije kad tražite ideje za radove na papiru/kartonu/platnu/zidovima itd.
+386	Zato što vam može pomoći stvarati slike za objave na društvenim mrežama, blog, članke itd.
+387	Što ćete naučiti na ovom tečaju?
+388	Kako stvarati slike uz pomoć umjetne inteligencije iz teksta (prompta)
+389	Koja je najbolja struktura prompta, kako sastaviti tekst da biste dobili željene rezultate
+390	Kako besplatno raditi s nekoliko UI generatora slika
+391	Kako utjecati na konačni rezultat uz pomoć specijaliziranih modula
+392	Kako stvoriti sliku iz druge slike
+393	Kako urediti sliku uz pomoć UI-ja
+394	Kako urediti sliku klasičnim programima za uređivanje (tipa Photoshop)
+395	Kako izmijeniti samo dijelove slike
+396	Kako pripremiti za tisak sliku generiranu UI-jem
+397	Grafika uz pomoć umjetne inteligencije
+398	Početnici i napredni
+399	Jedan uvodni susret od {0}–{1} sati ili produbljeni tečaj od više susreta.
+400	pisanje promptova
+401	rad s nekoliko besplatnih generatora slika
+402	stvaranje iz slike u sliku (image-to-image)
+403	UI zajedno s uređivanjem u stilu Photoshopa
+404	uređivanje samo dijela slike
+405	priprema UI slika za tisak
+406	Glazba uz pomoć umjetne inteligencije
+407	Uvodni
+408	Uvodni tečajevi o stvaranju glazbe uz pomoć alata umjetne inteligencije.
+409	Za buduće susrete nisu najavljeni ni termini ni cijene. Za prijavu ili upit za ponudu pišite na <1>eugen@edart.ro</1> ili preko <2>stranice za kontakt</2>. Raniji tečajevi: SpaceFest {0}, Focșani {1}.
+410	Tečajevi artED
+411	Iz radionica
+412	Radionica {0}
+413	Multidisciplinarni sam vizualni umjetnik, televizijski direktor fotografije, strastven za tradicionalnu i digitalnu umjetnost, film, fotografiju i blogiranje, te predavač grafike uz pomoć umjetne inteligencije.
+414	Strast prema vizualnom imam od pradavnih vremena (mojih, naravno :)), pa sam usporedno s osnovnom školom pohađao Školu umjetnosti, nastavio u Likovnoj gimnaziji i apoteotski završio na Filmskom fakultetu UNATC, smjer „Filmska i televizijska slika“.
+415	Budući da imam znatiželjan um, nastavio sam učiti i nakon fakulteta, ponajprije tehnologiju i digitalne alate za stvaranje slika, sve dok nisam vrlo dobro savladao nekoliko programa za {0}D, {1}D grafiku i umjetnu inteligenciju.
+416	Imao sam nekoliko samostalnih i skupnih izložaba, sudjelovao sam na festivalima i tijekom vremena primio nekoliko nagrada, među njima Zlatnu medalju Udruge umjetnika fotografa i nagradu National Geographic Rumunjska.
+417	U ožujku ove godine imao sam u Timișoari samostalnu izložbu digitalne umjetnosti „fenWOMENall“ s {0} otisaka na platnu nastalih uz pomoć umjetne inteligencije; u kolovozu je bila druga izložba, „transFIGURES“, s {1} radova uz pomoć UI-ja na Ljetnoj akademiji Atlantykron u Capidavi, a u listopadu sam bio jedan od {2} umjetnika odabranih za izlaganje na Collage Festivalu {3}.
+418	Izložbe i događaji
+419	ožujak
+420	Samostalna izložba digitalne umjetnosti „fenWOMENall“, Timișoara — {0} radova uz pomoć UI-ja, otisnutih na platnu.
+421	kolovoz
+422	Samostalna izložba „transFIGURES“, Ljetna akademija Atlantykron, Capidava
+423	{0} radova uz pomoć UI-ja.
+424	listopad
+425	Odabran među {0} umjetnika Collage Festivala {1}.
+426	prosinac
+427	Intervjui u časopisu Cultura i u Formula AS.
+428	Nagrade
+429	Zlatna medalja Udruge umjetnika fotografa
+430	Nagrada National Geographic Rumunjska
+431	U tisku
+435	intervju
+436	Pojavila su se i tri videa na YouTubeu i jedan na Facebooku; vidi <1>izvornu stranicu</1>.
+437	O Eugenu Demetercă
+438	O
+439	Put
+440	<1>{0} · ožujak</1> — Samostalna izložba digitalne umjetnosti „fenWOMENall“, Timișoara — {1} radova uz pomoć UI-ja, otisnutih na platnu.
+441	<1>{0} · kolovoz</1> — Samostalna izložba „transFIGURES“, Ljetna akademija Atlantykron, Capidava — {1} radova uz pomoć UI-ja.
+442	<1>{0} · listopad</1> — Odabran među {1} umjetnika Collage Festivala {2}.
+443	<1>{0} · prosinac</1> — Intervjui u časopisu Cultura i u Formula AS.
+444	Tečajevi grafike uz pomoć UI-ja
+445	Najvažnije u životu je učiti! Barem ja tako mislim.
+446	Zatraži ponudu
+447	Pišite Eugenu Demetercă za ponudu, personalizirani tisak ili tečaj.
+448	E-pošta: <1>eugen@edart.ro</1>
+449	Kontaktni obrazac
+450	Privatnost
+451	Privatnost, kolačići, uvjeti
+452	Ova reimplementacija ne koristi kolačiće, nema vanjske statistike i ne šalje podatke ni na jedan poslužitelj. Odabrani izgled i upit za ponudu pohranjuju se samo u lokalnom prostoru vašeg preglednika i mogu se u svakom trenutku izbrisati u postavkama preglednika.
+453	Obrasci otvaraju vašu aplikaciju za e-poštu. Slike se učitavaju s edart.ro ako je opcija u „Izgledu“ označena; tada poslužitelj edart.ro vidi zahtjev za sliku.
+454	Službena pravila o privatnosti, kolačićima te opći uvjeti trgovine su oni na <1>edart.ro</1>.
+455	Tekstovi s izvorne stranice
+456	Pravila o kolačićima
+457	U skladu s Direktivom EU-a „ePrivacy“, na snazi od {0}. svibnja {1}., te s odredbama Zakona br. {2} od {3}. studenoga {4}. o obradi osobnih podataka i zaštiti privatnosti u području elektroničkih komunikacija, traži se pristanak svih posjetitelja web-mjesta prije slanja kolačića na njihova računala.
+458	Kako bi se osiguralo pravilno funkcioniranje web-mjesta, na računalo posjetitelja ponekad se postavljaju male datoteke s podacima, poznate kao kolačići. Većina velikih web-mjesta to radi.
+459	Što su kolačići?
+460	Kolačić je mala tekstualna datoteka koju web-mjesto pohranjuje na vaše računalo ili mobilni uređaj kad ga posjetite. Zahvaljujući kolačićima web-mjesto neko vrijeme pamti vaše radnje i postavke (prijava, jezik, veličina slova i druge postavke prikaza). Tako ih ne morate ponovno unositi svaki put kad se vratite na web-mjesto ili prijeđete s jedne stranice na drugu.
+461	Kolačići NISU virusi! Koriste jednostavne tekstualne formate. Ne sastoje se od dijelova koda pa se ne mogu izvršavati niti se sami pokretati. Posljedično, ne mogu se udvostručavati ni replicirati na drugim mrežama kako bi se ponovno izvršavali ili replicirali.
+462	Što su kolačići trećih strana?
+463	Pojedine dijelove sadržaja na nekim web-mjestima mogu pružati treće strane / pružatelji (npr. okvir s vijestima, video ili oglas). Te treće strane mogu postavljati kolačiće putem drugog web-mjesta i nazivaju se „third party cookies“ jer ih ne postavlja vlasnik predmetnog web-mjesta. Ti kolačići mogu dolaziti od trećih strana kao što su facebook.com ili twitter.com.
+464	Kako možete kontrolirati kolačiće?
+465	Kolačiće možete kontrolirati i/ili brisati po želji — pojedinosti potražite na web-mjestu aboutcookies.org. Možete izbrisati sve kolačiće na svom računalu i postaviti većinu preglednika da blokiraju njihovo postavljanje. Ako to učinite, možda ćete morati ručno podešavati neke postavke pri svakom posjetu web-mjestu.
+466	Opći uvjeti
+467	{0}. Prihvaćanje uvjeta korištenja: korištenje ovog web-mjesta besplatno je pod uvjetom da posjetitelji poštuju ove opće uvjete. Web-mjesto može obustaviti rad uz prethodnu obavijest ili bez nje, a pravila korištenja mogu se u bilo kojem trenutku mijenjati. Odnosi ili eventualni problemi koji mogu nastati uređeni su zakonima koji vrijede u Rumunjskoj.
+468	{0}. Pravo vlasništva: slike/fotografije objavljene na ovom web-mjestu zaštićene su zakonima o pravima intelektualnog vlasništva (Zakon br. {1} od {2}). Umnožavanje bilo kakvog pisanog ili ilustrativnog materijala iz ovih članaka bez pristanka autora strogo je zabranjeno.
+469	Privatnost i kolačići
+470	Pravila o privatnosti i kolačićima web-mjesta artED.
+471	Pravne informacije
