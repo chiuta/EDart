@@ -400,5 +400,8 @@ html[data-theme=contrast] .langlist button[aria-current]{background:#ffe600;colo
 /* limbi cu scriere de la dreapta la stânga (idiș) */
 html[dir=rtl] #nav{margin-left:0;margin-right:auto}
 html[dir=rtl] .cart span{right:auto;left:-6px}
+html[dir=rtl] .tl{border-left:0;border-right:2px solid var(--a1)}
+html[dir=rtl] .tl li{padding:0 1.2rem 1.1rem 0}
+html[dir=rtl] .tl li:before{left:auto;right:-7px}
 html[dir=rtl] #nav a,html[dir=rtl] .chip,html[dir=rtl] .ssb2,html[dir=rtl] .btn{letter-spacing:0;text-transform:none}
 @media(max-width:860px){html[dir=rtl] .tools{margin-left:0;margin-right:auto}}
