@@ -1,0 +1,56 @@
+871	Poi è venuta la rotazione della testa, che ho fatto in più passaggi, correggendo a ogni passaggio i difetti di geometria che comparivano inevitabilmente.
+872	Con le fasi primaria e secondaria concluse, sono passato al dettaglio, usando varie immagini di pori e texture di pelle, ma sono intervenuto anche a mano dove ne sentivo il bisogno.
+873	La texture della pelle
+874	Terminati i dettagli di modellazione, sono passato alla fase di texturizzazione, cioè di aggiunta del colore e di conferimento di materialità alla pelle.
+875	Quando si tratta di ritratto, esiste la cosiddetta teoria delle zone cromatiche, che divide il viso in tre regioni:
+876	• la zona gialla della calotta cranica e della fronte, dove le ossa sono vicine alla superficie della pelle
+877	• la zona rossa del viso, dalla fronte alle labbra, che è più vascolarizzata
+878	• la zona blu, del mento e della mandibola, che prende il colore dai follicoli piliferi sulla superficie della pelle
+879	Poiché questa è una teoria nata dall'osservazione, si può vedere non solo nella grafica digitale, ma anche in molti dipinti dei grandi maestri.
+880	D'altra parte, la pelle ha più strati, che interagiscono con la luce in modo specifico. Rendere la pelle in modo naturale è sempre stata una sfida per gli artisti, ma in particolare per chi usa il computer come mezzo espressivo.
+881	Poiché la pelle è formata da più strati, ho cercato di dipingerla così anche io. Sopra lo strato di giallo desaturato del colore di base ho applicato colori saturi secondo la teoria delle zone.
+882	Non spaventatevi, sapete bene che non resta così! 🙂
+883	Dopo aver applicato i colori corrispondenti alle zone, sono arrivato con il pennello e ho «rotto» l'uniformità con vari tratti che simulano i vasi sanguigni sotto la superficie della pelle. Sopra tutto questo ho aggiunto un altro strato del colore di base, con bassa opacità, per sfumare le differenze di colore e uniformare.
+884	La texture precedente l'ho combinata con il materiale «skin shade4» del programma, di cui ho modificato un po' i parametri.
+885	E la texture e il materiale si sono combinati come si vede qui sotto.
+886	I capelli, il tatuaggio e i circuiti
+887	Quando pensi a un punk, la prima cosa che ti viene in mente è l'acconciatura. Poiché il mio amico infuocato vuole tenere la fronte alta, la chioma doveva essere all'altezza. ZBrush è così ingegnoso da mettere a disposizione l'opzione «FiberMesh», perfetta per creare i capelli. Ma è così flessibile che con essa si possono fare tranquillamente anche erba, foglie o piume.
+888	La cosa bella è che FiberMesh crea effettivamente dei poligoni per ogni capello, che puoi modificare secondo le tue necessità. Questo non significa che venga perfetto al primo colpo.
+889	Con le impostazioni iniziali ho adornato il mio amico con una scopetta in testa.
+890	Da questa fase, con l'aiuto di «move», «smooth» e dei pennelli del programma specifici per i capelli (grooming brushes), dopo qualche sforzo sono arrivato a questo:
+891	Poiché nessun punk che si rispetti esiste senza almeno un tatuaggio, mi sono messo al lavoro per fargliene uno con draghi stilizzati, in Photoshop.
+892	Al massimo livello di dettaglio l'ho proiettato sulla geometria con l'aiuto di ZAppLink di ZBrush, dopo averlo adattato in modo che calzasse come mi serviva.
+893	Lo stesso ho fatto con i tracciati dei circuiti sul cranio: prima li ho disegnati in Photoshop e poi li ho usati in ZBrush.
+894	Per aggiungere un tocco in più di attrattiva visiva, ho fatto al mio amico in fiamme un regalo: un microcomputer, camuffato da orecchino a forma di teschio.
+895	La luce e il rendering
+896	Poiché «vedevo» il tatuaggio e i tracciati dei circuiti come emettitori di luce nell'immagine finale, avevo bisogno che la parte del punk rivolta verso chi guarda fosse in ombra. Così ho collocato la luce principale di ZBrush dietro il personaggio e ho tenuto la luce ambientale a un'intensità piuttosto bassa.
+897	Dopo tutte queste fasi ero pronto per il rendering finale. Ho smanettato con le impostazioni come si vede:
+898	E poiché gli ho chiesto una risoluzione alta con ottima qualità, ci è voluto un bel po' perché uscisse l'immagine finale!
+899	Evviva! 🙂
+900	La rifinitura in Photoshop
+901	Anche se l'avevo chiamato «finale», il rendering non è stato l'ultimo passo nella creazione dell'immagine, ma il primo di un secondo giro di lavoro, quello in Photoshop.
+902	Oltre a questo rendering ho salvato da ZBrush anche altre varianti dell'immagine che potessero aiutarmi nel ritocco.
+903	Alcune di queste ZBrush può generarle insieme al rendering, se glielo chiedi attivando pulsanti specifici.
+904	Altre le ho esportate io separatamente, per maggiore flessibilità.
+905	In Photoshop il rendering finale è diventato il livello di base, sopra il quale ho messo il livello di «flat color» (solo il colore, senza ombre) in «overlay», per intensificare un po' la saturazione.
+906	Sopra ho messo il livello con la luce di contorno in «screen», che ho attenuato un po' con l'aiuto del livello con le ombre senza colore fino ad arrivare a questo:
+907	Il livello «AmbientOcclusion» mi è stato utile per accentuare ancora di più le zone d'ombra, passo utile per il successivo effetto di luce.
+908	L'occhio visibile doveva acquistare un po' di realismo, così mi sono adeguato e, già che c'ero, gli ho aggiunto anche un po' di trucco.
+909	Per l'effetto di luce ho cominciato accentuando i circuiti, ho continuato con l'«illuminazione» manuale del tatuaggio e dei circuiti insieme ai capelli e ho concluso aggiungendo un livello rosso-arancione sopra capelli e circuiti, con «color burn» (colore brucia) come metodo di fusione.
+910	Avrei potuto lasciare il mio amico punk sullo sfondo nero, ma mi è venuto in mente che starebbe meglio su uno sfondo in colori complementari. Ho scelto tre immagini con cui giocare.
+911	Le ho combinate con «duplicate» e vari metodi di fusione fino ad arrivare al risultato che conoscete.
+912	Conclusione
+913	Questi sono stati tutti i passi che ho fatto per poter dare un vestito visivo a un'idea concreta.
+914	Anche se sopra li ho descritti in una progressione costante, in realtà ci sono stati parecchi passi falsi, per svariati motivi. A volte non sapevo quale funzione del programma facesse ciò che mi serviva (o come), a volte una cosa che sembrava semplice si rivelava complicata, a volte finivo una fase e il risultato finale non mi piaceva, così ricominciavo da capo.
+915	Inoltre, verso la fine, alcuni salvataggi del progetto (.ZPR) non si aprivano più nel programma. Ho cercato febbrilmente in rete una soluzione e ho scoperto che… non esiste! Per fortuna ho l'abitudine di salvare in modo iterativo, quindi non ho perso troppo lavoro. Ma almeno ho imparato che la cosa migliore è salvare l'oggetto (.ZTL) invece dell'intero progetto.
+916	Ciononostante, sono contento di essere riuscito a portare il progetto fino in fondo e ad avvicinarlo all'immagine mentale che avevo.
+917	E ora che ho accumulato qualche conoscenza, non vedo l'ora di scoprire come sarà la prossima incarnazione visiva!
+918	I telefoni economici e potenti hanno fatto della fotografia un'abitudine universale, ma chiunque può premere un pulsante senza sapere che cosa rende memorabile un'immagine. L'autore consiglia ai principianti di lasciare le impostazioni tecniche in automatico e di usare la migliore fotocamera che hanno già.
+919	Una fotografia è una fetta di realtà scelta: il fotografo decide che cosa resta fuori dall'inquadratura e perché. Ogni immagine deve rispondere a due domande: qual è il soggetto e come lo fai risaltare attraverso il contrasto, il colore, la luce, le linee o la posizione.
+920	L'articolo passa in rassegna la regola dei terzi, le strutture geometriche (triangolo, spirale, cerchio, diagonale), la composizione aperta e chiusa, e si conclude con nove consigli rapidi: più inquadrature, spazio nella direzione dello sguardo, scattare in RAW.
+921	Il cervello ricostruisce ciò che gli manda l'occhio, e la fotocamera applica le scelte del sensore, dell'obiettivo e dell'elaborazione. Anche il tipo di sensore e gli algoritmi del produttore modellano l'immagine finale.
+922	Il ritocco è giustificato per correggere l'esposizione e il bilanciamento del bianco, ma è anche uno strumento creativo. I file RAW conservano più dati modificabili dei JPEG.
+923	L'autore presenta passo dopo passo la modifica di un'immagine RAW, consiglia Lightroom, RawTherapee e LightZone, spiega l'HDR e conclude che non esiste un livello «giusto» di modifica, solo preferenze personali.
+924	Il personaggio punk è stato scolpito in ZBrush: prima le forme grandi, poi quelle secondarie, poi i dettagli fini. Per la pelle è stato usato un approccio per zone di colore, con vasi sanguigni simulati sotto la superficie.
+925	I capelli a fibre sono stati fatti con FiberMesh, mentre il tatuaggio con il drago e i motivi dei circuiti sono stati proiettati sulla figura. La rifinitura è stata fatta in Photoshop, con livelli di colore, luce e lucentezza, su uno sfondo di colore complementare.
+926	Una lezione pratica: un file di progetto perso ti insegna a salvare spesso i tuoi file.
