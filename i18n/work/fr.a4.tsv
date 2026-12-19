@@ -1,0 +1,100 @@
+771	Regarde quelques profils sur Instagram.
+772	Si tu en trouves deux identiques… cela veut dire que l'un d'eux est copié et non « construit » ! 😉
+773	Et je reviens à ce que j'ai demandé au début :
+774	Qui a raison ? Ceux qui traitent l'image plus ou moins, ou ceux qui n'y font rien ?
+775	La réponse est : celui qui ne post-traite pas du tout a tout aussi raison que celui qui sur-traite !
+776	Car c'est une question de préférences personnelles, de vision propre !
+777	Et cette perspective personnelle sur le monde peut te plaire ou non.
+778	Si tu es arrivé à la conclusion que retoucher une image déjà traitée ne modifie en rien la réalité extérieure, voyons…
+779	Quand est-il conseillé de post-traiter une image ?
+780	Pour qu'une image sorte parfaite de l'appareil, il est conseillé qu'au moment du déclenchement tous les paramètres de l'appareil soient réglés en accord avec les caractéristiques de la scène photographiée.
+781	Cela n'arrive pas toujours, pour diverses raisons, si bien que certaines photos sortiront plus claires (surexposées), plus sombres (sous-exposées), plus bleues ou plus jaunes selon la qualité du réglage de la balance des blancs (white balance). Dans ce cas, un traitement ultérieur est conseillé pour corriger ces défauts de prise de vue.
+782	C'est le traitement de correction, comme celui que j'ai fait sur la photographie de couverture de l'article.
+783	Un autre type de traitement est le traitement « interprétatif », où tu joues avec les paramètres des logiciels pour créer des images et des effets inédits !
+784	Puisque nous en sommes à parler de traitement, il est bon de savoir que certains formats d'image se prêtent mieux à cette opération que d'autres.
+785	Le format .JPEG que produisent presque tous les appareils numériques est déjà compressé et assez fortement traité par les algorithmes de l'appareil. Il a l'avantage de pouvoir être utilisé immédiatement et c'est le meilleur choix lorsque tu ne veux pas post-traiter l'image dans un logiciel dédié.
+786	Quand le post-traitement t'intéresse, une image au format RAW (le format brut, non traité, des données enregistrées) est la plus indiquée, car elle conserve l'information visuelle telle que le capteur l'a enregistrée. Elle occupe plus de place sur la carte que le .JPEG, mais t'offre la plus grande souplesse de traitement. Une image RAW paraît moins attrayante que le .JPEG correspondant précisément parce qu'elle n'est pas traitée et qu'elle t'offre une souplesse bien plus grande au traitement.
+787	Image RAW
+788	Image JPEG directement sortie de l'appareil
+789	Contrairement au format .JPEG, en RAW tu peux ajuster sur une plage bien plus large l'exposition, le contraste, la balance des blancs, la netteté. Selon le logiciel utilisé, tu peux jouer finement sur certains éléments seulement de l'image (les hautes lumières, les ombres ou les noirs) ou, à l'aide d'un pinceau virtuel, ne modifier que certaines zones.
+790	Pour que ce soit bien clair, voyons à quoi ressemble…
+791	Le traitement d'une image RAW
+792	Comme tu le vois, le sujet est spectaculaire mais l'image n'est pas très attrayante visuellement : sans contraste, sans saturation et presque sans détails dans la zone des nuages.
+793	Voyons ce que nous pouvons en faire. J'ai modifié les réglages ainsi :
+794	• -{0} Hautes lumières (highlights)
+795	• +{0} Ombres (shadows)
+796	• +{0} Blancs (whites)
+797	• +{0} Clarté (clarity)
+798	• +{0} Saturation
+799	Je veux que tu remarques que je n'ai rien ajouté ni retiré de l'image. Mais les améliorations apportées par le traitement sont évidentes, non ?
+800	Pour améliorer encore la zone des nuages, j'ai utilisé un filtre neutre dégradé avec les réglages suivants :
+801	• -{0} Exposition
+802	• -{0} Saturation
+803	J'ai aussi augmenté sélectivement la saturation des couleurs ainsi :
+804	• +{0} Jaune
+805	• +{0} Vert
+806	• +{0} Bleu
+807	Je suis aussi allé dans la section de la netteté :
+808	• +{0} Netteté (sharpening)
+809	Et dans la section de réduction du bruit (noise reduction), j'ai fait ces modifications :
+810	• {0} Luminance
+811	• {0} Couleur
+812	Il est bon de faire ces modifications sur l'image agrandie à {0} %.
+813	J'ai aussi un peu assombri les bords du cadre avec l'option de vignettage réglée sur la priorité aux hautes lumières (Highlight priority), avec -{0} sur Amount.
+814	Comme les modifications ci-dessus ont réglé certaines zones mais en ont changé d'autres, je suis revenu aux réglages initiaux et j'ai fait les modifications finales :
+815	• +{0} Hautes lumières (highlights)
+816	• +{0} Noirs (blacks)
+817	Il y a quand même une différence entre l'image du départ et l'image finale, non ? 😀
+818	ATTENTION : les étapes du traitement sont propres à cette image et à mes goûts. D'autres images exigent une approche personnalisée.
+819	Les options de traitement sont les mêmes pour les photographies prises en .JPEG, sauf que la plage de traitement est bien plus réduite et que tu manques vite de détails dans les zones surexposées ou sous-exposées.
+820	Si tu penses qu'il vaut la peine de te lancer dans le post-traitement, tu as à ta disposition plusieurs…
+821	Logiciels de retouche
+822	L'un des logiciels les plus connus et les plus performants est Lightroom. Le logiciel d'Adobe a tout ce qu'il faut (y compris une partie de gestion des photographies) et bien plus encore, notamment des ajustements que tu peux faire sur des portions de l'image à l'aide de pinceaux. Étant un logiciel commercial, tu paies, et tu le fais mensuellement, à partir de {0} euros.
+823	Si tu ne veux pas casser ta tirelire, il existe aussi des logiciels gratuits. Comme le .RAW est le meilleur choix, je te recommande deux logiciels gratuits qui fonctionnent bien avec ce format : RawTherapee et LightZone.
+824	Pour LightZone, tu dois d'abord t'inscrire sur le site pour pouvoir le télécharger.
+825	Les deux logiciels se débrouillent très bien avec le format .RAW, et il ne te reste qu'à les essayer tous les deux pour voir lequel te convient.
+826	Bien sûr, il existe d'autres logiciels si ceux-ci ne te conviennent pas. Dans ce cas, une recherche sur Google règle vite le problème.
+827	Et comme Cristian l'a évoqué au début, voyons brièvement…
+828	Qu'est-ce que le HDR ?
+829	HDR est l'abréviation de High Dynamic Range (grande plage dynamique), et c'est une fonction dont sont dotés de nombreux appareils photo et téléphones portables.
+830	En bref, l'option HDR consiste à prendre plusieurs photographies l'une après l'autre, avec des expositions différentes, qui sont ensuite combinées en une seule.
+831	La photographie finale a des détails aussi bien dans les zones d'ombre que dans les zones lumineuses, en conservant les zones correctement exposées de l'ensemble initial de photographies. Le nombre d'images prises pour une photographie HDR varie, mais il est habituellement de trois photographies.
+832	C'est évidemment une autre sorte d'image, et que tu l'aimes ou non ne dépend que de tes goûts. 😉
+833	Pour finir
+834	Avec cet article, j'ai voulu te montrer que ni l'œil ni l'appareil photo ne reproduisent la réalité telle qu'elle est, mais qu'ils n'en font qu'une représentation particulière et personnelle. À l'aide de tes yeux, ou en captant l'image avec un appareil photo, tu te crées un monde propre, qui a son origine dans la réalité environnante mais n'est pas identique à elle.
+835	Le processus d'enregistrement de l'image avec un appareil photo a un grand potentiel créatif, qui peut être augmenté par le post-traitement, si tu sens que c'est une option qui te convient.
+836	Ce que je veux que tu retiennes, c'est qu'en photographie il n'y a pas de « bien » ni de « mal », mais des options qui te conviennent ou non.
+837	Alors explore autant que tu le peux et choisis la voie qui te convient le mieux !
+838	En général, beaucoup de choses dans cette vie sont simples. Jusqu'à ce qu'on se mette à les faire, et alors elles deviennent vite complexes et présentent de multiples aspects.
+839	Il en va de même pour l'infographie, qu'elle soit en deux ou en trois dimensions.
+840	Il y en a pas mal qui pensent que, si ce n'est pas sur papier ou sur toile, une œuvre visuelle sur ordinateur se fait très facilement et super vite.
+841	Eh bien, c'est vrai !
+842	Seulement, cela ne vaut que dans peu de cas et pour des choses simples. Sinon, ce qui paraît compliqué l'est vraiment. Et même beaucoup de choses qui paraissent simples sont en fait compliquées.
+843	Pour faire quoi que ce soit dans un logiciel d'infographie, il faut d'abord le connaître, savoir ce qu'il fait. Et tout logiciel avec lequel on peut obtenir quelque chose de correct est… franchement complexe !
+844	Y a-t-il quelqu'un qui n'a jamais entendu parler de Photoshop, ne serait-ce qu'une fois dans sa vie ?
+845	J'ai vu un jour, quelque part sur le net, un article qui disait qu'il y a plus de {0} actions possibles dans le logiciel. Si j'ajoute le fait que l'ordre des opérations compte énormément pour ce qu'on obtient à la fin, on arrive à une infinité de possibilités.
+846	J'aime croire que je sais deux ou trois choses sur Photoshop, mais je ne peux en aucun cas dire que j'ai découvert tout ce qu'il peut faire. Je tombe tout le temps sur quelque chose de nouveau.
+847	Et Photoshop est un logiciel dédié à l'infographie {0}D. Quand il s'agit de {1}D, la complexité augmente brutalement. Jetez un petit coup d'œil à {2}DMax, Maya ou ZBrush pour voir si j'ai raison.
+848	La conclusion ?
+849	Si tu veux obtenir des résultats satisfaisants avec n'importe quel logiciel, tu dois aller au-delà de la simple amitié avec lui, bien te familiariser avec sa façon de travailler, son interface et ses commandes.
+850	Mais cela ne suffit pas !
+851	Quelle que soit ta maîtrise d'un logiciel, cela ne signifie pas que tu obtiendras forcément des résultats WOW !
+852	Ces logiciels sont, par essence, des outils, c'est-à-dire des pinceaux ou des ciseaux, un peu plus compliqués. Même si tu sais ce qu'ils font, cela ne veut pas dire que tu les utilises avec compétence.
+853	Par exemple, comme presque tout le monde, je sais ce qu'est un scalpel. Je sais qu'il a un manche et une lame bien aiguisée. Je peux couper tranquillement diverses choses avec, voire me couper moi-même si je ne fais pas attention. Mais aucune de ces connaissances ne fait de moi un chirurgien. Il me manque complètement les années d'étude de l'anatomie (sans parler de celles de pratique), et il ne serait pas du tout bon pour quelqu'un dans le besoin que je joue au chirurgien.
+854	Il en va de même pour la création visuelle. Il est inutile de connaître parfaitement un logiciel si tu n'as pas de connaissances en composition, en couleur, en rythme, en lumière, en anatomie (l'artistique, pas la médicale, réservée aux chirurgiens). À mon avis, ces dernières font la différence entre un artisan et un maître.
+855	Il m'arrive de temps en temps d'avoir envie de faire quelque chose du côté visuel. Dans un passé proche, les fractales m'ont accaparé et j'ai joué avec les formes, les couleurs et les rythmes. C'est-à-dire que j'ai été légèrement abstrait.
+856	Dans un passé encore plus proche, un besoin figuratif s'est insinué, qui demandait à se manifester dans la réalité. Et figuratif vient de figure, qui signifie personnage, donc l'anatomie joue un rôle important. Mes connaissances anatomiques étant sérieusement rouillées, il fallait les rafraîchir ; alors, en parallèle de mes plongées parmi les os, les muscles et les tendons, j'ai aussi enchaîné avec ardeur des tutoriels de « ZBrush {0} », qui est LE LOGICIEL quand il s'agit de modélisation organique.
+857	Le résultat de ces explorations s'est concrétisé ci-dessous, dans le punk aux cheveux de feu, avec une histoire de science-fiction.
+858	Mais quelles ont été les étapes qui m'ont mené jusqu'ici ?
+859	Nous allons le voir tout de suite !
+860	L'œuf
+861	Dans notre monde, beaucoup d'origines commencent par… un œuf.
+862	Qu'il soit de crocodile, d'autruche ou un ovule, on l'appelle toujours un œuf, et mon punk ne pouvait apparaître dans le monde que d'un œuf, virtuel en l'occurrence.
+863	ZBrush manipule et modifie la géométrie dans l'espace virtuel au moyen de « brushes », c'est-à-dire de pinceaux. Chaque pinceau a un effet spécifique, que l'utilisateur peut modifier. Parmi la multitude de brushes, j'ai surtout utilisé « move », « standard », « claybuildup », « claytubes », « smooth » et « pinch », et presque exclusivement tels qu'ils sont livrés avec le logiciel. Ce sont les icônes en bas de l'interface, où je les ai placées pour un accès rapide.
+864	La modélisation
+865	Quand tu abordes une sculpture figurative, que tu la fasses avec de l'argile dans un atelier ou dans un environnement virtuel, l'approche est la même.
+866	D'abord tu t'occupes des grandes formes primaires et des proportions entre elles, comme les volumes de la tête, du tronc, des mains et des jambes. Par-dessus, viennent les formes secondaires du nez, des oreilles, des lèvres, etc., et enfin on aborde les tertiaires : les détails fins des pores, rides, cicatrices, grains de beauté, veines.
+867	Oui, je sais que la tendance naturelle est d'arriver le plus vite possible au niveau tertiaire du détail, pour lequel ZBrush est si connu, mais une sculpture non résolue aux deux premiers niveaux est une mauvaise sculpture, quelle que soit la quantité de détails.
+868	Dans ZBrush, il est bon d'aborder les formes primaires avec un petit nombre de polygones (les facettes dont est construit le modèle), les secondaires avec un nombre moyen et les tertiaires avec suffisamment de polygones pour rendre les détails les plus fins que tu veux sur le modèle.
+869	En suivant les principes ci-dessus, j'ai commencé à modéliser le personnage en position neutre afin de pouvoir utiliser la fonction miroir (« symmetry »), qui copie parfaitement le long de l'axe médian les actions faites d'un côté.
+870	Une fois arrivé à ce stade satisfaisant, j'ai commencé à travailler l'expression et je suis sorti du mode symétrie pour donner plus de crédibilité au personnage, car dans la réalité il n'existe pas de visages parfaitement symétriques.

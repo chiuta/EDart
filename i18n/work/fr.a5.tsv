@@ -1,0 +1,56 @@
+871	Vint ensuite la rotation de la tête, que j'ai faite en plusieurs étapes, en corrigeant à chacune les défauts de géométrie qui apparaissaient inévitablement.
+872	Les phases primaire et secondaire terminées, je suis passé au détail, en utilisant diverses images de pores et de textures de peau, mais en intervenant aussi à la main là où j'en ressentais le besoin.
+873	La texture de la peau
+874	Une fois les détails de modélisation terminés, je suis passé à la phase de texturage, c'est-à-dire d'ajouter de la couleur et de donner de la matérialité à la peau.
+875	Pour le portrait, il existe ce qu'on appelle la théorie des zones chromatiques, qui divise le visage en trois régions :
+876	• la zone jaune de la calotte crânienne et du front, où les os sont proches de la surface de la peau
+877	• la zone rouge du visage, du front jusqu'aux lèvres, qui est plus fortement vascularisée
+878	• la zone bleue, du menton et de la mâchoire, qui tire sa couleur des follicules pileux à la surface de la peau
+879	Comme il s'agit d'une théorie née de l'observation, on peut la voir non seulement dans l'infographie, mais aussi dans de nombreux tableaux des grands maîtres.
+880	D'un autre côté, la peau a plusieurs couches, qui interagissent avec la lumière d'une manière spécifique. Rendre la peau naturellement a toujours été un défi pour les artistes, mais surtout pour ceux qui utilisent l'ordinateur comme moyen d'expression.
+881	Comme la peau est formée de plusieurs couches, c'est ainsi que j'ai essayé de la peindre. Sur la couche de jaune désaturé de la couleur de base, j'ai appliqué des couleurs saturées, selon la théorie des zones.
+882	N'ayez pas peur, vous savez bien que ça ne reste pas comme ça ! 🙂
+883	Après avoir appliqué les couleurs correspondant aux zones, je suis venu avec le pinceau et j'ai « rompu » l'uniformité avec divers tracés censés simuler les vaisseaux sanguins sous la surface de la peau. Par-dessus tout cela, j'ai ajouté une autre couche de la couleur de base, à faible opacité, pour estomper les différences de couleur et uniformiser.
+884	J'ai combiné la texture ci-dessus avec le matériau « skin shade4 » du logiciel, dont j'ai un peu modifié les paramètres.
+885	Et la texture et le matériau se sont combinés comme on le voit ci-dessous.
+886	Les cheveux, le tatouage et les circuits
+887	Quand on pense à un punk, la première chose qui vient à l'esprit, c'est la coiffure. Comme mon ami enflammé veut garder le front haut, la chevelure devait être à la hauteur. ZBrush est si malin qu'il propose l'option « FiberMesh », qui est parfaite pour créer des cheveux. Mais elle est si souple qu'on peut tout aussi bien faire de l'herbe, des feuilles ou des plumes.
+888	Le plus fort, c'est que FiberMesh crée réellement des polygones pour chaque cheveu, que tu peux modifier selon tes besoins. Cela ne veut pas dire que ça sort parfait du premier coup.
+889	Avec les réglages initiaux, j'ai orné mon ami d'un petit balai sur la tête.
+890	À partir de ce stade, à l'aide de « move », « smooth » et des pinceaux spécifiques du logiciel pour les cheveux (grooming brushes), après quelques efforts, je suis arrivé à ceci :
+891	Comme aucun punk qui se respecte n'existe sans au moins un tatouage, je me suis mis au travail pour lui en faire un avec des dragons stylisés, dans Photoshop.
+892	Au plus haut niveau de détail, je l'ai projeté sur la géométrie à l'aide de ZAppLink de ZBrush, après l'avoir ajusté pour qu'il corresponde comme il me le fallait.
+893	J'ai fait de même avec les tracés de circuits sur le crâne : je les ai d'abord dessinés dans Photoshop, puis utilisés dans ZBrush.
+894	Pour ajouter un surcroît d'attrait visuel, j'ai fait à mon ami en flammes un cadeau : un micro-ordinateur, déguisé en boucle d'oreille en forme de crâne.
+895	La lumière et le rendu
+896	Comme je « voyais » le tatouage et les tracés des circuits comme des émetteurs de lumière dans l'image finale, j'avais besoin que le côté du punk tourné vers le spectateur soit dans l'ombre. J'ai donc placé la lumière principale de ZBrush derrière le personnage et gardé la lumière ambiante à une intensité assez faible.
+897	Après toutes ces étapes, j'étais prêt pour le rendu final. J'ai bidouillé les réglages comme on le voit :
+898	Et comme je lui ai demandé une haute résolution en très bonne qualité, il a fallu un certain temps avant que l'image finale sorte !
+899	Houra ! 🙂
+900	La finition dans Photoshop
+901	Même si j'ai dit qu'il était « final », le rendu n'a pas été la dernière étape de la création de l'image, mais la première d'un second tour de travail, celui de Photoshop.
+902	En plus de ce rendu, j'ai aussi enregistré depuis ZBrush d'autres variantes de l'image dont je pouvais me servir pour la retouche.
+903	Certaines, ZBrush peut les produire en même temps que le rendu, si tu le lui demandes en activant des boutons spécifiques.
+904	D'autres, je les ai sorties séparément, pour plus de souplesse.
+905	Dans Photoshop, le rendu final est devenu le calque de base, sur lequel j'ai placé le calque de « flat color » (la couleur seule, sans ombres) en « incrustation » (overlay), pour intensifier un peu la saturation.
+906	Par-dessus, j'ai mis le calque de lumière de contour en « écran » (screen), que j'ai un peu estompé à l'aide du calque d'ombres sans couleur, jusqu'à arriver à ceci :
+907	Le calque « AmbientOcclusion » m'a été utile pour accentuer encore plus les zones d'ombre, une étape utile pour l'effet de lumière ultérieur.
+908	L'œil visible devait gagner un peu de réalisme, alors je m'y suis plié et, à cette occasion, j'ai aussi ajouté un peu de maquillage.
+909	Pour l'effet de lumière, j'ai commencé par accentuer les circuits, continué par « l'éclairage » manuel du tatouage et des circuits avec les cheveux, et terminé en ajoutant un calque rouge-orangé sur les cheveux et les circuits, avec « densité couleur + » (color burn) comme mode de fusion.
+910	J'aurais pu laisser mon ami punk sur le fond noir, mais il m'est venu à l'idée qu'il serait mieux sur un fond de couleurs complémentaires. J'ai choisi trois images pour jouer avec.
+911	Je les ai combinées avec « duplicate » et divers modes de fusion jusqu'à arriver au résultat que vous connaissez.
+912	Conclusion
+913	Voilà toutes les étapes que j'ai suivies pour habiller visuellement une idée concrète.
+914	Si je les ai décrites plus haut dans une progression régulière, en réalité il y a eu pas mal de tâtonnements, pour diverses raisons. Tantôt je ne savais pas quelle fonction du logiciel faisait ce dont j'avais besoin (ou comment), tantôt une chose qui semblait simple se révélait compliquée, tantôt je terminais une étape et le résultat ne me plaisait pas, alors je recommençais.
+915	De plus, vers la fin, certaines sauvegardes du projet (.ZPR) n'ont plus voulu s'ouvrir dans le logiciel. J'ai cherché fébrilement une solution sur le net et j'ai découvert que… il n'y en a pas ! Heureusement, j'ai l'habitude de sauvegarder de façon itérative, donc je n'ai pas perdu trop de travail. Mais j'ai au moins appris qu'il vaut mieux enregistrer l'objet (.ZTL) plutôt que tout le projet.
+916	Malgré tout, je suis content d'avoir réussi à mener le projet jusqu'au bout et à le rapprocher de l'image mentale que j'avais.
+917	Et maintenant que j'ai accumulé quelques connaissances, j'ai hâte de voir à quoi ressemblera la prochaine incarnation visuelle !
+918	Les téléphones bon marché et puissants ont fait de la photographie une habitude universelle, mais n'importe qui peut appuyer sur un bouton sans savoir ce qui fait une image mémorable. L'auteur conseille aux débutants de laisser les réglages techniques en automatique et d'utiliser le meilleur appareil qu'ils ont déjà.
+919	Une photographie est une tranche de réalité choisie : le photographe décide de ce qui reste hors du cadre et pourquoi. Chaque image doit répondre à deux questions — quel est le sujet et comment le faire ressortir par le contraste, la couleur, la lumière, les lignes ou la position.
+920	L'article passe en revue la règle des tiers, les structures géométriques (triangle, spirale, cercle, diagonale), la composition ouverte et fermée, et s'achève sur neuf recommandations express : plusieurs prises de vue, de l'espace dans la direction du regard, prise de vue en RAW.
+921	Le cerveau reconstruit ce que lui envoie l'œil, tandis que l'appareil applique les choix du capteur, de l'objectif et du traitement. Même le type de capteur et les algorithmes du fabricant façonnent l'image finale.
+922	Le traitement se justifie pour corriger l'exposition et la balance des blancs, mais c'est aussi un outil créatif. Les fichiers RAW conservent plus de données modifiables que les JPEG.
+923	L'auteur présente pas à pas la retouche d'une image RAW, recommande Lightroom, RawTherapee et LightZone, explique le HDR et conclut qu'il n'existe pas de niveau de retouche « correct », seulement des préférences personnelles.
+924	Le personnage punk a été sculpté dans ZBrush : d'abord les grandes formes, puis les secondaires, puis les détails fins. Pour la peau, on a utilisé une approche par zones de couleur, avec des vaisseaux sanguins simulés sous la surface.
+925	Les cheveux en fibres ont été réalisés avec FiberMesh, tandis que le tatouage de dragon et les motifs de circuits ont été projetés sur la figure. La finition a été faite dans Photoshop, avec des calques de couleur, de lumière et de brillance, sur un fond de couleur complémentaire.
+926	Une leçon pratique : un fichier de projet perdu t'apprend à sauvegarder souvent tes fichiers.
