@@ -114,8 +114,8 @@
   }
  },
  "es": {
-  "n": 438,
-  "same": 5,
+  "n": 924,
+  "same": 8,
   "drop": 0,
   "dup": 0,
   "bad": [],
@@ -142,8 +142,8 @@
    },
    "articol": {
     "total": 489,
-    "done": 0,
-    "miss": 489
+    "done": 489,
+    "miss": 0
    }
   },
   "nonArt": {

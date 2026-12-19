@@ -63,7 +63,7 @@
   /* ---------- stare ---------- */
   var READY = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'uk', 'rmy', 'tr', 'crh', 'ru', 'sr', 'sk', 'bg', 'hr', 'el', 'yi', 'cs', 'pl', 'hy', 'rue', 'sq', 'mk', 'eo', 'la'];
   /* limbile cu textul articolelor lungi tradus (≥97%); pentru celelalte, articolele rămân în română cu o notă */
-  var ARTL = ['ro', 'en', 'fr', 'de'];
+  var ARTL = ['ro', 'en', 'fr', 'es', 'de'];
   var S = { L: LANGS[0], dict: null, dicts: {}, rec: G.__I18N_REC ? {} : null };
   if (G.__I18N_REC) G.__I18N_REC = S.rec;
   function dictOf(c) { return S.dicts[c] || (G.EDART_I18N && G.EDART_I18N[c]) || null; }

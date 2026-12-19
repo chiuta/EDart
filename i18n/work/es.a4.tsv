@@ -1,0 +1,100 @@
+771	Echa un vistazo a algunos perfiles de Instagram.
+772	Si encuentras dos idénticos… ¡significa que uno de ellos está copiado y no «construido»! 😉
+773	Y vuelvo a lo que pregunté al principio:
+774	¿Quién tiene razón? ¿Los que procesan la imagen más o menos o los que no le hacen nada?
+775	La respuesta es: ¡tanta razón tiene quien no posprocesa nada como quien sobreprocesa!
+776	¡Porque es una cuestión de preferencias personales, de visión propia!
+777	Y a ti esa perspectiva personal del mundo puede gustarte o no.
+778	Si has llegado a la conclusión de que al retocar una imagen ya procesada no alteras en nada la realidad exterior, veamos…
+779	¿Cuándo conviene posprocesar una imagen?
+780	Para que una imagen salga perfecta de la cámara, conviene que en el momento del disparo todos los parámetros de la cámara estén ajustados de acuerdo con las características de la escena fotografiada.
+781	Esto no siempre ocurre, por diversos motivos, así que algunas fotos saldrán más claras (sobreexpuestas), más oscuras (subexpuestas), más azules o más amarillas según lo bien que se haya ajustado el balance de blancos (white balance). En ese caso, conviene un retoque posterior para corregir estos defectos de la toma.
+782	Este es el retoque de corrección, como el que hice en la fotografía de portada del artículo.
+783	Otro tipo de retoque es el «interpretativo», en el que juegas con los parámetros de los programas para crear ¡imágenes y efectos nunca vistos!
+784	Ya que hemos llegado a hablar del retoque, conviene saber que algunos formatos de imagen son más adecuados para esta operación que otros.
+785	La imagen en formato .JPEG que sacan casi todas las cámaras digitales ya está comprimida y bastante procesada por los algoritmos de la cámara. Tiene la ventaja de que se puede usar de inmediato y es la mejor elección cuando no quieres posprocesar la imagen en un programa específico.
+786	Cuando te interesa el posprocesado, una imagen en formato RAW (el formato en bruto, sin procesar, de los datos registrados) es la más indicada, porque conserva la información visual tal como la registró el sensor. Ocupa más espacio en la tarjeta que el .JPEG, pero te ofrece la mayor flexibilidad al retocar. Una imagen RAW se ve menos atractiva que el .JPEG correspondiente precisamente porque no está procesada y porque te ofrece mucha más flexibilidad al procesarla.
+787	Imagen RAW
+788	Imagen JPEG directa de la cámara
+789	A diferencia del formato .JPEG, en RAW puedes ajustar en un margen mucho mayor la exposición, el contraste, el balance de blancos, la nitidez. Según el programa que uses, puedes retocar con finura solo ciertos elementos de la imagen (las altas luces, las sombras o la zona de negros) o, con la ayuda de un pincel virtual, modificar solo ciertas zonas.
+790	Para que te quede bien claro, veamos cómo es…
+791	El procesado de una imagen RAW
+792	Como ves, es espectacular como sujeto pero no muy atractiva visualmente, sin contraste, sin saturación y casi sin detalles en la zona de las nubes.
+793	Veamos qué podemos hacer. Modifiqué los ajustes así:
+794	• -{0} Altas luces (highlights)
+795	• +{0} Sombras (shadows)
+796	• +{0} Blancos (whites)
+797	• +{0} Claridad (clarity)
+798	• +{0} Saturación (saturation)
+799	Quiero que observes que no he añadido ni quitado nada de la imagen. Pero las mejoras aportadas por el retoque son evidentes, ¿verdad?
+800	Para arreglar aún mejor la zona de las nubes, usé un filtro neutro degradado con los siguientes ajustes:
+801	• -{0} Exposición (exposure)
+802	• -{0} Saturación (saturation)
+803	También aumenté selectivamente la saturación de los colores así:
+804	• +{0} Amarillo (yellow)
+805	• +{0} Verde (green)
+806	• +{0} Azul (blue)
+807	También entré en la sección de nitidez:
+808	• +{0} Nitidez (sharpening)
+809	Y en la sección de reducción de ruido (noise reduction) modifiqué así:
+810	• {0} Luminancia
+811	• {0} Color
+812	Conviene hacer estas modificaciones con la imagen ampliada al {0} %.
+813	También oscurecí un poco los bordes del encuadre con la opción de viñeteado configurada en prioridad de luces (Highlight priority), con -{0} en Amount.
+814	Como las modificaciones anteriores resolvieron algunas zonas pero cambiaron otras, volví a los ajustes iniciales e hice las modificaciones finales:
+815	• +{0} Altas luces (highlights)
+816	• +{0} Negros (blacks)
+817	Hay una diferencia entre la imagen con la que empecé y la final, ¿verdad? 😀
+818	ATENCIÓN: Los pasos del procesado son específicos de esta imagen y de mis gustos. Otras imágenes requieren un enfoque personalizado.
+819	Las opciones de retoque son las mismas para las fotografías tomadas en .JPEG, solo que el margen de retoque es mucho más reducido y enseguida te quedas sin detalles en las zonas sobreexpuestas o subexpuestas.
+820	Si te parece que merece la pena meterte en el posprocesado, tienes a tu disposición varios…
+821	Programas de edición
+822	Uno de los programas más conocidos y potentes es Lightroom. El programa de Adobe tiene todo lo necesario (incluida una parte de gestión de fotografías) y mucho más, incluidos ajustes que puedes aplicar a porciones de la imagen mediante pinceles. Al ser un programa comercial, se paga, y se hace mensualmente, a partir de {0} euros.
+823	Si no quieres tirar de la hucha, también hay programas gratuitos. Como el .RAW es la mejor opción, te recomiendo dos programas gratis que funcionan bien con este formato: RawTherapee y LightZone.
+824	Para LightZone necesitas registrarte primero en el sitio para poder descargarlo.
+825	Los dos programas se manejan estupendamente con el formato .RAW y a ti solo te queda probar ambos para ver cuál te va mejor.
+826	Por supuesto, hay otros programas si estos no te convencen. En ese caso, una búsqueda en Google te resuelve rápido el problema.
+827	Y como Cristian lo mencionó al principio, veamos brevemente…
+828	¿Qué es el HDR?
+829	HDR es la abreviatura de High Dynamic Range (alto rango dinámico) y es una función de la que están dotadas muchas cámaras y teléfonos móviles.
+830	En resumen, la opción HDR consiste en hacer varias fotografías una tras otra, con exposiciones distintas, que luego se combinan en una sola.
+831	La fotografía final tiene detalles tanto en las zonas de sombra como en las luminosas, conservando del conjunto inicial de fotografías las zonas correctamente expuestas. El número de imágenes tomadas para una fotografía HDR varía, pero lo habitual son tres fotografías.
+832	Es evidentemente otra clase de imagen, y que te guste o no depende solo de tus propios gustos. 😉
+833	Para terminar
+834	Con este artículo quise mostrarte que ni el ojo ni la cámara reproducen la realidad tal como es, sino que solo realizan una representación particular y personal de ella. Con la ayuda de tus ojos o captando la imagen con una cámara te creas un mundo propio que tiene su origen en la realidad circundante pero no es idéntico a ella.
+835	El proceso de registrar la imagen con una cámara tiene un gran potencial creativo, que puede ampliarse mediante el posprocesado, si sientes que es una opción que te conviene.
+836	Lo que quiero que retengas es que en la fotografía no existe lo «correcto» ni lo «incorrecto», sino opciones que te convienen o no.
+837	Así que explora cuanto quieras y elige el camino que mejor te convenga.
+838	En general, muchas cosas en esta vida son sencillas. Hasta que te pones a hacerlas, y entonces se vuelven rápidamente complejas y presentan muchos aspectos.
+839	Así pasa también con el diseño gráfico digital, sea en dos o en tres dimensiones.
+840	Hay bastantes que consideran que, si no es sobre papel o lienzo, una obra visual en el ordenador se hace con mucha facilidad y súper rápido.
+841	Pues bien, ¡así es!
+842	Solo que vale para pocos casos y para cosas sencillas. Por lo demás, lo que parece complicado, lo es. Incluso muchas cosas que parecen sencillas son en realidad complicadas.
+843	Para hacer cualquier cosa en un programa de gráficos por ordenador, primero hay que conocerlo, saber qué hace. Y cualquier programa con el que se pueda conseguir algo decente es… ¡francamente complejo!
+844	¿Hay alguien que no haya oído hablar de Photoshop al menos una vez en la vida?
+845	Una vez vi, en algún lugar de la red, un artículo que decía que hay más de {0} acciones que se pueden hacer en el programa. Si además tengo en cuenta que el orden de las operaciones importa enormemente para lo que se obtiene al final, llego a una infinidad de posibilidades.
+846	Me gusta creer que sé algo de Photoshop, pero en modo alguno puedo decir que haya descubierto todo lo que puede hacer. Siempre me encuentro con algo nuevo.
+847	Y Photoshop es un programa dedicado a los gráficos {0}D. Cuando se trata de {1}D, la complejidad aumenta bruscamente. Echad un vistazo a {2}DMax, Maya o ZBrush para ver si tengo razón.
+848	¿La conclusión?
+849	Si quieres obtener resultados satisfactorios de cualquier programa, tienes que ir más allá de la simple amistad con él, familiarizarte bien con su forma de trabajar, con la interfaz y los comandos.
+850	¡Pero eso no basta!
+851	Por bien que conozcas cualquier programa, eso no significa que vayas a llegar necesariamente a resultados WOW.
+852	Esos programas son, en esencia, herramientas, es decir, pinceles o cinceles algo más complicados. Aunque sepas lo que hacen, no significa que los uses con competencia.
+853	Por ejemplo, como casi todo el mundo, sé lo que es un bisturí. Sé que tiene un mango y una hoja muy afilada. Puedo cortar tranquilamente diversas cosas con él, incluso a mí mismo si no tengo cuidado. Pero ninguno de estos conocimientos me convierte en cirujano. Me faltan por completo los años de estudio de anatomía (por no hablar de los de práctica), y no sería nada bueno para alguien necesitado que yo hiciera de cirujano.
+854	Con la creación visual pasa lo mismo. De nada sirve conocer a la perfección cualquier programa si no tienes conocimientos de composición, color, ritmo, luz, anatomía (la artística, no la médica, que es para cirujanos). A mi juicio, estos últimos marcan la diferencia entre un artesano y un maestro.
+855	A mí de vez en cuando me entran ganas de hacer algo en el plano visual. En el pasado reciente me absorbieron los fractales y jugué con formas, colores y ritmos. Es decir, estuve ligeramente abstracto.
+856	En un pasado aún más reciente se coló una necesidad figurativa que pedía manifestarse en la realidad. Y figurativo viene de figura, que significa personaje, así que la anatomía tiene un papel importante. Como mis conocimientos anatómicos estaban muy oxidados, había que refrescarlos, así que, en paralelo a mis inmersiones entre huesos, músculos y tendones, me he tragado con ahínco también tutoriales de «ZBrush {0}», que es EL PROGRAMA cuando se trata de modelado orgánico.
+857	El resultado de las exploraciones se concretó más abajo, en el punk con el pelo de fuego y una historia de ciencia ficción.
+858	¿Pero cuáles fueron los pasos que me trajeron hasta aquí?
+859	¡Lo veremos enseguida!
+860	El huevo
+861	En nuestro mundo, muchos orígenes empiezan con… un huevo.
+862	Sea de cocodrilo, de avestruz o un óvulo, huevo se llama, y mi punk no podía aparecer en el mundo sino de uno, virtual en este caso.
+863	ZBrush manipula y modifica la geometría en el espacio virtual mediante «brushes», es decir, pinceles. Cada pincel tiene un efecto específico, que el usuario puede modificar. De entre la multitud de brushes, usé sobre todo «move», «standard», «claybuildup», «claytubes», «smooth» y «pinch», y casi exclusivamente tal como vienen con el programa. Son los iconos de la parte inferior de la interfaz, donde los coloqué para acceder rápido.
+864	El modelado
+865	Cuando abordas una escultura figurativa, la hagas con barro en un taller o en el entorno virtual, el enfoque es el mismo.
+866	Primero te ocupas de las grandes formas primarias y de las proporciones entre ellas, como los volúmenes de la cabeza, del tronco, de las manos y las piernas. Sobre ellas se asientan las formas secundarias de la nariz, las orejas, los labios, etc. y al final se abordan las terciarias: los detalles finos de poros, arrugas, cicatrices, lunares, venas.
+867	Sí, sé que la tendencia natural es llegar cuanto antes al nivel terciario de detalle por el que ZBrush es tan conocido, pero una escultura sin resolver en los dos primeros niveles es mala por mucho detalle que tenga.
+868	En ZBrush conviene abordar las formas primarias con un número pequeño de polígonos (las facetas con las que está construido el modelo), las secundarias con un número medio y las terciarias con suficientes como para reproducir los detalles más finos que quieras en el modelo.
+869	Siguiendo los principios anteriores, empecé a modelar el personaje en posición neutra para poder usar la función de simetría («symmetry»), que copia a la perfección a lo largo del eje medio las acciones hechas en un lado.
+870	Tras llegar a esta fase satisfactoria, empecé a trabajar la expresión y salí del modo simétrico para dar más credibilidad al personaje, pues en la realidad no existen rostros perfectamente simétricos.
