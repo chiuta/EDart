@@ -8,6 +8,12 @@ const I18NJS = fs.readFileSync(new URL('../js/i18n.js', import.meta.url), 'utf8'
 const listOf = n => (new RegExp('var ' + n + ' = \\[([^\\]]*)\\]').exec(I18NJS) || [0, ''])[1].match(/[a-z]{2,3}/g) || [];
 const ARTL = listOf('ARTL'), READY = listOf('READY'), ARTM = listOf('ARTM'); // ARTM = limbi cu articole traduse automat (notă vizibilă)
 const NOART = READY.find(c => c !== 'ro' && !ARTL.includes(c)); // limbă fără articole scrise (None dacă toate le au)
+import { createRequire } from 'node:module';
+const HK = createRequire(import.meta.url)('../js/i18n.js').hk;
+const dictOf = c => { const t = fs.readFileSync(new URL('../i18n/' + c + '.js', import.meta.url), 'utf8'); return JSON.parse(/=(\{[\s\S]*\});\s*$/.exec(t.trim())[1]); };
+const trU = (c, ro) => c === 'ro' ? ro : dictOf(c)[HK(ro)]; // traducerea unei unități din dicționarul limbii c
+const SOCL = listOf('SOCL'); // limbi cu dicționar de postări sociale (i18n/social/<cod>.json)
+const SOCHINT = 'Traducere automată (NLLB-200), nerevizuită de un vorbitor nativ.', LANGHINT = 'Postările se afișează în limba în care au fost scrise.';
 const res = []; const errs = [];
 const ok = (name, cond, extra) => { res.push([!!cond, name + (cond ? '' : '  ← ' + (extra === undefined ? '' : JSON.stringify(extra)))]); };
 
@@ -178,31 +184,70 @@ async function postId(p) { return p.evaluate(() => { const D = window.EDART; ret
   ok('yi: original ro cu dir=ltr, traducerea cu dir=rtl, revenire la ltr', before.join() === 'ltr,ro' && after.join() === 'rtl,yi,rtl' && back.join() === 'ltr,ro', [before, after, back]); await c.close();
 }
 
-/* ───────── 5. traducere locală: postări sociale ───────── */
-{
-  const { c, p } = await ctx({ lang: 'fr', tr: 'available', name: 'xl-soc' });
+/* ───────── 5. postări sociale ───────── */
+{ // limbă fără dicționar de postări (latina: niciun model automat o acoperă): postările rămân în original; traducere locală din browser
+  const L = 'la'; ok('social: ' + L + ' nu are dicționar de postări (nu e în SOCL)', !SOCL.includes(L), SOCL);
+  const { c, p } = await ctx({ lang: L, tr: 'available', name: 'xl-soc' });
   await p.goto(base + '#/social'); await p.waitForSelector('#infGrid .soc', { timeout: 8000 }).catch(() => { }); await p.waitForTimeout(600);
   const s0 = await p.evaluate(() => ({ n: document.querySelectorAll('#infGrid .soc').length, langs: [...new Set([...document.querySelectorAll('#infGrid .soc')].map(e => e.lang))], dir: [...new Set([...document.querySelectorAll('#infGrid .soc')].map(e => e.getAttribute('dir')))], panel: !!document.querySelector('.xl'), hint: document.querySelector('.xl .xl-h') && document.querySelector('.xl .xl-h').textContent }));
   ok('social: postările au lang real (nu doar ro)', s0.n > 5 && s0.langs.length >= 1 && s0.dir.join() === 'auto', s0);
   if (s0.panel) {
-    ok('social: indiciul despre limba postărilor', /Les publications s’affichent dans la langue dans laquelle elles ont été écrites/.test(s0.hint), s0.hint);
+    ok('social: indiciul despre limba postărilor (în limba interfeței)', s0.hint === trU(L, LANGHINT) && s0.hint !== LANGHINT, s0.hint);
     await p.click('.xl .xl-go'); await p.waitForFunction(() => !document.querySelector('.xl .xl-tg').hidden, null, { timeout: 8000 }).catch(() => { });
-    const s1 = await p.evaluate(() => { const els = [...document.querySelectorAll('#infGrid .soc')]; return { tr: els.filter(e => /^«fr» /.test(e.textContent)).length, same: els.filter(e => !/^«fr» /.test(e.textContent)).map(e => e.lang), n: els.length, calls: window.__trcalls }; });
-    ok('social: doar postările din altă limbă sunt traduse (restul în en rămân)', s1.tr > 0 && s1.same.every(l => l !== 'fr'), s1);
+    const s1 = await p.evaluate(l => { const els = [...document.querySelectorAll('#infGrid .soc')]; const pre = new RegExp('^«' + l + '» '); return { tr: els.filter(e => pre.test(e.textContent)).length, same: els.filter(e => !pre.test(e.textContent)).map(e => e.lang), n: els.length, calls: window.__trcalls }; }, L);
+    ok('social: doar postările din altă limbă sunt traduse (restul rămân)', s1.tr > 0 && s1.same.every(l => l !== L), s1);
     await p.evaluate(() => document.querySelector('#moreSoc') && document.querySelector('#moreSoc').click()); await p.waitForTimeout(1500);
-    const s2 = await p.evaluate(() => { const els = [...document.querySelectorAll('#infGrid .soc')]; return { n: els.length, pending: els.filter(e => e.lang !== 'fr' && !/^«fr» /.test(e.textContent)).length }; });
+    const s2 = await p.evaluate(l => { const els = [...document.querySelectorAll('#infGrid .soc')]; const pre = new RegExp('^«' + l + '» '); return { n: els.length, pending: els.filter(e => e.lang && e.lang !== l && !pre.test(e.textContent)).length }; }, L);
     ok('social: postările încărcate ulterior se traduc automat', s2.n > 18 && s2.pending === 0, s2);
-    await p.click('.xl .xl-tg'); ok('social: „Show original” readuce toate textele', await p.evaluate(() => [...document.querySelectorAll('#infGrid .soc')].every(e => !/^«fr» /.test(e.textContent))));
+    await p.click('.xl .xl-tg'); ok('social: „Arată originalul” readuce toate textele', await p.evaluate(l => [...document.querySelectorAll('#infGrid .soc')].every(e => !new RegExp('^«' + l + '» ').test(e.textContent)), L));
   } else ok('social: panou de traducere prezent (există postări în altă limbă)', false, s0);
   await c.close();
 }
-{ // interfață română: postările englezești pot fi traduse în română, cele românești nu
-  const { c, p } = await ctx({ lang: 'ro', tr: 'available', name: 'xl-soc-ro' });
-  await p.goto(base + '#/social'); await p.waitForSelector('#infGrid .soc', { timeout: 8000 }).catch(() => { }); await p.waitForTimeout(600);
-  const has = await p.evaluate(() => ({ en: [...document.querySelectorAll('#infGrid .soc')].some(e => e.lang === 'en'), panel: !!document.querySelector('.xl') }));
-  ok('social ro: panou doar dacă există postări în alte limbi', has.en === has.panel, has); await c.close();
+/* citește starea postărilor afișate: câte diferă de textul original (scurtat ca în card), limbile lor și panoul */
+const socState = (p, root) => p.evaluate(r => {
+  const els = [...document.querySelectorAll(r + ' .soc[data-pid]')], src = {}; ((window.EDART_SOCIAL && window.EDART_SOCIAL.items) || []).forEach(x => { src[x.id] = (x.text || '').trim(); });
+  const sh = o => o.length > 320 ? o.slice(0, 320).replace(/\s+\S*$/, '') + '…' : o;
+  const chg = els.filter(e => e.textContent !== sh(src[e.dataset.pid] || ''));
+  const q = k => document.querySelector(r + ' .xl ' + k) || document.querySelector('.xl ' + k);
+  return { n: els.length, chg: chg.length, langs: [...new Set(chg.map(e => e.lang))], hint: q('.xl-h') && q('.xl-h').textContent, tg: q('.xl-tg') && q('.xl-tg').textContent, tgHidden: q('.xl-tg') && q('.xl-tg').hidden, goHidden: q('.xl-go') && q('.xl-go').hidden };
+}, root);
+for (const L of ['fr', 'ro', 'en']) { // limbi cu dicționar de postări: traducere automată implicită, etichetă, „Arată originalul”
+  ok('social ' + L + ': limba e în SOCL și are fișierul i18n/social/' + L + '.json', SOCL.includes(L) && fs.existsSync(new URL('../i18n/social/' + L + '.json', import.meta.url)), SOCL);
+  const { c, p } = await ctx({ lang: L, tr: 'none', name: 'soc-dict-' + L });
+  await p.goto(base + (L === 'en' ? '#/social/facebook' : '#/social')); await p.waitForSelector('#infGrid .soc', { timeout: 15000 }).catch(() => { }); // primele postări Instagram sunt în engleză; cele de pe Facebook, în română
+  await p.waitForFunction(() => { const t = document.querySelector('.xl .xl-tg'); return t && !t.hidden; }, null, { timeout: 15000 }).catch(() => { });
+  const a = await socState(p, '#infGrid');
+  ok('social ' + L + ': postările din altă limbă apar traduse (≥ jumătate din cele afișate, lang=' + L + ')', a.n >= 6 && a.chg >= (L === 'en' ? 1 : a.n * 0.4) && a.langs.every(x => x === L), a);
+  ok('social ' + L + ': eticheta „traducere automată (NLLB-200)” în limba interfeței', a.hint === trU(L, SOCHINT) && /NLLB-200/.test(a.hint), a.hint);
+  ok('social ' + L + ': butonul „Arată originalul” (în limba interfeței), fără buton de traducere locală', a.tg === trU(L, 'Arată originalul') && a.goHidden === true, a);
+  await p.click('.xl .xl-tg'); await p.waitForTimeout(200);
+  const b2 = await socState(p, '#infGrid');
+  ok('social ' + L + ': „Arată originalul” readuce textele originale', b2.chg === 0 && b2.tg === trU(L, 'Arată traducerea'), b2);
+  await p.evaluate(() => document.querySelector('#moreSoc') && document.querySelector('#moreSoc').click()); await p.waitForTimeout(800);
+  const b3 = await socState(p, '#infGrid');
+  ok('social ' + L + ': postările încărcate în modul „original” rămân originale', b3.n > a.n && b3.chg === 0, b3);
+  await p.click('.xl .xl-tg'); await p.waitForTimeout(200);
+  const b4 = await socState(p, '#infGrid');
+  ok('social ' + L + ': „Arată traducerea” traduce din nou, inclusiv postările încărcate ulterior', b4.chg > a.chg && b4.langs.every(x => x === L) && b4.tg === trU(L, 'Arată originalul'), b4);
+  await c.close();
 }
-
+{ // banda „Din social” de pe prima pagină: aceeași traducere, aceeași etichetă
+  const { c, p } = await ctx({ lang: 'fr', tr: 'none', name: 'soc-dict-home' });
+  await p.goto(base); await p.evaluate(() => { const e = document.querySelector('#socialHome'); e && e.scrollIntoView(); }); await p.waitForSelector('#socialHome .soc', { timeout: 20000 }).catch(() => { });
+  await p.waitForFunction(() => !!document.querySelector('#socialHome .xl .xl-tg'), null, { timeout: 15000 }).catch(() => { });
+  const h = await socState(p, '#socialHome');
+  ok('social home: panoul cu etichetă apare în banda de pe prima pagină și postările sunt traduse', h.n >= 1 && h.chg >= 1 && h.hint === trU('fr', SOCHINT) && h.tg === trU('fr', 'Arată originalul'), h);
+  await p.click('#socialHome .xl .xl-tg'); await p.waitForTimeout(200);
+  const h2 = await socState(p, '#socialHome'); ok('social home: „Arată originalul” funcționează și în bandă', h2.chg === 0, h2);
+  await c.close();
+}
+{ // dicționar indisponibil (404): postările rămân în original, cu panoul de traducere locală
+  const { c, p } = await ctx({ lang: 'fr', tr: 'available', name: 'soc-dict-404' });
+  await p.route('**/i18n/social/fr.json*', r => r.fulfill({ status: 404, body: '' }));
+  await p.goto(base + '#/social'); await p.waitForSelector('#infGrid .soc', { timeout: 15000 }).catch(() => { }); await p.waitForTimeout(1200);
+  const f = await socState(p, '#infGrid');
+  ok('social: fără dicționar, postările rămân originale și apare panoul de traducere locală', f.n >= 6 && f.chg === 0 && f.hint === trU('fr', LANGHINT) && f.goHidden === false, f); await c.close();
+}
 /* ───────── 6. pagini statice prerandate ───────── */
 { // articole statice: limbile cu articole scrise → fără notă și fără lang=ro; celelalte → română + notă
   for (const L of READY.filter(c => c !== 'ro')) {

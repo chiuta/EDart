@@ -28,6 +28,7 @@ jobs:
           mkdir -p _site
           cp -r index.html favicon.svg favicon.ico favicon-32.png favicon-48.png og-default.jpg icon-96.png icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png manifest.webmanifest robots.txt css js fonts media .well-known _site/
           mkdir -p _site/i18n && cp i18n/*.js _site/i18n/
+          mkdir -p _site/i18n/social && cp i18n/social/*.json _site/i18n/social/
           touch _site/.nojekyll
           [ -f CNAME ] && cp CNAME _site/ || true
           cp dist/edart-single.html _site/edart-single.html

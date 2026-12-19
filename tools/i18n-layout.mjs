@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import { chromium } from './pw.mjs';
 const langs = (process.argv[2] || 'en').split(','), widths = (process.argv[3] || '320,360,390,768,1024,1280').split(',').map(Number);
 const base = process.argv[4] || 'http://localhost:8790/';
-const routes = ['#/', '#/portofoliu', '#/portofoliu/limitata', '#/portofoliu/cani-ceramica', '#/cursuri', '#/despre', '#/contact', '#/cerere', '#/calitate', '#/legal', '#/blog'];
+const routes = ['#/', '#/portofoliu', '#/portofoliu/limitata', '#/portofoliu/cani-ceramica', '#/cursuri', '#/despre', '#/contact', '#/cerere', '#/calitate', '#/legal', '#/blog', '#/social', '#/social/facebook'];
 const shots = !!process.env.LAYOUT_SHOTS; if (shots) fs.mkdirSync('/tmp/i18n-shots', { recursive: true });
 const b = await chromium.launch({ args: ['--no-sandbox'] }); const bad = []; const errs = [];
 for (const L of langs) for (const w of widths) {
@@ -12,7 +12,7 @@ for (const L of langs) for (const w of widths) {
   const p = await ctx.newPage(); p.setDefaultTimeout(3000);
   p.on('pageerror', e => errs.push(`${L}@${w} pageerror ${e.message}`)); p.on('console', m => { if (m.type() === 'error') errs.push(`${L}@${w} console ${m.text().slice(0, 120)}`); });
   for (const r of routes) {
-    await p.goto(base + r); await p.waitForTimeout(450);
+    await p.goto(base + r); await p.waitForTimeout(/social/.test(r) ? 2200 : 450); // postările sociale: js/social.js (2 MB) + dicționarul limbii se încarcă leneș
     const res = await p.evaluate(() => {
       const W = document.documentElement.clientWidth, out = [];
       if (document.documentElement.scrollWidth > W + 1) out.push('scrollWidth ' + document.documentElement.scrollWidth + ' > ' + W);
@@ -27,7 +27,7 @@ for (const L of langs) for (const w of widths) {
       return out.slice(0, 6);
     });
     if (res.length) bad.push(`${L}@${w} ${r}: ${res.join(' | ')}`);
-    if (shots && (r === '#/' || r === '#/portofoliu/limitata' || r === '#/cerere')) await p.screenshot({ path: `/tmp/i18n-shots/${L}-${w}-${r.replace(/[#/]/g, '_')}.png` });
+    if (shots && (r === '#/' || r === '#/portofoliu/limitata' || r === '#/cerere' || r === '#/social')) await p.screenshot({ path: `/tmp/i18n-shots/${L}-${w}-${r.replace(/[#/]/g, '_')}.png` });
   }
   await ctx.close();
 }
