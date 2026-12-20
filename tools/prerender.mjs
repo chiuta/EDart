@@ -122,6 +122,8 @@ function page(rel, o) {
     h = h.replace(/<html lang="ro"/, `<html lang="${TAG(LC)}"${L.dir === 'rtl' ? ' dir="rtl"' : ''}`)
       .replace(/(<meta property="og:locale" content=")[^"]*/, `$1${L.og}`);
   }
+  /* 404.html este singurul fișier servit pentru TOATE adresele inexistente (și sub /ja/…): limba o alege js/pre.js din adresă sau din alegerea salvată, iar js/app.js traduce pagina (vezi nfLocalize) */
+  if (o.nf) h = h.replace(/<html lang="ro"/, '<html lang="ro" data-nf');
   /* alte limbi disponibile (og:locale:alternate), fără dubluri: unele limbi mici folosesc localizarea unei limbi apropiate */
   if (idx) h = h.replace(/<meta property="og:locale" content="[^"]*">/, m => m + [...new Set(AVAIL.map(c => I.BY[c].og))].filter(v => v !== L.og).map(v => `\n<meta property="og:locale:alternate" content="${v}">`).join(''));
   if (LC !== 'ro') h = h.replace(/(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")([^"]*)/g, (m, a, v) => a + esc(cutS(unesc(v), CUT)));
@@ -281,7 +283,7 @@ if (LC === 'ro') for (const x of socOk) {
   });
 }
 // 404
-if (LC === 'ro') page('404.html', { title: 'Pagină negăsită — artED', desc: 'Pagina nu există.', noindex: true, body: '<section><div class="wrap"><h1>Pagină negăsită</h1><p>Adresa nu există sau a fost mutată.</p><p><a class="btn" href="./">Înapoi acasă</a> <a class="btn" href="portofoliu/">Portofoliu</a></p></div></section>' });
+if (LC === 'ro') page('404.html', { title: 'Pagină negăsită — artED', desc: 'Pagina nu există.', noindex: true, nf: true, body: '<section><div class="wrap"><h1>Pagină negăsită</h1><p>Adresa nu există sau a fost mutată.</p><p><a class="btn" href="./">Înapoi acasă</a> <a class="btn" href="portofoliu/">Portofoliu</a></p></div></section>' });
 
 // Pagina de start statică, în toate limbile. În română este rădăcina prerandată (_site/index.html, doar în ieșire; index.html din git rămâne cochilia aplicației):
 // aplicația o preia fără licărire (hydrate() din js/app.js păstrează hero-ul, banda și rândul social și înlocuiește restul).

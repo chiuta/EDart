@@ -45,7 +45,7 @@ window.I18N.boot(function () {
     var real = !!src, th = real && /^media\/(20\d\d)\//.test(src) ? 'media/t/' + src.slice(6) + '.webp' : null;
     return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + esc(th || (real ? src : cover(title))) + '" alt="' + esc(title) + '"' + (notr ? ' data-notr' : '') + ' loading="lazy" decoding="async" data-t="' + esc(title) + '"' + (th ? ' data-o="' + esc(src) + '" srcset="' + esc(th.replace('media/t/', 'media/t2/')) + ' 420w, ' + esc(th) + ' 640w" sizes="(max-width:860px) 50vw, 33vw"' : '') + (function () { var d = window.EDART_DIM && window.EDART_DIM[th || src]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ' width="400" height="300"'; })() + (real ? ' referrerpolicy="no-referrer"' : '') + '>';
   }
-  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fbk) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.removeAttribute('srcset'); t.src = t.dataset.o; return; } var cur = t.getAttribute('src') || ''; if (/^media\/(20\d\d)\//.test(cur) && !t.dataset.o3 && prefs.remote) { t.dataset.o3 = '1'; t.src = 'https://edart.ro/wp-content/uploads/' + cur.slice(6); return; } t.dataset.fbk = '1'; t.src = cover(t.dataset.t); } }, true);
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fbk) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.removeAttribute('srcset'); t.src = t.dataset.o; return; } t.dataset.fbk = '1'; t.src = cover(t.dataset.t); } }, true);
 
   /* ---------- preț ---------- */
   function unit(item, oi, cotton) {
@@ -935,6 +935,13 @@ window.I18N.boot(function () {
     if (/^\/social\/p\//.test(rest)) rest = '/social/'; if (/\/index\.html$/.test(rest)) rest = rest.replace(/index\.html$/, '');
     return (code === 'ro' ? '' : '/' + code) + rest;
   }
+  /* 404.html e un singur fișier pentru toate adresele inexistente (și sub /ja/…). Limba o alege pre.js (prefixul adresei sau alegerea salvată), dicționarul se încarcă la pornire;
+     aici se traduc textul paginii, titlul și linkurile relative (ca să rămână în aceeași limbă). Fără JavaScript pagina rămâne în română. */
+  function nfLocalize() {
+    var c = I.cur().c; if (c === 'ro' || !I.active()) return;
+    I.tDOM(document.body); document.title = TX('Pagină negăsită — artED');
+    $$('a[href]').forEach(function (a) { var h = a.getAttribute('href'); if (h && !/^(?:[a-z][a-z0-9+.-]*:|\/|#|\.\.)/i.test(h)) a.setAttribute('href', '/' + c + '/' + (h === './' ? '' : h.replace(/^\.\//, ''))); });
+  }
   function setLang(code) {
     if (!I.BY[code]) return; save('lang', code);
     if (code === I.cur().c) { $('#dlgLang').close(); return; }
@@ -1136,7 +1143,7 @@ window.I18N.boot(function () {
     if (STATIC) { var a = e.target.closest && e.target.closest('a[href^="#/"],a[href^="/#/"]'); if (a) save('lang', I.cur().c); }
   }, true);
   applyPrefs(); syncCart(); lgFoot();
-  if (document.body.dataset.static) { renderNav('#/' + (location.pathname.split('/')[1] || '').replace(/^articole?$/, 'blog').replace(/^lucrare$/, 'portofoliu')); try { bindPage(); } catch (e) { console.warn('artED: bindPage() a eșuat pe pagina statică', e); } try { xlScan(); } catch (e) { console.warn('artED: xlScan() a eșuat pe pagina statică', e); } } else route();
+  if (document.body.dataset.static) { renderNav('#/' + (location.pathname.split('/')[1] || '').replace(/^articole?$/, 'blog').replace(/^lucrare$/, 'portofoliu')); if (document.documentElement.hasAttribute('data-nf')) { try { nfLocalize(); } catch (e) { console.warn('artED: traducerea paginii 404 a eșuat', e); } } try { bindPage(); } catch (e) { console.warn('artED: bindPage() a eșuat pe pagina statică', e); } try { xlScan(); } catch (e) { console.warn('artED: xlScan() a eșuat pe pagina statică', e); } } else route();
   setTimeout(suggest, 700);
 });
 

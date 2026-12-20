@@ -33,6 +33,10 @@ jobs:
         run: node tools/i18n-test.mjs
       - name: Construiește site-ul (producție)
         run: tools/build-site.sh _site --prod
+      # Aceleași verificări ca în ci.yml: traduceri complete (i18n-check --ci), SEO, linkuri și resurse, security.txt, antete concordante.
+      # Dacă una eșuează, site-ul nu se publică.
+      - name: Verificări (tools/check.sh)
+        run: tools/check.sh _site
       - name: Verifică artefactul (fișiere esențiale, resurse versionate)
         run: |
           for f in index.html 404.html sitemap.xml robots.txt CNAME .well-known/security.txt js/app.js css/style.css; do

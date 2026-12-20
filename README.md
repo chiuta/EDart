@@ -4,24 +4,25 @@ Site static modern pentru portofoliul și magazinul artistului **Eugen Demeterc�
 
 ## Ce conține
 - Acasă animată (câmp de particule), bio, categorii, reduceri, articole, contact.
-- Portofoliu pe 8 categorii (tablouri serie limitată/deschisă, fotografie, căni ceramice și metalice, tricouri, ceasuri, calendare) + pagina de cursuri IA. La cererea artistului, categoriile **căni, tricouri și ceasuri sunt dezactivate temporar** (lista `OFF` din `js/data.js`, ascunse și din bandă, căutare, coș și paginile statice); se reactivează scoțând id-urile `cani-ceramica`, `cani-metal`, `tricouri`, `ceasuri` din listă. Descrierile pentru motoarele de căutare le mai amintesc.
+- Portofoliu pe 8 categorii (tablouri serie limitată/deschisă, fotografie, căni ceramice și metalice, tricouri, ceasuri, calendare) + pagina de cursuri IA. La cererea artistului, categoriile **căni, tricouri și ceasuri sunt dezactivate temporar** (lista `OFF` din `js/data.js`, ascunse și din bandă, căutare, coș și paginile statice); se reactivează scoțând id-urile `cani-ceramica`, `cani-metal`, `tricouri`, `ceasuri` din listă. Descrierile pentru motoarele de căutare, pentru rețelele sociale și datele structurate (JSON-LD) nu le mai menționează.
 - Lightbox cu variante, pânză de bumbac (+30%), cantitate și reduceri (5 buc. = 5%, 10 buc. = 10%), text personalizat.
 - **Cerere de ofertă** (în locul unui coș de plată, ca pe site-ul original): total estimat, trimitere prin e-mail sau copiere text.
 - Căutare (tasta `/`), 3 articole, despre mine, contact, cititor audio (Web Speech API, `ro-RO`).
-- „Aspect”: teme Metamorfoză (implicită, animată), Galerie, Hârtie, Contrast ridicat; fonturi Verdana/Serif/Sistem; dimensiune text; animații; imagini de pe edart.ro sau coperți generate.
-- Accesibil: link „Sari la conținut”, focus vizibil, respectă `prefers-reduced-motion`. Fără cookie-uri și fără urmăritori.
+- „Aspect”: teme Metamorfoză (implicită, animată), Galerie, Hârtie, Contrast ridicat; fonturi Verdana/Serif/Sistem; dimensiune text; animații; verificarea versiunii noi (manual sau automat, la 5 minute).
+- Accesibil (detalii și verificări în `docs/a11y.md`): link „Sari la conținut” care duce la conținutul paginii curente (și pe paginile statice), focus vizibil mutat pe conținut la navigarea între pagini, ferestre cu focus prins și închidere cu Escape, nume accesibile care conțin textul vizibil, animația din hero oprită sub `prefers-reduced-motion` (și cu buton Pauză/Redare), contrast verificat cu axe-core în toate temele (0 încălcări; banda portocalie are text mare, 3,27:1 față de pragul de 3:1). Fără cookie-uri și fără urmăritori.
 
 ## Rulare
 Deschide `index.html` direct în browser sau servește folderul (`npx serve .`).
+`tools/build-site.sh _site` construiește site-ul complet (aplicația, paginile statice în 30 de limbi, `sitemap.xml`, `robots.txt`; ≈ 3 s, cu legături simbolice spre `media/`); `tools/build-site.sh _site --prod` copiază imaginile, minimizează JS/CSS și adaugă `?v=` (varianta publicată). Verificările rapide, fără browser: `tools/check.sh _site`.
 `node build-single.mjs` generează `dist/edart-single.html` (tot site-ul într-un singur fișier).
 
 ## Date și conținut
 Tot conținutul este în `js/data.js` (prețuri, lucrări, articole). Prețurile și textele sunt cele de pe edart.ro la 17 dec. 2026; verifică-le cu artistul. Articolele sunt rezumate scurte cu trimitere către textul integral de pe edart.ro.
 
-**Atenție:** lucrările, fotografiile și textele aparțin lui Eugen Demetercă. Imaginile sunt încărcate direct de pe edart.ro (opțiune în „Aspect”); pentru publicare, obține acordul artistului și, de preferat, copiază imaginile local și schimbă adresele din `data.js`.
+**Atenție:** lucrările, fotografiile și textele aparțin lui Eugen Demetercă. Imaginile sunt copiate local în `media/` (cu miniaturi WebP în `media/t/`), deci site-ul nu face cereri către edart.ro (politica CSP permite doar `'self'` și `data:`); publicarea se face cu acordul artistului. `node tools/drift-check.mjs` compară catalogul cu edart.ro și arată diferențele de titluri, prețuri și opțiuni (`docs/drift.md`).
 
 ## Publicare
-`.github/workflows/pages.yml` publică pe GitHub Pages (Ubuntu 26.04, Node.js cel mai recent). Identitate git: `alexio@trom.tf`.
+`.github/workflows/pages.yml` are două lucrări: `checks` (Ubuntu 26.04, Node.js ≥ 24, `npm ci`, testul dicționarelor, `tools/build-site.sh _site --prod`, verificări ale artefactului) și, doar dacă trece, `deploy` pe GitHub Pages. Acțiunile sunt fixate la SHA complet, iar `.github/dependabot.yml` propune actualizările. `.github/workflows/ci.yml` rulează verificările rapide la fiecare push și, informativ, testele în browser (Playwright, axe-core, securitate); `drift.yml` compară săptămânal catalogul cu edart.ro. GitHub Pages nu permite antete HTTP: `_headers` și `deploy/nginx-edart*.conf` sunt pregătite pentru un server propriu (`docs/security.md`). Identitate git: `alexio@trom.tf`.
 
 ## Limbi (30)
 Site-ul se poate citi în 30 de limbi, în aceeași ordine ca pe string.fediverse.ro: română (originalul), engleză, franceză, italiană, spaniolă, portugheză, germană, maghiară, ucraineană, rusă, bulgară, sârbă (chirilică), macedoneană, poloneză, cehă, slovacă, croată, albaneză, greacă, armeană, turcă, tătară crimeeană (crh), romani (rmy), rusină (rue), idiș (de la dreapta la stânga), esperanto, latină, japoneză, coreeană și chineză (simplificată).
@@ -41,9 +42,22 @@ Butonul folosește API-ul `Translator` al browserului (de exemplu Chrome sau Edg
 
 **Mecanism**: `js/i18n.js` traduce „unități” de text (cheie = hash al textului românesc normalizat) din dicționarele `i18n/<cod>.js`, generate din `i18n/work/<cod>*.tsv` cu `node tools/i18n-build.mjs [coduri] [--ready]` (validează caracterele, substituenții `{n}` și etichetele; `--ready` actualizează `READY`, `ARTL`, `ARTM`, `SOCL` și `SUG`). Inventarul `i18n/work/src.json` are numerotare înghețată; unitățile noi se adaugă doar la sfârșit, cu `node tools/i18n-append.mjs`. Pentru japoneză, coreeană și chineză există reguli tipografice proprii (CJK) în `css/style.css`.
 
-**Fontul titlurilor** (`h1`/`h2` din `main`, clasa `.hb`): în toate limbile se folosește fontul pensulat Hiatus. Originalul are doar litere ASCII; literele accentuate ale celor 18 limbi cu alfabet latin sunt compuse din glifele lui de `tools/hiatus_extend.py` (intrare `fonts/Hiatus-ro.ttf`, ieșire `fonts/Hiatus.woff2`). Pentru scripturile pe care Hiatus nu le are, `tools/hb-fonts.py` pregătește fonturi libere (SIL OFL, din `@fontsource/*`) cât mai apropiate de stilul lui: chirilică — Caveat 700; greacă — Playpen Sans 500, înclinat; armeană — Noto Sans Armenian 600, înclinat (nu există font pensulat liber); idiș — Amatic SC 700; japoneză — Yuji Boku; coreeană — Nanum Brush Script; chineză — Zhi Mang Xing. Fonturile japoneze, coreene și chineze sunt tăiate pe caracterele din dicționare (A = titluri + kana, încărcat de obicei; B = restul, doar dacă un titlu are alte caractere); toate se descarcă numai dacă pagina conține caractere din scriptul lor (`unicode-range`). Licențe: `fonts/LICENSE-Hiatus.txt`, `fonts/LICENSE-hb-fonts.txt`.
+**Fontul titlurilor** (`h1`/`h2` din `main`, clasa `.hb`): în toate limbile se folosește fontul pensulat Hiatus. Originalul are doar litere ASCII; literele accentuate ale celor 18 limbi cu alfabet latin sunt compuse din glifele lui de `tools/hiatus_extend.py` (intrare `fonts/Hiatus-ro.ttf`, ieșire `fonts/Hiatus.woff2`, ≈ 118 KB). Pentru română și engleză se încarcă „Hiatus Core” (`fonts/Hiatus-core.woff2`, ≈ 92 KB, doar literele folosite în titluri, prin `unicode-range`); fontul complet se cere numai dacă apare un caracter din afara miezului. În pagina de start, pe ecrane late, miezul este preîncărcat, ca titlul să nu sară la sosirea fontului (pe mobil nu, fiindcă acolo întârzia afișarea). Pentru scripturile pe care Hiatus nu le are, `tools/hb-fonts.py` pregătește fonturi libere (SIL OFL, din `@fontsource/*`) cât mai apropiate de stilul lui: chirilică — Caveat 700; greacă — Playpen Sans 500, înclinat; armeană — Noto Sans Armenian 600, înclinat (nu există font pensulat liber); idiș — Amatic SC 700; japoneză — Yuji Boku; coreeană — Nanum Brush Script; chineză — Zhi Mang Xing. Fonturile japoneze, coreene și chineze sunt tăiate pe caracterele din dicționare (A = titluri + kana, încărcat de obicei; B = restul, doar dacă un titlu are alte caractere); toate se descarcă numai dacă pagina conține caractere din scriptul lor (`unicode-range`). Licențe: `fonts/LICENSE-Hiatus.txt`, `fonts/LICENSE-hb-fonts.txt`.
 
 **Teste**: aspect (depășiri orizontale, antet) — `node tools/i18n-layout.mjs fr,de,ja 320,390,1280 [url]`; interfață (meniu, căutare, subsol, bandă, postările sociale traduse din dicționar, traducere locală simulată cu un traducător fals) — `node tools/i18n-ui-test.mjs [url]` pe un site construit cu `node tools/prerender.mjs <dir>` și servit static.
+
+## Documentație
+| Subiect | Fișier |
+|---|---|
+| Recenzia adversarială din 20 dec. 2026 (constatări, ce s-a reparat, ce nu și de ce) | `docs/REVIEW-2026-12-20.md` |
+| Accesibilitate | `docs/a11y.md` |
+| Traduceri (inventar, unități noi, corecturi fără pierderi, poartă CI) | `docs/i18n.md` |
+| Securitate, antete HTTP, lanțul de publicare | `docs/security.md` |
+| SEO (meta, JSON-LD, sitemap, hreflang, hidratare) | `docs/seo.md` |
+| Performanță (măsurători, imagini, fonturi) | `docs/performance.md` |
+| Linkuri și resurse | `docs/links.md` |
+| Derivă față de edart.ro | `docs/drift.md` |
+| Pagina „Legal” și datele vânzătorului | `docs/legal.md` |
 
 ## Licență
 Codul: Apache-2.0. Conținutul artistic: © Eugen Demetercă.

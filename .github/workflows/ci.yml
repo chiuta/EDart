@@ -1,5 +1,5 @@
 name: CI
-# Verificări la fiecare push și pull request. Publicarea (pages.yml) are propria poartă minimă (build + i18n-test).
+# Verificări la fiecare push și pull request. Publicarea (pages.yml) are propria poartă: build + aceleași verificări (tools/check.sh) + verificarea artefactului.
 on:
   push:
   pull_request:

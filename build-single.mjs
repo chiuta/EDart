@@ -1,15 +1,23 @@
-// Generează dist/edart-single.html: tot site-ul (CSS, JS, date, favicon) într-un singur fișier.
-// Imaginile rămân externe (edart.ro), iar coperțile generate funcționează și offline.
+// Generează dist/edart-single.html: tot site-ul (CSS, JS, date, dicționare, favicon) într-un singur fișier.
+// Se încorporează și ce se vede la prima deschidere: portretul, sigla și fonturile mici (latin, chirilic, grecesc, armean, ebraic).
+// Imaginile catalogului (≈ 200 MB) rămân fișiere externe `media/…`: dacă folderul `media/` se află lângă fișier se văd imaginile reale,
+// altfel apar coperțile generate (funcționează și offline). Fonturile japoneze, coreene și chineze (≈ 1 MB) rămân externe: în lipsă, font de rezervă.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 
 const read = (p) => readFile(new URL(p, import.meta.url), 'utf8');
+const b64 = (p) => readFileSync(new URL(p, import.meta.url)).toString('base64');
 let html = await read('./index.html');
-const css = await read('./css/style.css');
+/* fonturile mici (nu cele CJK) intră în CSS ca date: url(../fonts/<nume>.woff2) → url(data:font/woff2;base64,…) */
+const css = (await read('./css/style.css')).replace(/url\(\.\.\/fonts\/(Hiatus-core|Hiatus|hb-cyr-ext|hb-cyr|hb-el|hb-hy|hb-he)\.woff2\)/g, (m, n) => `url(data:font/woff2;base64,${b64('./fonts/' + n + '.woff2')})`);
 const data = await read('./js/data.js');
 const arts = await read('./js/articles.js').catch(() => '');
-const app = await read('./js/app.js');
+/* portretul și sigla din prima pagină (≈ 70 KB) → date încorporate */
+const IMG = { 'media/portret.webp': 'data:image/webp;base64,' + b64('./media/portret.webp'), 'media/logo-320.webp': 'data:image/webp;base64,' + b64('./media/logo-320.webp') };
+const app = (await read('./js/app.js')).replace(/media\/(?:portret|logo-320)\.webp/g, (m) => IMG[m]);
 const i18n = await read('./js/i18n.js');
-const pre = await read('./js/pre.js');
+/* preîncărcarea portretului din pre.js nu are rost când el e deja încorporat */
+const pre = (await read('./js/pre.js')).replace("if(home){var l=d.createElement('link');l.rel='preload';l.as='image';l.href='media/portret.webp';l.setAttribute('fetchpriority','high');d.head.appendChild(l)}", '');
 const hidden = await read('./js/hidden.js').catch(() => '');
 /* dicționarele de traducere, încorporate ca JSON inert (se citesc doar când se alege limba) */
 const READY = (/var READY = \[([^\]]*)\]/.exec(i18n)[1].match(/[a-z]+/g) || []).filter((c) => c !== 'ro');

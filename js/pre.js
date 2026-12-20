@@ -10,6 +10,8 @@ if(!sm){h.style.setProperty('visibility','hidden','important');var bust=function
 try{console.warn('artED: pagina nu poate fi afișată în cadrul altui site (protecție anti-clickjacking). Deschide-o direct: '+location.href)}catch(e){}return}}}catch(e){}
 try{var vq=(d.currentScript&&/\?v=[^"&#]+/.exec(d.currentScript.src)||[''])[0];
 if(d.querySelector('base'))L=(h.getAttribute('lang')||'ro').split('-')[0];else{var q=/[?&]lang=([a-z]{2,3})(?:&|#|$)/.exec(location.search),v=null;try{v=JSON.parse(localStorage.getItem('edart.lang'))}catch(e){}L=(q&&q[1])||v||'ro'}
+if(h.hasAttribute('data-nf')){/* 404.html: limba din prefixul adresei (/ja/…) sau, în lipsa lui, din alegerea salvată */var pm=/^\/([a-z]{2,3})(?:\/|$)/.exec(location.pathname),sv=null;try{sv=JSON.parse(localStorage.getItem('edart.lang'))}catch(e){}
+var NFL='|en|fr|it|es|pt|de|hu|uk|ru|bg|sr|mk|pl|cs|sk|hr|sq|el|hy|tr|crh|rmy|rue|yi|eo|la|ja|ko|zh|';L=pm&&NFL.indexOf('|'+pm[1]+'|')>-1?pm[1]:(sv&&NFL.indexOf('|'+sv+'|')>-1?sv:'ro')}
 if(!/^[a-z]{2,3}$/.test(L))L='ro';
 if(L!=='ro'){h.setAttribute('lang',{zh:'zh-Hans',sr:'sr-Cyrl'}[L]||L);if(L==='yi')h.setAttribute('dir','rtl');if(d.currentScript&&d.currentScript.src){var k=d.createElement('link');k.rel='preload';k.as='script';k.href='i18n/'+L+'.js'+vq;d.head.appendChild(k)}}}catch(e){}
 /* portretul din hero se preîncarcă doar pe pagina de start (SPA fără rută sau pagina de start statică a unei limbi), nu pe celelalte pagini statice */
