@@ -451,8 +451,17 @@ window.I18N.boot(function () {
   }
 
   /* ---------- router ---------- */
+  /* prima pagină de start prerandată (doar „/”, în română, tema implicită): hero-ul, banda și rândul social rămân neatinse, ca animațiile să nu repornească și să nu apară salturi; restul se înlocuiește pe loc */
+  function hydrate(html) {
+    var t = document.createElement('template'); t.innerHTML = html;
+    var n = t.content.querySelectorAll('.ath-tx a[href]'), o = app.querySelectorAll('.ath-tx a[href]');
+    if (n.length === o.length) for (var i = 0; i < n.length; i++) o[i].setAttribute('href', n[i].getAttribute('href'));
+    var s = app.querySelector('.ath-soc'); while (s && s.nextElementSibling) s.nextElementSibling.remove();
+    if (HOME_REST) { var hr = HOME_REST; HOME_REST = null; app.insertAdjacentHTML('beforeend', HT(hr)); watchSocial(); }
+  }
   function route(soft) {
-    stopHero();
+    var hy = app.hasAttribute('data-pre') && !location.hash.replace(/^#\/?$/, '') && root.dataset.theme === 'atelier' && I.cur().c === 'ro' && !!app.querySelector('.hero.ath');
+    if (!hy) stopHero();
     var h = location.hash || '#/', p = h.replace(/^#\/?/, '').split('/'), html;
     var k = p[0] || '';
     if (k === '') html = pageHome();
@@ -466,7 +475,7 @@ window.I18N.boot(function () {
     else if (k === 'legal') html = pageLegal();
     else if (k === 'calitate') html = pageQuality();
     else html = page404();
-    var y = scrollY; app.innerHTML = HT(html); renderNav(h); if (soft === true) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
+    var y = scrollY; if (hy) hydrate(HT(html)); else app.innerHTML = HT(html); app.removeAttribute('data-pre'); renderNav(h); if (soft === true || hy) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
     var TT = { portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', social: 'Rețele sociale', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' };
     var known = !k || TT[k]; document.title = TX(!k ? 'artED — arta lui Eugen Demetercă' : (known ? TT[k] + ' — artED' : 'Pagină negăsită — artED'));
     var rb = document.querySelector('meta[name=robots]'); if (rb) rb.setAttribute('content', known ? 'index, follow, max-image-preview:large' : 'noindex, follow');

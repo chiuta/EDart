@@ -23,6 +23,8 @@ html = html
   .replace(/<link rel="(icon|shortcut icon|apple-touch-icon|manifest)" href="(?!data:)[^"]*"[^>]*>\n?/g, (m) => m.includes('favicon.svg') ? m : '')
   .replace('src="icon-96.png"', () => `src="data:image/png;base64,${icon96}"`)
   .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/, '')
+  .replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">') /* varianta într-un singur fișier nu se indexează (dublează site-ul); fără canonical, ca să nu se amestece semnale cu noindex */
+  .replace(/<link rel="canonical"[^>]*>\n?/, '')
   .replace(/<link rel="preload"[^>]*>\n?/, '').replace('<link rel="stylesheet" href="css/style.css">', () => `<style>\n${css}\n</style>`)
   .replace('<link rel="icon" href="favicon.svg" type="image/svg+xml">', () => `<link rel="icon" href="data:image/svg+xml;base64,${Buffer.from(fav).toString('base64')}">`)
   .replace('<script src="js/pre.js"></script>', () => `<script>\n${pre}\n</script>`)

@@ -1,7 +1,7 @@
 // Prerandare statică: generează pagini HTML reale (indexabile) + sitemap.xml + 404.html în _site/, în română și în fiecare limbă disponibilă (/<cod>/…).
 // Rulează după copierea site-ului: node tools/prerender.mjs _site
 // Mod colectare (inventar de texte): EDART_REC=1 I18N_REC_OUT=fisier.json node tools/prerender.mjs /tmp/x
-import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { createRequire } from 'node:module';
+import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import crypto from 'node:crypto'; import { createRequire } from 'node:module';
 if (process.env.EDART_REC) { globalThis.self = globalThis; globalThis.__I18N_REC = true; }
 const I = createRequire(import.meta.url)('../js/i18n.js');
 const out = process.argv[2] || '_site', ORIGIN = 'https://edart.fediverse.ro';
@@ -30,20 +30,56 @@ const minP = it => Math.min(...(it.options || []).map(o => o.p).filter(Boolean))
 /* tăiere pentru meta description: în japoneză/coreeană/chineză (fără spații între cuvinte, litere de două ori mai late) tăiem la jumătate din lungime, fără a căuta spațiu */
 const CJKRE = /[\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/g;
 const cutW = (t, n) => { t = String(t || ''); const cj = (t.match(CJKRE) || []).length > t.length * 0.3; if (cj) n = Math.round(n * 0.55); if (t.length <= n) return t; const c = t.slice(0, n - 1); return (cj ? c.replace(/[\s,，、;；:：]+$/, '') : c.replace(/\s+\S*$/, '')) + '…'; };
+/* tăiere „pe propoziții” pentru descrieri (meta și JSON-LD): păstrăm propoziții întregi care încap în n caractere, fără „…” la mijloc.
+   Dacă nici prima propoziție nu încape (sau rezultatul ar fi prea scurt), cădem pe tăierea la cuvânt cu „…” la sfârșit (meta) sau luăm prima propoziție întreagă (whole=true, JSON-LD). */
+function sentEnds(t) { /* pozițiile de sfârșit de propoziție: „. ” + literă mare/fără majuscule, sau semne CJK */
+  const ends = [], re = /([.!?…։؟]+["'”’»)\]]*)\s+(?=(\S))|([。！？]+[」』”’）)]*)/gu; let m;
+  while ((m = re.exec(t))) {
+    if (m[1]) { const c = m[2]; if (!(/\p{Lu}|[„«“‘"'¿¡]/u.test(c) || (/\p{L}/u.test(c) && c.toUpperCase() === c.toLowerCase()))) continue; ends.push(m.index + m[1].length); }
+    else ends.push(m.index + m[3].length);
+  }
+  return ends;
+}
+function cutS(t, n, whole) {
+  t = String(t || '').replace(/\s+/g, ' ').trim(); const cj = (t.match(CJKRE) || []).length > t.length * 0.3; if (cj) n = Math.round(n * 0.55);
+  if (t.length <= n) return t;
+  const ends = sentEnds(t); if (t.length && !/[.!?…։؟。！？]["'”’»)\]」』）]*$/u.test(t)) ends.push(t.length); /* ultima propoziție poate lipsi din listă dacă nu are semn de final */
+  let best = 0; for (const e of ends) if (e <= n) best = e;
+  if (best >= Math.min(50, Math.round(n * 0.4))) return t.slice(0, best).trim();
+  if (whole) return ends.length ? t.slice(0, ends[0]).trim() : t;
+  return cutW(t, n);
+}
+const HOME_DESC = unesc((/<meta name="description" content="([^"]*)"/.exec(tpl) || [])[1] || '');   // descrierea paginii de start: din index.html (o singură sursă)
+const PORT_DESC = 'Portofoliul lui Eugen Demetercă: tablouri în serie limitată și deschisă, fotografii și calendare, cu variante, mărimi și prețuri la fiecare lucrare.';   // descrierea paginii Portofoliu (și introducerea secțiunii din pagina de start)
 const tr = s => (LC === 'ro' && !REC) ? s : I.T(String(s));
+const TAG = c => (I.BY[c] && I.BY[c].tag) || c;                  // eticheta BCP-47 pentru <html lang> și hreflang (zh → zh-Hans, sr → sr-Cyrl); căile URL rămân /<cod>/
+const thumbOf = src => (src && /^media\/(20\d\d)\//.test(src) && fs.existsSync(path.join('media', 't', src.slice(6) + '.webp'))) ? 'media/t/' + src.slice(6) + '.webp' : null;
+const SELLER = { '@type': 'Person', name: 'Eugen Demetercă', url: ORIGIN + '/' };
+/* registru de lastmod (conținut real schimbat): tools/seo-lastmod.json = { "<limbă>|<cale>": "<amprentă>:<data>" }; se actualizează doar cu SEO_LASTMOD=update */
+const LEDGER_F = 'tools/seo-lastmod.json', TODAY = process.env.SEO_TODAY || new Date().toISOString().slice(0, 10);
+let LEDGER = {}; try { LEDGER = JSON.parse(fs.readFileSync(LEDGER_F, 'utf8')); } catch (e) { }
+const SEM = {};                                                   // amprenta conținutului fiecărei pagini indexabile: "<limbă>|<cale>" → hash
+const semHash = (title, desc, main) => { const t = main.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ''); const attrs = [...t.matchAll(/\s(?:src|href|alt)="([^"]*)"/g)].map(m => m[1]).join('|'); return crypto.createHash('sha1').update([title, desc, t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), attrs].join('\n')).digest('hex').slice(0, 10); };
+const lastmod = (c, rel) => { const k = c + '|' + rel, o = LEDGER[k]; return (o && o.split(':')[0] === SEM[k]) ? o.split(':')[1] : TODAY; };
 const urls = [{ rel: '', pri: '1.0' }];
 let curRel = '', GRP = {};
 /* JSON-LD: traduce doar câmpurile de text, restul rămâne neschimbat */
-const LDT = /^(name|headline|jobTitle|alternateName)$/;
+const LDT = /^(name|headline|jobTitle|alternateName|category)$/;
 function ldTr(o) {
   if (Array.isArray(o)) return o.map(ldTr);
-  if (o && typeof o === 'object') { const r = {}; for (const k in o) { const v = o[k]; r[k] = typeof v === 'string' ? (LDT.test(k) ? tr(v) : k === 'description' ? cutW(tr(v), 300) : v) : ldTr(v); } return r; }
+  if (o && typeof o === 'object') { const r = {}; for (const k in o) { const v = o[k]; r[k] = typeof v === 'string' ? (LDT.test(k) ? tr(v) : k === 'description' ? cutS(tr(v), 300, true) : v) : ldTr(v); } return r; }
   return o;
+}
+/* firimituri → BreadcrumbList (aceleași trepte ca cele vizibile: <div class="crumbs">); numele se traduc apoi prin ldTr */
+function crumbLd(body, selfUrl) {
+  const m = /<div class="crumbs">([\s\S]*?)<\/div>/.exec(body); if (!m) return null;
+  const items = m[1].split(' › ').map((s, i) => { const a = /^<a href="([^"]*)">([\s\S]*)<\/a>$/.exec(s.trim()); return { '@type': 'ListItem', position: i + 1, name: unesc(a ? a[2] : s.trim()), item: a ? UL(LC, a[1].replace(/^\.\//, '')) : selfUrl }; });
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
 }
 const ldBlock = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 function page(rel, o) {
   const url = U(rel);
-  const dsrc = (LC === 'ro' && o.cut) ? cutW(o.desc, o.cut) : o.desc;       // în română tăiem direct; în alte limbi tăiem după traducere
+  const CUT = o.cut || 155, dsrc = (LC === 'ro' && !REC) ? cutS(o.desc, CUT) : o.desc;       // în română tăiem direct; în alte limbi (și la colectarea textelor, ca unitatea de tradus să fie textul întreg) tăiem după traducere
   let h = tpl;
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(o.title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(dsrc)}`)
@@ -55,59 +91,84 @@ function page(rel, o) {
     .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${esc(dsrc)}`)
     .replace(/(<meta property="og:image" content=")[^"]*/, `$1${abs(o.img)}`)
     .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${abs(o.img)}`)
-    .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">');
+    .replace('<meta charset="utf-8">', o.root ? '<meta charset="utf-8">' : '<meta charset="utf-8">\n<base href="/">'); // rădăcina (SPA) nu are <base>: pre.js o recunoaște după lipsa lui
   h = h.replace(/(<meta property="og:type" content=")[^"]*/, `$1${o.type || 'website'}`);
-  if (o.img) h = h.replace(/<meta property="og:image:(type|width|height)"[^>]*>\n?/g, '').replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${esc(o.imgAlt || o.title)}`);
+  if (o.img) h = h.replace(/<meta property="og:image:(type|width|height)"[^>]*>\n?/g, '').replace(/(<meta (?:property="og|name="twitter):image:alt" content=")[^"]*/g, `$1${esc(o.imgAlt || o.title)}`);
   if (o.noindex) h = h.replace(/(<meta name="robots" content=")[^"]*/, '$1noindex, follow');
-  h = h.replace('<body>', '<body data-static="1">');
+  if (!o.root) h = h.replace('<body>', '<body data-static="1">');
+  /* titlul hero (fontul Hiatus, 132 KB) se cere din timp: altfel apare mai întâi cu un font de rezervă și sare la sosirea fontului (CLS ~0,04 pe desktop) */
+  if (o.root) h = h.replace('<script src="js/pre.js"></script>', m => '<link rel="preload" href="fonts/Hiatus.woff2" as="font" type="font/woff2" crossorigin>\n' + m);
   /* titlurile h1/h2 primesc de la început fontul pensulat (ca în aplicație); h2.h3 rămân simple */
-  const hbBody = o.body.replace(/<(h[12])((?:\s[^>]*)?)>/g, (m, t, a) => /\bclass="[^"]*\bh3\b/.test(a) ? m : /\bclass="/.test(a) ? `<${t}${a.replace(/\bclass="/, 'class="hb ')}>` : `<${t} class="hb"${a}>`);
-  h = h.replace(/<main id="app"[^>]*>[\s\S]*?<\/main>/, () => `<main id="app" tabindex="-1">${hbBody}</main>`);
+  let body0 = o.body + (o.tail || ''); if (o.root) body0 = body0.replace('<p><a class="btn pill" href="#/">Deschide portofoliul interactiv</a></p>', ''); // pe rădăcină aplicația interactivă este chiar pagina
+  const hbBody = body0.replace(/<(h[12])((?:\s[^>]*)?)>/g, (m, t, a) => /\bclass="[^"]*\bh3\b/.test(a) ? m : /\bclass="/.test(a) ? `<${t}${a.replace(/\bclass="/, 'class="hb ')}>` : `<${t} class="hb"${a}>`);
+  h = h.replace(/<main id="app"[^>]*>[\s\S]*?<\/main>/, () => `<main id="app" tabindex="-1"${o.root ? ' data-pre="home"' : ''}>${hbBody}</main>`);
   if (LC !== 'ro') {
     /* legăturile interne către pagini statice rămân în limba curentă */
     h = h.replace(/(<a\s[^>]*?href=")([^"#][^"]*)(")/g, (m, a, href, z) => (/^(?:[a-z][a-z0-9+.-]*:|\/|\.\.)/i.test(href) ? m : a + LC + '/' + (href === './' ? '' : href.replace(/^\.\//, '')) + z));
   }
   const ldAll = [];
   h = h.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>\n?/g, (m, j) => { try { ldAll.push(JSON.parse(j)); } catch (e) { } return ''; });
-  if (o.ld) ldAll.push(o.ld);
+  if (o.ld) ldAll.push(...[].concat(o.ld));
+  if (!o.noindex && !o.nomap) { const bc = crumbLd(o.body, url); if (bc) ldAll.push(bc); }
   if (!GRP.__cur) GRP.__cur = rel;
   const before = REC ? new Set(Object.keys(I.state.rec)) : null;
   if (!o.noindex && (LC !== 'ro' || REC)) { const th = I.H(h); if (LC !== 'ro') h = th; }
   if (REC) for (const id in I.state.rec) if (!before.has(id) && !GRP[id]) GRP[id] = 'static:' + rel;
-  const lds = ldAll.map(x => { const y = ldTr(x); if (LC === 'ro' && !REC) return y; return y; });
+  const lds = ldAll.map(ldTr);
+  const L = I.BY[LC], idx = !o.noindex && !o.nomap && AVAIL.length > 1;
   if (LC !== 'ro') {
-    const L = I.BY[LC];
-    h = h.replace(/<html lang="ro"/, `<html lang="${LC}"${L.dir === 'rtl' ? ' dir="rtl"' : ''}`)
+    h = h.replace(/<html lang="ro"/, `<html lang="${TAG(LC)}"${L.dir === 'rtl' ? ' dir="rtl"' : ''}`)
       .replace(/(<meta property="og:locale" content=")[^"]*/, `$1${L.og}`);
-    if (o.cut) h = h.replace(/(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")([^"]*)/g, (m, a, v) => a + esc(cutW(unesc(v), o.cut)));
   }
+  /* alte limbi disponibile (og:locale:alternate), fără dubluri: unele limbi mici folosesc localizarea unei limbi apropiate */
+  if (idx) h = h.replace(/<meta property="og:locale" content="[^"]*">/, m => m + [...new Set(AVAIL.map(c => I.BY[c].og))].filter(v => v !== L.og).map(v => `\n<meta property="og:locale:alternate" content="${v}">`).join(''));
+  if (LC !== 'ro') h = h.replace(/(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")([^"]*)/g, (m, a, v) => a + esc(cutS(unesc(v), CUT)));
   let tail = lds.map(ldBlock).join('\n');
-  if (!o.noindex && !o.nomap && AVAIL.length > 1) {
-    tail += '\n' + AVAIL.map(c => `<link rel="alternate" hreflang="${c}" href="${UL(c, rel)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${UL('ro', rel)}">`;
+  if (idx) {
+    tail += '\n' + AVAIL.map(c => `<link rel="alternate" hreflang="${TAG(c)}" href="${UL(c, rel)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${UL('ro', rel)}">`;
   }
   h = h.replace('</head>', () => tail + '\n</head>');
   h = h.replace('<ul id="lgFoot" data-notr></ul>', () => '<ul id="lgFoot" data-notr>' + lgList(!o.noindex && !o.nomap ? rel : '') + '</ul>');
   const orel = LP() + rel;
   const file = orel.endsWith('.html') ? path.join(out, orel) : path.join(out, orel, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, h);
-  if (LC === 'ro' && !o.noindex && !o.nomap) urls.push({ rel, pri: o.pri || '0.6' });
+  if (!o.noindex && !o.nomap) { const mm = /<main\b[^>]*>([\s\S]*?)<\/main>/.exec(h); SEM[LC + '|' + rel] = semHash(unesc((/<title>([\s\S]*?)<\/title>/.exec(h) || [])[1] || ''), unesc((/<meta name="description" content="([^"]*)"/.exec(h) || [])[1] || ''), mm ? mm[1] : ''); }
+  if (LC === 'ro' && !o.noindex && !o.nomap && !urls.some(u => u.rel === rel)) urls.push({ rel, pri: o.pri || '0.6' });
 }
 const crumbs = (...a) => '<div class="crumbs">' + a.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : esc(t)).join(' › ') + '</div>';
 const price = it => isFinite(minP(it)) ? `de la ${minP(it)} lei` : '';
 const itemImg = it => it.img || cat(it.cat)?.cover || null;
 const card = it => `<article class="card"><a href="lucrare/${slug(it)}/">${itemImg(it) ? `<img src="${esc(itemImg(it))}" alt="${esc(it.title)}" loading="lazy" decoding="async">` : ''}</a><div class="tx"><h2 class="h3"><a href="lucrare/${slug(it)}/">${esc(it.title)}</a></h2><p class="mut">${esc(it.size || '')} ${price(it) ? '· ' + price(it) : ''}</p></div></article>`;
 
+/* JSON-LD pentru o lucrare: Product (+ VisualArtwork la tablouri și fotografii). Doar date din js/data.js: fără stoc și fără alte fapte inventate —
+   „availability” lipsește intenționat (pagina arată doar variante și prețuri + cerere de ofertă). Un singur preț → Offer; mai multe → AggregateOffer cu Offer-uri */
+function productLd(it, c) {
+  const url = U('lucrare/' + slug(it) + '/'), im = itemImg(it), th = thumbOf(im), prices = (it.options || []).filter(o => o.p);
+  const offer = (o, named) => ({ '@type': 'Offer', url, priceCurrency: 'RON', price: o.p, itemCondition: 'https://schema.org/NewCondition', seller: SELLER, ...(named && o.l ? { name: o.l } : {}) });
+  const ps = [...new Set(prices.map(o => o.p))];
+  const art = c?.kind === 'print';
+  const ld = { '@context': 'https://schema.org', '@type': art ? ['Product', 'VisualArtwork'] : 'Product', name: it.title, url, image: [...new Set([abs(im), th && abs(th)].filter(Boolean))], description: c?.desc || '', sku: it.id, brand: { '@type': 'Brand', name: 'artED' }, creator: { '@type': 'Person', name: 'Eugen Demetercă' } };
+  if (c) ld.category = c.title;
+  if (art) {
+    ld.artform = c.id === 'foto' ? 'Photograph' : 'Print';                 // „tipărită … pe pânză” / fotografii (vezi descrierile categoriilor din js/data.js)
+    if (c.id === 'limitata') { const n = +(String(it.series || '').split('/')[1]); if (n) ld.artEdition = n; ld.artworkSurface = 'Canvas'; } // n/N = locul în serie / tirajul; pânză sintetică pe șasiu de lemn
+    ld.copyrightHolder = { '@type': 'Person', name: 'Eugen Demetercă' };  // „© Eugen Demetercă. Lucrările … aparțin artistului.” (subsol)
+  }
+  if (ps.length === 1) ld.offers = offer(prices[0]);
+  else if (ps.length > 1) ld.offers = { '@type': 'AggregateOffer', url, priceCurrency: 'RON', lowPrice: Math.min(...ps), highPrice: Math.max(...ps), offerCount: prices.length, offers: prices.map(o => offer(o, true)) };
+  return ld;
+}
+
 function gen() {
 // Portofoliu
 page('portofoliu/', {
-  title: 'Portofoliu — artED', desc: 'Tablouri în serie limitată și deschisă, fotografii, căni, tricouri, ceasuri și calendare cu lucrări de Eugen Demetercă.', img: cat('limitata')?.cover, pri: '0.9',
+  title: 'Portofoliu — artED', desc: PORT_DESC, img: cat('limitata')?.cover, pri: '0.9',
   body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Portofoliu'])}<h1>Portofoliu</h1>` + D.categories.filter(c => c.kind !== 'page').map(c => `<h2 class="h3">${esc(c.title)}</h2><p>${esc(c.desc)}</p><div class="grid">${D.items.filter(i => i.cat === c.id).map(card).join('')}</div>`).join('') + `<p><a class="btn" href="#/portofoliu">Deschide portofoliul interactiv</a></p></div></section>`
 });
 // Lucrări
 for (const it of D.items) {
   const c = cat(it.cat), lo = minP(it);
-  const ld = { '@context': 'https://schema.org', '@type': 'Product', name: it.title, image: abs(itemImg(it)), description: c?.desc || '', brand: { '@type': 'Brand', name: 'artED' }, creator: { '@type': 'Person', name: 'Eugen Demetercă' } };
-  if (isFinite(lo)) ld.offers = { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: lo, highPrice: Math.max(...it.options.map(o => o.p)), offerCount: it.options.length, availability: 'https://schema.org/InStock', url: U('lucrare/' + slug(it) + '/') };
+  const ld = productLd(it, c);
   page(`lucrare/${slug(it)}/`, {
     type: 'product', title: `${it.title} — ${c?.short || 'Lucrare'} — artED`, desc: `${it.title}${it.size ? ' · ' + it.size : ''} — ${c?.short || ''} de Eugen Demetercă${isFinite(lo) ? ', ' + price(it) : ''}.`, img: itemImg(it), ld,
     body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Portofoliu', 'portofoliu/'], [it.title])}<h1>${esc(it.title)}</h1>${itemImg(it) ? `<p><img src="${esc(itemImg(it))}" alt="${esc(it.title)}" style="max-width:100%;max-height:75vh;width:auto;height:auto"></p>` : ''}<p class="mut">${esc(c?.title || '')}${it.series ? ' · ex. ' + esc(it.series) : ''}</p><p>${esc(c?.desc || '')}</p><h2 class="h3">Variante și prețuri</h2><ul>${(it.options || []).map(o => `<li>${esc(o.l)}${o.p ? ` — ${o.p} lei` : ''}</li>`).join('')}</ul>${it.extras ? `<p>${esc(it.extras)}</p>` : ''}<p><a class="btn" href="#/portofoliu/${it.cat}">Alege și cere ofertă</a> <a class="btn" href="portofoliu/">Tot portofoliul</a></p></div></section>`
@@ -123,7 +184,7 @@ for (const p of D.posts) {
   const paras = (p.full || []).map(b => b.h ? `<h2 class="h3">${esc(b.h)}</h2>` : b.t ? `<p>${esc(b.t)}</p>` : '').join('');
   page(`articol/${p.id}/`, {
     title: `${p.title} — artED`, desc: p.excerpt || p.title, img: p.img, type: 'article', pri: '0.7',
-    ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, image: abs(p.img), author: { '@type': 'Person', name: 'Eugen Demetercă' }, mainEntityOfPage: U('articol/' + p.id + '/') },
+    ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, image: abs(p.img), author: { '@type': 'Person', name: 'Eugen Demetercă', url: U('despre/') }, inLanguage: roN ? 'ro' : TAG(LC), mainEntityOfPage: U('articol/' + p.id + '/') },
     body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Articole', 'articole/'], [p.title])}<h1${roN ? ' lang="ro" dir="ltr"' : ''}>${esc(p.title)}</h1><p class="mut">${esc(p.date)} · Eugen Demetercă</p>${roN ? '<p class="note artro">Acest articol este disponibil integral doar în limba română; textul de mai jos este cel original.</p>' : ''}${(!roN && I.ARTM && I.ARTM.includes(LC)) ? `<p class="note artmt">Acest articol a fost tradus automat (model NLLB-200, cu completări de la Claude) și nu a fost revizuit de un vorbitor nativ; pot exista greșeli.</p><p class="note artmt"><a href="/articol/${p.id}/" data-lgro="1">Citește originalul în română</a></p>` : ''}${p.img ? `<p><img src="${esc(p.img)}" alt="${esc(p.title)}" style="max-width:100%;max-height:75vh;width:auto;height:auto"></p>` : ''}<div id="readable"${roN ? ' lang="ro" dir="ltr"' : ''}>${paras}</div><p><a href="${esc(p.orig || '')}" rel="noopener">Articolul pe edart.ro</a></p></div></section>`
   });
 }
@@ -135,7 +196,7 @@ page('despre/', {
 });
 // Cursuri
 page('cursuri/', {
-  title: 'Cursuri de grafică asistată de IA — artED', cut: 200, desc: (D.coursesPage?.intro || []).slice(0, 2).join(' ') || 'Cursuri de grafică asistată de inteligența artificială.', img: cat('cursuri')?.cover, pri: '0.7',
+  title: 'Cursuri de grafică asistată de IA — artED', desc: (D.coursesPage?.intro || []).slice(0, 2).join(' ') || 'Cursuri de grafică asistată de inteligența artificială.', img: cat('cursuri')?.cover, pri: '0.7',
   body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Cursuri'])}<h1>Cursuri</h1>${(D.coursesPage?.intro || []).map(t => `<p>${esc(t)}</p>`).join('')}${D.courses.map(c => `<h2 class="h3">${esc(c.title)}</h2><p class="mut">${esc(c.level || '')}</p><p>${esc(c.text)}</p>${c.topics ? `<ul>${c.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`).join('')}<p><a class="btn" href="#/cerere">Cere ofertă</a></p></div></section>`
 });
 // Contact
@@ -163,7 +224,7 @@ const clean = t => { t = (t || '').trim(); return (/Vezi mai mult|See more/.test
 const socOk = SOC.map(x => ({ ...x, text: clean(x.text) })).filter(x => x.text || x.img || x.full);
 const firstImg = src => (socOk.find(x => (!src || x.src === src) && (x.full || x.img)) || {}).full || (socOk.find(x => (!src || x.src === src) && x.img) || {}).img || null;
 page('social/', { title: 'Din social — artED', desc: 'Postări recente ale lui Eugen Demetercă de pe Facebook, Instagram și YouTube.', img: firstImg(), pri: '0.6', body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Din social'])}<h1>Din social</h1><p>Postări de pe Facebook, Instagram și YouTube.</p><p>${Object.keys(SRCN).map(k => `<a class="btn" href="social/${k}/">${SRCN[k]}</a>`).join(' ')} <a class="btn" href="#/social">Deschide interactiv</a></p></div></section>` });
-for (const k of Object.keys(SRCN)) page(`social/${k}/`, { title: `${SRCN[k]} — artED`, desc: `Postările lui Eugen Demetercă de pe ${SRCN[k]}.`, img: firstImg(k), pri: '0.5', body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Din social', 'social/'], [SRCN[k]])}<h1>${SRCN[k]}</h1><p><a class="btn" href="#/social/${k}">Deschide interactiv</a></p></div></section>` });
+for (const k of Object.keys(SRCN)) page(`social/${k}/`, { title: `${SRCN[k]} — artED`, desc: `Postările recente ale lui Eugen Demetercă de pe ${SRCN[k]}, adunate pe site-ul artED.`, img: firstImg(k), pri: '0.5', body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Din social', 'social/'], [SRCN[k]])}<h1>${SRCN[k]}</h1><p><a class="btn" href="#/social/${k}">Deschide interactiv</a></p></div></section>` });
 if (LC === 'ro') for (const x of socOk) {
   const im0 = x.full || x.img, im = im0 && !im0.startsWith('http') ? im0 : null, tx = x.text, ttl = (tx.split(/\n/)[0] || `Postare ${SRCN[x.src] || ''}`).slice(0, 80);
   page(`social/p/${x.id}/`, {
@@ -174,8 +235,9 @@ if (LC === 'ro') for (const x of socOk) {
 // 404
 if (LC === 'ro') page('404.html', { title: 'Pagină negăsită — artED', desc: 'Pagina nu există.', noindex: true, body: '<section><div class="wrap"><h1>Pagină negăsită</h1><p>Adresa nu există sau a fost mutată.</p><p><a class="btn" href="./">Înapoi acasă</a> <a class="btn" href="portofoliu/">Portofoliu</a></p></div></section>' });
 
-// Pagina de start statică pentru limbile ≠ română (în română, rădăcina este aplicația interactivă)
-if (LC !== 'ro' || REC) {
+// Pagina de start statică, în toate limbile. În română este rădăcina prerandată (_site/index.html, doar în ieșire; index.html din git rămâne cochilia aplicației):
+// aplicația o preia fără licărire (hydrate() din js/app.js păstrează hero-ul, banda și rândul social și înlocuiește restul).
+{
   const A0 = D.about;
   /* același hero ca în aplicație: canvas cu mozaic, litere animate, pătrățele în culorile siglei, sigla și banda de categorii */
   const NM = 'Eugen Demetercă'; let ci = 0;
@@ -183,11 +245,22 @@ if (LC !== 'ro' || REC) {
   const PAL = ['#ff9b3d', '#ffc247', '#ee6f72', '#c978c9', '#f29be9', '#ffb06b'];
   const pxl = PAL.map((c, i) => `<i class="pxl" style="--c:${c};--d:${i * 1.3}s;--x:${[8, 86, 4, 92, 18, 78][i]}%;--y:${[14, 8, 72, 66, 92, 90][i]}%"></i>`).join('');
   const mqNames = D.categories.map(c => c.short), mq = mqNames.concat(mqNames).map(t => `<span>${esc(t)}</span><b></b>`).join('');
+  /* rândul social: același marcaj ca în aplicație (pageHomeAtelier), dar fără .reveal (ar rămâne invizibil fără JS); rămâne pe loc la hidratare */
+  const SOCIAL_HTML = `<section class="ath-soc"><div class="wrap"><span class="rule"></span><h2>Urmărește-mă în social media:</h2><p class="row"><a class="soc-i" href="${esc(S.facebook)}" rel="noopener" aria-label="Facebook">f</a><a class="soc-i" href="${esc(S.instagram)}" rel="noopener" aria-label="Instagram">◎</a><a class="soc-i" href="https://www.youtube.com/@eugend5463" rel="noopener" aria-label="YouTube">▶</a></p></div></section>`;
+  /* lucrări în evidență: primele 3 din fiecare categorie activă (datele din js/data.js; categoriile dezactivate lipsesc deja) */
+  const feat = D.categories.filter(c => c.kind !== 'page').flatMap(c => D.items.filter(i => i.cat === c.id).slice(0, 3));
+  const FEATURED_HTML = feat.length ? `<section><div class="wrap"><h2>Lucrări în evidență</h2><p>Câteva lucrări din fiecare categorie, cu mărimea și prețul lor.</p><div class="grid">${feat.map(card).join('')}</div><p><a class="btn pill" href="portofoliu/">Tot portofoliul</a></p></div></section>` : '';
+  /* contact și legături către paginile statice (pentru cine nu are JavaScript și pentru motoarele de căutare); fără formular, fiindcă acela cere JS */
+  const HOME_TAIL = `<section><div class="wrap"><h2>Contact</h2><p>Scrie-mi pentru o ofertă, un print personalizat al unei lucrări de pe Facebook sau Instagram, sau pentru cursuri.</p><p><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><br><a href="${esc(S.facebook)}" rel="noopener">Facebook</a> · <a href="${esc(S.instagram)}" rel="noopener">Instagram</a></p><p class="row"><a class="btn pill" href="cursuri/">Cursuri</a><a class="btn pill" href="articole/">Articole</a><a class="btn pill" href="social/">Din social</a><a class="btn pill" href="despre/">Despre mine</a><a class="btn pill" href="contact/">Contact</a></p></div></section>` +
+    (LC === 'ro' ? '<noscript data-notr><p class="wrap">Acest site funcționează cel mai bine cu JavaScript: fără el nu merg căutarea, setările de aspect și cererea de ofertă, dar paginile de mai sus se pot citi normal. Versiunea originală: <a href="https://edart.ro/">edart.ro</a>. Contact: <a href="mailto:eugen@edart.ro">eugen@edart.ro</a>.</p></noscript>' : '');
   page('', {
-    title: 'artED — arta lui Eugen Demetercă', desc: 'artED: portofoliul și magazinul artistului vizual Eugen Demetercă — tablouri în serie limitată și deschisă, fotografie, căni, tricouri, ceasuri, calendare și cursuri de grafică asistată de IA.', img: null, pri: '1.0',
+    title: 'artED — arta lui Eugen Demetercă', desc: HOME_DESC, img: null, pri: '1.0',
+    root: LC === 'ro', tail: HOME_TAIL, ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'artED', url: U(''), inLanguage: TAG(LC), publisher: { '@type': 'Person', name: 'Eugen Demetercă' } },
     body: `<section class="hero ath"><canvas id="hero" aria-hidden="true"></canvas><div class="wrap ath-grid"><div class="ath-tx"><p class="kick">Pasiune pentru artă</p><h1 data-hb="1" aria-label="${NM}">${letters}</h1><p class="lead">${esc(A0.lead)}</p><p class="mut sm">${esc(A0.studies)}</p><div class="cta"><a class="btn pill mag" href="despre/">Află mai multe…</a> <a class="btn pill mag" href="portofoliu/">Portofoliu</a> <a class="btn pill mag" href="cerere/">Cerere de ofertă</a></div></div><div class="ath-pic"><div class="blob cut"><img src="media/portret.webp" width="800" height="534" alt="Portretul lui Eugen Demetercă" fetchpriority="high" decoding="async"></div>${pxl}<img class="hero-logo" src="icon-512.png" width="150" height="150" alt="artED" decoding="async"></div></div></section>` +
       `<div class="marq" aria-hidden="true"><div class="marq-in">${mq}${mq}</div></div>` +
-      `<section><div class="wrap"><h2>Portofoliu</h2><div class="grid">${D.categories.filter(c => c.kind !== 'page').map(c => `<article class="card"><a href="portofoliu/${c.id}/">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" loading="lazy" decoding="async">` : ''}</a><div class="tx"><h2 class="h3"><a href="portofoliu/${c.id}/">${esc(c.title)}</a></h2></div></article>`).join('')}</div><p><a class="btn pill" href="#/">Deschide portofoliul interactiv</a></p></div></section>` +
+      SOCIAL_HTML +
+      `<section><div class="wrap"><h2>Portofoliu</h2><p>${esc(PORT_DESC)}</p><div class="grid">${D.categories.filter(c => c.kind !== 'page').map(c => `<article class="card"><a href="portofoliu/${c.id}/">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" loading="lazy" decoding="async">` : ''}</a><div class="tx"><h2 class="h3"><a href="portofoliu/${c.id}/">${esc(c.title)}</a></h2></div></article>`).join('')}</div><p><a class="btn pill" href="#/">Deschide portofoliul interactiv</a></p></div></section>` +
+      FEATURED_HTML +
       `<section><div class="wrap"><h2>Articole utile</h2><div class="grid">${D.posts.map(p => `<article class="card"><a href="articol/${p.id}/">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" decoding="async">` : ''}</a><div class="tx"><h2 class="h3"><a href="articol/${p.id}/">${esc(p.title)}</a></h2><p>${esc(p.excerpt || '')}</p></div></article>`).join('')}</div></div></section>`
   });
 }
@@ -196,11 +269,18 @@ if (LC !== 'ro' || REC) {
 /* ro întâi (rădăcina = SPA), apoi fiecare limbă disponibilă */
 for (const c of AVAIL) { LC = c; I.use(c, DICT[c]); curRel = ''; gen(); }
 LC = 'ro'; I.use('ro');
-const today = new Date().toISOString().slice(0, 10);
-const smItem = (c, u) => `<url><loc>${UL(c, u.rel)}</loc><lastmod>${today}</lastmod><priority>${u.pri}</priority>${AVAIL.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${UL(x, u.rel)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${UL('ro', u.rel)}"/></url>`;
-fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + AVAIL.flatMap(c => urls.map(u => smItem(c, u))).join('\n') + '\n</urlset>\n');
-/* rădăcina (SPA) primește și ea alternativele hreflang */
+/* sitemap: doar adresele (alternativele hreflang sunt în <head>-ul fiecărei pagini; Google le tratează la fel din HTML sau din sitemap, iar duplicarea ar umfla fișierul de la ~0,3 MB la ~5 MB).
+   lastmod = data ultimei schimbări reale a conținutului paginii (amprentă din tools/seo-lastmod.json); fără registru sau cu pagină nouă/schimbată → data construirii */
+const smItem = (c, u) => `<url><loc>${UL(c, u.rel)}</loc><lastmod>${lastmod(c, u.rel)}</lastmod><priority>${u.pri}</priority></url>`;
+fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + AVAIL.flatMap(c => urls.map(u => smItem(c, u))).join('\n') + '\n</urlset>\n');
+const stale = Object.keys(SEM).filter(k => !LEDGER[k] || LEDGER[k].split(':')[0] !== SEM[k]).length;
+if (!REC && process.env.SEO_LASTMOD === 'update') {
+  const L2 = {}; for (const k of Object.keys(SEM).sort()) L2[k] = SEM[k] + ':' + lastmod(...k.split('|'));
+  fs.writeFileSync(LEDGER_F, '{\n' + Object.keys(L2).map(k => JSON.stringify(k) + ': ' + JSON.stringify(L2[k])).join(',\n') + '\n}\n');
+  console.log('lastmod: registru actualizat (' + stale + ' pagini noi sau schimbate din ' + Object.keys(SEM).length + ') → ' + LEDGER_F + ' (comite-l)');
+} else if (!REC && stale) console.log('lastmod: ' + stale + ' din ' + Object.keys(SEM).length + ' pagini sunt noi sau schimbate față de ' + LEDGER_F + ' (primesc data de azi); înainte de publicare: SEO_LASTMOD=update node tools/prerender.mjs <director> și comite registrul');
+/* rădăcina ar putea fi cochilia aplicației (dacă pagina de start nu a fost generată): primește și ea lista de limbi și hreflang */
 const rootF = path.join(out, 'index.html');
-if (fs.existsSync(rootF) && AVAIL.length > 1) { let r = fs.readFileSync(rootF, 'utf8'); const r0 = r; r = r.replace('<ul id="lgFoot" data-notr></ul>', () => '<ul id="lgFoot" data-notr>' + lgList('') + '</ul>'); if (!/<link rel="alternate" hreflang/.test(r)) { r = r.replace('</head>', () => AVAIL.map(c => `<link rel="alternate" hreflang="${c}" href="${UL(c, '')}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${UL('ro', '')}">\n</head>`); } if (r !== r0) fs.writeFileSync(rootF, r); }
+if (fs.existsSync(rootF) && AVAIL.length > 1) { let r = fs.readFileSync(rootF, 'utf8'); const r0 = r; r = r.replace('<ul id="lgFoot" data-notr></ul>', () => '<ul id="lgFoot" data-notr>' + lgList('') + '</ul>'); if (!/<link rel="alternate" hreflang/.test(r)) { r = r.replace('</head>', () => AVAIL.map(c => `<link rel="alternate" hreflang="${TAG(c)}" href="${UL(c, '')}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${UL('ro', '')}">\n</head>`); } if (r !== r0) fs.writeFileSync(rootF, r); }
 if (REC && process.env.I18N_REC_OUT) { fs.writeFileSync(process.env.I18N_REC_OUT, JSON.stringify({ rec: I.state.rec, grp: GRP })); }
 console.log('prerender:', urls.length, 'URL-uri ×', AVAIL.length, 'limbi:', AVAIL.join(','));

@@ -359,7 +359,7 @@ html[data-theme] .brand b{font-family:"Hiatus",var(--serif);letter-spacing:.02em
 html[data-theme] main h1.hb,html[data-theme] main h2.hb{font-family:"Hiatus","HB Cyr","HB El","HB Hy","HB He",var(--serif);font-weight:400;letter-spacing:.02em}
 html[lang=ja] main h1.hb,html[lang=ja] main h2.hb{font-family:"Hiatus","HB Ja",var(--serif)}
 html[lang=ko] main h1.hb,html[lang=ko] main h2.hb{font-family:"Hiatus","HB Ko",var(--serif)}
-html[lang=zh] main h1.hb,html[lang=zh] main h2.hb{font-family:"Hiatus","HB Zh",var(--serif)}
+html[lang|=zh] main h1.hb,html[lang|=zh] main h2.hb{font-family:"Hiatus","HB Zh",var(--serif)}
 /* ținte de atingere ≥44px (audit) */
 .chip{min-height:44px;display:inline-flex;align-items:center}
 .ico{min-width:44px;min-height:44px}
@@ -427,12 +427,12 @@ html[dir=rtl] #nav a,html[dir=rtl] .chip,html[dir=rtl] .ssb2,html[dir=rtl] .btn{
 /* japoneză, coreeană, chineză: corpuri de literă de sistem, fără spațiere între litere / majuscule / italic (nu au sens în aceste scrieri), tăiere de rânduri adecvată */
 html[lang=ja]{--ff:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif}
 html[lang=ko]{--ff:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;--serif:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Noto Serif CJK KR",serif}
-html[lang=zh]{--ff:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;--serif:"Songti SC","SimSun","Noto Serif SC","Noto Serif CJK SC",serif}
-html[lang=ja] body,html[lang=zh] body{line-break:strict;overflow-wrap:anywhere}
+html[lang|=zh]{--ff:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;--serif:"Songti SC","SimSun","Noto Serif SC","Noto Serif CJK SC",serif}
+html[lang=ja] body,html[lang|=zh] body{line-break:strict;overflow-wrap:anywhere}
 html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
-html[lang=ja] #nav a,html[lang=ja] .chip,html[lang=ja] .ssb2,html[lang=ja] .btn,html[lang=ko] #nav a,html[lang=ko] .chip,html[lang=ko] .ssb2,html[lang=ko] .btn,html[lang=zh] #nav a,html[lang=zh] .chip,html[lang=zh] .ssb2,html[lang=zh] .btn{letter-spacing:0;text-transform:none}
-html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3,html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3,html[lang=zh] h1,html[lang=zh] h2,html[lang=zh] h3{letter-spacing:0;hyphens:manual}
-html[lang=ja] em,html[lang=ja] i,html[lang=ja] blockquote,html[lang=ja] .marq-in,html[lang=ko] em,html[lang=ko] i,html[lang=ko] blockquote,html[lang=ko] .marq-in,html[lang=zh] em,html[lang=zh] i,html[lang=zh] blockquote,html[lang=zh] .marq-in{font-style:normal}
+html[lang=ja] #nav a,html[lang=ja] .chip,html[lang=ja] .ssb2,html[lang=ja] .btn,html[lang=ko] #nav a,html[lang=ko] .chip,html[lang=ko] .ssb2,html[lang=ko] .btn,html[lang|=zh] #nav a,html[lang|=zh] .chip,html[lang|=zh] .ssb2,html[lang|=zh] .btn{letter-spacing:0;text-transform:none}
+html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3,html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3,html[lang|=zh] h1,html[lang|=zh] h2,html[lang|=zh] h3{letter-spacing:0;hyphens:manual}
+html[lang=ja] em,html[lang=ja] i,html[lang=ja] blockquote,html[lang=ja] .marq-in,html[lang=ko] em,html[lang=ko] i,html[lang=ko] blockquote,html[lang=ko] .marq-in,html[lang|=zh] em,html[lang|=zh] i,html[lang|=zh] blockquote,html[lang|=zh] .marq-in{font-style:normal}
 
 /* ---- limbi: căutare, listă pe două rânduri, subsol, bandă de sugestie, traducere locală ---- */
 .langdlg[open]{display:flex;flex-direction:column;overflow:hidden}
@@ -480,3 +480,10 @@ article.card>a:first-child img{width:100%;height:100%;object-fit:cover;display:b
 article.card:hover>a:first-child img{transform:scale(1.06)}
 article.card .tx a{color:var(--ink);text-decoration:none}
 article.card .tx a:hover{color:var(--a1)}
+
+/* pagina de start prerandată (doar „/”). pre.js pune pe <html> data-nopre (aplicația NU o hidratează: altă limbă, altă temă, rută #/…) sau data-hyd (o hidratează).
+   nopre: conținutul static dispare (display:none pe copii, deci nici imaginile lazy nu se descarcă; main#app își păstrează min-height, deci subsolul nu sare) până îl înlocuiește aplicația;
+   hyd: secțiunile statice de sub hero rămân (text), dar fără imagini, pentru că aplicația le înlocuiește în câteva milisecunde.
+   Fără JavaScript nu există niciun atribut, deci pagina statică se vede întreagă. */
+html[data-nopre] main[data-pre]>*{display:none}
+html[data-hyd] main[data-pre] .ath-soc~section img{display:none}
