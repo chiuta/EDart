@@ -285,6 +285,12 @@ export function collectTemplates() {
     const ast = acorn.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'), { ecmaVersion: 'latest', sourceType: 'script', locations: true, allowHashBang: true }), pieces = [];
     walkAst(ast, n => { if (n.type === 'Literal' && typeof n.value === 'string') pieces.push({ s: n.value, line: n.loc.start.line }); else if (n.type === 'TemplateLiteral') n.quasis.forEach(q => pieces.push({ s: q.value.cooked || '', line: q.loc.start.line })); });
     for (const p of pieces) {
+      /* fragment-continuare: literalul care continuă un tag deschis în literalul anterior ('<div data-x="' + v + '" aria-label="Text">Text'); nu conține „<”, dar atributele și textul de după „>” sunt la fel de vizibile */
+      if (!/<[A-Za-z/]/.test(p.s) && /^["'][^<>]*>/.test(p.s)) {
+        let m; ATTR.lastIndex = 0; while ((m = ATTR.exec(p.s))) { const v = m[1] != null ? m[1] : m[2]; if (/\p{L}{3}/u.test(v)) take(v, file, p.line); }
+        const tail = p.s.slice(p.s.indexOf('>') + 1); if (/\p{L}{3}/u.test(tail) && !/[<>]/.test(tail)) take(tail.trim(), file, p.line);
+        continue;
+      }
       if (!/<[A-Za-z/]/.test(p.s) || p.s.indexOf('>') < 0) continue;
       const toks = p.s.match(TOK) || [];
       toks.forEach((t, i) => {
