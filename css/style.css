@@ -509,3 +509,5 @@ html[data-hero=off] .pxl,html[data-hero=off] .hero-logo,html[data-hero=off] .blo
 /* caseta numai-citire cu textul complet, arătată doar când copierea automată nu reușește */
 .fulltxt{display:block;margin-top:.8rem;font-size:.9rem}
 .fulltxt[hidden]{display:none}
+/* eticheta din bara „Îl vreau” stă pe fundal alb în toate temele: text închis, nu culoarea „mut” a temei (în temele întunecate ieșea deschis pe alb, 1,97:1) */
+.viewer.ss .ssbuy .ssl{color:#000}

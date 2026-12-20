@@ -316,7 +316,7 @@ window.I18N.boot(function () {
     var h = '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Cerere de ofertă</div><h1>Cerere de ofertă</h1>';
     if (!cart.length) return h + '<p>Cererea este goală. <a href="#/portofoliu">Alege lucrări din portofoliu</a>.</p></div></section>';
     var tot = 0;
-    h += '<table><thead><tr><th>Lucrare</th><th>Variantă</th><th>Cant.</th><th>Total</th><th></th></tr></thead><tbody>' + cart.map(function (l, i) {
+    h += '<table><thead><tr><th>Lucrare</th><th>Variantă</th><th>Cant.</th><th>Total</th><th><span class="vh">Acțiuni</span></th></tr></thead><tbody>' + cart.map(function (l, i) {
       var it = itemOf(l.id); if (!it) return ''; var t = lineTotal(unit(it, l.oi, l.cotton), l.q); if (t != null) tot += t;
       return '<tr><td>' + esc(it.title) + '</td><td>' + esc(it.options[l.oi].l) + (l.cotton ? ' · bumbac' : '') + (l.extra ? '<br><small>' + esc(l.extra) + '</small>' : '') + '</td><td><input type="number" min="1" value="' + l.q + '" data-q="' + i + '" style="width:5rem" aria-label="Cantitate"></td><td>' + (t == null ? 'la cerere' : lei(t)) + (disc(l.q) ? ' <small>(-' + disc(l.q) + '%)</small>' : '') + '</td><td><button class="chip" data-del="' + i + '" aria-label="Șterge">✕</button></td></tr>';
     }).join('') + '</tbody></table><p class="sum">Total estimat: ' + lei(tot) + '</p><p class="mut">Estimare orientativă; livrarea și eventualele personalizări se stabilesc cu artistul. Reduceri: 5 buc. = 5%, 10 buc. = 10%.</p><div class="cta"><button type="button" class="btn pri" id="mailCart">Trimite prin e-mail</button><button type="button" class="btn" id="copyCart">Copiază textul</button><button type="button" class="btn" id="clearCart">Golește</button></div><p class="mut" id="cartStat" role="status" aria-live="polite"></p><textarea class="fulltxt" id="cartFull" rows="10" readonly hidden aria-label="Textul complet, pentru copiere manuală"></textarea></div></section>';
@@ -754,7 +754,7 @@ window.I18N.boot(function () {
   function ssShareMenu() {
     var b = document.createElement('div'); b.className = 'sshare'; b.setAttribute('role', 'menu');
     var N = ['Facebook', 'X', 'WhatsApp', 'Telegram', 'LinkedIn', 'Pinterest', 'Reddit', 'E-mail', 'Copiază linkul'];
-    b.innerHTML = HT('<button type="button" class="ssb2 shx" data-ss="shclose" aria-label="Închide meniul">✕</button>' + N.map(function (n) { return '<button type="button" role="menuitem" class="ssb2" data-ss="sh" data-n="' + n + '">' + n + '</button>'; }).join(''));
+    b.innerHTML = HT('<button type="button" role="menuitem" class="ssb2 shx" data-ss="shclose" aria-label="Închide meniul">✕</button>' + N.map(function (n) { return '<button type="button" role="menuitem" class="ssb2" data-ss="sh" data-n="' + n + '">' + n + '</button>'; }).join(''));
     SS.o.appendChild(b); SS.o.querySelector('[data-ss=share]').setAttribute('aria-expanded', 'true');
     var f = b.querySelector('[data-n]'); if (f) f.focus();
   }
