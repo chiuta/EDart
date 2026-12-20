@@ -97,8 +97,9 @@ function page(rel, o) {
   if (!o.root) h = h.replace('<body>', '<body data-static="1">');
   /* sub <base href="/"> un „#app” simplu ar duce la rădăcină (SPA); linkul de salt trebuie să arate spre pagina curentă (verificat de tools/link-check.mjs) */
   h = h.replace('<a class="skip" href="#app">', () => `<a class="skip" href="/${encodeURI(LP() + rel)}#app">`);
-  /* titlul hero („miezul” fontului Hiatus, ≈ 90 KB) se cere din timp: altfel apare mai întâi cu un font de rezervă și sare la sosirea fontului (CLS ~0,04 pe desktop) */
-  if (o.root) h = h.replace('<script src="js/pre.js"></script>', m => '<link rel="preload" href="fonts/Hiatus-core.woff2" as="font" type="font/woff2" crossorigin>\n' + m);
+  /* titlul hero („miezul” fontului Hiatus, ≈ 90 KB) se cere din timp pe ecrane late: altfel apare mai întâi cu un font de rezervă și sare la sosirea fontului (CLS 0,038 pe desktop → 0,000).
+     Pe mobil nu se preîncarcă: măsurat cu 4G lent și procesor încetinit de 4×, preîncărcarea întârzia FCP cu ≈ 140 ms și LCP cu ≈ 200 ms (CLS rămâne 0,002) */
+  if (o.root) h = h.replace('<script src="js/pre.js"></script>', m => '<link rel="preload" href="fonts/Hiatus-core.woff2" as="font" type="font/woff2" crossorigin media="(min-width:861px)">\n' + m);
   /* titlurile h1/h2 primesc de la început fontul pensulat (ca în aplicație); h2.h3 rămân simple */
   let body0 = o.body + (o.tail || ''); if (o.root) body0 = body0.replace('<p><a class="btn pill" href="#/">Deschide portofoliul interactiv</a></p>', ''); // pe rădăcină aplicația interactivă este chiar pagina
   const hbBody = body0.replace(/<(h[12])((?:\s[^>]*)?)>/g, (m, t, a) => /\bclass="[^"]*\bh3\b/.test(a) ? m : /\bclass="/.test(a) ? `<${t}${a.replace(/\bclass="/, 'class="hb ')}>` : `<${t} class="hb"${a}>`);

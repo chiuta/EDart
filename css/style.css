@@ -512,7 +512,8 @@ html[data-theme=atelier] .foot :focus-visible{outline-color:#fff}
 .hero-ctl .i-play{display:none}
 .hero-ctl[aria-pressed=true] .i-pause{display:none}
 .hero-ctl[aria-pressed=true] .i-play{display:inline}
-@media(max-width:860px){.hero:has(.hero-ctl) .wrap{padding-bottom:5.5rem}}
+/* hero-ul prerandat al paginii de start (.hero.ath) rezervă același loc de la început, ca butonul adăugat de aplicație să nu împingă conținutul de sub el (+40px) la hidratare */
+@media(max-width:860px){.hero:has(.hero-ctl) .wrap,.hero.ath .wrap{padding-bottom:5.5rem}}
 html[data-hero=off] .pxl,html[data-hero=off] .hero-logo,html[data-hero=off] .blob.cut img,html[data-hero=off] .marq-in{animation-play-state:paused}
 /* banda portocalie: text mare și aldin (≥19px/800, prag de contrast 3:1); alb pe #e8680a = 3,27:1, deci trece și la mărimea minimă a textului din „Aspect” */
 .marq-in{font-size:max(1.2rem,19px)}

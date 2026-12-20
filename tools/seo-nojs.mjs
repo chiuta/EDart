@@ -66,6 +66,15 @@ async function load(ctxOpts, throttle, init, path = '', wait = 3500) {
   await p.waitForTimeout(wait);
   return { ctx, p, logs, imgs };
 }
+/* imaginile cerute cât timp js/app.js este reținut (pagina statică + pre.js + CSS, fără aplicație): modelează „înainte de hidratare”.
+   Nu se poate folosi lista din load(): după hidratare aplicația cere legitim aceleași miniaturi (adrese identice cu cele din HTML-ul static) */
+async function imgsBeforeApp(ctxOpts) {
+  const ctx = await b.newContext(ctxOpts), p = await ctx.newPage(), imgs = []; let open; const gate = new Promise(r => { open = r; });
+  p.on('request', r => { if (r.resourceType() === 'image') { try { imgs.push(decodeURIComponent(new URL(r.url()).pathname)); } catch (e) { } } });
+  await p.route(/\/js\/app\.js/, async r => { await gate; try { await r.continue(); } catch (e) { } });
+  await p.goto(BASE, { waitUntil: 'commit', timeout: 90000 }); await p.waitForTimeout(3000);
+  const out = imgs.slice(); open(); await ctx.close(); return out;
+}
 const state = p => p.evaluate(() => ({ cls: window.__cls, sh: window.__sh.slice(0, 4), vis: window.__vis, same: !!window.__h && window.__h === document.querySelector('.hero.ath'), sameCv: !!window.__cv && window.__cv === document.querySelector('#hero'), lt: window.__lt, lt2: document.querySelectorAll('.lt').length,
   pre: document.querySelector('main').hasAttribute('data-pre'), gal: !!document.querySelector('.ath-gal'), cta: [...document.querySelectorAll('.cta a')].map(a => a.getAttribute('href')), lang: document.documentElement.lang, nopre: document.documentElement.hasAttribute('data-nopre'),
   h1: document.querySelectorAll('h1').length, err: window.__err }));
@@ -90,7 +99,7 @@ for (const [name, opts, thr] of [['desktop 1366×800', { viewport: { width: 1366
   ok(st.cta.join() === '#/despre,#/portofoliu,#/cerere', 'butoanele din hero duc la rutele aplicației', st.cta.join(' '));
   ok(st.h1 === 1 && st.lang === 'ro', 'un singur <h1> și <html lang="ro"> după JS', st.h1 + ' / ' + st.lang);
   // imaginile secțiunilor statice de sub rândul social sunt înlocuite de aplicație: să nu se descarce degeaba (display:none pe ele cât timp pagina așteaptă hidratarea)
-  const stat = [...(STATIC_HTML.slice(STATIC_HTML.indexOf('class="ath-soc"')).matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g))].map(m => '/' + m[1].replace(/^\//, '')), got = stat.filter(u => imgs.includes(u));
+  const stat = [...(STATIC_HTML.slice(STATIC_HTML.indexOf('class="ath-soc"')).matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g))].map(m => '/' + m[1].replace(/^\//, '')), early = await imgsBeforeApp(opts), got = stat.filter(u => early.includes(u));
   ok(stat.length >= 10 && got.length <= 4, 'imaginile secțiunilor statice (' + stat.length + ') nu se descarcă înainte de hidratare', got.length + ' descărcate' + (got.length ? ': ' + got.slice(0, 3).join(', ') : ''));
   ok(!logs.length && !st.err.length, 'fără erori în consolă', logs.concat(st.err).join(' | '));
   await ctx.close();
