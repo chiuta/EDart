@@ -1,4 +1,14 @@
-(function(){var d=document,h=d.documentElement,L='ro';try{var vq=(d.currentScript&&/\?v=[^"&#]+/.exec(d.currentScript.src)||[''])[0];
+(function(){var d=document,h=d.documentElement,L='ro';
+/* Anti-clickjacking, cel mai bun efort (GitHub Pages nu poate trimite X-Frame-Options / frame-ancestors; vezi docs/security.md).
+   Doar când pagina este servită de la domeniul ei canonic (producție) și este încadrată de ALT site: se ascunde (visibility, nu display:none, ca documentul
+   să mai primească primul gest) și încearcă să iasă din cadru — acum și la primul gest al utilizatorului (navigarea ferestrei de sus din cadre
+   străine cere gest). Localhost, file: și previzualizările nu sunt afectate. */
+try{var cn=d.querySelector('link[rel=canonical]'),nh=function(s){return String(s).toLowerCase().replace(/^www\.|\.$/g,'')};
+if(top!==self&&cn&&nh(new URL(cn.href).hostname)===nh(location.hostname)){var sm=0;try{sm=top.location.origin===location.origin}catch(e){}
+if(!sm){h.style.setProperty('visibility','hidden','important');var bust=function(){try{top.location.replace(location.href)}catch(e){}};bust();
+['pointerdown','keydown','touchstart'].forEach(function(t){addEventListener(t,bust,{once:true,capture:true})});
+try{console.warn('artED: pagina nu poate fi afișată în cadrul altui site (protecție anti-clickjacking). Deschide-o direct: '+location.href)}catch(e){}return}}}catch(e){}
+try{var vq=(d.currentScript&&/\?v=[^"&#]+/.exec(d.currentScript.src)||[''])[0];
 if(d.querySelector('base'))L=h.getAttribute('lang')||'ro';else{var q=/[?&]lang=([a-z]{2,3})(?:&|#|$)/.exec(location.search),v=null;try{v=JSON.parse(localStorage.getItem('edart.lang'))}catch(e){}L=(q&&q[1])||v||'ro'}
 if(!/^[a-z]{2,3}$/.test(L))L='ro';
 if(L!=='ro'){h.setAttribute('lang',L);if(L==='yi')h.setAttribute('dir','rtl');if(d.currentScript&&d.currentScript.src){var k=d.createElement('link');k.rel='preload';k.as='script';k.href='i18n/'+L+'.js'+vq;d.head.appendChild(k)}}}catch(e){}

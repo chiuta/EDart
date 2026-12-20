@@ -1,0 +1,39 @@
+# Antete HTTP pentru găzduire cu fișier `_headers` (Netlify, Cloudflare Pages). GitHub Pages NU le folosește (nu permite antete proprii).
+# Sintaxa e comună celor două platforme (o singură „splat” * per regulă; reguli care nu se suprapun, ca să nu se combine valori de Cache-Control).
+#
+# Acest fișier NU intră în site-ul publicat pe GitHub Pages: tools/build-site.sh copiază doar o listă fixă de fișiere. Pentru Netlify/Cloudflare Pages:
+#     tools/build-site.sh _site --prod && cp _headers _site/_headers
+# Pe un server propriu (nginx/YunoHost) folosește deploy/nginx-edart.conf + deploy/nginx-edart-headers.conf. Vezi deploy/README.md și docs/security.md.
+#
+# CSP-ul de aici = meta CSP din index.html + `frame-ancestors 'none'` (în <meta> nu funcționează). `tools/check.sh` verifică egalitatea directivelor.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(self "https://www.youtube-nocookie.com"), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(self "https://www.youtube-nocookie.com" "https://www.facebook.com" "https://www.instagram.com"), fullscreen=(self "https://www.youtube-nocookie.com"), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(self "https://www.youtube-nocookie.com" "https://www.facebook.com"), publickey-credentials-get=(), serial=(), usb=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-site
+  X-Frame-Options: DENY
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; frame-src https://www.instagram.com https://www.facebook.com https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# Cache: HTML, JS, CSS, sitemap etc. rămân la valoarea implicită a platformei (public, max-age=0, must-revalidate → ETag/304).
+# `_headers` nu poate distinge ?v=<hash> de URL-ul simplu, iar js/social.js, js/articles.js, js/soctr.js și i18n/social/*.json se încarcă FĂRĂ ?v=,
+# deci JS/CSS NU primesc „immutable” aici (pe nginx, deploy/nginx-edart.conf face distincția).
+# Fonturi și media: nume unice → imuabile. Dacă înlocuiești un fișier păstrându-i numele, redenumește-l. media/portret.webp rămâne pe valoarea implicită.
+# Subfolderele din media/ sunt enumerate (nu /media/*) ca să nu se suprapună cu portret.webp; adaugă aici folderele noi (de ex. /media/2026/*).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/2025/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/fb/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/ig/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/yt/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/t/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/t2/*
+  Cache-Control: public, max-age=31536000, immutable

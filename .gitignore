@@ -4,3 +4,4 @@ __pycache__/
 i18n/work/rec-*.json
 i18n/work/*.bak
 tools/pw.mjs
+_site/

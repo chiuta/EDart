@@ -1,0 +1,34 @@
+# Actualizări săptămânale: acțiunile GitHub (fixate la SHA — Dependabot actualizează și SHA-ul, și comentariul de versiune)
+# și pachetele npm de dezvoltare (versiuni exacte în package.json). Fiecare grup vine într-un singur pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Bucharest
+    groups:
+      actiuni:
+        patterns: ["*"]
+    commit-message:
+      prefix: "CI"
+    ignore:
+      # upload-pages-artifact ≥ v4 exclude fișierele ascunse din artefact → .well-known/security.txt ar dispărea din site.
+      # O actualizare majoră se face conștient, nu automat: vezi docs/security.md (secțiunea „Actualizarea acțiunilor”).
+      - dependency-name: "actions/upload-pages-artifact"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Bucharest
+    groups:
+      dezvoltare:
+        dependency-type: development
+    commit-message:
+      prefix: "npm"
+    open-pull-requests-limit: 5

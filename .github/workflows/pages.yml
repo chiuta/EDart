@@ -3,49 +3,56 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+# Implicit, doar citire; jobul „deploy” primește în plus drepturile de publicare (vezi mai jos).
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  # Poarta de publicare: testele trec și site-ul se construiește; artefactul testat este exact cel publicat.
+  # Construirea e definită într-un singur loc: tools/build-site.sh (același script se folosește local și în ci.yml).
+  checks:
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    steps:
+      # Acțiunile sunt fixate la SHA complet de commit (un tag poate fi mutat); comentariul arată versiunea.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # Cel mai recent Node STABIL, niciodată sub 24 (cerința proprietarului; vezi și engines în package.json).
+          # Alias-ul „latest” alege azi o versiune alfa (v27.0.0-alpha.0.4.0 în rularea din 2026-12-20), de aceea intervalul + check-latest.
+          node-version: '>=24'
+          check-latest: true
+      - name: Instalează dependențele de construire (package-lock.json)
+        run: npm ci --no-audit --no-fund
+      - name: Teste de traducere
+        run: node tools/i18n-test.mjs
+      - name: Construiește site-ul (producție)
+        run: tools/build-site.sh _site --prod
+      - name: Verifică artefactul (fișiere esențiale, resurse versionate)
+        run: |
+          for f in index.html 404.html sitemap.xml robots.txt CNAME .well-known/security.txt js/app.js css/style.css; do
+            [ -s "_site/$f" ] || { echo "::error::lipsește _site/$f"; exit 1; }
+          done
+          grep -Eq 'css/style\.css\?v=[0-9a-f]{8}' _site/index.html || { echo "::error::resursele nu au primit ?v=<hash>"; exit 1; }
+      # Rămâne pe v3: de la v4 acțiunea exclude fișierele ascunse și .well-known/security.txt nu ar mai fi publicat (docs/security.md).
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: _site
+  deploy:
+    needs: checks
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: latest
-      - name: Construiește varianta single-file
-        run: node build-single.mjs
-      - name: Pregătește site-ul
-        run: |
-          mkdir -p _site
-          cp -r index.html favicon.svg favicon.ico favicon-32.png favicon-48.png og-default.jpg icon-96.png icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png manifest.webmanifest robots.txt css js fonts media .well-known _site/
-          mkdir -p _site/i18n && cp i18n/*.js _site/i18n/
-          mkdir -p _site/i18n/social && cp i18n/social/*.json _site/i18n/social/
-          touch _site/.nojekyll
-          [ -f CNAME ] && cp CNAME _site/ || true
-          cp dist/edart-single.html _site/edart-single.html
-      - name: Prerandare pagini statice, sitemap, 404
-        run: node tools/prerender.mjs _site
-      - name: Minifică JS și CSS
-        run: |
-          npm install --no-save --no-audit --no-fund esbuild
-          for f in _site/js/*.js; do npx esbuild "$f" --minify --target=es2019 --allow-overwrite --outfile="$f"; done
-          npx esbuild _site/css/style.css --minify --allow-overwrite --outfile=_site/css/style.css
-      - name: Versionează resursele (evită memoria veche a browserului)
-        run: |
-          V=${GITHUB_SHA::8}
-          find _site -name '*.html' -exec sed -i -E "s#(src|href)=\"(/?)(js|css)/([A-Za-z0-9.-]+\.(js|css))\"#\1=\"\2\3/\4?v=$V\"#g" {} +
-          grep -o 'css/style.css?v=[0-9a-f]*' _site/index.html | head -1
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
