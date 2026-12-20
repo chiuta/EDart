@@ -1,0 +1,91 @@
+984	Jezik: {0}
+985	Pauziraj animaciju pozadine
+986	Kopiraj tekst
+987	Cijeli tekst za ručno kopiranje
+988	Lokalna pohrana: samo vaši odabiri (jezik, izgled, upit za ponudu), u vašem pregledniku; ne šalju se nikamo (pojedinosti: <1>Privatnost, kolačići, uvjeti</1>)
+989	Pristupačnost: poveznica „Preskoči na sadržaj“, navigacija tipkovnicom, tema visokog kontrasta, podesiva veličina teksta, čitanje naglas; animacije se mogu zaustaviti, a web-mjesto poštuje sustavnu postavku smanjenja kretanja
+990	Bez biblioteka i okvira u vrijeme izvođenja; pri svakom objavljivanju web-mjesto se automatski izgrađuje (generiraju se statične stranice, a JavaScript i CSS se minificiraju)
+991	Kol.
+992	Ukupno
+993	Radnje
+994	pamuk
+995	{0} RON <1>(-{1} %)</1>
+996	Obriši
+997	Procijenjeni ukupni iznos: {0} RON
+998	Okvirna procjena; dostava i eventualna personalizacija dogovaraju se s umjetnikom. Popusti: {0} kom = {1} %, {2} kom = {3} %.
+999	Isprazni
+1000	Tekst je kopiran u međuspremnik.
+1001	Najnovije objave Eugena Demetercă s Facebooka, prikupljene na web-mjestu artED.
+1002	Najnovije objave Eugena Demetercă s Instagrama, prikupljene na web-mjestu artED.
+1003	Najnovije objave Eugena Demetercă s YouTubea, prikupljene na web-mjestu artED.
+1004	artED — portfolio vizualnog umjetnika Eugena Demetercă: slike u ograničenoj i otvorenoj seriji, fotografije, kalendari i tečajevi grafike uz pomoć UI-ja.
+1005	Istaknuti radovi
+1006	Nekoliko radova iz svake kategorije, s veličinom i cijenom.
+1007	Automatsko kopiranje nije uspjelo. Tekst je označen u okviru ispod: pritisnite Ctrl+C.
+1008	Otvara se vaša aplikacija za e-poštu. Ako se nije otvorila, pritisnite „Kopiraj tekst“ ili pišite na {0}.
+1009	[Tekst se nastavlja — predugačak je za ovu poveznicu. Cijeli tekst kopiran je u međuspremnik: zalijepite ga ovdje pomoću Ctrl+V.]
+1010	[Tekst se nastavlja — predugačak je za ovu poveznicu. Cijeli tekst ostaje na stranici artED, u kartici s koje je poruka poslana.]
+1011	Tekst je predugačak za poveznicu za e-poštu: u poruku stane samo njegov početak.
+1012	🗣 Čitaj naglas: da
+1013	❚❚ Pauziraj
+1014	Portfolio Eugena Demetercă: slike u ograničenoj i otvorenoj seriji, fotografije i kalendari, s varijantama, veličinama i cijenama uz svaki rad.
+1015	Strojni prijevod, bez stručne provjere; u slučaju nepodudarnosti mjerodavna je verzija na rumunjskom jeziku.
+1016	Tko upravlja web-mjestom
+1017	Web-mjesto artED je portfolio vizualnog umjetnika Eugena Demetercă. Za sva pitanja o web-mjestu ili o vašim podacima pišite na <1>eugen@edart.ro</1>.
+1018	Identifikacijski podaci
+1019	Naziv:
+1020	Pravni oblik:
+1021	=
+1022	Broj upisa u trgovački registar:
+1023	Sjedište:
+1024	Telefon:
+1025	E-pošta:
+1026	Vaši osobni podaci
+1027	Ovdje saznajete koji se podaci obrađuju kad koristite web-mjesto, zašto i koja prava imate (Uredba (EU) {0}/{1}, GDPR).
+1028	Ukratko
+1029	Web-mjesto ne koristi kolačiće i nema bannera za kolačiće.
+1030	Nema statistike, analitike ni praćenja i ne provodi profiliranje.
+1031	Ne učitava skripte, fontove ni slike s drugih web-mjesta.
+1032	Nema korisničkih računa, narudžbi ni plaćanja, a obrasci ne šalju podatke web-mjestu.
+1033	Poruke i upiti za ponudu
+1034	Obrazac za kontakt i „Upit za ponudu“ otvaraju vašu aplikaciju za e-poštu s već napisanom porukom.
+1035	Ništa se ne šalje dok sami ne pošaljete poruku iz aplikacije za e-poštu.
+1036	Ako je pošaljete, umjetnik dobiva vašu adresu e-pošte i sadržaj poruke (na primjer ime, pitanje ili odabrane radove).
+1037	Svrha obrade je da vam odgovori i pripremi ponudu.
+1038	Pravna osnova je vaš zahtjev (čl. {0}. st. {1}. toč. b) GDPR-a) ili legitimni interes da vam se odgovori (čl. {2}. st. {3}. toč. f)).
+1039	Podaci se čuvaju onoliko koliko je potrebno za tu svrhu i koliko, prema potrebi, zahtijevaju zakonske obveze.
+1040	Lokalna pohrana u pregledniku
+1041	Web-mjesto u vašem pregledniku pohranjuje nekoliko postavki i odabira. Ostaju samo na vašem uređaju: nisu kolačići, ne šalju se nikamo i ne služe za praćenje.
+1042	Odabrani jezik i zatvaranje prijedloga jezika:
+1043	Izgled (tema, font, veličina teksta, animacije i ostale opcije u odjeljku „Izgled“):
+1044	Zvuk u galeriji slika:
+1045	Upit za ponudu (odabrani radovi, količine i prilagođeni tekst, ako ste ga napisali):
+1046	Objave iz odjeljka „Na mrežama“ koje ste sakrili, ako koristite način uređivanja:
+1047	Možete ih u svakom trenutku izbrisati u postavkama preglednika (podaci web-mjesta). Upit za ponudu možete isprazniti i gumbom „Isprazni“.
+1048	Sadržaj s drugih web-mjesta
+1049	Popis „Na mrežama“ prikazuje se bez kontaktiranja Facebooka, Instagrama ili YouTubea.
+1050	Sadržaj objave ili videozapisa učitava se od pružatelja tek kad kliknete na njega.
+1051	Tada pružatelj (Meta za Facebook i Instagram, Google za YouTube) dobiva vaš zahtjev s IP adresom i podacima preglednika i može koristiti vlastite kolačiće.
+1052	O tome što pružatelj radi s podacima pročitajte u njihovim pravilima: <1>Meta</1> i <2>Google</2>.
+1053	Poveznice na druga web-mjesta i gumbi „Podijeli“ otvaraju to web-mjesto tek kad kliknete; ondje vrijede njegova pravila.
+1054	Hosting
+1055	Web-mjesto se nalazi na usluzi GitHub Pages (GitHub, Inc., SAD). Kad ga posjetite, GitHub može bilježiti tehničke podatke, na primjer IP adresu; pogledajte <1>GitHubovu izjavu o privatnosti</1>.
+1056	Vaša prava
+1057	Imate pravo na pristup podacima, ispravak, brisanje, ograničenje obrade, prenosivost i prigovor (čl. {0}.–{1}. GDPR-a).
+1058	Ne donose se automatizirane odluke i ne provodi se profiliranje.
+1059	Za ostvarivanje svojih prava pišite na <1>eugen@edart.ro</1>; odgovor stiže u roku propisanom zakonom (u pravilu u roku od mjesec dana).
+1060	Ako smatrate da se vaša prava ne poštuju, možete podnijeti pritužbu rumunjskom Nacionalnom nadzornom tijelu za obradu osobnih podataka (ANSPDCP): <1>dataprotection.ro</1>.
+1061	Uvjeti korištenja
+1062	Korištenje web-mjesta je besplatno.
+1063	Web-mjesto se može u svakom trenutku izmijeniti ili isključiti, bez prethodne obavijesti, a ovi se uvjeti mogu ažurirati; primjenjuje se verzija objavljena ovdje.
+1064	Radovi, fotografije i tekstovi na web-mjestu zaštićeni su rumunjskim Zakonom br. {0}/{1} o autorskom pravu i srodnim pravima i pripadaju umjetniku Eugenu Demetercă, ako nije drukčije navedeno.
+1065	Njihovo umnožavanje ili korištenje, u cijelosti ili djelomično, zahtijeva suglasnost autora, osim iznimki predviđenih zakonom.
+1066	Izvorni kod web-mjesta nalazi se na platformi <1>GitHub</1>, s licencijom Apache-2.0; radovi i tekstovi umjetnika nisu dio te licencije.
+1067	Web-mjesto ne prima narudžbe, ne obrađuje plaćanja i ne sklapa ugovore online.
+1068	„Upit za ponudu“ samo je e-poruka umjetniku; prikazane cijene i ukupni iznosi okvirni su.
+1069	Dostava i eventualna personalizacija dogovaraju se s umjetnikom.
+1070	Na odnose povezane s ovim web-mjestom primjenjuje se rumunjsko pravo.
+1071	Sporovi s potrošačima
+1072	Ako ste potrošač i imate pritužbu, najprije pišite na <1>eugen@edart.ro</1>. Možete se obratiti i tijelu za alternativno rješavanje sporova (SAL):
+1073	u Rumunjskoj: SAL platforma Nacionalnog tijela za zaštitu potrošača (ANPC): <1>reclamatiisal.anpc.ro</1>
+1074	u ostalim državama Europske unije: popis tijela za alternativno rješavanje sporova: <1>consumer-redress.ec.europa.eu</1>

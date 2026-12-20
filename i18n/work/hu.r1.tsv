@@ -1,0 +1,91 @@
+984	Nyelv: {0}
+985	Háttéranimáció szüneteltetése
+986	Szöveg másolása
+987	A teljes szöveg kézi másoláshoz
+988	Helyi tárolás: csak az Ön választásai (nyelv, megjelenés, árajánlatkérés), a böngészőjében; sehová nem kerülnek elküldésre (részletek: <1>Adatvédelem, sütik, feltételek</1>)
+989	Akadálymentesség: „Ugrás a tartalomra” hivatkozás, billentyűzetes navigáció, nagy kontrasztú téma, állítható szövegméret, felolvasás; az animációk leállíthatók, és az oldal figyelembe veszi a rendszer mozgáscsökkentési beállítását
+990	Futásidőben nincsenek könyvtárak vagy keretrendszerek; minden közzétételkor az oldal automatikusan felépül (legenerálódnak a statikus oldalak, a JavaScriptet és a CSS-t pedig minifikálják)
+991	Menny.
+992	Összesen
+993	Műveletek
+994	pamut
+995	{0} RON <1>(-{1}%)</1>
+996	Törlés
+997	Becsült végösszeg: {0} RON
+998	Tájékoztató jellegű becslés; a szállításról és az esetleges személyre szabásról a művésszel kell megállapodni. Kedvezmények: {0} db = {1}%, {2} db = {3}%.
+999	Kiürítés
+1000	A szöveg a vágólapra másolódott.
+1001	Eugen Demetercă legutóbbi Facebook-bejegyzései, összegyűjtve az artED oldalon.
+1002	Eugen Demetercă legutóbbi Instagram-bejegyzései, összegyűjtve az artED oldalon.
+1003	Eugen Demetercă legutóbbi YouTube-bejegyzései, összegyűjtve az artED oldalon.
+1004	artED — Eugen Demetercă képzőművész portfóliója: limitált és nyitott szériájú képek, fényképek, naptárak és MI-vel támogatott grafikai tanfolyamok.
+1005	Kiemelt művek
+1006	Néhány mű minden kategóriából, a méretükkel és az áraikkal.
+1007	Az automatikus másolás nem sikerült. A szöveg ki van jelölve az alábbi mezőben: nyomja meg a Ctrl+C billentyűkombinációt.
+1008	Megnyílik az e-mail alkalmazása. Ha nem nyílt meg, nyomja meg a „Szöveg másolása” gombot, vagy írjon erre a címre: {0}.
+1009	[A szöveg folytatódik — túl hosszú ehhez a hivatkozáshoz. A teljes szöveg a vágólapra másolódott: illessze be ide a Ctrl+V billentyűkombinációval.]
+1010	[A szöveg folytatódik — túl hosszú ehhez a hivatkozáshoz. A teljes szöveg az artED oldalon marad, abban a lapon, ahonnan az üzenetet elküldte.]
+1011	A szöveg túl hosszú az e-mail-hivatkozáshoz: az üzenetbe csak az eleje kerül be.
+1012	🗣 Felolvasás: be
+1013	❚❚ Szünet
+1014	Eugen Demetercă portfóliója: limitált és nyitott szériájú képek, fényképek és naptárak; minden műnél feltüntetve a változatok, a méretek és az árak.
+1015	Gépi fordítás, szakértői ellenőrzés nélkül; eltérés esetén a román nyelvű változat az irányadó.
+1016	Ki üzemelteti az oldalt
+1017	Az artED oldal Eugen Demetercă képzőművész portfóliója. Az oldallal vagy az Ön adataival kapcsolatos bármilyen kérdés esetén írjon ide: <1>eugen@edart.ro</1>.
+1018	Azonosító adatok
+1019	Név:
+1020	Jogi forma:
+1021	=
+1022	Cégjegyzékszám:
+1023	Székhely:
+1024	Telefon:
+1025	E-mail:
+1026	Az Ön személyes adatai
+1027	Itt megtudhatja, milyen adatok kezelésére kerül sor az oldal használata során, miért, és milyen jogai vannak (az (EU) {0}/{1} rendelet, GDPR).
+1028	Röviden
+1029	Az oldal nem használ sütiket, és nincs sütibannere.
+1030	Nincs statisztika, elemzés vagy nyomon követés, és profilalkotást sem végez.
+1031	Nem tölt be szkripteket, betűtípusokat vagy képeket más oldalakról.
+1032	Nincsenek fiókok, megrendelések vagy fizetések, és az űrlapok nem küldenek adatot az oldalnak.
+1033	Üzenetek és árajánlatkérések
+1034	A kapcsolati űrlap és az „Árajánlatkérés” megnyitják az Ön e-mail alkalmazását, a már megírt üzenettel.
+1035	Semmi sem megy el, amíg Ön el nem küldi az üzenetet az e-mail alkalmazásból.
+1036	Ha elküldi, a művész megkapja az Ön e-mail-címét és azt, amit az üzenetben írt (például a nevét, a kérdését vagy a kiválasztott műveket).
+1037	Az adatkezelés célja, hogy a művész válaszolhasson Önnek, és árajánlatot adhasson.
+1038	A jogalap az Ön kérése (a GDPR {0}. cikke ({1}) bekezdésének b) pontja) vagy a válaszadáshoz fűződő jogos érdek (a GDPR {2}. cikke ({3}) bekezdésének f) pontja).
+1039	Az adatok megőrzése addig tart, ameddig ez a cél megköveteli, és ameddig adott esetben a jogszabályi kötelezettségek előírják.
+1040	Helyi tárolás a böngészőben
+1041	Az oldal néhány beállítást és választást őriz az Ön böngészőjében. Ezek csak az Ön eszközén maradnak: nem sütik, sehová nem kerülnek elküldésre, és nem szolgálnak nyomon követésre.
+1042	A kiválasztott nyelv és a nyelvi javaslat bezárása:
+1043	A megjelenés (a téma, a betűtípus, a szövegméret, az animációk és a „Megjelenés” többi beállítása):
+1044	A képgaléria hangja:
+1045	Az árajánlatkérés (a kiválasztott művek, a mennyiségek és az egyedi szöveg, ha írt ilyet):
+1046	Az Ön által elrejtett bejegyzések („A hálózatokon”), ha a szerkesztési módot használja:
+1047	Ezeket bármikor törölheti a böngésző beállításaiból (az oldal adatai). Az árajánlatkérést a „Kiürítés” gombbal is kiürítheti.
+1048	Más oldalakról származó tartalom
+1049	Az „A hálózatokon” lista úgy jelenik meg, hogy az oldal nem veszi fel a kapcsolatot a Facebookkal, az Instagrammal vagy a YouTube-bal.
+1050	Egy bejegyzés vagy videó tartalma csak akkor töltődik be a szolgáltatótól, amikor rákattint.
+1051	Ekkor a szolgáltató (a Facebook és az Instagram esetében a Meta, a YouTube esetében a Google) megkapja az Ön kérését az IP-címmel és a böngésző adataival együtt, és saját sütiket használhat.
+1052	Arról, hogy a szolgáltató mit kezd az adatokkal, az ő szabályzataikban olvashat: <1>Meta</1> és <2>Google</2>.
+1053	Más oldalakra mutató hivatkozások és a „Megosztás” gombok csak akkor nyitják meg az adott oldalt, amikor Ön rákattint; ott annak szabályai érvényesek.
+1054	Tárhely
+1055	Az oldal a GitHub Pages szolgáltatáson (GitHub, Inc., USA) fut. Amikor meglátogatja, a GitHub technikai adatokat, például IP-címet rögzíthet; lásd: <1>a GitHub adatvédelmi nyilatkozata</1>.
+1056	Az Ön jogai
+1057	Önt megilleti a hozzáféréshez, a helyesbítéshez, a törléshez, az adatkezelés korlátozásához, az adathordozhatósághoz és a tiltakozáshoz való jog (a GDPR {0}–{1}. cikke).
+1058	Nem hoznak automatizált döntéseket, és profilalkotást sem végeznek.
+1059	Jogai gyakorlásához írjon ide: <1>eugen@edart.ro</1>; a válasz a jogszabályban előírt határidőn belül érkezik (általában egy hónapon belül).
+1060	Ha úgy véli, hogy jogait nem tartják tiszteletben, panaszt nyújthat be a román Személyes Adatok Kezelését Felügyelő Nemzeti Hatóságnál (ANSPDCP): <1>dataprotection.ro</1>.
+1061	Felhasználási feltételek
+1062	Az oldal használata ingyenes.
+1063	Az oldal bármikor, előzetes értesítés nélkül módosítható vagy leállítható, és ezek a feltételek frissíthetők; az itt közzétett változat az irányadó.
+1064	Az oldalon található művek, fényképek és szövegek a szerzői jogról és a szomszédos jogokról szóló {0}/{1} számú román törvény védelme alatt állnak, és – ha másként nincs jelölve – Eugen Demetercă művészt illetik.
+1065	Ezek teljes vagy részleges sokszorosításához vagy felhasználásához a szerző hozzájárulása szükséges, a jogszabályban előírt kivételek kivételével.
+1066	Az oldal forráskódja a <1>GitHub</1> oldalán található, Apache-2.0 licenccel; a művész művei és szövegei nem tartoznak ehhez a licenchez.
+1067	Az oldal nem fogad el megrendeléseket, nem dolgoz fel fizetéseket, és nem köt online szerződéseket.
+1068	Az „Árajánlatkérés” csak egy e-mail üzenet a művésznek; a megjelenített árak és összegek tájékoztató jellegűek.
+1069	A szállításról és az esetleges személyre szabásról a művésszel kell megállapodni.
+1070	Az oldallal kapcsolatos jogviszonyokra a román jog az irányadó.
+1071	Fogyasztói jogviták
+1072	Ha Ön fogyasztó, és kifogása van, először írjon ide: <1>eugen@edart.ro</1>. Fordulhat alternatív vitarendezési testülethez (SAL) is:
+1073	Romániában az Országos Fogyasztóvédelmi Hatóság (ANPC) SAL-platformja: <1>reclamatiisal.anpc.ro</1>
+1074	az Európai Unió többi tagállamában az alternatív vitarendezési testületek listája: <1>consumer-redress.ec.europa.eu</1>
