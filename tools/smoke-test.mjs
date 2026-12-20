@@ -115,7 +115,7 @@ async function test404(browser, base) {
     const sheets = [], bad = [];
     page.on('response', r => { const u = r.url(); if (/\.(css|js|png|svg|woff2|webmanifest)(\?|$)/.test(u) && r.status() >= 400) bad.push(r.status() + ' ' + u.replace(base, '')); });
     const resp = await page.goto(base + p, { waitUntil: 'load' }); await page.waitForTimeout(1200);
-    const L = 'GET ' + p;
+    const L = 'GET ' + p, lg = (/^\/([a-z]{2,3})\//.exec(p) || [])[1] || '', pre = lg ? '/' + lg : '', PF = { en: /Portfolio/, ja: /ポートフォリオ/ }[lg] || /Portofoliu/; /* 404.html este localizat după prefixul adresei (m13) */
     ok(L + ': status HTTP 404', resp.status() === 404, resp.status());
     const info = await page.evaluate(() => ({
       base: document.baseURI, title: document.title, robots: (document.querySelector('meta[name=robots]') || {}).content || '',
@@ -126,7 +126,7 @@ async function test404(browser, base) {
     }));
     ok(L + ': <base> = rădăcina site-ului', info.base === base + '/', info.base);
     ok(L + ': noindex', /noindex/.test(info.robots), info.robots);
-    ok(L + ': titlul și H1 „Pagină negăsită”', /negăsită/i.test(info.title) && /negăsită/i.test(info.h1), info.title + ' | ' + info.h1);
+    ok(L + ': titlul și H1 „Pagină negăsită”' + (lg ? ' în limba ' + lg + ' (nu în română)' : ''), lg ? (info.title && info.h1 && !/negăsită/i.test(info.title + info.h1)) : (/negăsită/i.test(info.title) && /negăsită/i.test(info.h1)), info.title + ' | ' + info.h1);
     ok(L + ': CSS aplicat (stil pe butoane, foaie de stil încărcată)', info.css >= 1 && info.btn !== '' && !/^0px\|rgba\(0, 0, 0, 0\)$/.test(info.btn), info.btn);
     ok(L + ': JS rulează (meniu populat)', info.nav >= 4, info.nav);
     ok(L + ': sigla se încarcă', info.logo > 0, info.logo);
@@ -136,11 +136,11 @@ async function test404(browser, base) {
     /* click pe „Înapoi acasă” și pe „Portofoliu”, întoarcere */
     await page.click('main a.btn >> nth=0'); await page.waitForTimeout(900);
     const home = await page.evaluate(() => location.pathname + location.hash);
-    ok(L + ': „Înapoi acasă” → /', home === '/' || home === '/#/', home);
+    ok(L + ': „Înapoi acasă” → ' + (pre || '') + '/', home === pre + '/' || home === pre + '/#/', home);
     await page.goto(base + p, { waitUntil: 'load' }); await page.waitForTimeout(700);
     await page.click('main a.btn >> nth=1'); await page.waitForTimeout(900);
     const pf = await page.evaluate(() => ({ p: location.pathname, h: ((document.querySelector('main h1') || {}).textContent || '').trim() }));
-    ok(L + ': „Portofoliu” → /portofoliu/', pf.p === '/portofoliu/' && /Portofoliu/.test(pf.h), pf);
+    ok(L + ': „Portofoliu” → ' + pre + '/portofoliu/', pf.p === pre + '/portofoliu/' && PF.test(pf.h), pf);
     /* linkul „Sari la conținut” (și el sub <base>) */
     await page.goto(base + p, { waitUntil: 'load' }); await page.waitForTimeout(600);
     await page.evaluate(() => document.querySelector('a.skip').focus()); await Promise.all([page.waitForNavigation({ timeout: 2500 }).catch(() => { }), page.keyboard.press('Enter')]); await page.waitForTimeout(500);

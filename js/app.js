@@ -543,6 +543,7 @@ window.I18N.boot(function () {
   /* „Sari la conținut”: href="#app" ar duce în afara paginii pe paginile statice (au <base href="/">) și la „Pagină negăsită” în aplicație, deci click/Enter se tratează aici */
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.skip'); if (a) { e.preventDefault(); focusMain(); } });
   var ROUTED = ''; /* ruta afișată ultima oară ('' = încă nimic: prima randare) */
+  var META_TX = null; /* [[element meta, text original]…] — vezi route() */
   /* prima pagină de start prerandată (doar „/”, în română, tema implicită): hero-ul, banda și rândul social rămân neatinse, ca animațiile să nu repornească și să nu apară salturi; restul se înlocuiește pe loc */
   function hydrate(html) {
     var t = document.createElement('template'); t.innerHTML = html;
@@ -575,6 +576,10 @@ window.I18N.boot(function () {
     var y = scrollY, first = !ROUTED; if (hy) hydrate(HT(html)); else app.innerHTML = HT(html); app.removeAttribute('data-pre'); renderNav(h); ROUTED = h; if (soft === true || hy) scrollTo(0, y); else { scrollTo(0, 0); if (!first) app.focus({ preventScroll: true }); } /* focusul trece pe <main> doar după o navigare făcută de vizitator, nu la încărcarea inițială (altfel primul Tab ar sări peste antet și peste „Sari la conținut”) */
     var TT = { portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', social: 'Rețele sociale', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' };
     var known = !k || TT[k]; document.title = TX(!k ? 'artED — arta lui Eugen Demetercă' : (known ? TT[k] + ' — artED' : 'Pagină negăsită — artED'));
+    /* metaetichetele de descriere și partajare urmează limba aleasă (în pagina rădăcină sunt scrise în română; textul original se reține o dată, ca cheie de traducere) */
+    if (!META_TX) META_TX = ['meta[name=description]', 'meta[property="og:description"]', 'meta[name="twitter:description"]', 'meta[property="og:image:alt"]', 'meta[name="twitter:image:alt"]'].map(function (q) { var m = document.querySelector(q); return m && [m, m.getAttribute('content') || '']; }).filter(Boolean);
+    META_TX.forEach(function (x) { x[0].setAttribute('content', TX(x[1])); });
+    ['meta[property="og:title"]', 'meta[name="twitter:title"]'].forEach(function (q) { var m = document.querySelector(q); if (m) m.setAttribute('content', document.title); });
     var rb = document.querySelector('meta[name=robots]'); if (rb) rb.setAttribute('content', known ? 'index, follow, max-image-preview:large' : 'noindex, follow');
     bindPage(); reveal(); try { xlScan(); } catch (e) { console.warn('artED: xlScan() a eșuat în route()', e); } if (HOME_REST) { var hr = HOME_REST; HOME_REST = null; setTimeout(function () { if (!/^#\/?$/.test(location.hash || '#/')) return; app.insertAdjacentHTML('beforeend', HT(hr)); bindPage(); reveal(); watchSocial(); }, 0); } if (k === 'calitate') runQuality(); startHero(); /* startHero hotărăște singur modul (animat sau un singur cadru static) după „Animații”, butonul Pauză/Redare din hero și setarea de sistem „mișcare redusă” */
   }
