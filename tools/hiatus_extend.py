@@ -5,6 +5,7 @@ toate literele cu semne diacritice (accent ascuțit/grav, circumflex, caron, til
 dublu ascuțit), plus ł đ ø ı İ ß æ œ, ghilimelele « » „ ‚, ¿ ¡, liniuțele – —, punctele de suspensie și punctul median.
 
 Rulare:  python3 tools/hiatus_extend.py fonts/Hiatus-ro.ttf fonts/Hiatus-latin.ttf [fonts/Hiatus.woff2]
+Fișierele woff2 pentru site (întreg + „miez” pentru română/engleză) se obțin apoi cu:  python3 tools/hiatus_subset.py fonts/Hiatus-latin.ttf fonts
 """
 import sys, unicodedata
 from fontTools.ttLib import TTFont

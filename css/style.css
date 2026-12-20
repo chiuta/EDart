@@ -360,6 +360,10 @@ html[data-theme] main h1.hb,html[data-theme] main h2.hb{font-family:"Hiatus","HB
 html[lang=ja] main h1.hb,html[lang=ja] main h2.hb{font-family:"Hiatus","HB Ja",var(--serif)}
 html[lang=ko] main h1.hb,html[lang=ko] main h2.hb{font-family:"Hiatus","HB Ko",var(--serif)}
 html[lang=zh] main h1.hb,html[lang=zh] main h2.hb{font-family:"Hiatus","HB Zh",var(--serif)}
+/* română și engleză: „miezul” Hiatus (≈ 90 KB, doar caracterele din titluri; tools/hiatus_subset.py) cu fontul întreg ca rezervă — se descarcă numai dacă un titlu conține altceva */
+@font-face{font-family:"Hiatus Core";src:url(../fonts/Hiatus-core.woff2) format("woff2");font-display:swap;unicode-range:U+0020-0021,U+0027-0029,U+002C-002D,U+0030-003A,U+003F,U+0041-0049,U+004B-0057,U+0059,U+0061-007A,U+00C2,U+00CE,U+00E2,U+00EE,U+0102-0103,U+0218-021B,U+2014,U+201C-201E}
+html[lang=ro] .brand b,html[lang=en] .brand b{font-family:"Hiatus Core","Hiatus",var(--serif)}
+html[lang=ro] main h1.hb,html[lang=ro] main h2.hb,html[lang=en] main h1.hb,html[lang=en] main h2.hb{font-family:"Hiatus Core","Hiatus","HB Cyr","HB El","HB Hy","HB He",var(--serif)}
 /* ținte de atingere ≥44px (audit) */
 .chip{min-height:44px;display:inline-flex;align-items:center}
 .ico{min-width:44px;min-height:44px}
