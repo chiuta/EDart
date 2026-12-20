@@ -3,7 +3,7 @@
 // Folosesc pagini salvate (fragmente reduse, din răspunsurile reale ale edart.ro) din tools/fixtures/drift/ok și un
 // instantaneu al datelor, tools/fixtures/drift/data.js, ca testele să nu depindă de prețurile curente din js/data.js.
 // Testele „de rețea” pornesc un server local pe 127.0.0.1 (nu se face nicio cerere către edart.ro).
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,7 +19,7 @@ const OPT = { data: path.join(FX, 'data.js'), known: path.join(FX, 'known.json')
 
 /** Copie a paginilor „ok”, cu înlocuiri: mut = { 'limitata.html': [[căutat, înlocuit], …] } (text = prima apariție; RegExp cu /g = toate). */
 function variante(mut = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'drift-fx-'));
+  const dir = temp('drift-fx-');
   for (const f of fs.readdirSync(OK)) fs.copyFileSync(path.join(OK, f), path.join(dir, f));
   for (const [f, reguli] of Object.entries(mut)) {
     let s = fs.readFileSync(path.join(dir, f), 'utf8');
@@ -28,6 +28,8 @@ function variante(mut = {}) {
   }
   return dir;
 }
+const TEMP = [], temp = prefix => { const d = fs.mkdtempSync(path.join(os.tmpdir(), prefix)); TEMP.push(d); return d; };   // directoare temporare, șterse la sfârșit
+after(() => { for (const d of TEMP) fs.rmSync(d, { recursive: true, force: true }); });
 const ruleaza = (dir, extra = {}) => dc.ruleaza({ ...OPT, fixture: dir, ...extra });
 const tipuri = r => r.diferente.map(d => d.tip).sort();
 
@@ -157,7 +159,7 @@ const cli = (args, env = {}) => new Promise(res => {
   execFile(process.execPath, [SCRIPT, ...args], { env: e, timeout: 60000 }, (err, stdout, stderr) => res({ cod: err ? (typeof err.code === 'number' ? err.code : 99) : 0, stdout, stderr }));
 });
 test('CLI: --json și --md, coduri de ieșire 0 / 1 / 2', async () => {
-  const md = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'drift-md-')), 'raport.md');
+  const md = path.join(temp('drift-md-'), 'raport.md');
   const a = await cli(['--fixture', OK, '--data', OPT.data, '--known', OPT.known, '--json', '--md', md]);
   assert.equal(a.cod, 0); const j = JSON.parse(a.stdout);
   assert.equal(j.cod_iesire, 0); assert.equal(j.versiune, 1); assert.equal(fs.readFileSync(md, 'utf8'), j.raport_md);
