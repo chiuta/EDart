@@ -1,0 +1,19 @@
+{
+  "_comentariu": "Diferențe recunoscute între copie și edart.ro (redacționale sau intenționate). tools/drift-check.mjs le arată separat și nu le numără la codul de ieșire. O intrare se potrivește exact pe valorile „original” și „copie”: dacă originalul se schimbă din nou, diferența reapare ca nouă. Ștergi o intrare ca să vezi din nou diferența. Vezi docs/drift.md.",
+  "cunoscute": [
+    {
+      "tip": "titlu",
+      "categorie": "foto",
+      "original": "Răsărit în Capadoccia",
+      "copie": "Răsărit în Capadocia",
+      "motiv": "Greșeală de scriere în original („Capadoccia”, cu două „c”), corectată în copie. De confirmat cu artistul."
+    },
+    {
+      "tip": "titlu",
+      "categorie": "calendare",
+      "original": "Calendar mic",
+      "copie": "Calendar mic de birou",
+      "motiv": "Copia precizează că e calendarul de birou, ca în descrierea categoriei (210 × 100 mm). De confirmat cu artistul."
+    }
+  ]
+}
