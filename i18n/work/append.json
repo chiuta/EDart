@@ -1,107 +1,468 @@
 [
  {
-  "t": "Vezi site-ul în limba ta",
+  "t": "Limba: 1",
   "g": "#/",
   "G": "interfata"
  },
  {
-  "t": "Limbile site-ului",
+  "t": "Pauză animație fundal",
   "g": "#/",
   "G": "interfata"
  },
  {
-  "t": "Caută limba…",
+  "t": "Copiază textul",
   "g": "#/",
   "G": "interfata"
  },
  {
-  "t": "Nicio limbă găsită",
+  "t": "Textul complet, pentru copiere manuală",
   "g": "#/",
   "G": "interfata"
  },
  {
-  "t": "30 de limbi",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "Interfața, meniurile, catalogul și paginile sunt traduse în toate limbile; textele lungi se pot traduce local, în browser.",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "Tradu în browserul tău",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "Postările se afișează în limba în care au fost scrise.",
-  "g": "#/social",
-  "G": "interfata"
- },
- {
-  "t": "Traducerea locală nu este disponibilă pentru această limbă în browserul tău.",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "Se pregătește traducerea…",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "Se traduce… 50%",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "Traducere automată, făcută local în browserul tău; nu se trimite nimic pe internet.",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "Arată originalul",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "Arată traducerea",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "Traducerea nu a reușit; textul rămâne în limba originală.",
-  "g": "#/",
-  "G": "interfata"
- },
- {
-  "t": "ℹ din cache sau fără măsurare",
+  "t": "Stocare locală: doar alegerile tale (limba, aspectul, cererea de ofertă), în browserul tău; nu sunt trimise nicăieri (detalii la <1>Confidențialitate, cookie-uri, termeni</1>)",
+  "k": "Stocare locală: doar alegerile tale (limba, aspectul, cererea de ofertă), în browserul tău; nu sunt trimise nicăieri (detalii la <1>Confidențialitate, cookie-uri, termeni</1>)",
   "g": "#/calitate",
   "G": "interfata"
  },
  {
-  "t": "ℹ nimic",
+  "t": "Accesibilitate: linkul „Sari la conținut”, navigare de la tastatură, temă cu contrast ridicat, dimensiune text reglabilă, citire cu voce; animațiile pot fi oprite, iar site-ul respectă setarea sistemului de reducere a mișcării",
   "g": "#/calitate",
   "G": "interfata"
  },
  {
-  "t": "✗ neactivă în această variantă",
+  "t": "Fără biblioteci sau cadre la rulare; la fiecare publicare, site-ul se construiește automat (se generează paginile statice, iar JavaScript-ul și CSS-ul se micșorează)",
   "g": "#/calitate",
   "G": "interfata"
  },
  {
-  "t": "Acest articol a fost tradus automat (model NLLB-200, cu completări de la Claude) și nu a fost revizuit de un vorbitor nativ; pot exista greșeli.",
-  "g": "#/blog",
+  "t": "Cant.",
+  "g": "#/cerere",
   "G": "interfata"
  },
  {
-  "t": "Citește originalul în română",
-  "g": "#/blog",
+  "t": "Total",
+  "g": "#/cerere",
   "G": "interfata"
  },
  {
-  "t": "Traducere automată (NLLB-200), nerevizuită de un vorbitor nativ.",
-  "g": "#/social",
+  "t": "Acțiuni",
+  "g": "#/cerere",
   "G": "interfata"
+ },
+ {
+  "t": "bumbac",
+  "g": "#/cerere",
+  "G": "interfata"
+ },
+ {
+  "t": "{0} lei <1>(-{1}%)</1>",
+  "k": "{0} lei <1>(-{1}%)</1>",
+  "g": "#/cerere",
+  "G": "interfata"
+ },
+ {
+  "t": "Șterge",
+  "g": "#/cerere",
+  "G": "interfata"
+ },
+ {
+  "t": "Total estimat: 1 lei",
+  "g": "#/cerere",
+  "G": "interfata"
+ },
+ {
+  "t": "Estimare orientativă; livrarea și eventualele personalizări se stabilesc cu artistul. Reduceri: 1 buc. = 2%, 3 buc. = 4%.",
+  "g": "#/cerere",
+  "G": "interfata"
+ },
+ {
+  "t": "Golește",
+  "g": "#/cerere",
+  "G": "interfata"
+ },
+ {
+  "t": "Textul a fost copiat în clipboard.",
+  "g": "#/cerere",
+  "G": "interfata"
+ },
+ {
+  "t": "Postările recente ale lui Eugen Demetercă de pe Facebook, adunate pe site-ul artED.",
+  "g": "static:social/facebook/",
+  "G": "interfata"
+ },
+ {
+  "t": "Postările recente ale lui Eugen Demetercă de pe Instagram, adunate pe site-ul artED.",
+  "g": "static:social/instagram/",
+  "G": "interfata"
+ },
+ {
+  "t": "Postările recente ale lui Eugen Demetercă de pe YouTube, adunate pe site-ul artED.",
+  "g": "static:social/youtube/",
+  "G": "interfata"
+ },
+ {
+  "t": "artED — portofoliul artistului vizual Eugen Demetercă: tablouri în serie limitată și deschisă, fotografii, calendare și cursuri de grafică asistată de IA.",
+  "g": "static:",
+  "G": "interfata"
+ },
+ {
+  "t": "Lucrări în evidență",
+  "g": "static:",
+  "G": "interfata"
+ },
+ {
+  "t": "Câteva lucrări din fiecare categorie, cu mărimea și prețul lor.",
+  "g": "static:",
+  "G": "interfata"
+ },
+ {
+  "t": "Nu s-a putut copia automat. Textul este selectat în caseta de mai jos: apasă Ctrl+C.",
+  "g": "code",
+  "G": "interfata"
+ },
+ {
+  "t": "Se deschide aplicația ta de e-mail. Dacă nu s-a deschis, apasă „Copiază textul” sau scrie la 1.",
+  "g": "code",
+  "G": "interfata"
+ },
+ {
+  "t": "[Textul continuă — este prea lung pentru acest link. Textul complet a fost copiat în clipboard: lipește-l aici cu Ctrl+V.]",
+  "g": "code",
+  "G": "interfata"
+ },
+ {
+  "t": "[Textul continuă — este prea lung pentru acest link. Textul complet rămâne în pagina artED, în fila din care ai trimis mesajul.]",
+  "g": "code",
+  "G": "interfata"
+ },
+ {
+  "t": "Textul este prea lung pentru linkul de e-mail: în mesaj intră doar începutul.",
+  "g": "code",
+  "G": "interfata"
+ },
+ {
+  "t": "🗣 Citește: da",
+  "g": "code",
+  "G": "interfata"
+ },
+ {
+  "t": "❚❚ Pauză",
+  "g": "code",
+  "G": "interfata"
+ },
+ {
+  "t": "Portofoliul lui Eugen Demetercă: tablouri în serie limitată și deschisă, fotografii și calendare, cu variante, mărimi și prețuri la fiecare lucrare.",
+  "g": "static:portofoliu/",
+  "G": "catalog"
+ },
+ {
+  "t": "Traducere automată, fără revizuire de specialist; în caz de neconcordanță prevalează versiunea în limba română.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Cine administrează site-ul",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Site-ul artED este portofoliul artistului vizual Eugen Demetercă. Pentru orice întrebare despre site sau despre datele tale, scrie la <1>eugen@edart.ro</1>.",
+  "k": "Site-ul artED este portofoliul artistului vizual Eugen Demetercă. Pentru orice întrebare despre site sau despre datele tale, scrie la <1>eugen@edart.ro</1>.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Date de identificare",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Denumire:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Forma juridică:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "CUI:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Nr. de înregistrare la Registrul Comerțului:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Sediu:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Telefon:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "E-mail:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Datele tale personale",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Aici afli ce date se prelucrează când folosești site-ul, de ce și ce drepturi ai (Regulamentul (UE) 1/2, GDPR).",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Pe scurt",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Site-ul nu folosește cookie-uri și nu are banner de cookie-uri.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Nu are statistici, analiză sau urmărire și nu face profilare.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Nu încarcă scripturi, fonturi sau imagini de la alte site-uri.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Nu are conturi, comenzi sau plăți, iar formularele nu trimit date către site.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Mesaje și cereri de ofertă",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Formularul de contact și „Cererea de ofertă” deschid aplicația ta de e-mail, cu mesajul deja scris.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Nimic nu pleacă înainte să trimiți tu mesajul din aplicația de e-mail.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Dacă îl trimiți, artistul primește adresa ta de e-mail și ce ai scris în mesaj (de exemplu numele, întrebarea sau lucrările alese).",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Scopul prelucrării este să-ți răspundă și să-ți facă o ofertă.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Temeiul legal este cererea ta (art. 1 alin. (2) lit. b din GDPR) sau interesul legitim de a-ți răspunde (art. 3 alin. (4) lit. f).",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Datele se păstrează cât este necesar pentru acest scop și cât cer, dacă e cazul, obligațiile legale.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Stocare locală în browser",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Site-ul păstrează în browserul tău câteva setări și alegeri. Rămân doar pe dispozitivul tău: nu sunt cookie-uri, nu sunt trimise nicăieri și nu servesc la urmărire.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Limba aleasă și închiderea sugestiei de limbă:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Aspectul (tema, fontul, dimensiunea textului, animațiile și celelalte opțiuni din „Aspect”):",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Sunetul din galeria de imagini:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Cererea de ofertă (lucrările alese, cantitățile și textul personalizat, dacă ai scris unul):",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Postările din „Din social” pe care le-ai ascuns tu, dacă folosești modul de editare:",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Le poți șterge oricând din setările browserului (datele site-ului). Cererea de ofertă o golești și cu butonul „Golește”.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Conținut de la alte site-uri",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Lista „Din social” se afișează fără să contacteze Facebook, Instagram sau YouTube.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Conținutul unei postări sau al unui videoclip se încarcă de la furnizor abia când apeși pe el.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Atunci furnizorul (Meta pentru Facebook și Instagram, Google pentru YouTube) primește cererea ta, cu adresa IP și datele browserului, și poate folosi propriile cookie-uri.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Despre ce face furnizorul cu datele, vezi politicile lor: <1>Meta</1> și <2>Google</2>.",
+  "k": "Despre ce face furnizorul cu datele, vezi politicile lor: <1>Meta</1> și <2>Google</2>.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Linkurile către alte site-uri și butoanele „Distribuie” deschid site-ul respectiv doar când apeși tu; acolo se aplică regulile lui.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Găzduire",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Site-ul este găzduit pe GitHub Pages (GitHub, Inc., SUA). Când îl vizitezi, GitHub poate înregistra date tehnice, de exemplu adresa IP; vezi <1>declarația de confidențialitate GitHub</1>.",
+  "k": "Site-ul este găzduit pe GitHub Pages (GitHub, Inc., SUA). Când îl vizitezi, GitHub poate înregistra date tehnice, de exemplu adresa IP; vezi <1>declarația de confidențialitate GitHub</1>.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Drepturile tale",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Ai dreptul de acces la date, de rectificare, de ștergere, de restricționare, de portabilitate și de opoziție (art. 1–2 din GDPR).",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Nu se iau decizii automate și nu se face profilare.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Ca să-ți exerciți drepturile, scrie la <1>eugen@edart.ro</1>; răspunsul vine în termenul prevăzut de lege (în general, o lună).",
+  "k": "Ca să-ți exerciți drepturile, scrie la <1>eugen@edart.ro</1>; răspunsul vine în termenul prevăzut de lege (în general, o lună).",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Dacă crezi că drepturile tale nu sunt respectate, poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP): <1>dataprotection.ro</1>.",
+  "k": "Dacă crezi că drepturile tale nu sunt respectate, poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP): <1>dataprotection.ro</1>.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Termeni de utilizare",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Folosirea site-ului este gratuită.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Site-ul poate fi modificat sau oprit oricând, fără înștiințare prealabilă, iar acești termeni pot fi actualizați; se aplică versiunea publicată aici.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Lucrările, fotografiile și textele de pe site sunt protejate de Legea nr. 1/2 privind dreptul de autor și drepturile conexe și aparțin artistului Eugen Demetercă, dacă nu este indicat altfel.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Reproducerea sau folosirea lor, în întregime sau în parte, cere acordul autorului, în afara excepțiilor prevăzute de lege.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Codul sursă al site-ului este pe <1>GitHub</1>, cu licența Apache-2.0; lucrările și textele artistului nu fac parte din această licență.",
+  "k": "Codul sursă al site-ului este pe <1>GitHub</1>, cu licența Apache-2.0; lucrările și textele artistului nu fac parte din această licență.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Site-ul nu preia comenzi, nu procesează plăți și nu încheie contracte online.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "„Cererea de ofertă” este doar un mesaj de e-mail către artist; prețurile și totalurile afișate sunt orientative.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Livrarea și eventualele personalizări se stabilesc cu artistul.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Raporturile legate de acest site sunt guvernate de legea română.",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Litigii cu consumatorii",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "Dacă ești consumator și ai o nemulțumire, scrie mai întâi la <1>eugen@edart.ro</1>. Poți apela și la o entitate de soluționare alternativă a litigiilor (SAL):",
+  "k": "Dacă ești consumator și ai o nemulțumire, scrie mai întâi la <1>eugen@edart.ro</1>. Poți apela și la o entitate de soluționare alternativă a litigiilor (SAL):",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "în România, platforma SAL a Autorității Naționale pentru Protecția Consumatorilor (ANPC): <1>reclamatiisal.anpc.ro</1>",
+  "k": "în România, platforma SAL a Autorității Naționale pentru Protecția Consumatorilor (ANPC): <1>reclamatiisal.anpc.ro</1>",
+  "g": "#/legal",
+  "G": "legal"
+ },
+ {
+  "t": "în celelalte state ale Uniunii Europene, lista entităților de soluționare alternativă: <1>consumer-redress.ec.europa.eu</1>",
+  "k": "în celelalte state ale Uniunii Europene, lista entităților de soluționare alternativă: <1>consumer-redress.ec.europa.eu</1>",
+  "g": "#/legal",
+  "G": "legal"
  }
 ]

@@ -1,0 +1,91 @@
+984	#/	interfata	eticheta accesibilă a butonului de limbă din antet; {0} = codul limbii afișat pe buton (ex. RO, EN). Păstrează {0}.
+985	#/	interfata	etichetă/tooltip pe butonul care oprește animația decorativă din prima pagină.
+986	#/	interfata	buton: copiază în clipboard textul cererii de ofertă.
+987	#/	interfata	
+988	#/calitate	interfata	
+989	#/calitate	interfata	
+990	#/calitate	interfata	
+991	#/cerere	interfata	antet de coloană în tabelul „Cerere de ofertă”: abreviere de la „Cantitate” (păstrează-o scurtă).
+992	#/cerere	interfata	antet de coloană în tabelul „Cerere de ofertă”.
+993	#/cerere	interfata	antet de coloană (vizibil doar pentru cititoarele de ecran) în tabelul „Cerere de ofertă”.
+994	#/cerere	interfata	opțiune a lucrării: tipărire pe pânză de bumbac (cuvânt scurt, minuscule).
+995	#/cerere	interfata	
+996	#/cerere	interfata	buton: șterge o lucrare din cererea de ofertă.
+997	#/cerere	interfata	
+998	#/cerere	interfata	
+999	#/cerere	interfata	buton: golește toată cererea de ofertă.
+1000	#/cerere	interfata	
+1001	static:social/facebook/	interfata	
+1002	static:social/instagram/	interfata	
+1003	static:social/youtube/	interfata	
+1004	static:	interfata	
+1005	static:	interfata	
+1006	static:	interfata	
+1007	code	interfata	
+1008	code	interfata	
+1009	code	interfata	
+1010	code	interfata	
+1011	code	interfata	
+1012	code	interfata	buton pornit/oprit al vocii care citește pagina; „da” = pornit. Păstrează emoji-ul.
+1013	code	interfata	buton: pune pe pauză citirea cu voce. Păstrează simbolul ❚❚.
+1014	static:portofoliu/	catalog	
+1015	#/legal	legal	
+1016	#/legal	legal	
+1017	#/legal	legal	
+1018	#/legal	legal	
+1019	#/legal	legal	
+1020	#/legal	legal	
+1021	#/legal	legal	
+1022	#/legal	legal	
+1023	#/legal	legal	
+1024	#/legal	legal	
+1025	#/legal	legal	
+1026	#/legal	legal	
+1027	#/legal	legal	
+1028	#/legal	legal	
+1029	#/legal	legal	
+1030	#/legal	legal	
+1031	#/legal	legal	
+1032	#/legal	legal	
+1033	#/legal	legal	
+1034	#/legal	legal	
+1035	#/legal	legal	
+1036	#/legal	legal	
+1037	#/legal	legal	
+1038	#/legal	legal	
+1039	#/legal	legal	
+1040	#/legal	legal	
+1041	#/legal	legal	
+1042	#/legal	legal	
+1043	#/legal	legal	
+1044	#/legal	legal	
+1045	#/legal	legal	
+1046	#/legal	legal	
+1047	#/legal	legal	
+1048	#/legal	legal	
+1049	#/legal	legal	
+1050	#/legal	legal	
+1051	#/legal	legal	
+1052	#/legal	legal	
+1053	#/legal	legal	
+1054	#/legal	legal	
+1055	#/legal	legal	
+1056	#/legal	legal	
+1057	#/legal	legal	
+1058	#/legal	legal	
+1059	#/legal	legal	
+1060	#/legal	legal	
+1061	#/legal	legal	
+1062	#/legal	legal	
+1063	#/legal	legal	
+1064	#/legal	legal	
+1065	#/legal	legal	
+1066	#/legal	legal	
+1067	#/legal	legal	
+1068	#/legal	legal	
+1069	#/legal	legal	
+1070	#/legal	legal	
+1071	#/legal	legal	
+1072	#/legal	legal	
+1073	#/legal	legal	
+1074	#/legal	legal	
