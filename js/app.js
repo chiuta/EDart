@@ -116,7 +116,7 @@ window.I18N.boot(function () {
     var ci = 0, letters = name.split(' ').map(function (w) { return '<span class="wd">' + w.split('').map(function (c) { return '<span class="lt" style="--i:' + (ci++) + '">' + esc(c) + '</span>'; }).join('') + '</span>'; }).join(' ');
     var dur = '10s', vals = BL[0] + ';' + BL[1] + ';' + BL[2] + ';' + BL[0];
     var blob = '<div class="blob cut"><img src="media/portret.webp" width="800" height="534" alt="Portretul lui ' + name + '" fetchpriority="high" decoding="async"></div>';
-    var logo = '<img class="hero-logo" src="icon-512.png" width="150" height="150" alt="artED" decoding="async">';
+    var logo = '<img class="hero-logo" src="media/logo-320.webp" width="150" height="150" alt="artED" decoding="async">';
     var sq = PAL.map(function (c, i) { return '<i class="pxl" style="--c:' + c + ';--d:' + (i * 1.3) + 's;--x:' + [8, 86, 4, 92, 18, 78][i] + '%;--y:' + [14, 8, 72, 66, 92, 90][i] + '%"></i>'; }).join('');
     var hero = '<section class="hero ath"><canvas id="hero" aria-hidden="true"></canvas><div class="wrap ath-grid"><div class="ath-tx"><p class="kick">Pasiune pentru artă</p><h1 data-hb="1" aria-label="' + name + '">' + letters + '</h1><p class="lead">' + esc(A.lead) + '</p><p class="mut sm">' + esc(A.studies) + '</p><div class="cta"><a class="btn pill mag" href="#/despre">Află mai multe…</a><a class="btn pill mag" href="#/portofoliu">Portofoliu</a><a class="btn pill mag" href="#/cerere">Cerere de ofertă</a></div></div><div class="ath-pic">' + blob + sq + logo + '</div></div></section>';
     var names = D.categories.map(function (c) { return c.short; }), mq = names.concat(names).map(function (t) { return '<span>' + esc(t) + '</span><b></b>'; }).join('');
