@@ -480,3 +480,34 @@ article.card>a:first-child img{width:100%;height:100%;object-fit:cover;display:b
 article.card:hover>a:first-child img{transform:scale(1.06)}
 article.card .tx a{color:var(--ink);text-decoration:none}
 article.card .tx a:hover{color:var(--a1)}
+
+/* ===== Accesibilitate: focus vizibil, pauză pentru mișcarea din hero, bandă cu contrast, ferestre ===== */
+/* „Sari la conținut”: caseta e lipită de colțul paginii, deci inelul de focus se desenează în interiorul ei */
+.skip:focus,.skip:focus-visible,html[data-theme=contrast] .skip:focus-visible{outline:3px solid #000;outline-offset:-6px}
+/* butoane/legături care umplu un container cu overflow:hidden (carduri, mozaic, galerii): inelul de focus în interior (altfel ar fi tăiat), cu o linie albă interioară ca să se vadă pe orice imagine */
+.tile .pick:focus-visible,.card button.pick:focus-visible,.card .im[role=button]:focus-visible,article.card>a:first-child:focus-visible{outline:4px solid var(--a3);outline-offset:-4px}
+.card button.pick,article.card>a:first-child{position:relative}
+.tile .pick:focus-visible::after,.card button.pick:focus-visible::after,.card .im[role=button]:focus-visible::after,article.card>a:first-child:focus-visible::after{content:"";position:absolute;inset:4px;border:2px solid #fff;pointer-events:none;z-index:2}
+html[data-theme=contrast] .tile .pick:focus-visible::after,html[data-theme=contrast] .card button.pick:focus-visible::after,html[data-theme=contrast] .card .im[role=button]:focus-visible::after,html[data-theme=contrast] article.card>a:first-child:focus-visible::after{border-color:#000}
+.langlist a:focus-visible,.qres a:focus-visible{outline-offset:-3px}
+/* inel de focus cu contrast suficient pe fundalul real al fiecărei zone */
+html[data-theme=atelier] .btn.pri:focus-visible,html[data-theme=hartie] .btn.pri:focus-visible{outline-color:#1c1b1b}
+html[data-theme=atelier] .foot :focus-visible{outline-color:#fff}
+#lgsug :focus-visible{outline-color:var(--bg)}
+.viewer.ss:focus{outline:0}
+.viewer.ss :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.viewer.ss .ssbuy :focus-visible,.viewer.ss .ssbuy .btn.pri:focus-visible{outline-color:#000}
+/* mișcarea din hero: butonul Pauză/Redare (clasa .ico îi dă aspectul butoanelor din antet, în fiecare temă) */
+.hero-ctl{position:absolute;inset-inline-start:max(1.1rem,calc(50% - 590px + 1.1rem));bottom:1rem;z-index:4}
+.hero-ctl .i-play{display:none}
+.hero-ctl[aria-pressed=true] .i-pause{display:none}
+.hero-ctl[aria-pressed=true] .i-play{display:inline}
+@media(max-width:860px){.hero:has(.hero-ctl) .wrap{padding-bottom:5.5rem}}
+html[data-hero=off] .pxl,html[data-hero=off] .hero-logo,html[data-hero=off] .blob.cut img,html[data-hero=off] .marq-in{animation-play-state:paused}
+/* banda portocalie: text mare și aldin (≥19px/800, prag de contrast 3:1); alb pe #e8680a = 3,27:1, deci trece și la mărimea minimă a textului din „Aspect” */
+.marq-in{font-size:max(1.2rem,19px)}
+html[data-theme=contrast] .marq{background:#000;color:#ffe600;border-block:2px solid #ffe600}
+html[data-theme=contrast] .marq b{background:#ffe600}
+/* caseta numai-citire cu textul complet, arătată doar când copierea automată nu reușește */
+.fulltxt{display:block;margin-top:.8rem;font-size:.9rem}
+.fulltxt[hidden]{display:none}
