@@ -236,7 +236,7 @@ window.I18N.boot(function () {
     var g = $('#infGrid'), st = $('#infSent'); if (!INF || !g || !st) return;
     var from = INF.n, to = Math.min(INF.list.length, from + INF.step); INF.n = to;
     g.insertAdjacentHTML('beforeend', HT(INF.list.slice(from, to).map(INF.render).join('')));
-    if (INF.social) { socialShown = INF.n; setTimeout(function () { try { xlSocial(); } catch (e) { } }, 0); }
+    if (INF.social) { socialShown = INF.n; setTimeout(function () { try { xlSocial(); } catch (e) { console.warn('artED: xlSocial() a eșuat la încărcarea postărilor', e); } }, 0); }
     if (to >= INF.list.length) { st.remove(); if (infIO) infIO.disconnect(); } else { var b = st.querySelector('button'); if (b) b.textContent = TX('Mai multe ({0})', INF.list.length - to); }
     reveal();
   }

@@ -506,8 +506,6 @@ html[data-theme=atelier] .foot :focus-visible{outline-color:#fff}
 html[data-hero=off] .pxl,html[data-hero=off] .hero-logo,html[data-hero=off] .blob.cut img,html[data-hero=off] .marq-in{animation-play-state:paused}
 /* banda portocalie: text mare și aldin (≥19px/800, prag de contrast 3:1); alb pe #e8680a = 3,27:1, deci trece și la mărimea minimă a textului din „Aspect” */
 .marq-in{font-size:max(1.2rem,19px)}
-html[data-theme=contrast] .marq{background:#000;color:#ffe600;border-block:2px solid #ffe600}
-html[data-theme=contrast] .marq b{background:#ffe600}
 /* caseta numai-citire cu textul complet, arătată doar când copierea automată nu reușește */
 .fulltxt{display:block;margin-top:.8rem;font-size:.9rem}
 .fulltxt[hidden]{display:none}
