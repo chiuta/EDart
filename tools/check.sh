@@ -82,6 +82,7 @@ run "node tools/i18n-test.mjs" node tools/i18n-test.mjs
 opt tools/i18n-check.mjs
 opt tools/seo-check.mjs "$SITE"
 opt tools/link-check.mjs "$SITE"
+opt tools/font-check.mjs "$SITE"
 run ".well-known/security.txt (RFC 9116)" check_security_txt
 run "antete de securitate concordante (index.html, _headers, nginx)" check_headers_consistency
 
