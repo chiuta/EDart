@@ -1,0 +1,91 @@
+984	Language: {0}
+985	Pause background animation
+986	Copy text
+987	Full text, for manual copying
+988	Local storage: only your choices (language, appearance, quote request), in your browser; they are not sent anywhere (details at <1>Privacy, cookies, terms</1>)
+989	Accessibility: “Skip to content” link, keyboard navigation, high-contrast theme, adjustable text size, voice reading; animations can be turned off, and the site respects the system's reduced-motion setting
+990	No libraries or frameworks at runtime; on every publish, the site is built automatically (the static pages are generated, and JavaScript and CSS are minified)
+991	Qty
+992	=
+993	Actions
+994	cotton
+995	{0} RON <1>(-{1}%)</1>
+996	Delete
+997	Estimated total: {0} RON
+998	Indicative estimate; delivery and any customisations are agreed with the artist. Discounts: {0} pcs = {1}%, {2} pcs = {3}%.
+999	Clear
+1000	The text has been copied to the clipboard.
+1001	Recent posts by Eugen Demetercă from Facebook, collected on the artED site.
+1002	Recent posts by Eugen Demetercă from Instagram, collected on the artED site.
+1003	Recent posts by Eugen Demetercă from YouTube, collected on the artED site.
+1004	artED — portfolio of the visual artist Eugen Demetercă: limited and open edition paintings, photographs, calendars and AI-assisted graphics courses.
+1005	Featured artworks
+1006	A few artworks from each category, with their size and price.
+1007	Could not copy automatically. The text is selected in the box below: press Ctrl+C.
+1008	Your email app is opening. If it has not opened, press “Copy text” or write to {0}.
+1009	[Text continues — it is too long for this link. The full text has been copied to the clipboard: paste it here with Ctrl+V.]
+1010	[Text continues — it is too long for this link. The full text remains on the artED page, in the tab you sent the message from.]
+1011	The text is too long for the email link: only the beginning goes into the message.
+1012	🗣 Read aloud: on
+1013	❚❚ Pause
+1014	Eugen Demetercă's portfolio: limited and open edition paintings, photographs and calendars, with options, sizes and prices for each artwork.
+1015	Machine translation, without review by a specialist; in case of discrepancy, the Romanian-language version prevails.
+1016	Who runs the site
+1017	The artED site is the portfolio of the visual artist Eugen Demetercă. For any question about the site or about your data, write to <1>eugen@edart.ro</1>.
+1018	Identification details
+1019	Name:
+1020	Legal form:
+1021	=
+1022	Trade Register registration number:
+1023	Registered office:
+1024	Phone:
+1025	Email:
+1026	Your personal data
+1027	Here you can find out what data is processed when you use the site, why, and what rights you have (Regulation (EU) {0}/{1}, GDPR).
+1028	In short
+1029	The site does not use cookies and has no cookie banner.
+1030	It has no statistics, analytics or tracking, and carries out no profiling.
+1031	It does not load scripts, fonts or images from other sites.
+1032	It has no accounts, orders or payments, and the forms do not send data to the site.
+1033	Messages and quote requests
+1034	The contact form and the “Quote request” open your email app, with the message already written.
+1035	Nothing is sent before you yourself send the message from the email app.
+1036	If you send it, the artist receives your email address and what you wrote in the message (for example your name, your question or the artworks you chose).
+1037	The purpose of the processing is to reply to you and give you a quote.
+1038	The legal basis is your request (Article {0}({1})(b) GDPR) or the legitimate interest in replying to you (Article {2}({3})(f)).
+1039	The data is kept for as long as necessary for this purpose and for as long as legal obligations require, where applicable.
+1040	Local storage in the browser
+1041	The site keeps a few settings and choices in your browser. They stay only on your device: they are not cookies, they are not sent anywhere and they are not used for tracking.
+1042	The chosen language and the closing of the language suggestion:
+1043	The appearance (theme, font, text size, animations and the other options under “Appearance”):
+1044	The sound in the image gallery:
+1045	The quote request (the artworks chosen, the quantities and the custom text, if you wrote one):
+1046	The posts in “From social media” that you hid yourself, if you use edit mode:
+1047	You can delete them at any time from your browser settings (site data). You can also empty the quote request with the “Clear” button.
+1048	Content from other sites
+1049	The “From social media” list is displayed without contacting Facebook, Instagram or YouTube.
+1050	The content of a post or video is loaded from the provider only when you click on it.
+1051	At that point, the provider (Meta for Facebook and Instagram, Google for YouTube) receives your request, with your IP address and browser data, and may use its own cookies.
+1052	To learn what the provider does with the data, see the respective policies: <1>Meta</1> and <2>Google</2>.
+1053	Links to other sites and the “Share” buttons open the site in question only when you click; its rules apply there.
+1054	Hosting
+1055	The site is hosted on GitHub Pages (GitHub, Inc., USA). When you visit it, GitHub may record technical data, for example your IP address; see the <1>GitHub privacy statement</1>.
+1056	Your rights
+1057	You have the right of access to your data, and the rights to rectification, erasure, restriction, portability and objection (Articles {0}–{1} GDPR).
+1058	No automated decisions are made and no profiling is carried out.
+1059	To exercise your rights, write to <1>eugen@edart.ro</1>; the reply is given within the period provided by law (generally, one month).
+1060	If you believe your rights are not being respected, you can lodge a complaint with the National Supervisory Authority for Personal Data Processing (ANSPDCP): <1>dataprotection.ro</1>.
+1061	Terms of use
+1062	Use of the site is free of charge.
+1063	The site may be modified or shut down at any time, without prior notice, and these terms may be updated; the version published here applies.
+1064	The artworks, photographs and texts on the site are protected by Law no. {0}/{1} on copyright and related rights and belong to the artist Eugen Demetercă, unless otherwise indicated.
+1065	Reproducing or using them, in whole or in part, requires the author's consent, apart from the exceptions provided by law.
+1066	The site's source code is on <1>GitHub</1>, under the Apache-2.0 licence; the artist's works and texts are not part of this licence.
+1067	The site does not take orders, does not process payments and does not conclude contracts online.
+1068	The “Quote request” is only an email message to the artist; the prices and totals shown are indicative.
+1069	Delivery and any customisations are agreed with the artist.
+1070	Legal relationships connected with this site are governed by Romanian law.
+1071	Disputes with consumers
+1072	If you are a consumer and have a complaint, write first to <1>eugen@edart.ro</1>. You can also turn to an alternative dispute resolution (ADR) body:
+1073	in Romania, the ADR platform of the National Authority for Consumer Protection (ANPC): <1>reclamatiisal.anpc.ro</1>
+1074	in the other Member States of the European Union, the list of alternative dispute resolution bodies: <1>consumer-redress.ec.europa.eu</1>
