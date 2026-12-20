@@ -6,6 +6,7 @@
    Folosire:  node tools/i18n-build.mjs [cod …]      (fără argumente: toate limbile cu fișier .tsv)
               node tools/i18n-build.mjs --ready      (actualizează și lista READY din js/i18n.js, prag de acoperire din INTERFATA_MIN)  */
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
+import { UNIVERSAL_SAME } from './i18n-lib.mjs';
 const require = createRequire(import.meta.url);
 const I = require('../js/i18n.js');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,8 +46,7 @@ function check(code, i, s, t) {
   return null;
 }
 
-/* linii care rămân identice în orice limbă (titluri englezești de lucrări, nume proprii): pot lipsi din fișiere */
-const UNIVERSAL_SAME = new Set([...Array.from({ length: 18 }, (_, i) => 63 + i), 108, 109, 110, 111, 113, 119, 164, 165, 180, 432, 433, 434]);
+/* UNIVERSAL_SAME (linii care rămân identice în orice limbă: titluri englezești de lucrări, nume proprii; pot lipsi din fișiere) e definit în tools/i18n-lib.mjs, ca să-l folosească și tools/i18n-check.mjs */
 const chunkOf = f => /^([a-z]{2,3})(?:\.[a-z0-9]+)?\.tsv$/.exec(f);
 const files = [...new Set(fs.readdirSync(W).filter(f => chunkOf(f) && f !== 'src.tsv').map(f => chunkOf(f)[1]))].filter(c => !only.length || only.includes(c));
 const report = {}; let anyDrop = 0;
