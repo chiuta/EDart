@@ -195,7 +195,7 @@ window.EDART = (function () {
       '<h3>Stocare locală în browser</h3>',
       '<p>Site-ul păstrează în browserul tău câteva setări și alegeri. Rămân doar pe dispozitivul tău: nu sunt cookie-uri, nu sunt trimise nicăieri și nu servesc la urmărire.</p>',
       UL(['Limba aleasă și închiderea sugestiei de limbă: ' + K('lang', 'lgsug'),
-        'Aspectul (tema, fontul, dimensiunea textului, animațiile și celelalte opțiuni din „Aspect”): ' + K('theme', 'font', 'fs', 'motion', 'remote', 'auto'),
+        'Aspectul (tema, fontul, dimensiunea textului, animațiile și celelalte opțiuni din „Aspect”): ' + K('theme', 'font', 'fs', 'motion', 'auto'),
         'Sunetul din galeria de imagini: ' + K('ssnd'),
         'Cererea de ofertă (lucrările alese, cantitățile și textul personalizat, dacă ai scris unul): ' + K('cart'),
         'Postările din „Din social” pe care le-ai ascuns tu, dacă folosești modul de editare: ' + K('hide')]),

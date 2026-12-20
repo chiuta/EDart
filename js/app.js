@@ -15,8 +15,9 @@ window.I18N.boot(function () {
   function load(k, d) { try { var v = localStorage.getItem('edart.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem('edart.' + k, JSON.stringify(v)); } catch (e) { } }
   function drop(k) { try { localStorage.removeItem('edart.' + k); } catch (e) { } }
+  drop('remote'); /* setare scoasă (imaginile sunt locale); cheia rămasă de la vizite mai vechi se șterge */
 
-  var prefs = { theme: load('theme', 'atelier'), font: load('font', 'verdana'), fs: load('fs', 100), motion: load('motion', !matchMedia('(prefers-reduced-motion:reduce)').matches), hero: load('hero', null), remote: load('remote', true), auto: load('auto', false) }; /* hero = alegerea explicită a vizitatorului pentru mișcarea din hero (butonul Pauză/Redare): null = urmează „Animații” și setarea de sistem „mișcare redusă” */
+  var prefs = { theme: load('theme', 'atelier'), font: load('font', 'verdana'), fs: load('fs', 100), motion: load('motion', !matchMedia('(prefers-reduced-motion:reduce)').matches), hero: load('hero', null), auto: load('auto', false) }; /* hero = alegerea explicită a vizitatorului pentru mișcarea din hero (butonul Pauză/Redare): null = urmează „Animații” și setarea de sistem „mișcare redusă” */
   var cart = load('cart', []).filter(function (l) { return l && itemOf(l.id); }); /* lucrările din secțiunile dezactivate temporar (window.EDART_OFF) ies din coș */
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -26,7 +27,7 @@ window.I18N.boot(function () {
     root.style.setProperty('--fs', prefs.fs);
     $$('input[name=theme]').forEach(function (i) { i.checked = i.value === prefs.theme; });
     $$('input[name=font]').forEach(function (i) { i.checked = i.value === prefs.font; });
-    $('#fsize').value = prefs.fs; $('#optMotion').checked = prefs.motion; $('#optRemote').checked = prefs.remote;
+    $('#fsize').value = prefs.fs; $('#optMotion').checked = prefs.motion;
     startHero(); /* hotărăște singur: tema „contrast” nu are mișcare */
   }
 
@@ -41,7 +42,7 @@ window.I18N.boot(function () {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
   function img(src, title, cls, notr) {
-    var real = src && (prefs.remote || !/^https?:/.test(src)), th = real && /^media\/(20\d\d)\//.test(src) ? 'media/t/' + src.slice(6) + '.webp' : null;
+    var real = !!src, th = real && /^media\/(20\d\d)\//.test(src) ? 'media/t/' + src.slice(6) + '.webp' : null;
     return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + esc(th || (real ? src : cover(title))) + '" alt="' + esc(title) + '"' + (notr ? ' data-notr' : '') + ' loading="lazy" decoding="async" data-t="' + esc(title) + '"' + (th ? ' data-o="' + esc(src) + '" srcset="' + esc(th.replace('media/t/', 'media/t2/')) + ' 420w, ' + esc(th) + ' 640w" sizes="(max-width:860px) 50vw, 33vw"' : '') + (function () { var d = window.EDART_DIM && window.EDART_DIM[th || src]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ' width="400" height="300"'; })() + (real ? ' referrerpolicy="no-referrer"' : '') + '>';
   }
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fbk) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.removeAttribute('srcset'); t.src = t.dataset.o; return; } var cur = t.getAttribute('src') || ''; if (/^media\/(20\d\d)\//.test(cur) && !t.dataset.o3 && prefs.remote) { t.dataset.o3 = '1'; t.src = 'https://edart.ro/wp-content/uploads/' + cur.slice(6); return; } t.dataset.fbk = '1'; t.src = cover(t.dataset.t); } }, true);
@@ -156,7 +157,7 @@ window.I18N.boot(function () {
   var BL = ['M60,120 C40,70 110,30 170,45 C230,10 300,30 340,70 C390,90 395,170 370,210 C400,260 380,340 330,370 C300,420 220,425 170,400 C110,420 50,390 55,330 C20,290 30,230 50,200 C25,170 40,140 60,120 Z',
     'M70,100 C60,50 130,15 185,55 C240,25 320,20 355,85 C400,120 380,180 365,225 C395,280 360,350 320,385 C280,430 210,410 160,415 C100,425 40,380 60,320 C30,300 45,240 40,195 C20,160 50,130 70,100 Z',
     'M55,135 C30,85 95,40 160,35 C225,20 305,45 345,60 C385,100 400,160 375,200 C395,250 390,325 345,360 C310,405 235,430 175,405 C115,410 55,400 50,340 C25,305 25,225 55,205 C30,180 45,155 55,135 Z'];
-  function heroImgSrc(src, title) { return (src && (prefs.remote || !/^https?:/.test(src))) ? src : cover(title); }
+  function heroImgSrc(src, title) { return src ? src : cover(title); }
   var HOME_REST = null;
   function pageHomeAtelier() {
     var A = D.about, n = D.items.length, name = 'Eugen Demetercă';
@@ -874,7 +875,7 @@ window.I18N.boot(function () {
     if (e.key === 'Tab') { var md = document.querySelector('dialog[open]'); if (md) { trapTab(e, md); return; } }
     if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('gimg')) document.activeElement.click();
   });
-  (function () { if (!prefs.remote || !D.logo) return; var sv = $('.brand svg'); if (!sv) return; var im = new Image(); im.className = 'logo'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { sv.replaceWith(im); }; im.src = D.logo; })();
+  (function () { if (!D.logo) return; var sv = $('.brand svg'); if (!sv) return; var im = new Image(); im.className = 'logo'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { sv.replaceWith(im); }; im.src = D.logo; })();
   function bindPage() {
     try { firstEager(); } catch (e) { }
     try { document.querySelectorAll('main h1,main h2').forEach(function (h) { h.classList.toggle('hb', (I.cur().hb || h.hasAttribute('data-hb')) && !h.classList.contains('h3')); }); } catch (e) { }
@@ -918,7 +919,6 @@ window.I18N.boot(function () {
   $('#fsize').oninput = function () { prefs.fs = +this.value; save('fs', prefs.fs); applyPrefs(); };
   $('#optMotion').onchange = function () { prefs.motion = prefs.hero = this.checked; save('motion', prefs.motion); save('hero', prefs.hero); applyPrefs(); };
   if ($('#optAuto')) { $('#optAuto').checked = prefs.auto; $('#optAuto').onchange = function () { prefs.auto = this.checked; save('auto', prefs.auto); setAuto(); }; $('#btnRefresh').onclick = function () { checkNew(true); }; $('#btnHard').onclick = function () { try { if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { caches.delete(n); }); }); } catch (e) {} location.reload(); }; setAuto(); }
-  $('#optRemote').onchange = function () { prefs.remote = this.checked; save('remote', prefs.remote); route(); };
   document.addEventListener('keydown', function (e) {
     var d = $('#dlgLight');
     if (d.open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { lightIdx = (lightIdx + (e.key === 'ArrowRight' ? 1 : -1) + lightList.length) % lightList.length; showLight(); }
