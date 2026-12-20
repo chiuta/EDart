@@ -1,0 +1,27 @@
+{
+  "name": "edart",
+  "version": "0.0.0",
+  "private": true,
+  "description": "artED — site static (SPA + pagini prerandate în 30 de limbi) pentru Eugen Demetercă. Fără dependențe la rulare; pachetele de mai jos sunt doar pentru construire și teste.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chiuta/EDart.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tools/build-site.sh _site",
+    "build:prod": "tools/build-site.sh _site --prod",
+    "test:i18n": "node tools/i18n-test.mjs",
+    "check": "tools/build-site.sh _site --prod && tools/check.sh _site"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "acorn-walk": "8.3.5",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  }
+}

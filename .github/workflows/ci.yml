@@ -1,0 +1,71 @@
+name: CI
+# Verificări la fiecare push și pull request. Publicarea (pages.yml) are propria poartă minimă (build + i18n-test).
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  # Rapid și determinist: fără browser, fără rețea în afara instalării pachetelor din package-lock.json.
+  checks:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      # Acțiunile sunt fixate la SHA complet de commit (un tag poate fi mutat); comentariul arată versiunea.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # Cel mai recent Node STABIL, niciodată sub 24 (cerința proprietarului; vezi și engines în package.json).
+          # Alias-ul „latest” alege azi o versiune alfa (v27.0.0-alpha.0.4.0 în rularea din 2026-12-20), de aceea intervalul + check-latest.
+          node-version: '>=24'
+          check-latest: true
+      - name: Instalează dependențele de construire (package-lock.json)
+        run: npm ci --no-audit --no-fund
+      - name: Construiește site-ul (producție)
+        run: tools/build-site.sh _site --prod
+      - name: Verificări (i18n-test, i18n-check, seo-check, link-check, security.txt — cele care există)
+        run: tools/check.sh _site
+
+  # Teste în browser (Playwright + Chromium) și axe: informative deocamdată (continue-on-error), ca să nu blocheze integrarea.
+  e2e:
+    runs-on: ubuntu-26.04
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '>=24' # ca mai sus: cel mai recent stabil, ≥ 24
+          check-latest: true
+      - name: Instalează dependențele (package-lock.json)
+        run: npm ci --no-audit --no-fund
+      - name: Instalează Chromium (Playwright)
+        run: npx playwright install --with-deps chromium
+      - name: Construiește site-ul (producție)
+        run: tools/build-site.sh _site --prod
+      # Uneltele din tools/ încarcă Playwright prin tools/pw.mjs (fișier ignorat de git, specific fiecărui mediu).
+      - name: Pregătește tools/pw.mjs
+        run: echo "export { chromium } from 'playwright';" > tools/pw.mjs
+      # Cele trei verificări rulează independent (un eșec nu le sare pe celelalte), cât timp serverul local a pornit.
+      - name: Pornește serverul local
+        id: server
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 -d _site >server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:8080/ && exit 0; sleep 1; done
+          cat server.log; exit 1
+      - name: Teste de interfață (limbi)
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
+        run: node tools/i18n-ui-test.mjs http://127.0.0.1:8080/
+      - name: Securitate în browser (CSP fără încălcări, embed-uri, anti-clickjacking)
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
+        run: node .github/scripts/security-e2e.mjs http://127.0.0.1:8080/
+      - name: Accesibilitate (axe-core)
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
+        run: node .github/scripts/axe-ci.mjs http://127.0.0.1:8080/
