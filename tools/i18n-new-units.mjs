@@ -4,9 +4,9 @@
    și face să se piardă cele 29 de traduceri). Combină trei surse:
      (a) literalele T()/TX() din js/ (AST, fără browser; include ramurile unui ?: și ale lui ||),
      (b) toate șirurile din js/data.js și js/articles.js (fără browser) și pagina prerandată în modul de înregistrare (EDART_REC=1),
-     (c) aplicația (SPA) rulată în Playwright, sub flock (șabloanele HTML din js/app.js, ferestrele, formularul de cerere etc.).
+     (c) aplicația (SPA) rulată în Playwright, sub încuietoarea de browser (șabloanele HTML din js/app.js, ferestrele, formularul de cerere, coșul etc.).
    Folosire:
-     node tools/i18n-new-units.mjs                      raport (surse regenerate dacă s-a schimbat ceva; SPA sub flock, ≈2–3 min)
+     node tools/i18n-new-units.mjs                      raport (surse regenerate dacă s-a schimbat ceva; SPA sub încuietoare, ≈2–3 min)
      node tools/i18n-new-units.mjs --write              scrie i18n/work/append.json (formatul cerut de tools/i18n-append.mjs)
      node tools/i18n-new-units.mjs http://127.0.0.1:8816/   folosește un server deja pornit (altfel pornește unul local, pe rădăcina depozitului)
    Opțiuni: --write [--out fișier] [--skip-pairs]  scrie append.json (fără unitățile care par corecturi ale unor unități orfane)
@@ -14,6 +14,8 @@
             --fresh                                  regenerează și colectarea SPA salvată (i18n/work/rec-spa.json)
             --reuse                                  folosește rec-*.json existente, fără regenerare (depanare)
             --check                                  cod de ieșire 1 dacă există unități noi      --json   rezultatul ca JSON      -v   mai multe detalii
+            --no-lock                                nu folosește nicio încuietoare pentru browser (altfel: PW_RUN, /home/claude/qa/pwrun.sh, flock pe PW_LOCK; dacă comanda
+                                                     rulează deja sub pwrun.sh, nu se ia a doua încuietoare)
    Rezultat: unități NOI (în surse, nu în inventar → fără traduceri), ORFANE (în inventar, textul nu mai e în nicio sursă), PERECHI probabile
    (text nou ≈ text orfan → corectură: folosește tools/i18n-rekey.mjs ca să păstrezi traducerile, în loc să le retraduci). */
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
@@ -30,6 +32,11 @@ const log = (...a) => { if (!AS_JSON) console.log(...a); }, info = (...a) => con
 const PAIR_MIN = 0.75; /* prag de asemănare (coeficient Dice pe bigrame) de la care un text nou e considerat corectură a unui text orfan */
 const fatal = (m, code = 2) => { info('i18n-new-units: ' + m); process.exit(code); };
 const ORDER = ['interfata', 'catalog', 'pagini', 'legal', 'articol'];
+{ /* opțiuni necunoscute: eroare, nu ignorare tăcută (o greșeală de scriere la --no-spa ar porni browserul) */
+  const KNOWN = new Set(['--write', '--skip-pairs', '--no-spa', '--no-static', '--no-data', '--no-code', '--fresh', '--reuse', '--check', '--json', '-v', '--verbose', '--no-lock']), KV = ['--out', '--base'], bad = [];
+  for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (KV.includes(a)) { i++; continue; } if (KV.includes(a.split('=')[0]) && a.includes('=')) continue; if (/^https?:\/\//.test(a)) continue; if (!KNOWN.has(a)) bad.push(a); }
+  if (bad.length) fatal('opțiuni necunoscute: ' + bad.join(' ') + ' (vezi node tools/i18n-new-units.mjs --help)');
+}
 
 /* ---------- colectarea ---------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
@@ -44,11 +51,24 @@ function startServer() { /* server static minimal pe rădăcina depozitului (apl
   return new Promise(ok => srv.listen(0, '127.0.0.1', () => ok({ url: 'http://127.0.0.1:' + srv.address().port + '/', close: () => srv.close() })));
 }
 const have = cmd => { try { execFileSync(cmd, ['--version'], { stdio: 'ignore' }); return true; } catch (e) { return e.code !== 'ENOENT'; } };
-function runCollector(url) { /* tools/i18n-collect.mjs sub flock (resursele sunt partajate: o singură rulare de browser odată) */
+/* Cum se rulează colectorul de browser: resursele sunt partajate (2 nuclee), deci doar câteva browsere odată. Ordinea alegerii:
+   --no-lock → direct; procesul părinte ține deja o încuietoare de browser (comanda a fost pornită sub pwrun.sh) → direct, să nu se ia a doua;
+   PW_RUN="comandă înveliș" (primește comanda de rulat ca argumente); /home/claude/qa/pwrun.sh (mediul de dezvoltare partajat: 2 încuietori, max. 2 browsere);
+   flock pe PW_LOCK (implicit /tmp/pw.lock) cu nice; în lipsa lui flock, direct. */
+function heldLock() { try { const l = fs.readlinkSync('/proc/self/fd/9'); return /^\/tmp\/pw2?\.lock$/.test(l) ? l : null; } catch (e) { return null; } }
+function wrapper() {
+  if (flag('--no-lock')) return { argv: [], how: 'fără încuietoare (--no-lock)' };
+  const held = heldLock(); if (held) return { argv: [], how: 'încuietoarea ' + held + ' e ținută deja de procesul părinte' };
+  if (process.env.PW_RUN) return { argv: process.env.PW_RUN.split(/\s+/).filter(Boolean), how: 'sub ' + process.env.PW_RUN };
+  const dev = '/home/claude/qa/pwrun.sh';
+  try { fs.accessSync(dev, fs.constants.X_OK); return { argv: [dev], how: 'sub ' + dev }; } catch (e) { /* nu e mediul de dezvoltare partajat */ }
+  if (have('flock')) { const lock = process.env.PW_LOCK || '/tmp/pw.lock'; return { argv: ['flock', '-w', '900', lock, 'nice', '-n', '10'], how: 'sub flock ' + lock }; }
+  return { argv: [], how: 'fără încuietoare: flock lipsește' };
+}
+function runCollector(url) {
   return new Promise((ok, ko) => {
-    const lock = process.env.PW_LOCK || '/tmp/pw.lock', node = [process.execPath, 'tools/i18n-collect.mjs', url];
-    const cmd = have('flock') && !flag('--no-lock') ? ['flock', '-w', '900', lock, 'nice', '-n', '10', ...node] : node;
-    info('SPA: colectare în aplicația rulată (' + (cmd[0] === 'flock' ? 'sub flock ' + lock + '; ' : '') + '≈2–3 min)…');
+    const w = wrapper(), cmd = [...w.argv, process.execPath, 'tools/i18n-collect.mjs', url];
+    info('SPA: colectare în aplicația rulată (' + w.how + '; ≈2–3 min)…');
     const ch = spawn(cmd[0], cmd.slice(1), { cwd: ROOT, stdio: ['ignore', 'pipe', 'inherit'] }); let out = '';
     ch.stdout.on('data', d => { out += d; });
     ch.on('error', ko); ch.on('close', c => c === 0 ? ok(out.trim()) : ko(new Error('colectorul SPA a eșuat (cod ' + c + ')\n' + out)));
@@ -158,6 +178,8 @@ if (WRITE) {
   else {
     fs.writeFileSync(out, JSON.stringify([...keyed.values()], null, 1) + '\n');
     log(`\nScris ${rel(out)}: ${keyed.size} intrări (${fresh} noi${kept ? ', ' + kept + ' păstrate din fișierul vechi, încă neaplicate' : ''}${applied ? '; ' + applied + ' deja aplicate au fost eliminate' : ''}${skip.size ? '; ' + [...skip].length + ' omise ca posibile corecturi (--skip-pairs)' : ''}).`);
+    const dflt = path.join(W, 'append.json');
+    if (path.resolve(out) !== dflt) log(`Atenție: ai scris în alt fișier decât ${rel(dflt)}; tools/i18n-append.mjs citește numai ${rel(dflt)} (copiază fișierul acolo ca să-l aplici).`);
     log('Pasul următor: node tools/i18n-append.mjs  → apoi traducerile în i18n/work/<cod>.<chunk>.tsv (numerele liniilor noi) → node tools/i18n-build.mjs → node tools/i18n-check.mjs');
   }
 } else if (news.length && !AS_JSON) log('\nPentru a scrie i18n/work/append.json: node tools/i18n-new-units.mjs --write' + (pairs.length ? '  (sau --skip-pairs, pentru a lăsa deoparte posibilele corecturi)' : ''));

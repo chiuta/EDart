@@ -33,6 +33,12 @@ import { ROOT, W, CJK, loadI18n, readSrc, readDict, sameLines, tagsOf, phOf, num
 const argv = process.argv.slice(2), flag = n => argv.includes(n);
 const optv = n => { const a = argv.find(x => x.startsWith(n + '=')); return a ? a.slice(n.length + 1) : null; };
 if (flag('-h') || flag('--help')) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('*/')[0].replace(/^#!.*\n\/\*/, '')); process.exit(0); }
+{ /* opțiuni necunoscute sau valori greșite: eroare (cod 2), nu ignorare tăcută — o greșeală de scriere în CI ar dezactiva o verificare fără să se vadă */
+  const KNOWN = new Set(['--code', '--data', '--static', '--build', '--ci', '--warn', '--json', '-v', '--verbose']), KV = ['--lang', '--max-missing', '--max-orphans'];
+  const bad = argv.filter(a => !KNOWN.has(a) && !KV.includes(a.split('=')[0]));
+  const badNum = ['--max-missing', '--max-orphans'].filter(n => optv(n) != null && !/^\d+$/.test(optv(n)));
+  if (bad.length || badNum.length) { console.error('i18n-check: ' + (bad.length ? 'opțiuni necunoscute: ' + bad.join(' ') : '') + (badNum.length ? (bad.length ? '; ' : '') + 'valoare invalidă (trebuie un număr întreg ≥ 0) pentru ' + badNum.join(', ') : '') + '\n  vezi: node tools/i18n-check.mjs --help'); process.exit(2); }
+}
 const CI = flag('--ci'), CODE = CI || flag('--code'), DATA = CI || flag('--data'), STATIC = CI || flag('--static'), BUILD = CI || flag('--build');
 const WARN = flag('--warn'), VERBOSE = flag('-v') || flag('--verbose'), AS_JSON = flag('--json');
 const MAX_MISSING = optv('--max-missing') != null ? +optv('--max-missing') : 0;             /* prag [A]: unități lipsă tolerate pe limbă */
@@ -45,6 +51,7 @@ const E = (cls, msg, tool = false) => errs.push({ cls, msg, tool }), Wn = (cls, 
 
 const I = loadI18n(), { src, tsv } = readSrc(), byId = new Map(src.map((u, i) => [u.id, i + 1]));
 const only = (optv('--lang') || '').split(',').filter(Boolean);
+{ const bad = only.filter(c => c === 'ro' || !I.READY.includes(c)); if (bad.length) { console.error('i18n-check: --lang: limbă necunoscută sau care nu e „gata” (nu e în READY din js/i18n.js, sau e româna): ' + bad.join(', ') + '\n  limbi valide: ' + I.READY.filter(c => c !== 'ro').join(',')); process.exit(2); } }
 const ready = I.READY.filter(c => c !== 'ro' && (!only.length || only.includes(c)));
 const ARTL = new Set(I.ARTL);
 /* o secțiune: detaliile se adună și se tipăresc sub titlul ei, cu starea (✓ / ✗ n probleme) */

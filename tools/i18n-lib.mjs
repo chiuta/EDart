@@ -30,8 +30,10 @@ export function readSrc() {
 }
 /* scrie inventarul în exact formatul folosit de i18n-append.mjs / i18n-merge.mjs (json compact, tsv cu „N<TAB>text”) */
 export function writeSrc(src) {
-  fs.writeFileSync(path.join(W, 'src.json'), JSON.stringify(src));
-  fs.writeFileSync(path.join(W, 'src.tsv'), src.map((u, i) => (i + 1) + '\t' + u.k.replace(/\t/g, ' ')).join('\n') + '\n');
+  /* întâi fișiere temporare, apoi redenumire: o întrerupere la mijloc nu lasă src.json și src.tsv nepotrivite */
+  const out = [['src.json', JSON.stringify(src)], ['src.tsv', src.map((u, i) => (i + 1) + '\t' + u.k.replace(/\t/g, ' ')).join('\n') + '\n']];
+  for (const [f, txt] of out) fs.writeFileSync(path.join(W, f + '.tmp'), txt);
+  for (const [f] of out) fs.renameSync(path.join(W, f + '.tmp'), path.join(W, f));
 }
 
 /* cheia unei intrări din append.json: „k” (cheie normalizată, cu {n} / <n>) are prioritate; altfel „t” se normalizează ca text afișat
