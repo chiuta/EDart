@@ -43,7 +43,7 @@ window.I18N.boot(function () {
     var real = src && (prefs.remote || !/^https?:/.test(src)), th = real && /^media\/(20\d\d)\//.test(src) ? 'media/t/' + src.slice(6) + '.webp' : null;
     return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + esc(th || (real ? src : cover(title))) + '" alt="' + esc(title) + '"' + (notr ? ' data-notr' : '') + ' loading="lazy" decoding="async" data-t="' + esc(title) + '"' + (th ? ' data-o="' + esc(src) + '" srcset="' + esc(th.replace('media/t/', 'media/t2/')) + ' 420w, ' + esc(th) + ' 640w" sizes="(max-width:860px) 50vw, 33vw"' : '') + (function () { var d = window.EDART_DIM && window.EDART_DIM[th || src]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ' width="400" height="300"'; })() + (real ? ' referrerpolicy="no-referrer"' : '') + '>';
   }
-  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fb) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.removeAttribute('srcset'); t.src = t.dataset.o; return; } var cur = t.getAttribute('src') || ''; if (/^media\/(20\d\d)\//.test(cur) && !t.dataset.o3 && prefs.remote) { t.dataset.o3 = '1'; t.src = 'https://edart.ro/wp-content/uploads/' + cur.slice(6); return; } t.dataset.fb = '1'; t.src = cover(t.dataset.t); } }, true);
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.t && !t.dataset.fbk) { if (t.dataset.o && !t.dataset.o2) { t.dataset.o2 = '1'; t.removeAttribute('srcset'); t.src = t.dataset.o; return; } var cur = t.getAttribute('src') || ''; if (/^media\/(20\d\d)\//.test(cur) && !t.dataset.o3 && prefs.remote) { t.dataset.o3 = '1'; t.src = 'https://edart.ro/wp-content/uploads/' + cur.slice(6); return; } t.dataset.fbk = '1'; t.src = cover(t.dataset.t); } }, true);
 
   /* ---------- preț ---------- */
   function unit(item, oi, cotton) {
@@ -300,7 +300,7 @@ window.I18N.boot(function () {
     var sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = then; document.head.appendChild(sc);
   }
   var SOCX = { c: '', d: null, st: '', w: [], m: null }; /* starea dicționarului de postări (declarată devreme: loadSocial() rulează la încărcarea scriptului, pe #/social) */
-  function loadArticles() { lazyJs('js/articles.js', '_artReq', function () { if (/^#\/blog/.test(location.hash)) route(true); }); }
+  function loadArticles() { if ((window.EDART.posts || []).some(function (p) { return p.full; })) return; lazyJs('js/articles.js', '_artReq', function () { if (/^#\/blog/.test(location.hash)) route(true); }); }
   function loadSocial() {
     socPrep(null);
     lazyJs('js/social.js', '_socReq', function () {

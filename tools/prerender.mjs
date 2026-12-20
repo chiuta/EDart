@@ -60,6 +60,8 @@ function page(rel, o) {
   if (o.img) h = h.replace(/<meta property="og:image:(type|width|height)"[^>]*>\n?/g, '').replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${esc(o.imgAlt || o.title)}`);
   if (o.noindex) h = h.replace(/(<meta name="robots" content=")[^"]*/, '$1noindex, follow');
   h = h.replace('<body>', '<body data-static="1">');
+  /* sub <base href="/"> un „#app” simplu ar duce la rădăcină (SPA); linkul de salt trebuie să arate spre pagina curentă (verificat de tools/link-check.mjs) */
+  h = h.replace('<a class="skip" href="#app">', () => `<a class="skip" href="/${encodeURI(LP() + rel)}#app">`);
   /* titlurile h1/h2 primesc de la început fontul pensulat (ca în aplicație); h2.h3 rămân simple */
   const hbBody = o.body.replace(/<(h[12])((?:\s[^>]*)?)>/g, (m, t, a) => /\bclass="[^"]*\bh3\b/.test(a) ? m : /\bclass="/.test(a) ? `<${t}${a.replace(/\bclass="/, 'class="hb ')}>` : `<${t} class="hb"${a}>`);
   h = h.replace(/<main id="app"[^>]*>[\s\S]*?<\/main>/, () => `<main id="app" tabindex="-1">${hbBody}</main>`);

@@ -140,7 +140,7 @@ window.EDART = (function () {
 
   var site = {
     name: 'artED', tagline: 'Arta lui Eugen Demetercă — tablouri, fotografie, căni, tricouri, ceasuri, calendare și cursuri',
-    email: 'eugen@edart.ro', facebook: 'http://facebook.com/eugen.de.16', instagram: 'https://www.instagram.com/artedvibe',
+    email: 'eugen@edart.ro', facebook: 'https://www.facebook.com/eugen.de.16', instagram: 'https://www.instagram.com/artedvibe',
     original: 'https://edart.ro/',
     logo: U + '2025/02/cropped-logofinal-edart.jpg',
     discounts: [{ qty: 5, off: 5 }, { qty: 10, off: 10 }],
