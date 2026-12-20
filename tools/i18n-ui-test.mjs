@@ -307,6 +307,25 @@ for (const L of ['fr', 'ro', 'en']) { // limbi cu dicționar de postări: traduc
   await c.close();
   }
 }
+{ // prima pagină din aplicație în temele alternative (hero-ul vechi: galerie, hârtie, contrast) și mesajul din „Verifică actualizări”: niciun text românesc în limbile traduse.
+  // (Lacună reală găsită într-o revizuire: aceste ramuri nu erau vizitate de colectarea textelor, deci rămâneau în română în toate limbile.)
+  const ROHERO = ['Vezi portofoliul', 'Cursuri IA', 'lucrări și modele', 'categorii de produse', 'expoziții personale', 'Artist vizual', 'formator IA', 'Semnează', 'Calculatorul de mai jos', 'Arta lui Eugen Demetercă', 'Ești la zi'];
+  for (const L of ['fr', 'ja', 'yi']) {
+    for (const th of ['galerie', 'hartie', 'contrast']) {
+      const { c, p } = await ctx({ name: 'hero-' + L + '-' + th });
+      await c.addInitScript(([l, t]) => { try { localStorage.setItem('edart.lang', JSON.stringify(l)); localStorage.setItem('edart.theme', JSON.stringify(t)); localStorage.setItem('edart.lgsug', '1'); } catch (e) { } }, [L, th]);
+      await p.goto(base + '#/'); await p.waitForSelector('.hero', { timeout: 6000 }).catch(() => { }); await p.waitForTimeout(900);
+      const r = await p.evaluate(rs => { const t = document.querySelector('#app').innerText; return { theme: document.documentElement.dataset.theme, hero: !!document.querySelector('.hero:not(.ath)'), left: rs.filter(x => t.includes(x)), n: t.length }; }, ROHERO);
+      ok('prima pagină, tema ' + th + ', limba ' + L + ': hero-ul vechi, fără text românesc', r.theme === th && r.hero && !r.left.length && r.n > 300, r);
+      if (th === 'galerie') { // „Verifică actualizări”: mesajul (toast) apare în limba paginii
+        await p.click('#btnAspect'); await p.waitForTimeout(500); await p.click('#btnRefresh'); await p.waitForSelector('.toast', { timeout: 6000 }).catch(() => { });
+        const tt = await p.evaluate(() => ((document.querySelector('.toast') || {}).textContent || '').trim());
+        ok('„Verifică actualizări” în ' + L + ': mesajul este tradus', tt && tt === trU(L, 'Ești la zi.'), [tt, trU(L, 'Ești la zi.')]);
+      }
+      await c.close();
+    }
+  }
+}
 { // root ro: lista statică din HTML (fără JS) și 404
   const r = await fetch(base).then(x => x.text()); const m = /<ul id="lgFoot" data-notr>([\s\S]*?)<\/ul>/.exec(r);
   ok('rădăcina servește lista de limbi cu linkuri reale (fără JS)', m && (m[1].match(/<a href="\/[a-z]*\/?"[^>]*hreflang=/g) || []).length === 30, m && m[1].slice(0, 200));

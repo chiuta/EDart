@@ -69,3 +69,8 @@ jobs:
       - name: Accesibilitate (axe-core)
         if: ${{ !cancelled() && steps.server.outcome == 'success' }}
         run: node .github/scripts/axe-ci.mjs http://127.0.0.1:8080/
+      # Texte românești care apar în aplicație (inclusiv teme alternative, mesaje de stare, modul de editare) și nu au traducere: ieșire 1 dacă există.
+      # Durează ≈2–3 minute (parcurge aplicația într-un browser); vezi docs/i18n.md, secțiunea 4.
+      - name: Texte noi fără traducere (colectare în browser)
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
+        run: node tools/i18n-new-units.mjs --check --no-lock --base http://127.0.0.1:8080/

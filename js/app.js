@@ -135,7 +135,7 @@ window.I18N.boot(function () {
   }
   function catCard(c) {
     var n = D.items.filter(function (i) { return i.cat === c.id; }).length;
-    return '<a class="card reveal" href="' + (c.id === 'cursuri' ? '#/cursuri' : '#/portofoliu/' + c.id) + '"><div class="im">' + img(c.cover, c.short) + '</div><div class="tx"><h2 class="h3">' + esc(c.title) + '</h2><div class="mut">' + (n ? n + ' lucrări / modele' : 'cursuri și ateliere') + '</div></div></a>';
+    return '<a class="card reveal" href="' + (c.id === 'cursuri' ? '#/cursuri' : '#/portofoliu/' + c.id) + '"><div class="im">' + img(c.cover, c.short) + '</div><div class="tx"><h2 class="h3">' + esc(c.title) + '</h2><div class="mut">' + esc(n ? TX('{0} lucrări / modele', n) : TX('cursuri și ateliere')) + '</div></div></a>';
   }
   function postCard(p) {
     return '<a class="card reveal" href="#/blog/' + p.id + '"><div class="im">' + img(p.img, p.title) + '</div><div class="tx"><h2 class="h3">' + esc(p.title) + '</h2><div class="mut">' + esc(p.date) + '</div><p>' + esc(p.excerpt) + '</p></div></a>';
