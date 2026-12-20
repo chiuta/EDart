@@ -61,7 +61,7 @@ for (const L of langs) {
   /* articole rămase în română (corpul marcat lang=ro) și postări sociale în altă limbă decât a interfeței */
   let artRo = 0, artAll = 0; for (const id of ids) { await p.goto(base + '#/blog/' + id); await p.waitForTimeout(500); const r = await p.evaluate(() => ({ ro: !!document.querySelector('#readable[lang="ro"]'), has: !!document.querySelector('#readable') })); if (r.has) { artAll++; if (r.ro) artRo++; } }
   await p.goto(base + '#/social'); await p.waitForTimeout(900);
-  const soc = await p.evaluate(() => { const e = [...document.querySelectorAll('#infGrid .soc')]; return { n: e.length, other: e.filter(x => x.lang && x.lang !== document.documentElement.lang).length }; });
+  const soc = await p.evaluate(() => { const e = [...document.querySelectorAll('#infGrid .soc')]; return { n: e.length, other: e.filter(x => x.lang && x.lang.split('-')[0] !== document.documentElement.lang.split('-')[0]).length }; });
   out[L] = { rows, errs, artRo, artAll, soc };
   const byR = {}; for (const x of rows) byR[x.r] = (byR[x.r] || 0) + 1;
   console.log(L.padEnd(4), String(rows.length).padStart(4), 'text rămas în română; articole în română:', artRo + '/' + artAll + '; postări în altă limbă (din primele ' + soc.n + '):', soc.other + ';', Object.entries(byR).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => k + ':' + v).join(' '), errs.length ? 'ERORI ' + errs.length : '');

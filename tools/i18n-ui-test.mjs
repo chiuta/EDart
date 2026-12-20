@@ -260,7 +260,7 @@ for (const L of ['fr', 'ro', 'en']) { // limbi cu dicționar de postări: traduc
 { // articole statice: limbile cu articole scrise → fără notă și fără lang=ro; celelalte → română + notă
   for (const L of READY.filter(c => c !== 'ro')) {
     const h = await fetch(base + L + '/articol/fotografii-simple/').then(x => x.text());
-    const own = ARTL.includes(L), hasNote = /class="note artro"/.test(h), roDiv = /<div id="readable" lang="ro"/.test(h), hl = new RegExp('<html lang="' + L + '"').test(h);
+    const own = ARTL.includes(L), hasNote = /class="note artro"/.test(h), roDiv = /<div id="readable" lang="ro"/.test(h), hl = new RegExp('<html lang="' + L + '(?:-[A-Z][a-z]{3})?"').test(h);   /* zh → zh-Hans, sr → sr-Cyrl */
     ok('static /' + L + '/articol/…: ' + (own ? 'articol tradus (fără notă, fără lang=ro)' : 'rămâne în română, cu notă'), hl && (own ? !hasNote && !roDiv : hasNote && roDiv), { hl, hasNote, roDiv });
   }
 }

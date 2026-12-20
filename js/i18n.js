@@ -37,6 +37,9 @@
     ['ko', '한국어', 'ltr', 'ko-KR', 'ko-KR', 'ko_KR', 'high'],
     ['zh', '中文', 'ltr', 'zh-CN', 'zh-CN', 'zh_CN', 'high']
   ].map(function (a) { return { c: a[0], n: a[1], dir: a[2], loc: a[3], sp: a[4], og: a[5], conf: a[6], hb: true }; });
+  /* eticheta BCP-47 pentru <html lang> și hreflang: chineza și sârba cer subetichetă de scriere (căile URL rămân /zh/, /sr/) */
+  var TAGS = { zh: 'zh-Hans', sr: 'sr-Cyrl' };
+  LANGS.forEach(function (l) { l.tag = TAGS[l.c] || l.c; });
   var BY = {}; LANGS.forEach(function (l) { BY[l.c] = l; });
 
   var VQ = ''; try { var cs = G.document && G.document.currentScript; var mq = cs && /\?v=[^"&#]+/.exec(cs.src); VQ = mq ? mq[0] : ''; } catch (e) { }
@@ -263,7 +266,7 @@
   }
   /* pornire: limba paginii (setată de pre.js sau de prerandare) → dicționar → aplicația */
   function boot(fn) {
-    var d = G.document, code = d.documentElement.getAttribute('lang') || 'ro'; if (!BY[code]) { code = 'ro'; d.documentElement.setAttribute('lang', 'ro'); d.documentElement.removeAttribute('dir'); }
+    var d = G.document, code = (d.documentElement.getAttribute('lang') || 'ro').split('-')[0]; if (!BY[code]) { code = 'ro'; d.documentElement.setAttribute('lang', 'ro'); d.documentElement.removeAttribute('dir'); } else d.documentElement.setAttribute('lang', BY[code].tag);
     load(code, function (ok) { if (!ok && code !== 'ro') { d.documentElement.setAttribute('lang', 'ro'); d.documentElement.removeAttribute('dir'); } fn(); });
   }
   function cur() { return S.L; }

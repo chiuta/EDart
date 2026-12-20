@@ -1,3 +1,31 @@
+# robots.txt — edart.fediverse.ro
+#
+# Politica: motoarele de căutare au acces liber la tot site-ul. Crawlerele care colectează conținut
+# pentru ANTRENAREA modelelor de inteligență artificială sunt blocate (lucrările și textele aparțin artistului).
+# NU sunt blocați: Googlebot, Bingbot și ceilalți roboți de căutare, agenții de căutare / preluare la cererea
+# utilizatorului (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot) și roboții care
+# generează previzualizările linkurilor distribuite (facebookexternalhit, meta-externalhit, Twitterbot).
+#
+# Cum se anulează blocarea de antrenare IA: șterge grupul „User-agent: … Disallow: /” de mai jos
+# (sau scoate din el doar botul dorit); fără acel grup, regulile de la „User-agent: *” se aplică tuturor.
+
 User-agent: *
 Allow: /
+
+# --- Crawlere de antrenare IA (blocate) ---
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+User-agent: meta-externalagent
+User-agent: FacebookBot
+Disallow: /
+
 Sitemap: https://edart.fediverse.ro/sitemap.xml
