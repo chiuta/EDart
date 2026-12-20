@@ -1,0 +1,70 @@
+name: Drift edart.ro
+# Compară săptămânal copia (js/data.js) cu https://edart.ro și ține UN SINGUR issue deschis cu diferențele (eticheta „drift”).
+# Nu modifică niciun fișier din depozit și nu atinge prețurile: doar raportează. Detalii: docs/drift.md.
+# Dezactivare: Actions → „Drift edart.ro” → ⋯ → Disable workflow (sau șterge acest fișier).
+on:
+  schedule:
+    - cron: '41 5 * * 1'   # luni, 05:41 UTC — minut „nepopular”, ca rularea să nu pice la ora fixă, când GitHub întârzie programările
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: drift
+  cancel-in-progress: false
+jobs:
+  verifica:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: latest
+      - name: Compară copia cu edart.ro
+        id: drift
+        run: |
+          # cod 0 = totul coincide · 1 = diferențe · 2 = originalul nu a putut fi citit/înțeles (nu se oprește pasul, se tratează mai jos)
+          # La cod 2 (ex. o pagină trecătoare de întreținere pe edart.ro) reîncerc O SINGURĂ DATĂ după 5 minute: cel mult 12 cereri în total, tot una câte una.
+          for incercare in 1 2; do
+            set +e
+            node tools/drift-check.mjs --json --md drift-raport.md > drift.json
+            cod=$?
+            set -e
+            if [ "$cod" != 2 ]; then break; fi
+            if [ "$incercare" = 1 ]; then echo "Originalul n-a putut fi citit (cod 2); reîncerc o dată peste 5 minute."; sleep 300; fi
+          done
+          echo "cod=$cod" >> "$GITHUB_OUTPUT"
+          [ -s drift-raport.md ] || printf 'Verificarea nu a produs niciun raport (cod de ieșire %s); vezi jurnalul rulării.\n' "$cod" > drift-raport.md
+          cat drift-raport.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Actualizează issue-urile
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COD: ${{ steps.drift.outputs.cod }}
+          RULARE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          T_DIF='Diferențe față de edart.ro'
+          T_ESEC='Verificarea față de edart.ro a eșuat'
+          gh label create drift --color 1d76db --description 'Copia diferă de edart.ro' 2>/dev/null || true
+          gh label create drift-eroare --color d93f0b --description 'Verificarea față de edart.ro a eșuat' 2>/dev/null || true
+          # numărul primului issue DESCHIS cu eticheta $1 și titlul exact $2 (gol dacă nu există)
+          deschis() { TITLU="$2" gh issue list --state open --label "$1" --limit 100 --json number,title --jq '[.[] | select(.title == env.TITLU) | .number] | first // empty'; }
+          nr_dif=$(deschis drift "$T_DIF")
+          nr_esec=$(deschis drift-eroare "$T_ESEC")
+          case "$COD" in
+            1)  # diferențe: UN SINGUR issue, creat sau actualizat
+              if [ -n "$nr_dif" ]; then gh issue edit "$nr_dif" --body-file drift-raport.md; echo "Issue #$nr_dif actualizat."
+              else gh issue create --title "$T_DIF" --label drift --body-file drift-raport.md; fi ;;
+            0)  # totul coincide: închid issue-ul de diferențe, cu un comentariu
+              if [ -n "$nr_dif" ]; then gh issue close "$nr_dif" --comment "Nu mai există diferențe față de edart.ro (verificat în $RULARE). Dacă apar din nou, se deschide un issue nou."; fi ;;
+            2)  # originalul n-a putut fi citit: nu închid nimic; comentez (sau deschid) issue-ul separat de eroare
+              if [ -n "$nr_esec" ]; then gh issue comment "$nr_esec" --body-file drift-raport.md
+              else gh issue create --title "$T_ESEC" --label drift-eroare --body-file drift-raport.md; fi ;;
+            *)  echo "Cod de ieșire neașteptat al verificării: '$COD' — vezi jurnalul pasului anterior." >&2; exit 1 ;;
+          esac
+          # verificarea a funcționat din nou (cod 0 sau 1): issue-ul de eroare nu mai are rost
+          if [ "$COD" != 2 ] && [ -n "$nr_esec" ]; then gh issue close "$nr_esec" --comment "Verificarea a reușit din nou ($RULARE)."; fi

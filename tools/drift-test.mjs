@@ -73,6 +73,13 @@ test('starea de referință coincide cu datele → cod 0 (diferențele cunoscute
   assert.deepEqual(r.reguli_original, { reduceri: [{ qty: 5, off: 5 }, { qty: 10, off: 10 }], bumbac: [30] });
   assert.ok(r.observatii.some(o => o.tip === 'pret_suspect'), '„5o lei” trebuie semnalat');
   assert.equal(r.observatii.filter(o => o.tip === 'ortografie').length, 2);           // Vacanta / Vacanta te asteapta (doar diacritice)
+  assert.equal(r.lucrari_original.length, 29); assert.ok(r.lucrari_original.some(w => w.slug === 'melting-ballerina' && w.serie === '2/10' && w.optiuni[0].pret === 700));
+  assert.equal(r.observatii.filter(o => o.tip === 'pret_in_text').length, 0);
+});
+
+test('un preț scris în textul paginii, în afara legendelor, este doar semnalat (observație)', async () => {
+  const r = await ruleaza(variante({ 'limitata.html': [['<div class="page-content">', '<div class="page-content"><p>Transport: 15 lei pentru comenzi mici.</p>']] }));
+  assert.equal(r.cod_iesire, 0); assert.match(r.observatii.find(o => o.tip === 'pret_in_text').mesaj, /15 lei/);
 });
 
 test('fără lista de diferențe cunoscute: exact cele două diferențe de titlu → cod 1', async () => {
@@ -118,6 +125,17 @@ test('structură schimbată: fără legende / fără <main> / legendă cu două 
   assert.equal(faraMain.cod_iesire, 2); assert.match(faraMain.erori[0].motiv, /<main>/);
   const dublu = await ruleaza(variante({ 'deschisa.html': [['Thoughts”- 20×30 cm &#8211; 140 lei', 'Thoughts”- 20×30 cm &#8211; 140 lei 130 lei']] }));
   assert.equal(dublu.cod_iesire, 2); assert.match(dublu.erori[0].motiv, /mai multe prețuri/);
+});
+
+test('pagină de întreținere în loc de pagini reale → cod 2, iar eroarea arată ce s-a primit', async () => {
+  const intretinere = '<!doctype html><html><head><title>Site în mentenanță</title><style>p{}</style></head><body><h1>Revenim în curând</h1><script>var x=1</script></body></html>';
+  const dir = variante({}); for (const f of ['home.html', 'limitata.html', 'deschisa.html', 'foto.html', 'calendare.html']) fs.writeFileSync(path.join(dir, f), intretinere);
+  const r = await ruleaza(dir);
+  assert.equal(r.cod_iesire, 2); assert.equal(r.stare, 'eroare'); assert.equal(r.erori.length, 5); assert.equal(r.rezumat.lucrari_original, 0);
+  assert.match(r.erori[0].motiv, /titlu „Site în mentenanță”/); assert.match(r.erori[0].motiv, /text: „Revenim în curând”/); assert.doesNotMatch(r.erori[0].motiv, /var x/);
+  assert.match(r.raport_md, /Erori de citire \(5\)/); assert.match(r.raport_md, /NU se poate spune că totul coincide/);
+  const d = dc.descrieRaspuns({ text: '<title>A &amp; B</title><body>x</body>', octeti: 7, tip: 'text/html; charset=UTF-8' });
+  assert.equal(d, '7 octeți, text/html, titlu „A & B”, text: „x”');
 });
 
 test('o pagină lipsește → cod 2; diferențele găsite rămân raportate (cod 1)', async () => {
@@ -200,7 +218,7 @@ test('rețea: robots.txt cu eroare de server → nu citește nimic (cod 2); făr
 
 test('rețea: eroare 500 / reîncercare după 503 / redirecționări / cerere neînțeleasă', async t => {
   const s500 = await server(OK, { '/portfolio/fotografie/': (q, r) => { r.writeHead(500); r.end('eroare'); return true; } }); t.after(() => s500.close());
-  const a = await retea(s500); assert.equal(a.cod, 2); assert.match(JSON.parse(a.stdout).erori[0].motiv, /HTTP 500/);
+  const a = await retea(s500); assert.equal(a.cod, 2); assert.match(JSON.parse(a.stdout).erori[0].motiv, /HTTP 500 \[.*text: „eroare”\]/);
   assert.equal(s500.log.filter(x => x.cale === '/portfolio/fotografie/').length, 1, '500 nu se reîncearcă');
 
   const s503 = await server(OK, { '/portfolio/fotografie/': (q, r, n) => { if (n > 1) return false; r.writeHead(503, { 'retry-after': '0' }); r.end('ocupat'); return true; } }); t.after(() => s503.close());
@@ -214,6 +232,13 @@ test('rețea: eroare 500 / reîncercare după 503 / redirecționări / cerere ne
 
   const sRed = await server(OK, { '/portfolio/calendare/': (q, r, n) => { if (n > 1) return false; r.writeHead(301, { location: '/portfolio/calendare/' }); r.end(); return true; } }); t.after(() => sRed.close());
   const e = await retea(sRed); assert.equal(e.cod, 0, e.stderr); assert.ok(JSON.parse(e.stdout).pagini.some(p => p.redirectionat));
+});
+
+test('rețea: 200 cu altă pagină (ex. verificare anti-bot) → cod 2, fără insistențe, cu descrierea răspunsului', async t => {
+  const s = await server(OK, { '/portfolio/calendare/': (q, r) => { r.writeHead(200, { 'content-type': 'text/html; charset=UTF-8' }); r.end('<html><head><title>Just a moment...</title></head><body>Verificăm browserul</body></html>'); return true; } }); t.after(() => s.close());
+  const a = await retea(s); assert.equal(a.cod, 2); const j = JSON.parse(a.stdout);
+  assert.equal(j.erori.length, 1); assert.match(j.erori[0].motiv, /HTTP 200; .*text\/html, titlu „Just a moment\.\.\.”, text: „Verificăm browserul”/);
+  assert.equal(s.log.filter(x => x.cale === '/portfolio/calendare/').length, 1, 'nu insistă');
 });
 
 test('rețea: server inaccesibil → cod 2 după o reîncercare, fără a insista', async () => {

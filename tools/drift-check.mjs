@@ -46,6 +46,12 @@ const INLINE = /<\/?(?:span|strong|b|em|i|u|a|font|small|sup|sub|mark|abbr|cite|
 export const textOf = html => clean(decodeEntities(String(html).replace(INLINE, '').replace(/<[^>]*>/g, ' ')));
 const fara = html => String(html).replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, '');
 const trimSep = s => String(s).replace(/^[\s\-–—:,;]+|[\s\-–—:,;]+$/g, '');
+/** Ce a răspuns de fapt serverul (mărime, tip, titlul paginii, începutul textului): arată dacă e o pagină de întreținere, de blocare etc. */
+export function descrieRaspuns(r) {
+  const t = String(r.text || ''), ti = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(t);
+  const titlu = ti ? textOf(ti[1]).slice(0, 80) : '', corp = textOf(fara(t).replace(/<head\b[\s\S]*?<\/head>/i, '').replace(/<title\b[\s\S]*?<\/title>/i, '')).slice(0, 100);
+  return `${r.octeti ?? t.length} octeți${r.tip ? `, ${clean(String(r.tip).split(';')[0]).slice(0, 40)}` : ''}${titlu ? `, titlu „${titlu}”` : ''}${corp ? `, text: „${corp}”` : ', fără text'}`;
+}
 
 /* ───────────────────────── numere, prețuri, dimensiuni ───────────────────────── */
 const PRET = /(?<![\w.,])(\d+(?:[.,]\d+)?)([oO]?)[ \t]*(lei|ron|euro|eur|€|usd|\$)(?![\p{L}\d])/giu;
@@ -126,7 +132,8 @@ export function citestePaginaCategorie(html) {
   }
   if (!legende) throw new EroareCitire('nicio legendă (<figcaption>) în <main> (structura paginii s-a schimbat?)');
   if (!lucrari.length && !probleme.length) throw new EroareCitire('legendele găsite nu conțin nicio lucrare cu preț (structura sau formatul s-au schimbat?)');
-  return { lucrari, ignorate, probleme, legende, text: textOf(main) };
+  const fl = textOf(main.replace(/<figcaption\b[\s\S]*?<\/figcaption>/gi, ' ')), pretText = gasestePreturi(fl).map(p => fl.slice(Math.max(0, p.index - 40), p.index + 25).trim());
+  return { lucrari, ignorate, probleme, legende, pretText, text: textOf(main) };
 }
 
 const normUrl = u => { try { const x = new URL(u, ORIGINAL); return `https://${x.host.replace(/^www\./, '')}${x.pathname.replace(/\/?$/, '/')}`; } catch { return null; } };
@@ -221,7 +228,7 @@ export function cititorRetea({ base, pauza = PAUZA_MS, log = () => {}, env = pro
         if (++salturi > MAX_REDIRECT) throw new EroareCitire('prea multe redirecționări');
         u = new URL(loc, u); continue;
       }
-      return { status: r.status, text: r.text, octeti: r.octeti, url: u.href, redirectionat: salturi > 0 };
+      return { status: r.status, text: r.text, octeti: r.octeti, tip: r.headers.get('content-type') || '', url: u.href, redirectionat: salturi > 0 };
     }
   }
   return {
@@ -358,11 +365,13 @@ export async function ruleaza(o = {}) {
   const sarite = D.categories.filter(c => !cats.includes(c)).map(c => c.id);
   const urlCat = c => normUrl(c.orig);
   const cunoscuteUrl = new Set([...sursa.matchAll(/https?:\/\/(?:www\.)?edart\.ro\/portfolio\/[a-z0-9-]+\/?/gi)].map(m => normUrl(m[0])).concat(D.categories.map(urlCat)).filter(Boolean));
-  const pagini = [], erori = [], dif = [], obs = [], textePrint = [];
-  let lucrariOriginal = 0, lucrariCopieN = 0, home = null, robotsOk = true;
+  const pagini = [], erori = [], dif = [], obs = [], textePrint = [], citite = [];
+  let lucrariOriginal = 0, lucrariCopieN = 0, printCitite = 0, home = null, robotsOk = true;
   const reguli = { reduceri: null, bumbac: null };      // regulile de preț așa cum le-am citit de pe original
   const nota = (r, nume) => pagini.push({ pagina: nume, url: r.url, status: r.status, octeti: r.octeti, ...(r.redirectionat ? { redirectionat: true } : {}) });
   const pecaz = (nume, e) => { if (!(e instanceof EroareCitire)) throw e; erori.push({ pagina: nume, motiv: e.message }); return e; };
+  // Pagina nu e cea așteptată (HTTP ≠ 200 sau structură schimbată): în eroare apare și ce am primit de fapt, ca să se poată diagnostica fără altă cerere.
+  const primit = (r, f) => { if (r.status !== 200) throw new EroareCitire(`HTTP ${r.status} [${descrieRaspuns(r)}]`); try { return f(r.text); } catch (e) { if (e instanceof EroareCitire) e.message += ` [HTTP ${r.status}; ${descrieRaspuns(r)}]`; throw e; } };
 
   log(`Verific copia față de ${o.fixture ? 'paginile salvate din ' + o.fixture : base} (${cats.length} categorii cu prețuri)…`);
   try { const r = await cititor.robots(); nota(r, 'robots.txt'); } catch (e) { pecaz('robots.txt', e); robotsOk = false; }
@@ -370,8 +379,7 @@ export async function ruleaza(o = {}) {
   if (robotsOk) {
     try {                                                    // 1) pagina principală: categorii + reduceri
       const r = await cititor.citeste(base + '/', 'home.html'); nota(r, 'pagina principală');
-      if (r.status !== 200) throw new EroareCitire(`HTTP ${r.status}`);
-      home = citestePaginaPrincipala(r.text); reguli.reduceri = home.reduceri;
+      home = primit(r, citestePaginaPrincipala); reguli.reduceri = home.reduceri;
     } catch (e) { pecaz('pagina principală', e); }
 
     const lipsa = [];                                        // categorii cu 404/410 (de confirmat cu lista de pe pagina principală)
@@ -380,12 +388,14 @@ export async function ruleaza(o = {}) {
       try {
         const r = await cititor.citeste(url, cat.id + '.html'); nota(r, `categoria „${cat.short || cat.title}”`);
         if (r.status === 404 || r.status === 410) { lipsa.push({ cat, motiv: `HTTP ${r.status}` }); continue; }
-        if (r.status !== 200) throw new EroareCitire(`HTTP ${r.status}`);
-        pag = citestePaginaCategorie(r.text);
+        pag = primit(r, citestePaginaCategorie);
       } catch (e) { pecaz(`categoria „${cat.short || cat.title}”`, e); continue; }
       for (const p of pag.probleme) erori.push({ pagina: `categoria „${cat.short || cat.title}”`, motiv: p });
+      for (const t of pag.pretText) obs.push({ tip: 'pret_in_text', categorie: cat.id, mesaj: `${cat.short || cat.title}: apare un preț în textul paginii, în afara legendelor lucrărilor (neverificat): „…${t}…”` });
       for (const ig of pag.ignorate) obs.push({ tip: 'legenda_ignorata', categorie: cat.id, mesaj: `${cat.short || cat.title}: legendă fără preț, ignorată — „${ig.brut.slice(0, 100)}”` });
       const copie = lucrariCopie(D, cat); lucrariOriginal += pag.lucrari.length; lucrariCopieN += copie.length;
+      for (const w of pag.lucrari) citite.push({ categorie: cat.id, titlu: w.titlu, slug: w.slug, ...(w.serie ? { serie: w.serie } : {}), optiuni: w.optiuni.map(({ eticheta, dims, pret, moneda }) => ({ eticheta, dims, pret, moneda })) });
+      if (cat.kind !== 'simple') printCitite++;
       if (cat.kind !== 'simple' || /bumbac/i.test(pag.text)) textePrint.push(pag.text);
       const c = comparaCategorie(cat, pag.lucrari, copie, url); dif.push(...c.dif); obs.push(...c.obs);
     }
@@ -406,9 +416,11 @@ export async function ruleaza(o = {}) {
       }
     }
     if (textePrint.length && D.site && D.site.cottonExtra != null) {   // supliment bumbac (din textele categoriilor cu tablouri/fotografii)
-      const copieP = Math.round(D.site.cottonExtra * 100), gasite = [...new Set(textePrint.flatMap(procenteBumbac))]; reguli.bumbac = gasite;
+      const copieP = Math.round(D.site.cottonExtra * 100), gasite = [...new Set(textePrint.flatMap(procenteBumbac))];
+      const toate = printCitite >= cats.filter(c => c.kind !== 'simple').length;   // „nu mai apare” se spune doar dacă am citit toate paginile care îl au
+      if (gasite.length || toate) reguli.bumbac = gasite;
       const rb = x => ({ tip: 'bumbac', categorie: 'reguli', categorie_titlu: 'Reguli de preț', lucrare: 'bumbac', titlu: 'Pânză de bumbac', original: x, copie: `+${copieP}%`, pagina: base + '/' });
-      if (!gasite.length) dif.push(rb('procentul pentru bumbac nu mai apare în textele originalului'));
+      if (!gasite.length) { if (toate) dif.push(rb('procentul pentru bumbac nu mai apare în textele originalului')); }
       else for (const p of gasite) if (p !== copieP) dif.push(rb(`+${p}%`));
     }
   }
@@ -421,7 +433,7 @@ export async function ruleaza(o = {}) {
     versiune: 1, verificat_la: (o.acum || new Date()).toISOString(), sursa: o.fixture ? `fixture:${o.fixture}` : base + '/', user_agent: o.fixture ? null : UA,
     cereri: cititor.cereri, pauza_ms: cititor.pauza, cod_iesire: cod, stare: cod === 1 ? 'diferente' : cod === 2 ? 'eroare' : 'identic', incomplet: erori.length > 0,
     categorii_verificate: cats.map(c => c.id), categorii_sarite: sarite, categorii_dezactivate: OFF,
-    rezumat, reguli_original: reguli, pagini, diferente: noi.map(d => ({ ...d, cunoscuta_ca: cunoscutaCa(d) })), cunoscute, observatii: obs, erori,
+    rezumat, reguli_original: reguli, lucrari_original: citite, pagini, diferente: noi.map(d => ({ ...d, cunoscuta_ca: cunoscutaCa(d) })), cunoscute, observatii: obs, erori,
   };
   res.raport_md = formatMd(res);
   return res;
@@ -430,7 +442,7 @@ export async function ruleaza(o = {}) {
 /** Rezultat pentru o eroare neașteptată / de configurare (cod 2). */
 export function rezultatEroare(e, o = {}) {
   const motiv = e instanceof EroareCitire ? e.message : `eroare internă: ${e && e.message || e}`;
-  const res = { versiune: 1, verificat_la: new Date().toISOString(), sursa: o.fixture ? `fixture:${o.fixture}` : (o.base || ORIGINAL) + '/', user_agent: UA, cereri: 0, pauza_ms: PAUZA_MS, cod_iesire: 2, stare: 'eroare', incomplet: true, categorii_verificate: [], categorii_sarite: [], categorii_dezactivate: [], rezumat: { diferente: 0, cunoscute: 0, observatii: 0, erori: 1, lucrari_original: 0, lucrari_copie: 0 }, reguli_original: { reduceri: null, bumbac: null }, pagini: [], diferente: [], cunoscute: [], observatii: [], erori: [{ pagina: '—', motiv }] };
+  const res = { versiune: 1, verificat_la: new Date().toISOString(), sursa: o.fixture ? `fixture:${o.fixture}` : (o.base || ORIGINAL) + '/', user_agent: UA, cereri: 0, pauza_ms: PAUZA_MS, cod_iesire: 2, stare: 'eroare', incomplet: true, categorii_verificate: [], categorii_sarite: [], categorii_dezactivate: [], rezumat: { diferente: 0, cunoscute: 0, observatii: 0, erori: 1, lucrari_original: 0, lucrari_copie: 0 }, reguli_original: { reduceri: null, bumbac: null }, lucrari_original: [], pagini: [], diferente: [], cunoscute: [], observatii: [], erori: [{ pagina: '—', motiv }] };
   res.raport_md = formatMd(res); return res;
 }
 
@@ -475,13 +487,13 @@ export function formatMd(res) {
     L.push('');
   };
   if (res.diferente.length) { L.push(`### Diferențe noi (${res.diferente.length})`, ''); tabel(res.diferente, false); }
-  if (res.erori.length) { L.push(`### Erori de citire (${res.erori.length})`, '', 'Verificarea este incompletă: nu se poate spune că totul coincide.', ''); res.erori.forEach(e => L.push(`- ${mdEsc(e.pagina, 80)}: ${mdEsc(e.motiv, 300)}`)); L.push(''); }
+  if (res.erori.length) { L.push(`### Erori de citire (${res.erori.length})`, '', 'Verificarea este incompletă: nu se poate spune că totul coincide.', ''); res.erori.forEach(e => L.push(`- ${mdEsc(e.pagina, 80)}: ${mdEsc(e.motiv, 420)}`)); L.push(''); }
   if (res.cunoscute.length) { L.push(`### Diferențe cunoscute (${res.cunoscute.length})`, '', 'Recunoscute în `tools/drift-known.json`; nu schimbă rezultatul.', ''); tabel(res.cunoscute, true); }
   if (res.observatii.length) { L.push(`### Observații (${res.observatii.length})`, ''); res.observatii.forEach(x => L.push(`- ${mdEsc(x.mesaj, 300)}`)); L.push(''); }
   if (res.diferente.length) {
     L.push('### Ce urmează', '', '1. Verifică cu artistul ce este corect (prețuri, titluri, lucrări). Nimic nu s-a modificat automat.',
       '2. Dacă originalul s-a schimbat: actualizează `js/data.js` (și, la nevoie, textele traduse).',
-      '3. Dacă diferența este intenționată: adaug-o în `tools/drift-known.json` (intrările de mai jos sunt gata de lipit, cu „motiv” de completat).',
+      '3. Dacă diferența este intenționată: adaug-o în lista `cunoscute` din `tools/drift-known.json` (intrările de mai jos sunt gata de lipit; completează „motiv”).',
       '4. Issue-ul se închide singur la prima verificare fără diferențe noi. Detalii: `docs/drift.md`.', '',
       '<details><summary>Intrări gata de lipit în <code>tools/drift-known.json</code></summary>', '', '```json', JSON.stringify(res.diferente.map(d => d.cunoscuta_ca), null, 2).replace(/`/g, "'"), '```', '', '</details>', '');
   }
