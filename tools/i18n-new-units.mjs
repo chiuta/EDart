@@ -143,7 +143,7 @@ else {
   if (dynCalls.length) log(`  ${dynCalls.length} apeluri T()/TX() cu text dinamic nu pot fi verificate static (acoperite de colectarea din pagini/SPA)` + (VERBOSE ? ':\n' + dynCalls.map(c => `    ${c.file}:${c.line}  ${c.snippet}`).join('\n') : ' (vezi cu -v)'));
   log(`\nUNITĂȚI NOI: ${news.length}` + (news.length ? ' — apar în cod/pagini, dar nu au nicio traducere (în celelalte limbi ar apărea în română):' : ' — toate textele din surse sunt în inventar.'));
   news.forEach((u, i) => { const pr = pairs.find(p => p.n.id === u.id); log(`  + ${sh(u.k, 150)}\n      g=${u.g}  G=${u.G}  surse: ${u.src.join('+')}${u.sites.length ? '  cod: ' + [...new Set(u.sites)].join(', ') : ''}${pr ? '  ⟵ pare corectura unității #' + (byId.get(pr.o.id) || pr.o.N) : ''}`); });
-  log(`\nUNITĂȚI ORFANE: ${orphans.length}` + (orphans.length ? ' — în inventar, dar textul nu mai există în nicio sursă (modificat sau șters); traducerile lor nu se mai folosesc:' : ''));
+  log(`\nUNITĂȚI ORFANE: ${orphans.length}` + (orphans.length ? ' — în inventar, dar textul nu mai există în nicio sursă (modificat sau șters); traducerile lor nu se mai folosesc' + (flag('--no-spa') ? ' (fără SPA, lista poate include și texte compuse la rulare sau văzute doar în aplicație):' : ':') : ''));
   orphans.forEach(u => log(`  − #${u.N} ${sh(u.k, 150)}  (g=${u.g})`));
   if (stillThere.length) log(`\n(${stillThere.length} unități din inventar n-au fost întâlnite în această rulare, dar textul lor există în cod: categorii dezactivate (EDART_OFF), stări condiționale — nu sunt orfane${VERBOSE ? ':' : '; vezi cu -v'})`);
   if (VERBOSE) stillThere.forEach(u => log(`    · #${u.N} ${sh(u.k, 100)}  (g=${u.g})`));
