@@ -52,7 +52,20 @@ await go('#/blog/' + D.posts[0], 1500); const rd = p.locator('[data-read]').firs
 const ps = p.locator('#pgShare'); if (await ps.count()) { await ps.click().catch(() => { }); await wait(200); }
 // căutare, aspect, limbă, actualizări
 for (const q of ['a', 'balerin', 'zzzzzzz', 'cana']) { await T(() => p.locator('#btnSearch').click()); await T(() => p.locator('#q').fill(q)); await wait(250); await p.keyboard.press('Escape'); }
-await T(() => p.locator('#btnAspect').click()); await wait(200); const rb = p.locator('#btnRefresh'); if (await rb.count()) { await T(() => rb.click()); await wait(800); } await p.keyboard.press('Escape');
+await T(() => p.locator('#btnAspect').click()); await wait(400); const rb = p.locator('#btnRefresh');
+/* verificarea de actualizări are trei rezultate cu mesaje diferite (toast): „Ești la zi.” (prima verificare), „Există o versiune nouă …” + „Reîncarcă” (un fișier s-a schimbat),
+   „Nu pot verifica acum …” (cerere eșuată). Reîmprospătarea automată se oprește întâi: altfel pagina s-ar reîncărca la a doua verificare și colectarea s-ar pierde. */
+if (await rb.count()) {
+  const oa = p.locator('#optAuto'); if (await oa.count()) await T(() => oa.uncheck());
+  await T(() => rb.click()); await wait(1200);
+  await p.route('**/js/data.js*', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '/* schimbat */' }));
+  await T(() => rb.click()); await wait(1200); await p.unroute('**/js/data.js*');
+  await p.route('**/css/style.css*', r => r.abort());
+  await T(() => rb.click()); await wait(1200); await p.unroute('**/css/style.css*');
+}
+await p.keyboard.press('Escape');
+/* modul de editare al proprietarului (#/social/edit): bara, butoanele „Ascunde / Ascunsă”, copierea listei (în browserul fără clipboard apare prompt()) */
+await go('#/social/edit', 1800); { const hb = p.locator('[data-hide]').first(); if (await hb.count()) { await T(() => hb.click()); await wait(150); await T(() => hb.click()); await wait(150); } const hc = p.locator('#hidCopy'); if (await hc.count()) { await T(() => hc.click()); await wait(500); } }
 await T(() => p.locator('#btnLang').click()); await wait(200); await p.keyboard.press('Escape');
 // meniu mobil
 await p.setViewportSize({ width: 390, height: 800 }); await go('#/', 600); await T(() => p.locator('#btnMenu').click()); await wait(200);

@@ -21,7 +21,7 @@ window.I18N.boot(function () {
   var cart = load('cart', []).filter(function (l) { return l && itemOf(l.id); }); /* lucrările din secțiunile dezactivate temporar (window.EDART_OFF) ies din coș */
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function lei(n) { return n == null ? 'preț la cerere' : n.toLocaleString('ro-RO') + ' lei'; }
+  function lei(n) { return n == null ? TX('preț la cerere') : n.toLocaleString('ro-RO') + ' lei'; }
   function applyPrefs() {
     root.dataset.theme = prefs.theme; root.dataset.font = prefs.font; root.dataset.motion = prefs.motion ? 'on' : 'off'; root.dataset.hero = heroOn() ? 'on' : 'off';
     root.style.setProperty('--fs', prefs.fs);
@@ -319,8 +319,8 @@ window.I18N.boot(function () {
     var tot = 0;
     h += '<table><thead><tr><th>Lucrare</th><th>Variantă</th><th>Cant.</th><th>Total</th><th><span class="vh">Acțiuni</span></th></tr></thead><tbody>' + cart.map(function (l, i) {
       var it = itemOf(l.id); if (!it) return ''; var t = lineTotal(unit(it, l.oi, l.cotton), l.q); if (t != null) tot += t;
-      return '<tr><td>' + esc(it.title) + '</td><td>' + esc(it.options[l.oi].l) + (l.cotton ? ' · bumbac' : '') + (l.extra ? '<br><small>' + esc(l.extra) + '</small>' : '') + '</td><td><input type="number" min="1" value="' + l.q + '" data-q="' + i + '" style="width:5rem" aria-label="Cantitate"></td><td>' + (t == null ? 'la cerere' : lei(t)) + (disc(l.q) ? ' <small>(-' + disc(l.q) + '%)</small>' : '') + '</td><td><button class="chip" data-del="' + i + '" aria-label="Șterge">✕</button></td></tr>';
-    }).join('') + '</tbody></table><p class="sum">Total estimat: ' + lei(tot) + '</p><p class="mut">Estimare orientativă; livrarea și eventualele personalizări se stabilesc cu artistul. Reduceri: 5 buc. = 5%, 10 buc. = 10%.</p><div class="cta"><button type="button" class="btn pri" id="mailCart">Trimite prin e-mail</button><button type="button" class="btn" id="copyCart">Copiază textul</button><button type="button" class="btn" id="clearCart">Golește</button></div><p class="mut" id="cartStat" role="status" aria-live="polite"></p><textarea class="fulltxt" id="cartFull" rows="10" readonly hidden aria-label="Textul complet, pentru copiere manuală"></textarea></div></section>';
+      return '<tr><td>' + esc(it.title) + '</td><td>' + esc(it.options[l.oi].l) + (l.cotton ? ' · bumbac' : '') + (l.extra ? '<br><small>' + esc(l.extra) + '</small>' : '') + '</td><td><input type="number" min="1" value="' + l.q + '" data-q="' + i + '" style="width:5rem" aria-label="Cantitate"></td><td>' + (t == null ? TX('la cerere') : lei(t)) + (disc(l.q) ? ' <small>(-' + disc(l.q) + '%)</small>' : '') + '</td><td><button class="chip" data-del="' + i + '" aria-label="Șterge">✕</button></td></tr>';
+    }).join('') + '</tbody></table><p class="sum">Total estimat: ' + lei(tot) + '</p><p class="mut">Estimare orientativă; livrarea și eventualele personalizări se stabilesc cu artistul. Reduceri: 5 buc. = 5%, 10 buc. = 10%.</p><p class="mut">Mesajul către artist este scris în română; îl poți modifica înainte de a-l trimite.</p><div class="cta"><button type="button" class="btn pri" id="mailCart">Trimite prin e-mail</button><button type="button" class="btn" id="copyCart">Copiază textul</button><button type="button" class="btn" id="clearCart">Golește</button></div><p class="mut" id="cartStat" role="status" aria-live="polite"></p><textarea class="fulltxt" id="cartFull" rows="10" readonly hidden aria-label="Textul complet, pentru copiere manuală"></textarea></div></section>';
     return h;
   }
 
@@ -843,7 +843,7 @@ window.I18N.boot(function () {
     var hb = e.target.closest && e.target.closest('[data-hide]');
     if (hb) { var id = hb.dataset.hide, a; try { a = JSON.parse(localStorage.getItem('edart.hide') || '[]'); } catch (x) { a = []; } var k = a.indexOf(id); if (k > -1) a.splice(k, 1); else a.push(id); localStorage.setItem('edart.hide', JSON.stringify(a)); var on = a.indexOf(id) > -1 || (window.EDART_HIDDEN || []).indexOf(id) > -1; hb.setAttribute('aria-pressed', on); hb.textContent = on ? 'Ascunsă — arată' : 'Ascunde'; hb.closest('.card').classList.toggle('ishid', on); var n = $('#hidN'); if (n) n.textContent = Object.keys(hideSet()).length; return; }
     var hc = e.target.closest && e.target.closest('#hidCopy');
-    if (hc) { var txt = 'window.EDART_HIDDEN=' + JSON.stringify(Object.keys(hideSet())) + ';'; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Lista a fost copiată. Trimite-o pentru a ascunde postările definitiv.'); }, function () { prompt('Copiază lista:', txt); }); return; }
+    if (hc) { var txt = 'window.EDART_HIDDEN=' + JSON.stringify(Object.keys(hideSet())) + ';'; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('Lista a fost copiată. Trimite-o pentru a ascunde postările definitiv.'); }, function () { prompt(TX('Copiază lista:'), txt); }); return; }
     var spb = e.target.closest && e.target.closest('[data-sharep]'); if (spb) { sharePage('artED', ORIGIN + '/social/p/' + spb.dataset.sharep + '/', spb); return; }
     var pgb = e.target.closest && e.target.closest('#pgShare'); if (pgb) { sharePage(document.title, staticUrl(), pgb); return; }
     var g = e.target.closest && e.target.closest('.gimg');

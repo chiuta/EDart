@@ -199,7 +199,11 @@ export function codeFiles() {
   return fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js') && !['i18n.js', 'social.js'].includes(f)).map(f => 'js/' + f)
     .filter(f => /\bTX?\s*\(/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
 }
-/* apelurile T(...) / TX(...) / x.T(...) din fișiere: [{ file, line, name, nargs, strings:[…], dyn }] */
+/* Funcții din js/app.js care trec un argument prin TX() înainte de a-l afișa: apelul lor primește deci tot text traductibil, ca un apel T().
+   { nume: [pozițiile argumentelor traduse] } — toast(mesaj, text-buton), xlMake(după, indiciu, fel). Dacă adaugi o astfel de funcție, trece-o aici,
+   altfel literalele de la apelurile ei nu sunt prinse nici de verificarea statică (au fost, pentru „Ești la zi.”, în română în toate limbile). */
+export const T_WRAPPERS = { toast: [0, 1], xlMake: [1] };
+/* apelurile T(...) / TX(...) / x.T(...) (și cele către T_WRAPPERS) din fișiere: [{ file, line, name, nargs, strings:[…], dyn }] */
 export function scanCalls(acorn, files = codeFiles()) {
   const calls = [];
   for (const file of files) {
@@ -209,9 +213,18 @@ export function scanCalls(acorn, files = codeFiles()) {
     walkAst(ast, n => {
       if (n.type !== 'CallExpression' || !n.arguments.length) return;
       const c = n.callee, name = c.type === 'Identifier' ? c.name : (c.type === 'MemberExpression' && !c.computed && c.property.name) || '';
+      const snippet = text.slice(n.start, Math.min(n.end, n.start + 90)).replace(/\s+/g, ' '), line = n.loc.start.line;
+      if (Object.prototype.hasOwnProperty.call(T_WRAPPERS, name) && c.type === 'Identifier') {
+        for (const i of T_WRAPPERS[name]) {
+          const a = n.arguments[i]; if (!a) continue;
+          const r = constStrings(a); if (!r.dyn && r.s.every(x => !x.trim())) continue;   /* '' / lipsă: nimic de tradus */
+          calls.push({ file, line, name, nargs: 0, strings: r.s.filter(x => x.trim()), dyn: r.dyn, snippet });
+        }
+        return;
+      }
       if (name !== 'TX' && name !== 'T') return;
       const r = constStrings(n.arguments[0]);
-      calls.push({ file, line: n.loc.start.line, name, nargs: n.arguments.length - 1, strings: r.s, dyn: r.dyn, snippet: text.slice(n.start, Math.min(n.end, n.start + 90)).replace(/\s+/g, ' ') });
+      calls.push({ file, line, name, nargs: n.arguments.length - 1, strings: r.s, dyn: r.dyn, snippet });
     });
   }
   return calls;

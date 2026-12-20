@@ -1,79 +1,95 @@
 [
  {
-  "t": "Artist vizual",
-  "g": "#/",
+  "t": "Mod editare",
+  "g": "#/social/edit",
   "G": "interfata"
  },
  {
-  "t": "director de imagine",
-  "g": "#/",
+  "t": "<1>Mod editare</1> ·",
+  "k": "<1>Mod editare</1> ·",
+  "g": "#/social/edit",
   "G": "interfata"
  },
  {
-  "t": "formator IA",
-  "g": "#/",
+  "t": "<1>{0}</1> postări ascunse",
+  "k": "<1>{0}</1> postări ascunse",
+  "g": "#/social/edit",
   "G": "interfata"
  },
  {
-  "t": "Vezi portofoliul",
-  "g": "#/",
+  "t": "Copiază lista de ascunse",
+  "g": "#/social/edit",
   "G": "interfata"
  },
  {
-  "t": "Cursuri IA",
-  "g": "#/",
+  "t": "Ieși din editare",
+  "g": "#/social/edit",
   "G": "interfata"
  },
  {
-  "t": "lucrări și modele",
-  "g": "#/",
+  "t": "Ascunde",
+  "g": "#/social/edit",
   "G": "interfata"
  },
  {
-  "t": "categorii de produse",
-  "g": "#/",
+  "t": "Copiază lista:",
+  "g": "#/social/edit",
   "G": "interfata"
  },
  {
-  "t": "expoziții personale în 1",
-  "g": "#/",
+  "t": "Mesajul către artist este scris în română; îl poți modifica înainte de a-l trimite.",
+  "g": "#/cerere",
   "G": "interfata"
  },
  {
-  "t": "premii",
-  "g": "#/",
+  "t": "preț la cerere",
+  "g": "code",
   "G": "interfata"
  },
  {
-  "t": "Semnează <1>artED</1>.",
-  "k": "Semnează <1>artED</1>.",
-  "g": "#/",
+  "t": "Ești la zi.",
+  "g": "code",
   "G": "interfata"
  },
  {
-  "t": "1 lucrări",
-  "g": "#/",
+  "t": "Există o versiune nouă a site-ului.",
+  "g": "code",
   "G": "interfata"
  },
  {
-  "t": "modele",
-  "g": "#/",
+  "t": "Reîncarcă",
+  "g": "code",
   "G": "interfata"
  },
  {
-  "t": "cursuri și ateliere",
-  "g": "#/",
+  "t": "Nu pot verifica acum (fără conexiune sau versiune într-un singur fișier).",
+  "g": "code",
   "G": "interfata"
  },
  {
-  "t": "Calculatorul de mai jos folosește aceleași reguli ca <1>cererea de ofertă</1>.",
-  "k": "Calculatorul de mai jos folosește aceleași reguli ca <1>cererea de ofertă</1>.",
-  "g": "#/",
+  "t": "Lista a fost copiată. Trimite-o pentru a ascunde postările definitiv.",
+  "g": "code",
   "G": "interfata"
  },
  {
-  "t": "Arta lui Eugen Demetercă — tablouri în serie limitată și deschisă, fotografii, calendare și cursuri de grafică asistată de IA.",
-  "g": "#/",
+  "t": "{0} găsite",
+  "k": "{0} găsite",
+  "g": "#/calitate",
+  "G": "interfata"
+ },
+ {
+  "t": "Rezumat pe scurt al articolului; textul integral, cu toate ilustrațiile, este pe site-ul original.",
+  "g": "#/blog",
+  "G": "interfata"
+ },
+ {
+  "t": "Ascunsă",
+  "g": "#/social/edit",
+  "G": "interfata"
+ },
+ {
+  "t": "arată",
+  "g": "#/social/edit",
   "G": "interfata"
  }
 ]
