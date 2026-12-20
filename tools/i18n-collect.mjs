@@ -15,6 +15,12 @@ const go = async (h, ms = 500) => { await mark(); cur = h; await p.goto(base + h
 await go('#/', 900);
 const D = await p.evaluate(() => ({ cats: window.EDART.categories.map(c => c.id), items: window.EDART.items.map(i => ({ id: i.id, cat: i.cat, cc: !!i.canvasChoice })), posts: window.EDART.posts.map(x => x.id) }));
 for (let y = 0; y < 6; y++) { await p.evaluate(() => window.scrollBy(0, 1200)); await wait(250); }
+/* teme alternative (galerie, hârtie, contrast): prima pagină are alt hero (pageHome în loc de pageHomeAtelier). Tema se schimbă fără reîncărcare, ca înregistrarea să rămână. */
+await go('#/portofoliu', 400);
+await p.evaluate(() => { document.documentElement.dataset.theme = 'galerie'; });
+await go('#/', 900); for (let y = 0; y < 6; y++) { await p.evaluate(() => window.scrollBy(0, 1200)); await wait(250); }
+await go('#/portofoliu', 400);
+await p.evaluate(() => { document.documentElement.dataset.theme = 'atelier'; });
 for (const h of ['#/portofoliu', ...D.cats.map(c => '#/portofoliu/' + c), '#/cursuri', '#/blog', ...D.posts.map(x => '#/blog/' + x), '#/despre', '#/contact', '#/legal', '#/nu-exista']) { await go(h, 700); for (let y = 0; y < 3; y++) { await p.evaluate(() => window.scrollBy(0, 1500)); await wait(120); } }
 await go('#/calitate', 1700);
 for (const h of ['#/social', '#/social/facebook', '#/social/instagram', '#/social/youtube']) { await go(h, 2200); for (let y = 0; y < 3; y++) { await p.evaluate(() => window.scrollBy(0, 2500)); await wait(250); } const mb = p.locator('#moreSoc'); if (await mb.count()) await mb.click().catch(() => { }); await wait(200); }

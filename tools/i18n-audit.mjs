@@ -1,8 +1,9 @@
 // Audit de traducere: parcurge rutele în fiecare limbă și caută text rămas în română (sau în limba originală a conținutului)
 // în afara locurilor în care originalul este intenționat (data-notr, lang="ro").
-// Rulare: node tools/i18n-audit.mjs [coduri,separate,prin,virgulă|all] [http://127.0.0.1:8791/] [--social]   (rezultat: /tmp/i18n-audit.json + rezumat)
+// Rulare: node tools/i18n-audit.mjs [coduri,separate,prin,virgulă|all] [http://127.0.0.1:8791/] [--social] [--theme=galerie|hartie|contrast]   (rezultat: /tmp/i18n-audit.json + rezumat)
 import fs from 'node:fs'; import { chromium } from './pw.mjs';
 const args = process.argv.slice(2).filter(a => !a.startsWith('--')), flags = process.argv.slice(2).filter(a => a.startsWith('--'));
+const THEME = (flags.find(f => f.startsWith('--theme=')) || '').slice(8) || null; /* --theme=galerie|hartie|contrast: aceeași verificare cu o altă temă (prima pagină din aplicație are alt hero) */
 const ALL = 'en,fr,it,es,pt,de,hu,uk,ru,bg,sr,mk,pl,cs,sk,hr,sq,el,hy,tr,crh,rmy,rue,yi,eo,la,ja,ko,zh'.split(',');
 const langs = !args[0] || args[0] === 'all' ? ALL : args[0].split(',');
 const base = (args[1] || 'http://127.0.0.1:8791/').replace(/\/?$/, '/');
@@ -42,7 +43,7 @@ function roScore(t, L) {
 }
 for (const L of langs) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
-  await ctx.addInitScript(l => { try { localStorage.setItem('edart.lang', JSON.stringify(l)); localStorage.setItem('edart.lgsug', '1'); } catch (e) { } }, L);
+  await ctx.addInitScript(([l, th]) => { try { localStorage.setItem('edart.lang', JSON.stringify(l)); localStorage.setItem('edart.lgsug', '1'); if (th) localStorage.setItem('edart.theme', JSON.stringify(th)); } catch (e) { } }, [L, THEME]);
   const p = await ctx.newPage(); p.setDefaultTimeout(5000); const errs = []; p.on('pageerror', e => errs.push(e.message));
   const rows = [];
   const visit = async (r, label) => {
