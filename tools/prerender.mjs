@@ -97,13 +97,59 @@ function page(rel, o) {
 const crumbs = (...a) => '<div class="crumbs">' + a.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : esc(t)).join(' › ') + '</div>';
 const price = it => isFinite(minP(it)) ? `de la ${minP(it)} lei` : '';
 const itemImg = it => it.img || cat(it.cat)?.cover || null;
-const card = it => `<article class="card"><a href="lucrare/${slug(it)}/">${itemImg(it) ? `<img src="${esc(itemImg(it))}" alt="${esc(it.title)}" loading="lazy" decoding="async">` : ''}</a><div class="tx"><h2 class="h3"><a href="lucrare/${slug(it)}/">${esc(it.title)}</a></h2><p class="mut">${esc(it.size || '')} ${price(it) ? '· ' + price(it) : ''}</p></div></article>`;
+/* ---------- imagini ----------
+   Cardurile folosesc miniaturile WebP din media/t (640 px) și media/t2 (420 px), la fel ca aplicația (js/app.js → img()), cu dimensiuni declarate
+   (fără salt de layout); imaginea principală din paginile de detaliu rămâne originalul, dar cu dimensiuni. Prima imagine vizibilă a paginii se
+   încarcă imediat și cu prioritate (LCP), restul sunt leneșe. Dimensiunile se citesc din antetul fișierelor (fără dependențe). */
+const HDRB = Buffer.alloc(262144), SIZES = {};
+function imgSize(rel) {
+  if (rel in SIZES) return SIZES[rel];
+  let r = null;
+  try {
+    const fd = fs.openSync(rel, 'r'), n = fs.readSync(fd, HDRB, 0, HDRB.length, 0); fs.closeSync(fd); const b = HDRB;
+    if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+      const k = b.toString('latin1', 12, 16);
+      if (k === 'VP8 ') r = [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+      else if (k === 'VP8L') { const v = b.readUInt32LE(21); r = [(v & 0x3fff) + 1, ((v >>> 14) & 0x3fff) + 1]; }
+      else if (k === 'VP8X') r = [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    } else if (b[0] === 0x89 && b.toString('latin1', 1, 4) === 'PNG') r = [b.readUInt32BE(16), b.readUInt32BE(20)];
+    else if (b[0] === 0xff && b[1] === 0xd8) {
+      for (let i = 2; i + 9 < n;) {
+        if (b[i] !== 0xff || b[i + 1] === 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m === 0x01 || (m >= 0xd0 && m <= 0xd8)) { i += 2; continue; }
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) { r = [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; break; }
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch (e) { }
+  return SIZES[rel] = (r && r[0] > 0 && r[1] > 0) ? r : null;
+}
+/* media/2025/01/x.jpg → miniaturile media/t/2025/01/x.jpg.webp (640 px) și media/t2/2025/01/x.jpg.webp (420 px), dacă există */
+function thumbOf(src) {
+  const m = /^media\/(20\d\d)\/(.+)$/.exec(src || ''); if (!m) return null;
+  const t = `media/t/${m[1]}/${m[2]}.webp`, t2 = `media/t2/${m[1]}/${m[2]}.webp`;
+  return fs.existsSync(t) ? { t, t2: fs.existsSync(t2) ? t2 : null } : null;
+}
+/* lățimea reală a cardurilor din .grid (coloane minmax(250px,1fr), vezi css/style.css) la 1, 2, 3 sau 4 coloane */
+const GRID_SIZES = '(min-width:1051px) 280px, (min-width:784px) 33vw, (min-width:518px) 50vw, 100vw';
+function gridImg(src, alt, hi) {
+  const th = thumbOf(src), u = th ? th.t : src, d = imgSize(u), d2 = th && th.t2 ? imgSize(th.t2) : null;
+  const set = d && d2 && d2[0] < d[0] ? ` srcset="${esc(th.t2)} ${d2[0]}w, ${esc(u)} ${d[0]}w" sizes="${GRID_SIZES}"` : '';
+  return `<img src="${esc(u)}"${set}${d ? ` width="${d[0]}" height="${d[1]}"` : ''} alt="${esc(alt)}" ${hi ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+/* imaginea principală a unei pagini (original): dimensiuni declarate; lățimea afișată = min(dimensiunea reală, lățimea paginii, 75vh × raport), ca înainte, dar rezervată din start */
+function mainImg(src, alt) {
+  const d = imgSize(src);
+  return `<img src="${esc(src)}"${d ? ` width="${d[0]}" height="${d[1]}"` : ''} alt="${esc(alt)}" style="max-width:100%;max-height:75vh;${d ? `width:min(${d[0]}px,100%,calc(75vh*${(d[0] / d[1]).toFixed(4)}))` : 'width:auto'};height:auto" loading="eager" fetchpriority="high" decoding="async">`;
+}
+const card = (it, hi) => `<article class="card"><a href="lucrare/${slug(it)}/">${itemImg(it) ? gridImg(itemImg(it), it.title, hi) : ''}</a><div class="tx"><h2 class="h3"><a href="lucrare/${slug(it)}/">${esc(it.title)}</a></h2><p class="mut">${esc(it.size || '')} ${price(it) ? '· ' + price(it) : ''}</p></div></article>`;
 
 function gen() {
 // Portofoliu
 page('portofoliu/', {
   title: 'Portofoliu — artED', desc: 'Tablouri în serie limitată și deschisă, fotografii, căni, tricouri, ceasuri și calendare cu lucrări de Eugen Demetercă.', img: cat('limitata')?.cover, pri: '0.9',
-  body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Portofoliu'])}<h1>Portofoliu</h1>` + D.categories.filter(c => c.kind !== 'page').map(c => `<h2 class="h3">${esc(c.title)}</h2><p>${esc(c.desc)}</p><div class="grid">${D.items.filter(i => i.cat === c.id).map(card).join('')}</div>`).join('') + `<p><a class="btn" href="#/portofoliu">Deschide portofoliul interactiv</a></p></div></section>`
+  body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Portofoliu'])}<h1>Portofoliu</h1>` + D.categories.filter(c => c.kind !== 'page').map((c, ci) => `<h2 class="h3">${esc(c.title)}</h2><p>${esc(c.desc)}</p><div class="grid">${D.items.filter(i => i.cat === c.id).map((i2, k) => card(i2, !ci && !k)).join('')}</div>`).join('') + `<p><a class="btn" href="#/portofoliu">Deschide portofoliul interactiv</a></p></div></section>`
 });
 // Lucrări
 for (const it of D.items) {
@@ -112,13 +158,13 @@ for (const it of D.items) {
   if (isFinite(lo)) ld.offers = { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: lo, highPrice: Math.max(...it.options.map(o => o.p)), offerCount: it.options.length, availability: 'https://schema.org/InStock', url: U('lucrare/' + slug(it) + '/') };
   page(`lucrare/${slug(it)}/`, {
     type: 'product', title: `${it.title} — ${c?.short || 'Lucrare'} — artED`, desc: `${it.title}${it.size ? ' · ' + it.size : ''} — ${c?.short || ''} de Eugen Demetercă${isFinite(lo) ? ', ' + price(it) : ''}.`, img: itemImg(it), ld,
-    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Portofoliu', 'portofoliu/'], [it.title])}<h1>${esc(it.title)}</h1>${itemImg(it) ? `<p><img src="${esc(itemImg(it))}" alt="${esc(it.title)}" style="max-width:100%;max-height:75vh;width:auto;height:auto"></p>` : ''}<p class="mut">${esc(c?.title || '')}${it.series ? ' · ex. ' + esc(it.series) : ''}</p><p>${esc(c?.desc || '')}</p><h2 class="h3">Variante și prețuri</h2><ul>${(it.options || []).map(o => `<li>${esc(o.l)}${o.p ? ` — ${o.p} lei` : ''}</li>`).join('')}</ul>${it.extras ? `<p>${esc(it.extras)}</p>` : ''}<p><a class="btn" href="#/portofoliu/${it.cat}">Alege și cere ofertă</a> <a class="btn" href="portofoliu/">Tot portofoliul</a></p></div></section>`
+    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Portofoliu', 'portofoliu/'], [it.title])}<h1>${esc(it.title)}</h1>${itemImg(it) ? `<p>${mainImg(itemImg(it), it.title)}</p>` : ''}<p class="mut">${esc(c?.title || '')}${it.series ? ' · ex. ' + esc(it.series) : ''}</p><p>${esc(c?.desc || '')}</p><h2 class="h3">Variante și prețuri</h2><ul>${(it.options || []).map(o => `<li>${esc(o.l)}${o.p ? ` — ${o.p} lei` : ''}</li>`).join('')}</ul>${it.extras ? `<p>${esc(it.extras)}</p>` : ''}<p><a class="btn" href="#/portofoliu/${it.cat}">Alege și cere ofertă</a> <a class="btn" href="portofoliu/">Tot portofoliul</a></p></div></section>`
   });
 }
 // Articole
 page('articole/', {
   title: 'Articole — artED', desc: 'Articole despre fotografie, grafică digitală și crearea lucrărilor, de Eugen Demetercă.', img: D.posts[0]?.img, pri: '0.7',
-  body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Articole'])}<h1>Articole</h1><div class="grid">${D.posts.map(p => `<article class="card"><a href="articol/${p.id}/">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">` : ''}</a><div class="tx"><h2 class="h3"><a href="articol/${p.id}/">${esc(p.title)}</a></h2><p class="mut">${esc(p.date)}</p><p>${esc(p.excerpt || '')}</p></div></article>`).join('')}</div></div></section>`
+  body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Articole'])}<h1>Articole</h1><div class="grid">${D.posts.map((p, k) => `<article class="card"><a href="articol/${p.id}/">${p.img ? gridImg(p.img, p.title, !k) : ''}</a><div class="tx"><h2 class="h3"><a href="articol/${p.id}/">${esc(p.title)}</a></h2><p class="mut">${esc(p.date)}</p><p>${esc(p.excerpt || '')}</p></div></article>`).join('')}</div></div></section>`
 });
 for (const p of D.posts) {
   const roN = REC || (LC !== 'ro' && !I.ARTL.includes(LC));
@@ -126,7 +172,7 @@ for (const p of D.posts) {
   page(`articol/${p.id}/`, {
     title: `${p.title} — artED`, desc: p.excerpt || p.title, img: p.img, type: 'article', pri: '0.7',
     ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, image: abs(p.img), author: { '@type': 'Person', name: 'Eugen Demetercă' }, mainEntityOfPage: U('articol/' + p.id + '/') },
-    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Articole', 'articole/'], [p.title])}<h1${roN ? ' lang="ro" dir="ltr"' : ''}>${esc(p.title)}</h1><p class="mut">${esc(p.date)} · Eugen Demetercă</p>${roN ? '<p class="note artro">Acest articol este disponibil integral doar în limba română; textul de mai jos este cel original.</p>' : ''}${(!roN && I.ARTM && I.ARTM.includes(LC)) ? `<p class="note artmt">Acest articol a fost tradus automat (model NLLB-200, cu completări de la Claude) și nu a fost revizuit de un vorbitor nativ; pot exista greșeli.</p><p class="note artmt"><a href="/articol/${p.id}/" data-lgro="1">Citește originalul în română</a></p>` : ''}${p.img ? `<p><img src="${esc(p.img)}" alt="${esc(p.title)}" style="max-width:100%;max-height:75vh;width:auto;height:auto"></p>` : ''}<div id="readable"${roN ? ' lang="ro" dir="ltr"' : ''}>${paras}</div><p><a href="${esc(p.orig || '')}" rel="noopener">Articolul pe edart.ro</a></p></div></section>`
+    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Articole', 'articole/'], [p.title])}<h1${roN ? ' lang="ro" dir="ltr"' : ''}>${esc(p.title)}</h1><p class="mut">${esc(p.date)} · Eugen Demetercă</p>${roN ? '<p class="note artro">Acest articol este disponibil integral doar în limba română; textul de mai jos este cel original.</p>' : ''}${(!roN && I.ARTM && I.ARTM.includes(LC)) ? `<p class="note artmt">Acest articol a fost tradus automat (model NLLB-200, cu completări de la Claude) și nu a fost revizuit de un vorbitor nativ; pot exista greșeli.</p><p class="note artmt"><a href="/articol/${p.id}/" data-lgro="1">Citește originalul în română</a></p>` : ''}${p.img ? `<p>${mainImg(p.img, p.title)}</p>` : ''}<div id="readable"${roN ? ' lang="ro" dir="ltr"' : ''}>${paras}</div><p><a href="${esc(p.orig || '')}" rel="noopener">Articolul pe edart.ro</a></p></div></section>`
   });
 }
 // Despre
@@ -151,7 +197,7 @@ for (const c of D.categories.filter(c => c.kind !== 'page')) {
   const its = D.items.filter(i => i.cat === c.id);
   page(`portofoliu/${c.id}/`, {
     title: `${c.title} — artED`, desc: c.desc, img: c.cover, type: 'website', pri: '0.8',
-    body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Portofoliu', 'portofoliu/'], [c.title])}<h1>${esc(c.title)}</h1><p>${esc(c.desc)}</p><div class="grid">${its.map(card).join('')}</div><p><a class="btn" href="#/portofoliu/${c.id}">Deschide interactiv</a></p></div></section>`
+    body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Portofoliu', 'portofoliu/'], [c.title])}<h1>${esc(c.title)}</h1><p>${esc(c.desc)}</p><div class="grid">${its.map((i2, k) => card(i2, !k)).join('')}</div><p><a class="btn" href="#/portofoliu/${c.id}">Deschide interactiv</a></p></div></section>`
   });
 }
 // Pagini simple
@@ -170,7 +216,7 @@ if (LC === 'ro') for (const x of socOk) {
   const im0 = x.full || x.img, im = im0 && !im0.startsWith('http') ? im0 : null, tx = x.text, ttl = (tx.split(/\n/)[0] || `Postare ${SRCN[x.src] || ''}`).slice(0, 80);
   page(`social/p/${x.id}/`, {
     title: `${ttl} — ${SRCN[x.src] || 'Social'} — artED`, desc: (tx || ttl).replace(/\s+/g, ' ').slice(0, 200), img: im, type: 'article', noindex: true,
-    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Din social', 'social/'], [SRCN[x.src] || 'Postare'])}<h1 class="h3">${esc(ttl)}</h1>${im ? `<p><img src="${esc(im)}" alt="${esc(ttl)}" style="max-width:100%;max-height:75vh;width:auto;height:auto"></p>` : ''}${tx ? `<p>${esc(tx).replace(/\n/g, '<br>')}</p>` : ''}<p>${x.url ? `<a class="btn" href="${esc(x.url)}" rel="noopener">Postarea originală</a> ` : ''}<a class="btn" href="#/social">Toate postările</a></p></div></section>`
+    body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Din social', 'social/'], [SRCN[x.src] || 'Postare'])}<h1 class="h3">${esc(ttl)}</h1>${im ? `<p>${mainImg(im, ttl)}</p>` : ''}${tx ? `<p>${esc(tx).replace(/\n/g, '<br>')}</p>` : ''}<p>${x.url ? `<a class="btn" href="${esc(x.url)}" rel="noopener">Postarea originală</a> ` : ''}<a class="btn" href="#/social">Toate postările</a></p></div></section>`
   });
 }
 // 404
@@ -187,10 +233,10 @@ if (LC !== 'ro' || REC) {
   const mqNames = D.categories.map(c => c.short), mq = mqNames.concat(mqNames).map(t => `<span>${esc(t)}</span><b></b>`).join('');
   page('', {
     title: 'artED — arta lui Eugen Demetercă', desc: 'artED: portofoliul și magazinul artistului vizual Eugen Demetercă — tablouri în serie limitată și deschisă, fotografie, căni, tricouri, ceasuri, calendare și cursuri de grafică asistată de IA.', img: null, pri: '1.0',
-    body: `<section class="hero ath"><canvas id="hero" aria-hidden="true"></canvas><div class="wrap ath-grid"><div class="ath-tx"><p class="kick">Pasiune pentru artă</p><h1 data-hb="1" aria-label="${NM}">${letters}</h1><p class="lead">${esc(A0.lead)}</p><p class="mut sm">${esc(A0.studies)}</p><div class="cta"><a class="btn pill mag" href="despre/">Află mai multe…</a> <a class="btn pill mag" href="portofoliu/">Portofoliu</a> <a class="btn pill mag" href="cerere/">Cerere de ofertă</a></div></div><div class="ath-pic"><div class="blob cut"><img src="media/portret.webp" width="800" height="534" alt="Portretul lui Eugen Demetercă" fetchpriority="high" decoding="async"></div>${pxl}<img class="hero-logo" src="icon-512.png" width="150" height="150" alt="artED" decoding="async"></div></div></section>` +
+    body: `<section class="hero ath"><canvas id="hero" aria-hidden="true"></canvas><div class="wrap ath-grid"><div class="ath-tx"><p class="kick">Pasiune pentru artă</p><h1 data-hb="1" aria-label="${NM}">${letters}</h1><p class="lead">${esc(A0.lead)}</p><p class="mut sm">${esc(A0.studies)}</p><div class="cta"><a class="btn pill mag" href="despre/">Află mai multe…</a> <a class="btn pill mag" href="portofoliu/">Portofoliu</a> <a class="btn pill mag" href="cerere/">Cerere de ofertă</a></div></div><div class="ath-pic"><div class="blob cut"><img src="media/portret.webp" width="800" height="534" alt="Portretul lui Eugen Demetercă" fetchpriority="high" decoding="async"></div>${pxl}<img class="hero-logo" src="media/logo-320.webp" width="150" height="150" alt="artED" decoding="async"></div></div></section>` +
       `<div class="marq" aria-hidden="true"><div class="marq-in">${mq}${mq}</div></div>` +
-      `<section><div class="wrap"><h2>Portofoliu</h2><div class="grid">${D.categories.filter(c => c.kind !== 'page').map(c => `<article class="card"><a href="portofoliu/${c.id}/">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" loading="lazy" decoding="async">` : ''}</a><div class="tx"><h2 class="h3"><a href="portofoliu/${c.id}/">${esc(c.title)}</a></h2></div></article>`).join('')}</div><p><a class="btn pill" href="#/">Deschide portofoliul interactiv</a></p></div></section>` +
-      `<section><div class="wrap"><h2>Articole utile</h2><div class="grid">${D.posts.map(p => `<article class="card"><a href="articol/${p.id}/">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" decoding="async">` : ''}</a><div class="tx"><h2 class="h3"><a href="articol/${p.id}/">${esc(p.title)}</a></h2><p>${esc(p.excerpt || '')}</p></div></article>`).join('')}</div></div></section>`
+      `<section><div class="wrap"><h2>Portofoliu</h2><div class="grid">${D.categories.filter(c => c.kind !== 'page').map(c => `<article class="card"><a href="portofoliu/${c.id}/">${c.cover ? gridImg(c.cover, c.title) : ''}</a><div class="tx"><h2 class="h3"><a href="portofoliu/${c.id}/">${esc(c.title)}</a></h2></div></article>`).join('')}</div><p><a class="btn pill" href="#/">Deschide portofoliul interactiv</a></p></div></section>` +
+      `<section><div class="wrap"><h2>Articole utile</h2><div class="grid">${D.posts.map(p => `<article class="card"><a href="articol/${p.id}/">${p.img ? gridImg(p.img, p.title) : ''}</a><div class="tx"><h2 class="h3"><a href="articol/${p.id}/">${esc(p.title)}</a></h2><p>${esc(p.excerpt || '')}</p></div></article>`).join('')}</div></div></section>`
   });
 }
 }
