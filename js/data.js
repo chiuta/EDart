@@ -144,10 +144,96 @@ window.EDART = (function () {
     original: 'https://edart.ro/',
     logo: U + '2025/02/cropped-logofinal-edart.jpg',
     discounts: [{ qty: 5, off: 5 }, { qty: 10, off: 10 }],
-    cottonExtra: 0.30, personalizeExtra: 5
+    cottonExtra: 0.30, personalizeExtra: 5,
+    /* Date de identificare ale vânzătorului / operatorului (Legea 365/2002, OUG 34/2014). Implicit goale: pagina „Confidențialitate…” afișează
+       blocul „Date de identificare” doar cu câmpurile completate. Completează-le DOAR cu date reale (vezi docs/legal.md): name = denumirea afișată,
+       legalForm = forma juridică (ex. PFA, SRL), cui = codul de identificare fiscală, regCom = nr. de înregistrare la Registrul Comerțului,
+       address = sediul / adresa, phone = telefon, email = e-mail (dacă diferă de cel de contact de mai sus). */
+    seller: { name: '', legalForm: '', cui: '', regCom: '', address: '', phone: '', email: '' }
   };
 
   return { site: site, categories: categories, items: items, gallery: gallery, courses: courses, pastEvents: pastEvents, about: about, posts: posts };
+})();
+
+/* ---- Pagina „Confidențialitate, cookie-uri, termeni”: conținutul, comun aplicației (pageLegal) și prerandării ----
+   Propunere de text, de verificat de un specialist (vezi docs/legal.md). Textele sunt doar în română (se traduc ca restul paginilor).
+   Datele de identificare vin din site.seller: câmpurile goale nu se afișează, iar blocul lipsește dacă toate sunt goale. */
+(function () {
+  var D = window.EDART, S = D.site;
+  var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var A = function (u, t) { return '<a href="' + u + '" rel="noopener">' + t + '</a>'; };
+  var UL = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
+  /* numele cheilor din localStorage: element netraductibil (data-notr pentru traducerea paginii, translate="no" pentru traducătoarele din browser), la sfârșitul propoziției */
+  var K = function () { return '<span data-notr translate="no" dir="ltr">' + Array.prototype.map.call(arguments, function (k) { return '<code>edart.' + k + '</code>'; }).join(', ') + '</span>'; };
+  /* nota de traducere din paginile ≠ română (Confidențialitate, Calitate; aplicație și pagini statice): un singur text pentru toate limbile */
+  D.legNote = function () { return '<p class="note legro">Traducere automată, fără revizuire de specialist; în caz de neconcordanță prevalează versiunea în limba română.</p>'; };
+  /* rec = true doar la colectarea textelor de tradus (I18N_REC): afișează toate etichetele, cu „…” în loc de valori, ca să intre în inventar */
+  D.legalHtml = function (rec) {
+    var q = S.seller || {}, em = q.email || S.email, mail = '<a href="mailto:' + E(em) + '">' + E(em) + '</a>';
+    var rows = [['Denumire', q.name], ['Forma juridică', q.legalForm], ['CUI', q.cui], ['Nr. de înregistrare la Registrul Comerțului', q.regCom], ['Sediu', q.address], ['Telefon', q.phone], ['E-mail', q.email]]
+      .map(function (r) { return [r[0], String(r[1] == null ? '' : r[1]).trim() || (rec ? '…' : '')]; })
+      .filter(function (r) { return r[1]; })
+      .map(function (r) { return '<b>' + r[0] + ':</b> <span data-notr translate="no">' + (r[0] === 'E-mail' && r[1] !== '…' ? '<a href="mailto:' + E(r[1]) + '">' + E(r[1]) + '</a>' : E(r[1])) + '</span>'; });
+    return [
+      '<h2>Cine administrează site-ul</h2>',
+      '<p>Site-ul artED este portofoliul artistului vizual Eugen Demetercă. Pentru orice întrebare despre site sau despre datele tale, scrie la ' + mail + '.</p>',
+      rows.length ? '<h3>Date de identificare</h3>' + UL(rows) : '',
+
+      '<h2>Datele tale personale</h2>',
+      '<p>Aici afli ce date se prelucrează când folosești site-ul, de ce și ce drepturi ai (Regulamentul (UE) 2016/679, GDPR).</p>',
+      '<h3>Pe scurt</h3>',
+      UL(['Site-ul nu folosește cookie-uri și nu are banner de cookie-uri.', 'Nu are statistici, analiză sau urmărire și nu face profilare.', 'Nu încarcă scripturi, fonturi sau imagini de la alte site-uri.', 'Nu are conturi, comenzi sau plăți, iar formularele nu trimit date către site.']),
+
+      '<h3>Mesaje și cereri de ofertă</h3>',
+      UL(['Formularul de contact și „Cererea de ofertă” deschid aplicația ta de e-mail, cu mesajul deja scris.',
+        'Nimic nu pleacă înainte să trimiți tu mesajul din aplicația de e-mail.',
+        'Dacă îl trimiți, artistul primește adresa ta de e-mail și ce ai scris în mesaj (de exemplu numele, întrebarea sau lucrările alese).',
+        'Scopul prelucrării este să-ți răspundă și să-ți facă o ofertă.',
+        'Temeiul legal este cererea ta (art. 6 alin. (1) lit. b din GDPR) sau interesul legitim de a-ți răspunde (art. 6 alin. (1) lit. f).',
+        'Datele se păstrează cât este necesar pentru acest scop și cât cer, dacă e cazul, obligațiile legale.']),
+
+      '<h3>Stocare locală în browser</h3>',
+      '<p>Site-ul păstrează în browserul tău câteva setări și alegeri. Rămân doar pe dispozitivul tău: nu sunt cookie-uri, nu sunt trimise nicăieri și nu servesc la urmărire.</p>',
+      UL(['Limba aleasă și închiderea sugestiei de limbă: ' + K('lang', 'lgsug'),
+        'Aspectul (tema, fontul, dimensiunea textului, animațiile și celelalte opțiuni din „Aspect”): ' + K('theme', 'font', 'fs', 'motion', 'remote', 'auto'),
+        'Sunetul din galeria de imagini: ' + K('ssnd'),
+        'Cererea de ofertă (lucrările alese, cantitățile și textul personalizat, dacă ai scris unul): ' + K('cart'),
+        'Postările din „Din social” pe care le-ai ascuns tu, dacă folosești modul de editare: ' + K('hide')]),
+      '<p>Le poți șterge oricând din setările browserului (datele site-ului). Cererea de ofertă o golești și cu butonul „Golește”.</p>',
+
+      '<h3>Conținut de la alte site-uri</h3>',
+      UL(['Lista „Din social” se afișează fără să contacteze Facebook, Instagram sau YouTube.',
+        'Conținutul unei postări sau al unui videoclip se încarcă de la furnizor abia când apeși pe el.',
+        'Atunci furnizorul (Meta pentru Facebook și Instagram, Google pentru YouTube) primește cererea ta, cu adresa IP și datele browserului, și poate folosi propriile cookie-uri.',
+        'Despre ce face furnizorul cu datele, vezi politicile lor: ' + A('https://www.facebook.com/privacy/policy/', 'Meta') + ' și ' + A('https://policies.google.com/privacy', 'Google') + '.',
+        'Linkurile către alte site-uri și butoanele „Distribuie” deschid site-ul respectiv doar când apeși tu; acolo se aplică regulile lui.']),
+
+      '<h3>Găzduire</h3>',
+      '<p>Site-ul este găzduit pe GitHub Pages (GitHub, Inc., SUA). Când îl vizitezi, GitHub poate înregistra date tehnice, de exemplu adresa IP; vezi ' + A('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'declarația de confidențialitate GitHub') + '.</p>',
+
+      '<h3>Drepturile tale</h3>',
+      UL(['Ai dreptul de acces la date, de rectificare, de ștergere, de restricționare, de portabilitate și de opoziție (art. 15–21 din GDPR).',
+        'Nu se iau decizii automate și nu se face profilare.',
+        'Ca să-ți exerciți drepturile, scrie la ' + mail + '; răspunsul vine în termenul prevăzut de lege (în general, o lună).',
+        'Dacă crezi că drepturile tale nu sunt respectate, poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP): ' + A('https://www.dataprotection.ro/', 'dataprotection.ro') + '.']),
+
+      '<h2>Termeni de utilizare</h2>',
+      UL(['Folosirea site-ului este gratuită.',
+        'Site-ul poate fi modificat sau oprit oricând, fără înștiințare prealabilă, iar acești termeni pot fi actualizați; se aplică versiunea publicată aici.',
+        'Lucrările, fotografiile și textele de pe site sunt protejate de Legea nr. 8/1996 privind dreptul de autor și drepturile conexe și aparțin artistului Eugen Demetercă, dacă nu este indicat altfel.',
+        'Reproducerea sau folosirea lor, în întregime sau în parte, cere acordul autorului, în afara excepțiilor prevăzute de lege.',
+        'Codul sursă al site-ului este pe ' + A('https://github.com/chiuta/EDart', 'GitHub') + ', cu licența Apache-2.0; lucrările și textele artistului nu fac parte din această licență.',
+        'Site-ul nu preia comenzi, nu procesează plăți și nu încheie contracte online.',
+        '„Cererea de ofertă” este doar un mesaj de e-mail către artist; prețurile și totalurile afișate sunt orientative.',
+        'Livrarea și eventualele personalizări se stabilesc cu artistul.',
+        'Raporturile legate de acest site sunt guvernate de legea română.']),
+
+      '<h2>Litigii cu consumatorii</h2>',
+      '<p>Dacă ești consumator și ai o nemulțumire, scrie mai întâi la ' + mail + '. Poți apela și la o entitate de soluționare alternativă a litigiilor (SAL):</p>',
+      UL(['în România, platforma SAL a Autorității Naționale pentru Protecția Consumatorilor (ANPC): ' + A('https://reclamatiisal.anpc.ro/', 'reclamatiisal.anpc.ro'),
+        'în celelalte state ale Uniunii Europene, lista entităților de soluționare alternativă: ' + A('https://consumer-redress.ec.europa.eu/dispute-resolution-bodies', 'consumer-redress.ec.europa.eu')])
+    ].join('');
+  };
 })();
 
 /* ---- media completă preluată de pe edart.ro ---- */
