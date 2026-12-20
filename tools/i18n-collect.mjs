@@ -20,10 +20,8 @@ await go('#/calitate', 1700);
 for (const h of ['#/social', '#/social/facebook', '#/social/instagram', '#/social/youtube']) { await go(h, 2200); for (let y = 0; y < 3; y++) { await p.evaluate(() => window.scrollBy(0, 2500)); await wait(250); } const mb = p.locator('#moreSoc'); if (await mb.count()) await mb.click().catch(() => { }); await wait(200); }
 // cerere de ofertă cu produse
 const cart = []; const seenCat = {}; for (const it of D.items) { if (cart.length < 6 && (!seenCat[it.cat] || it.cc)) { seenCat[it.cat] = 1; cart.push({ id: it.id, oi: 0, cotton: it.cc, q: it.cc ? 6 : 2, extra: it.cat === 'ceasuri' ? 'Ana' : '' }); } }
-await p.evaluate(c => localStorage.setItem('edart.cart', JSON.stringify(c)), cart);
-await go('#/cerere', 600); await go('#/portofoliu/limitata', 600); await go('#/cerere', 700);
-const cc = p.locator('#copyCart'); if (await cc.count()) { await cc.click().catch(() => { }); await wait(300); }
-await p.evaluate(() => localStorage.removeItem('edart.cart')); await go('#/cerere', 400);
+/* cererea goală aici; cererea cu produse mai jos, într-o pagină nouă (aplicația citește coșul din localStorage doar la pornire, deci un coș pus după încărcare nu se vede) */
+await go('#/cerere', 600); await go('#/portofoliu/limitata', 600); await go('#/cerere', 400);
 // slideshow + panou de cumpărare pentru câte un produs din fiecare categorie
 const firstOf = {}; D.items.forEach(i => { if (!firstOf[i.cat]) firstOf[i.cat] = i; });
 const extraCc = D.items.find(i => i.cc);
@@ -54,6 +52,14 @@ await T(() => p.locator('#btnLang').click()); await wait(200); await p.keyboard.
 await p.setViewportSize({ width: 390, height: 800 }); await go('#/', 600); await T(() => p.locator('#btnMenu').click()); await wait(200);
 cur = 'chrome-menu'; await mark();
 const rec = await p.evaluate(() => window.I18N.state.rec); const grp = await p.evaluate(() => window.__grp);
+/* cererea de ofertă cu produse: pagină nouă, cu coșul deja în localStorage la încărcare (tabelul, totalul, butoanele „Copiază textul” / „Golește”) */
+const ctx2 = await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'ro-RO', permissions: [] });
+await ctx2.addInitScript(a => { window.__I18N_REC = true; try { localStorage.clear(); if (a.l) localStorage.setItem('edart.lang', JSON.stringify(a.l)); localStorage.setItem('edart.cart', JSON.stringify(a.cart)); } catch (e) { } }, { l: LANGC, cart });
+const q = await ctx2.newPage(); q.setDefaultTimeout(1500); q.on('pageerror', e => errs.push(e.message)); q.on('dialog', d => d.accept().catch(() => { }));
+await q.goto(base + '#/cerere'); await q.waitForTimeout(900);
+for (const sel of ['#copyCart', '#clearCart']) { const e = q.locator(sel); if (await e.count()) { await e.click().catch(() => { }); await q.waitForTimeout(300); } }
+const rec2 = await q.evaluate(() => window.I18N.state.rec).catch(() => ({}));
+for (const id in rec2) { if (rec[id]) rec[id].n += rec2[id].n; else { rec[id] = rec2[id]; grp[id] = '#/cerere'; } }
 fs.mkdirSync('i18n/work', { recursive: true }); fs.writeFileSync('i18n/work/rec-spa' + (LANGC ? '-' + LANGC : '') + '.json', JSON.stringify({ rec, grp }));
 console.log('unități SPA:', Object.keys(rec).length, '| erori pagină:', errs.length, errs.slice(0, 3));
 await b.close();
