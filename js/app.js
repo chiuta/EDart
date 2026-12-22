@@ -542,6 +542,7 @@ window.I18N.boot(function () {
   function focusMain() { var hd = $('.top'), y = Math.max(0, Math.round(app.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 0))); app.focus({ preventScroll: true }); try { scrollTo({ top: y, behavior: 'instant' }); } catch (e) { scrollTo(0, y); } }
   /* „Sari la conținut”: href="#app" ar duce în afara paginii pe paginile statice (au <base href="/">) și la „Pagină negăsită” în aplicație, deci click/Enter se tratează aici */
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.skip'); if (a) { e.preventDefault(); focusMain(); } });
+  (function () { var t = document.querySelector('header.top'); if (!t) return; var f = function () { t.classList.toggle('sm', (window.scrollY || 0) > 60); }; addEventListener('scroll', f, { passive: true }); f(); })();
   var ROUTED = ''; /* ruta afișată ultima oară ('' = încă nimic: prima randare) */
   var META_TX = null; /* [[element meta, text original]…] — vezi route() */
   /* prima pagină de start prerandată (doar „/”, în română, tema implicită): hero-ul, banda și rândul social rămân neatinse, ca animațiile să nu repornească și să nu apară salturi; restul se înlocuiește pe loc */

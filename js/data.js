@@ -104,7 +104,7 @@ window.EDART = (function () {
 
   var about = {
     name: 'Eugen Demetercă', sign: 'artED',
-    lead: 'Artist vizual multidisciplinar și director de imagine (operator) de televiziune. Lucrează în artă tradițională și digitală, film, fotografie, blogging și predă grafică asistată de inteligența artificială.',
+    lead: 'Artist vizual multidisciplinar și director de imagine de televiziune. Lucrează în artă tradițională și digitală, film, fotografie, blogging și predă grafică asistată de inteligența artificială.',
     studies: 'A urmat o școală de arte în paralel cu școala generală, apoi liceul de artă, și a absolvit Facultatea de Film a UNATC, secția Imagine de film și televiziune. A continuat să învețe instrumente de imagine digitală și stăpânește mai multe programe de grafică 2D, 3D și IA.',
     timeline: [
       ['2024 · martie', 'Expoziție personală de artă digitală „fenWOMENall”, Timișoara — 22 de lucrări asistate de IA, tipărite pe pânză.'],

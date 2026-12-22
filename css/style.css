@@ -522,3 +522,19 @@ html[data-hero=off] .pxl,html[data-hero=off] .hero-logo,html[data-hero=off] .blo
 .fulltxt[hidden]{display:none}
 /* eticheta din bara „Îl vreau” stă pe fundal alb în toate temele: text închis, nu culoarea „mut” a temei (în temele întunecate ieșea deschis pe alb, 1,97:1) */
 .viewer.ss .ssbuy .ssl{color:#000}
+
+/* antet cu siglă mare (ca pe edart.ro); se compactează la derulare (clasa .sm pusă de js) */
+.brand>img{width:112px;height:112px;object-fit:contain;transition:width .2s,height .2s}
+.top.sm .brand>img{width:46px;height:46px}
+.top{transition:padding .2s}
+@media(max-width:860px){
+ .top{flex-wrap:wrap;justify-content:center;padding-top:.8rem}
+ .brand{flex-direction:column;text-align:center;gap:.3rem;flex:1 0 100%;justify-content:center}
+ .brand>img{width:124px;height:124px}
+ .brand>span{min-width:0;min-height:0}
+ .top .tools{margin-left:0;justify-content:center}
+ .top.sm{flex-wrap:nowrap;justify-content:flex-start}
+ .top.sm .brand{flex-direction:row;flex:0 1 auto;text-align:start;gap:.6rem}
+ .top.sm .brand>img{width:44px;height:44px}
+ .top.sm .tools{margin-left:auto}
+}
