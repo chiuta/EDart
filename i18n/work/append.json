@@ -1,1 +1,13 @@
-[{"t": "doar în browserul tău (limba, aspectul, cererea de ofertă); elemente salvate: 2", "g": "#/calitate", "G": "interfata"}, {"t": "2 externe", "g": "#/calitate", "G": "interfata"}, {"t": "Încarcă postarea Instagram", "g": "#/social", "G": "interfata"}, {"t": "Postare Instagram 2026", "g": "#/social", "G": "interfata"}]
+[
+ {
+  "t": "EDART",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "<1/> <2><3>EDART</3> <4>Pasiune pentru artă</4></2>",
+  "k": "<1/> <2><3>EDART</3> <4>Pasiune pentru artă</4></2>",
+  "g": "static:portofoliu/",
+  "G": "catalog"
+ }
+]
