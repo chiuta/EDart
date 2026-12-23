@@ -77,11 +77,12 @@ def ring(pen, cx, y, w, h, th):
 
 
 def breve(pen, cx, y, w):
-    h = w * .38; th = w * .09
-    pen.moveTo((cx - w / 2, y + h))
-    pen.qCurveTo((cx - w * .35, y - h * .35), (cx, y - h * .35), (cx + w * .35, y - h * .35), (cx + w / 2, y + h))
-    pen.lineTo((cx + w / 2 - th, y + h + th * .4))
-    pen.qCurveTo((cx + w * .3, y + h * .1), (cx, y + h * .1), (cx - w * .3, y + h * .1), (cx - w / 2 + th, y + h + th * .4))
+    h = w * .40; tm = w * .15; te = w * .05
+    L = (cx - w / 2, y + h); R = (cx + w / 2, y + h)
+    co = y - h * .95
+    pen.moveTo(L); pen.qCurveTo((cx, co), R)
+    pen.lineTo((R[0] - te * 1.2, R[1] + te * .5))
+    pen.qCurveTo((cx, co + 2 * tm), (L[0] + te * 1.2, L[1] + te * .5))
     pen.closePath()
 
 

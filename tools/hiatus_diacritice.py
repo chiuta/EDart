@@ -26,11 +26,12 @@ def mark_comma(pen,cx,ybase,scale):
     b=bounds('comma');mx=(b[0]+b[2])/2
     gs['comma'].draw(TransformPen(pen,(scale,0,0,scale,cx-mx*scale,ybase-b[3]*scale)))
 def mark_breve(pen,cx,y,w):
-    h=w*.38;th=w*.08
-    pen.moveTo((cx-w/2,y+h))
-    pen.qCurveTo((cx-w*.35,y-h*.35),(cx,y-h*.35),(cx+w*.35,y-h*.35),(cx+w/2,y+h))
-    pen.lineTo((cx+w/2-th,y+h+th*.4))
-    pen.qCurveTo((cx+w*.3,y+h*.1),(cx,y+h*.1),(cx-w*.3,y+h*.1),(cx-w/2+th,y+h+th*.4))
+    h = w * .40; tm = w * .15; te = w * .05
+    L = (cx - w / 2, y + h); R = (cx + w / 2, y + h)
+    co = y - h * .95
+    pen.moveTo(L); pen.qCurveTo((cx, co), R)
+    pen.lineTo((R[0] - te * 1.2, R[1] + te * .5))
+    pen.qCurveTo((cx, co + 2 * tm), (L[0] + te * 1.2, L[1] + te * .5))
     pen.closePath()
 spec={'ă':('a','breve'),'â':('a','circ'),'î':('i','circ'),'Ă':('A','breve'),'Â':('A','circ'),'Î':('I','circ'),
  'ș':('s','comma'),'ț':('t','comma'),'Ș':('S','comma'),'Ț':('T','comma')}

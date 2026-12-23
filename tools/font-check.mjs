@@ -42,8 +42,8 @@ for (const l of LANGS) {
   for (const f of htmlFiles(root)) {
     pages++;
     const s = fs.readFileSync(f, 'utf8');
-    for (const m of s.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>/g)) {
-      const text = decode(m[2].replace(/<[^>]+>/g, ''));
+    for (const m of s.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>|<small>([\s\S]*?)<\/small>|<p class="kick">([\s\S]*?)<\/p>/g)) {
+      const text = decode((m[2] ?? m[3] ?? m[4] ?? '').replace(/<[^>]+>/g, ''));
       headings++;
       for (const ch of text) {
         const cp = ch.codePointAt(0);

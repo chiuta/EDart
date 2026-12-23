@@ -114,6 +114,8 @@ def heading_chars(lang):
         s = open(p, encoding='utf-8').read()
         for m in re.finditer(r'<h([12])\b[^>]*>(.*?)</h\1>', s, re.S):
             cs.update(html.unescape(re.sub(r'<[^>]+>', '', m.group(2))))
+        for m in re.finditer(r'<small>(.*?)</small>|<p class="kick">(.*?)</p>', s, re.S):  # sloganul din antet și „kick”
+            cs.update(html.unescape(re.sub(r'<[^>]+>', '', m.group(1) or m.group(2) or '')))
     return cs
 
 
