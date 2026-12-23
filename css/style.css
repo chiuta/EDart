@@ -563,3 +563,10 @@ html[data-theme=atelier] .kick:after{max-width:none;width:calc(100% + 2rem);marg
  html[data-theme=atelier] .kick:after{width:100%}
 }
 @media(min-width:861px){.top .tools{align-self:flex-start;margin-top:.4rem}}
+
+/* hero mai sus: fără înălțime forțată, conținutul începe imediat sub antet */
+.hero.ath{min-height:0}
+.hero.ath .wrap{padding-top:0;padding-bottom:2rem}
+.hero.ath .ath-grid{align-items:start}
+.hero.ath .ath-tx{margin-top:-1.2rem}
+@media(max-width:860px){.hero.ath .ath-tx{margin-top:0}.top{padding-bottom:.2rem}}
