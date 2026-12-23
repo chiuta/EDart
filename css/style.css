@@ -525,8 +525,8 @@ html[data-hero=off] .pxl,html[data-hero=off] .hero-logo,html[data-hero=off] .blo
 
 /* antet ca pe edart.ro: siglă pătrată mare, artED (Hiatus) + slogan, meniu într-un buton rotund; nu e lipit de ecran (derulare fluidă pe mobil) */
 .top{position:relative;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);align-items:center;padding-block:.8rem}
-.brand>img{width:150px;height:150px;object-fit:contain}
-html .brand b{font-family:"Hiatus",var(--serif)!important;font-weight:400;font-size:2.6rem!important;line-height:1;letter-spacing:.01em!important;text-transform:none}
+.brand>img{width:200px;height:200px;object-fit:contain}
+html .brand b{font-family:"Hiatus",var(--serif)!important;font-weight:400;font-size:3.4rem!important;line-height:1;letter-spacing:.01em!important;text-transform:none}
 .brand small{font-size:1rem;color:var(--ink)}
 .brand>span{min-width:0;min-height:0}
 .menu{display:inline-flex;width:56px;height:56px;font-size:1.6rem;background:var(--line);border:0}
@@ -536,8 +536,15 @@ html .brand b{font-family:"Hiatus",var(--serif)!important;font-weight:400;font-s
 @media(max-width:860px){
  .top{flex-wrap:wrap;justify-content:center}
  .brand{flex-direction:column;text-align:center;gap:.3rem;flex:1 0 100%;justify-content:center}
- .brand>img{width:130px;height:130px}
+ .brand>img{width:170px;height:170px}
  .top .tools{margin-left:0;justify-content:center}
  .blob.cut img{filter:none;will-change:transform}
  .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* hero ca în macheta lui Eugen: slogan mare în scris de mână, linie, titlu în violet (Bladekill dacă e instalat/licențiat, altfel Hiatus) */
+@font-face{font-family:"Bladekill";src:local("Bladekill"),local("Bladekill Regular");font-display:swap}
+html[data-theme=atelier] .kick{text-transform:none;letter-spacing:0;font-family:"Bladekill","Hiatus",var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.4rem);line-height:1;color:#7f3a77;display:block;margin:0 0 .4rem}
+html[data-theme=atelier] .kick:before{display:none}
+html[data-theme=atelier] .kick:after{content:"";display:block;height:6px;width:100%;max-width:520px;background:#7f3a77;border-radius:3px;margin-top:.6rem}
+html[data-theme=atelier] .hero.ath h1{color:#7f3a77;font-family:"Bladekill","Hiatus",var(--serif)}
