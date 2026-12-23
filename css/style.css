@@ -548,3 +548,18 @@ html[data-theme=atelier] .kick{text-transform:none;letter-spacing:0;font-family:
 html[data-theme=atelier] .kick:before{display:none}
 html[data-theme=atelier] .kick:after{content:"";display:block;height:6px;width:100%;max-width:520px;background:#7f3a77;border-radius:3px;margin-top:.6rem}
 html[data-theme=atelier] .hero.ath h1{color:#7f3a77;font-family:"Bladekill","Hiatus",var(--serif)}
+
+/* antet ca în macheta lui Eugen (tabletă): siglă + slogan mare lângă ea, linie violetă peste titlu */
+.brand{gap:1.2rem;align-items:center}
+.brand b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html .brand small{display:block;font-family:"Bladekill","Hiatus",var(--serif);font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:.95;color:#7f3a77;max-width:5.2em;text-wrap:balance;font-weight:400}
+html .brand>span{display:block}
+.brand>img{width:clamp(150px,18vw,200px);height:auto;aspect-ratio:1}
+html[data-theme=atelier] .kick{font-size:0;margin:0 0 1.2rem}
+html[data-theme=atelier] .kick:after{max-width:none;width:calc(100% + 2rem);margin:0}
+@media(max-width:860px){
+ .brand>img{width:150px}
+ html .brand small{font-size:2.5rem;max-width:none;text-align:center}
+ html[data-theme=atelier] .kick:after{width:100%}
+}
+@media(min-width:861px){.top .tools{align-self:flex-start;margin-top:.4rem}}
