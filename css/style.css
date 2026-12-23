@@ -573,3 +573,15 @@ html[data-theme=atelier] .kick:after{max-width:none;width:calc(100% + 2rem);marg
 /* româna: sloganul desenat de Eugen (cu „ă”), imagine de fundal; textul rămâne pentru cititoare de ecran și pentru celelalte limbi */
 html[lang=ro] .brand small{font-size:0;color:transparent;width:clamp(280px,34vw,440px);aspect-ratio:882/322;background:url(../media/slogan-pasiune.webp) left center/contain no-repeat;max-width:none}
 @media(max-width:860px){html[lang=ro] .brand small{width:min(78vw,300px)}}
+/* desktop/tabletă: portretul se încadrează între linia violetă și butoane */
+@media(min-width:700px){
+ .hero.ath .ath-grid{align-items:stretch}
+ .hero.ath .ath-tx{margin-top:0}
+ .hero.ath .ath-pic{aspect-ratio:auto;height:100%;min-height:0;max-width:none;align-items:stretch;justify-content:center;transform:none}
+ .hero.ath .ath-pic .blob.cut{height:100%;width:100%;max-width:none;display:flex;justify-content:center;align-items:flex-end}
+ .hero.ath .ath-pic .blob.cut img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center bottom}
+}
+@media(min-width:700px){
+ .hero.ath .ath-pic{position:relative;min-height:340px}
+ .hero.ath .ath-pic .blob.cut{position:absolute;inset:0;height:auto}
+}
