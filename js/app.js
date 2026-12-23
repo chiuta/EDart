@@ -1157,3 +1157,14 @@ window.I18N.boot(function () {
 window.addEventListener('resize',fix);window.addEventListener('orientationchange',fix);
 new MutationObserver(function(){requestAnimationFrame(fix)}).observe(document.body,{childList:true,subtree:true});
 setInterval(fix,700)})();
+
+/* sloganul din antet: pe două rânduri, primul cuvânt singur (în toate limbile cu spații; ro e imagine) */
+(function () {
+  var sm = document.querySelector('.brand small'); if (!sm) return; var busy = false;
+  function fix() {
+    if (busy || sm.querySelector('br')) return; var t = (sm.textContent || '').trim(), i = t.indexOf(' ');
+    if (i < 1 || /[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(t)) return;
+    busy = true; sm.textContent = ''; sm.append(t.slice(0, i), document.createElement('br'), t.slice(i + 1)); busy = false;
+  }
+  fix(); new MutationObserver(fix).observe(sm, { childList: true, characterData: true, subtree: true });
+})();

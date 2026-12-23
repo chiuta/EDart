@@ -87,7 +87,7 @@ html[data-motion=off] *{animation:none!important;transition:none!important;scrol
 .im.yt,.im.ig,.im.fbp{cursor:pointer}.im.yt .play,.im.ig .play,.im.fbp .play{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;color:#fff;text-shadow:0 2px 12px #000}
 
 /* ===== ATELIER (implicit) — inspirat de edart.ro ===== */
-html[data-theme=atelier]{--bg:#fff;--bg2:#f4f3f1;--card:#fff;--ink:#1c1b1b;--mut:#5d5b5b;--a1:#7f3a77;--a2:#374c9f;--a3:#c2410c;--line:#00000020;--r:6px;--ff:'Nunito',Verdana,Geneva,sans-serif;--serif:'Playfair Display','Didot','Bodoni 72',Georgia,serif;color-scheme:light}
+html[data-theme=atelier]{--bg:#fff;--bg2:#f4f3f1;--card:#fff;--ink:#7f3a77;--mut:#5d5b5b;--a1:#7f3a77;--a2:#374c9f;--a3:#c2410c;--line:#00000020;--r:6px;--ff:'Nunito',Verdana,Geneva,sans-serif;--serif:'Playfair Display','Didot','Bodoni 72',Georgia,serif;color-scheme:light}
 html[data-theme=atelier][data-font=serif]{--ff:Georgia,serif}
 html[data-theme=atelier] .aura{display:none}
 html[data-theme=atelier] h1,html[data-theme=atelier] h2{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
@@ -613,3 +613,8 @@ html[lang=ro] .brand small{width:var(--slog)}
 @media(min-width:861px){.hero.ath .ath-grid{grid-template-columns:minmax(calc(var(--logo) + 1.2rem + var(--slog)),1.05fr) .95fr}}
 /* banda portocalie: Yu Gothic (font de sistem Windows/macOS; fără el, cel mai apropiat sans), majuscule */
 html .marq-in{font-family:"Yu Gothic","YuGothic","Yu Gothic UI","Meiryo","Hiragino Sans","Noto Sans JP","Segoe UI",system-ui,sans-serif;font-weight:700;text-transform:uppercase}
+
+/* tot scrisul negru → mov; sloganul din antet pe două rânduri (primul cuvânt singur) */
+html[data-theme=atelier] .chip,html[data-theme=atelier] .btn,html[data-theme=atelier] #nav a{color:#7f3a77}
+html[data-theme=atelier] .chip:is([aria-pressed=true],[aria-current=true]),html[data-theme=atelier] .btn.pri,html[data-theme=atelier] .btn:hover,html[data-theme=atelier] #nav a:hover,html[data-theme=atelier] #nav a[aria-current]{color:#fff}
+html:not([lang=ro]) .brand small{max-width:none;white-space:nowrap}
