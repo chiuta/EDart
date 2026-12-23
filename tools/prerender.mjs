@@ -197,6 +197,7 @@ function productLd(it, c) {
   const offer = (o, named) => ({ '@type': 'Offer', url, priceCurrency: 'RON', price: o.p, itemCondition: 'https://schema.org/NewCondition', seller: SELLER, ...(named && o.l ? { name: o.l } : {}) });
   const ps = [...new Set(prices.map(o => o.p))];
   const art = c?.kind === 'print';
+  if (!prices.length) return null;   // fără preț nu există Offer valid → fără Product JSON-LD (articole „Preț la cerere”)
   const ld = { '@context': 'https://schema.org', '@type': art ? ['Product', 'VisualArtwork'] : 'Product', name: it.title, url, image: [...new Set([abs(im), th && abs(th.t)].filter(Boolean))], description: c?.desc || '', sku: it.id, brand: { '@type': 'Brand', name: 'artED' }, creator: { '@type': 'Person', name: 'Eugen Demetercă' } };
   if (c) ld.category = c.title;
   if (art) {

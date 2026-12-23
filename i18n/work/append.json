@@ -1,13 +1,33 @@
 [
  {
-  "t": "EDART",
+  "t": "<1/> <2><3>EDART</3> <4>Pasiune pentru artă</4></2>",
+  "k": "<1/> <2><3>EDART</3> <4>Pasiune pentru artă</4></2>",
+  "g": "static:portofoliu/",
+  "G": "catalog"
+ },
+ {
+  "t": "Calendar 1 de perete",
   "g": "#/",
   "G": "interfata"
  },
  {
-  "t": "<1/> <2><3>EDART</3> <4>Pasiune pentru artă</4></2>",
-  "k": "<1/> <2><3>EDART</3> <4>Pasiune pentru artă</4></2>",
-  "g": "static:portofoliu/",
+  "t": "Calendar 1 de birou",
+  "g": "#/",
+  "G": "interfata"
+ },
+ {
+  "t": "Calendare de Eugen Demetercă.",
+  "g": "static:lucrare/calendar-2026-de-perete-i59/",
+  "G": "catalog"
+ },
+ {
+  "t": "Preț la cerere",
+  "g": "static:lucrare/calendar-2026-de-perete-i59/",
+  "G": "catalog"
+ },
+ {
+  "t": "Personalizabil cu text, nume sau siglă",
+  "g": "static:lucrare/calendar-2026-de-perete-i59/",
   "G": "catalog"
  }
 ]

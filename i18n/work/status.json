@@ -1,19 +1,19 @@
 {
  "en": {
-  "n": 1071,
-  "same": 43,
+  "n": 1076,
+  "same": 44,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -33,25 +33,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "fr": {
-  "n": 1071,
-  "same": 13,
+  "n": 1076,
+  "same": 14,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -71,25 +71,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "it": {
-  "n": 1074,
-  "same": 10,
+  "n": 1079,
+  "same": 11,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -109,101 +109,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "es": {
-  "n": 1072,
-  "same": 12,
-  "drop": 0,
-  "dup": 0,
-  "bad": [],
-  "cov": {
-   "interfata": {
-    "total": 344,
-    "done": 344,
-    "miss": 0
-   },
-   "catalog": {
-    "total": 114,
-    "done": 114,
-    "miss": 0
-   },
-   "pagini": {
-    "total": 84,
-    "done": 84,
-    "miss": 0
-   },
-   "legal": {
-    "total": 83,
-    "done": 83,
-    "miss": 0
-   },
-   "articol": {
-    "total": 489,
-    "done": 489,
-    "miss": 0
-   }
-  },
-  "nonArt": {
-   "total": 625,
-   "done": 625
-  }
- },
- "pt": {
-  "n": 1072,
-  "same": 12,
-  "drop": 0,
-  "dup": 0,
-  "bad": [],
-  "cov": {
-   "interfata": {
-    "total": 344,
-    "done": 344,
-    "miss": 0
-   },
-   "catalog": {
-    "total": 114,
-    "done": 114,
-    "miss": 0
-   },
-   "pagini": {
-    "total": 84,
-    "done": 84,
-    "miss": 0
-   },
-   "legal": {
-    "total": 83,
-    "done": 83,
-    "miss": 0
-   },
-   "articol": {
-    "total": 489,
-    "done": 489,
-    "miss": 0
-   }
-  },
-  "nonArt": {
-   "total": 625,
-   "done": 625
-  }
- },
- "de": {
-  "n": 1071,
+  "n": 1077,
   "same": 13,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -223,25 +147,101 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
+  }
+ },
+ "pt": {
+  "n": 1077,
+  "same": 13,
+  "drop": 0,
+  "dup": 0,
+  "bad": [],
+  "cov": {
+   "interfata": {
+    "total": 346,
+    "done": 346,
+    "miss": 0
+   },
+   "catalog": {
+    "total": 118,
+    "done": 118,
+    "miss": 0
+   },
+   "pagini": {
+    "total": 84,
+    "done": 84,
+    "miss": 0
+   },
+   "legal": {
+    "total": 83,
+    "done": 83,
+    "miss": 0
+   },
+   "articol": {
+    "total": 489,
+    "done": 489,
+    "miss": 0
+   }
+  },
+  "nonArt": {
+   "total": 631,
+   "done": 631
+  }
+ },
+ "de": {
+  "n": 1076,
+  "same": 14,
+  "drop": 0,
+  "dup": 0,
+  "bad": [],
+  "cov": {
+   "interfata": {
+    "total": 346,
+    "done": 346,
+    "miss": 0
+   },
+   "catalog": {
+    "total": 118,
+    "done": 118,
+    "miss": 0
+   },
+   "pagini": {
+    "total": 84,
+    "done": 84,
+    "miss": 0
+   },
+   "legal": {
+    "total": 83,
+    "done": 83,
+    "miss": 0
+   },
+   "articol": {
+    "total": 489,
+    "done": 489,
+    "miss": 0
+   }
+  },
+  "nonArt": {
+   "total": 631,
+   "done": 631
   }
  },
  "hu": {
-  "n": 1074,
-  "same": 11,
+  "n": 1079,
+  "same": 12,
   "drop": 0,
   "dup": 1,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -261,25 +261,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "uk": {
-  "n": 1082,
-  "same": 6,
+  "n": 1087,
+  "same": 7,
   "drop": 0,
   "dup": 4,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -299,25 +299,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "ru": {
-  "n": 1082,
-  "same": 6,
+  "n": 1087,
+  "same": 7,
   "drop": 0,
   "dup": 4,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -337,101 +337,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "pl": {
-  "n": 1076,
-  "same": 11,
-  "drop": 0,
-  "dup": 3,
-  "bad": [],
-  "cov": {
-   "interfata": {
-    "total": 344,
-    "done": 344,
-    "miss": 0
-   },
-   "catalog": {
-    "total": 114,
-    "done": 114,
-    "miss": 0
-   },
-   "pagini": {
-    "total": 84,
-    "done": 84,
-    "miss": 0
-   },
-   "legal": {
-    "total": 83,
-    "done": 83,
-    "miss": 0
-   },
-   "articol": {
-    "total": 489,
-    "done": 489,
-    "miss": 0
-   }
-  },
-  "nonArt": {
-   "total": 625,
-   "done": 625
-  }
- },
- "cs": {
-  "n": 1071,
-  "same": 16,
-  "drop": 0,
-  "dup": 3,
-  "bad": [],
-  "cov": {
-   "interfata": {
-    "total": 344,
-    "done": 344,
-    "miss": 0
-   },
-   "catalog": {
-    "total": 114,
-    "done": 114,
-    "miss": 0
-   },
-   "pagini": {
-    "total": 84,
-    "done": 84,
-    "miss": 0
-   },
-   "legal": {
-    "total": 83,
-    "done": 83,
-    "miss": 0
-   },
-   "articol": {
-    "total": 489,
-    "done": 489,
-    "miss": 0
-   }
-  },
-  "nonArt": {
-   "total": 625,
-   "done": 625
-  }
- },
- "sk": {
-  "n": 1075,
+  "n": 1081,
   "same": 12,
   "drop": 0,
   "dup": 3,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -451,101 +375,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
- "tr": {
-  "n": 1075,
-  "same": 9,
-  "drop": 0,
-  "dup": 0,
-  "bad": [],
-  "cov": {
-   "interfata": {
-    "total": 344,
-    "done": 344,
-    "miss": 0
-   },
-   "catalog": {
-    "total": 114,
-    "done": 114,
-    "miss": 0
-   },
-   "pagini": {
-    "total": 84,
-    "done": 84,
-    "miss": 0
-   },
-   "legal": {
-    "total": 83,
-    "done": 83,
-    "miss": 0
-   },
-   "articol": {
-    "total": 489,
-    "done": 489,
-    "miss": 0
-   }
-  },
-  "nonArt": {
-   "total": 625,
-   "done": 625
-  }
- },
- "bg": {
-  "n": 1082,
-  "same": 6,
-  "drop": 0,
-  "dup": 4,
-  "bad": [],
-  "cov": {
-   "interfata": {
-    "total": 344,
-    "done": 344,
-    "miss": 0
-   },
-   "catalog": {
-    "total": 114,
-    "done": 114,
-    "miss": 0
-   },
-   "pagini": {
-    "total": 84,
-    "done": 84,
-    "miss": 0
-   },
-   "legal": {
-    "total": 83,
-    "done": 83,
-    "miss": 0
-   },
-   "articol": {
-    "total": 489,
-    "done": 489,
-    "miss": 0
-   }
-  },
-  "nonArt": {
-   "total": 625,
-   "done": 625
-  }
- },
- "hr": {
-  "n": 1078,
-  "same": 9,
+ "cs": {
+  "n": 1076,
+  "same": 17,
   "drop": 0,
   "dup": 3,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -565,25 +413,177 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
+  }
+ },
+ "sk": {
+  "n": 1080,
+  "same": 13,
+  "drop": 0,
+  "dup": 3,
+  "bad": [],
+  "cov": {
+   "interfata": {
+    "total": 346,
+    "done": 346,
+    "miss": 0
+   },
+   "catalog": {
+    "total": 118,
+    "done": 118,
+    "miss": 0
+   },
+   "pagini": {
+    "total": 84,
+    "done": 84,
+    "miss": 0
+   },
+   "legal": {
+    "total": 83,
+    "done": 83,
+    "miss": 0
+   },
+   "articol": {
+    "total": 489,
+    "done": 489,
+    "miss": 0
+   }
+  },
+  "nonArt": {
+   "total": 631,
+   "done": 631
+  }
+ },
+ "tr": {
+  "n": 1080,
+  "same": 10,
+  "drop": 0,
+  "dup": 0,
+  "bad": [],
+  "cov": {
+   "interfata": {
+    "total": 346,
+    "done": 346,
+    "miss": 0
+   },
+   "catalog": {
+    "total": 118,
+    "done": 118,
+    "miss": 0
+   },
+   "pagini": {
+    "total": 84,
+    "done": 84,
+    "miss": 0
+   },
+   "legal": {
+    "total": 83,
+    "done": 83,
+    "miss": 0
+   },
+   "articol": {
+    "total": 489,
+    "done": 489,
+    "miss": 0
+   }
+  },
+  "nonArt": {
+   "total": 631,
+   "done": 631
+  }
+ },
+ "bg": {
+  "n": 1087,
+  "same": 7,
+  "drop": 0,
+  "dup": 4,
+  "bad": [],
+  "cov": {
+   "interfata": {
+    "total": 346,
+    "done": 346,
+    "miss": 0
+   },
+   "catalog": {
+    "total": 118,
+    "done": 118,
+    "miss": 0
+   },
+   "pagini": {
+    "total": 84,
+    "done": 84,
+    "miss": 0
+   },
+   "legal": {
+    "total": 83,
+    "done": 83,
+    "miss": 0
+   },
+   "articol": {
+    "total": 489,
+    "done": 489,
+    "miss": 0
+   }
+  },
+  "nonArt": {
+   "total": 631,
+   "done": 631
+  }
+ },
+ "hr": {
+  "n": 1083,
+  "same": 10,
+  "drop": 0,
+  "dup": 3,
+  "bad": [],
+  "cov": {
+   "interfata": {
+    "total": 346,
+    "done": 346,
+    "miss": 0
+   },
+   "catalog": {
+    "total": 118,
+    "done": 118,
+    "miss": 0
+   },
+   "pagini": {
+    "total": 84,
+    "done": 84,
+    "miss": 0
+   },
+   "legal": {
+    "total": 83,
+    "done": 83,
+    "miss": 0
+   },
+   "articol": {
+    "total": 489,
+    "done": 489,
+    "miss": 0
+   }
+  },
+  "nonArt": {
+   "total": 631,
+   "done": 631
   }
  },
  "sr": {
-  "n": 1081,
-  "same": 7,
+  "n": 1086,
+  "same": 8,
   "drop": 0,
   "dup": 4,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -603,25 +603,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "mk": {
-  "n": 1082,
-  "same": 6,
+  "n": 1087,
+  "same": 7,
   "drop": 0,
   "dup": 4,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -641,25 +641,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "el": {
-  "n": 1075,
-  "same": 9,
+  "n": 1080,
+  "same": 10,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -679,25 +679,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "sq": {
-  "n": 1076,
-  "same": 10,
+  "n": 1081,
+  "same": 11,
   "drop": 0,
   "dup": 2,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -717,25 +717,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "hy": {
-  "n": 1077,
-  "same": 7,
+  "n": 1082,
+  "same": 8,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -755,25 +755,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "eo": {
-  "n": 1077,
-  "same": 7,
+  "n": 1082,
+  "same": 8,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -793,25 +793,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "la": {
-  "n": 1077,
-  "same": 7,
+  "n": 1082,
+  "same": 8,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -831,25 +831,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "yi": {
-  "n": 1081,
-  "same": 7,
+  "n": 1086,
+  "same": 8,
   "drop": 0,
   "dup": 4,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -869,25 +869,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "rmy": {
-  "n": 1067,
-  "same": 17,
+  "n": 1072,
+  "same": 18,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -907,25 +907,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "crh": {
-  "n": 1078,
-  "same": 8,
+  "n": 1083,
+  "same": 9,
   "drop": 0,
   "dup": 2,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -945,25 +945,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "rue": {
-  "n": 1082,
-  "same": 7,
+  "n": 1087,
+  "same": 8,
   "drop": 0,
   "dup": 5,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -983,25 +983,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "ja": {
-  "n": 1081,
-  "same": 3,
+  "n": 1086,
+  "same": 4,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -1021,25 +1021,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "ko": {
-  "n": 1081,
-  "same": 3,
+  "n": 1086,
+  "same": 4,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -1059,25 +1059,25 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  },
  "zh": {
-  "n": 1081,
-  "same": 3,
+  "n": 1086,
+  "same": 4,
   "drop": 0,
   "dup": 0,
   "bad": [],
   "cov": {
    "interfata": {
-    "total": 344,
-    "done": 344,
+    "total": 346,
+    "done": 346,
     "miss": 0
    },
    "catalog": {
-    "total": 114,
-    "done": 114,
+    "total": 118,
+    "done": 118,
     "miss": 0
    },
    "pagini": {
@@ -1097,8 +1097,8 @@
    }
   },
   "nonArt": {
-   "total": 625,
-   "done": 625
+   "total": 631,
+   "done": 631
   }
  }
 }
