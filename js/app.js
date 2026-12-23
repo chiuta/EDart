@@ -1162,11 +1162,19 @@ setInterval(fix,700)})();
    desface la loc (textul trebuie să fie identic cu cel din dicționar), iar după traducere se reface. */
 (function () {
   var sm = document.querySelector('.brand small'); if (!sm) return;
-  function unsplit() { if (!sm.querySelector('br')) return; var t = ''; for (var k = 0; k < sm.childNodes.length; k++) { var c = sm.childNodes[k]; t += c.nodeName === 'BR' ? ' ' : c.textContent; } sm.textContent = t.replace(/\s+/g, ' ').trim(); }
+  function unsplit() {
+    if (!sm.querySelector('span')) return; var parts = [];
+    for (var k = 0; k < sm.childNodes.length; k++) { var c = sm.childNodes[k], t = ''; for (var m = 0; m < c.childNodes.length; m++) t += c.childNodes[m].nodeName === 'BR' ? ' ' : c.childNodes[m].textContent; parts.push(c.nodeType === 1 ? t : c.textContent); }
+    sm.textContent = parts.join(' ').replace(/\s+/g, ' ').trim();
+  }
+  /* ca la imaginea din română: cuvintele dinaintea ultimului pe două rânduri, mici; ultimul cuvânt (arta) mare */
   function split() {
-    if (sm.querySelector('br')) return; var t = (sm.textContent || '').trim(), i = t.indexOf(' ');
-    if (i < 1 || /[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(t)) return;
-    sm.textContent = ''; sm.append(t.slice(0, i), document.createElement('br'), t.slice(i + 1));
+    if (sm.querySelector('span') || document.documentElement.lang === 'ro') return;
+    var t = (sm.textContent || '').trim(), w = t.split(/\s+/);
+    if (w.length < 2 || /[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(t)) return;
+    var last = w.pop(), h = Math.ceil(w.length / 2), a = document.createElement('span'), b = document.createElement('span'); a.className = 'sh'; b.className = 'sa';
+    a.append(w.slice(0, h).join(' ')); if (w.length > h) { a.append(document.createElement('br')); a.append(w.slice(h).join(' ')); }
+    b.textContent = last; sm.textContent = ''; sm.append(a, b);
   }
   var II = window.I18N; if (II && II.tDOM) { var t0 = II.tDOM; II.tDOM = function () { unsplit(); var r = t0.apply(this, arguments); split(); return r; }; }
   split();

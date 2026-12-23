@@ -618,3 +618,9 @@ html .marq-in{font-family:"Yu Gothic","YuGothic","Yu Gothic UI","Meiryo","Hiragi
 html[data-theme=atelier] .chip,html[data-theme=atelier] .btn,html[data-theme=atelier] #nav a{color:#7f3a77}
 html[data-theme=atelier] .chip:is([aria-pressed=true],[aria-current=true]),html[data-theme=atelier] .btn.pri,html[data-theme=atelier] .btn:hover,html[data-theme=atelier] #nav a:hover,html[data-theme=atelier] #nav a[aria-current]{color:#fff}
 html:not([lang=ro]) .brand small{max-width:none;white-space:nowrap}
+
+/* celelalte limbi: aceeași așezare ca imaginea din română — cuvinte mici pe două rânduri, ultimul cuvânt (arta) mare */
+html:not([lang=ro]) .brand small{display:flex;align-items:center;gap:.25em;font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:.95;max-width:none;white-space:nowrap;text-align:left}
+html:not([lang=ro]) .brand small .sh{display:block}
+html:not([lang=ro]) .brand small .sa{display:block;font-size:2.3em;line-height:.9}
+@media(max-width:600px){html:not([lang=ro]) .brand small{justify-content:center;font-size:clamp(1.5rem,6.5vw,2.2rem)}}
