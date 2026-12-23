@@ -83,9 +83,9 @@ window.EDART = (function () {
   add({ cat: 'cani-metal', title: 'Cană metalică emailată — Caiace printre stele', img: m + '20250224_152153-2.jpg', options: [{ l: 'Cană metalică', p: 60 }], extras: 'Nume sau text +5 lei · aproape orice model de cană ceramică' });
   tees.forEach(function (r) { add({ cat: 'tricouri', title: r[0], img: m + r[1], options: [{ l: 'Preț conform tabelului din pagină', p: null }], extras: 'Alb sau negru · S, M, L, XL' }); });
   clocks.forEach(function (r) { add({ cat: 'ceasuri', title: r[0], img: r[1], options: [{ l: 'Ceas Ø 15 cm', p: 60 }, { l: 'Ceas Ø 20 cm', p: 80 }], extras: 'Nume sau text +5 lei' }); });
-  add({ cat: 'calendare', title: 'Calendar fenWOMENall — A3', img: f + 'Coperta-calendare.jpg', options: [{ l: 'A3', p: 50 }], extras: 'Min. 30 buc. pentru personalizare' });
-  add({ cat: 'calendare', title: 'Calendar fenWOMENall — A3 oversize', img: f + 'Coperta-pagina-calendar.jpg', options: [{ l: 'A3 oversize', p: 55 }], extras: 'Min. 30 buc. pentru personalizare' });
-  add({ cat: 'calendare', title: 'Calendar mic de birou', img: f + 'Calendar-mic-coperta-3-file.jpg', options: [{ l: '210 × 100 mm', p: 25 }], extras: 'Min. 50 buc. pentru personalizare' });
+  add({ cat: 'calendare', title: 'Calendar fenWOMENall — A3', img: f + 'Coperta-calendare.jpg', options: [{ l: 'A3', p: null }], extras: 'Min. 30 buc. pentru personalizare' });
+  add({ cat: 'calendare', title: 'Calendar fenWOMENall — A3 oversize', img: f + 'Coperta-pagina-calendar.jpg', options: [{ l: 'A3 oversize', p: null }], extras: 'Min. 30 buc. pentru personalizare' });
+  add({ cat: 'calendare', title: 'Calendar mic de birou', img: f + 'Calendar-mic-coperta-3-file.jpg', options: [{ l: '210 × 100 mm', p: null }], extras: 'Min. 50 buc. pentru personalizare' });
   add({ cat: 'calendare', title: 'Calendar 2026 de perete', img: f + 'Calendar-2026-perete.jpg', options: [{ l: 'Preț la cerere', p: null }], extras: 'Personalizabil cu text, nume sau siglă' });
   add({ cat: 'calendare', title: 'Calendar 2026 de birou', img: f + 'Calendar-2026-birou.jpg', options: [{ l: 'Preț la cerere', p: null }], extras: 'Personalizabil cu text, nume sau siglă' });
   add({ cat: 'calendare', title: 'Calendar 2027 de perete', img: f + 'Calendar-2027-perete.jpg', options: [{ l: 'Preț la cerere', p: null }], extras: 'Personalizabil cu text, nume sau siglă' });
