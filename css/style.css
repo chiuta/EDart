@@ -538,6 +538,6 @@ html .brand b{font-family:"Hiatus",var(--serif)!important;font-weight:400;font-s
  .brand{flex-direction:column;text-align:center;gap:.3rem;flex:1 0 100%;justify-content:center}
  .brand>img{width:130px;height:130px}
  .top .tools{margin-left:0;justify-content:center}
- .blob.cut img{animation:none;filter:none}
+ .blob.cut img{filter:none;will-change:transform}
  .reveal{opacity:1;transform:none;transition:none}
 }

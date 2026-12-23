@@ -458,11 +458,11 @@ window.I18N.boot(function () {
   function reduceMo() { try { return matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; } }
   /* Mișcarea din hero rulează doar dacă vizitatorul a ales-o (butonul Pauză/Redare sau „Animații”) sau, implicit, dacă „Animații” e bifat și sistemul nu cere „mișcare redusă”.
      Altfel (mișcare redusă, animații oprite sau pauză) se pictează UN SINGUR cadru static, fără buclă; mouse-ul îl mai influențează doar dacă sistemul nu cere „mișcare redusă”. */
-  function heroOn() { return prefs.hero != null ? !!prefs.hero : (!!prefs.motion && !reduceMo() && !(window.matchMedia && matchMedia('(max-width:860px), (pointer:coarse)').matches)); }
+  function heroOn() { return prefs.hero != null ? !!prefs.hero : (!!prefs.motion && !reduceMo()); }
   /* mozaic de pătrate pastel în culorile siglei; animat = buclă rAF care se oprește cât timp fila e ascunsă sau hero-ul e în afara ecranului */
   function startMosaic(cv, live) {
     var cx; try { cx = cv.getContext('2d'); } catch (e) { } if (!cx) return null;
-    var w, h, cols, rows, S = 54, t = live ? 0 : 2.4, mx = -999, my = -999, C = PAL, raf = 0, pend = 0, seen = true, io = null, ptr = live || !reduceMo();
+    var lite = !!(window.matchMedia && matchMedia('(max-width:1100px), (pointer:coarse)').matches), w, h, cols, rows, S = lite ? 78 : 54, fr = 0, t = live ? 0 : 2.4, mx = -999, my = -999, C = PAL, raf = 0, pend = 0, seen = true, io = null, ptr = live || !reduceMo();
     function draw() {
       cx.clearRect(0, 0, w, h);
       for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
@@ -473,7 +473,7 @@ window.I18N.boot(function () {
       cx.globalAlpha = 1;
     }
     function size() { var r = cv.getBoundingClientRect(); w = cv.width = Math.max(1, Math.round(r.width)); h = cv.height = Math.max(1, Math.round(r.height)); cols = Math.ceil(w / S); rows = Math.ceil(h / S); draw(); }
-    function loop() { raf = 0; if (!seen || document.hidden || !document.body.contains(cv)) return; t += .012; draw(); raf = requestAnimationFrame(loop); }
+    function loop() { raf = 0; if (!seen || document.hidden || !document.body.contains(cv)) return; if (!lite || (fr++ & 1)) { t += lite ? .024 : .012; draw(); } raf = requestAnimationFrame(loop); } /* pe mobil/tabletă: celule mai mari, ~30 cadre/s */
     function wake() { if (live && !raf && seen && !document.hidden && document.body.contains(cv)) raf = requestAnimationFrame(loop); }
     function sleep() { cancelAnimationFrame(raf); raf = 0; }
     function redraw() { if (!live && !pend) pend = requestAnimationFrame(function () { pend = 0; draw(); }); } /* cadrul static se redesenează doar la mișcarea mouse-ului */
