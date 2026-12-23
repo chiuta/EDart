@@ -523,25 +523,21 @@ html[data-hero=off] .pxl,html[data-hero=off] .hero-logo,html[data-hero=off] .blo
 /* eticheta din bara „Îl vreau” stă pe fundal alb în toate temele: text închis, nu culoarea „mut” a temei (în temele întunecate ieșea deschis pe alb, 1,97:1) */
 .viewer.ss .ssbuy .ssl{color:#000}
 
-/* antet ca pe edart.ro: siglă pătrată mare, EDART + slogan, meniu ascuns în buton rotund; se compactează la derulare (.sm) */
-.brand>img{width:150px;height:150px;object-fit:contain;transition:width .2s,height .2s}
-.brand b{font-family:"Poppins",system-ui,sans-serif!important;font-weight:700;font-size:1.5rem!important;letter-spacing:0!important;text-transform:none}
+/* antet ca pe edart.ro: siglă pătrată mare, artED (Hiatus) + slogan, meniu într-un buton rotund; nu e lipit de ecran (derulare fluidă pe mobil) */
+.top{position:relative;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);align-items:center;padding-block:.8rem}
+.brand>img{width:150px;height:150px;object-fit:contain}
+html .brand b{font-family:"Hiatus",var(--serif)!important;font-weight:400;font-size:2.6rem!important;line-height:1;letter-spacing:.01em!important;text-transform:none}
 .brand small{font-size:1rem;color:var(--ink)}
 .brand>span{min-width:0;min-height:0}
-.top{align-items:center;padding-block:.8rem;transition:padding .2s}
-.top.sm{padding-block:.4rem}.top.sm .brand>img{width:52px;height:52px}
 .menu{display:inline-flex;width:56px;height:56px;font-size:1.6rem;background:var(--line);border:0}
-#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:.6rem;border-bottom:1px solid var(--line);margin:0}
+#nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:.6rem;border-bottom:1px solid var(--line);margin:0;z-index:20}
 #nav.open{display:flex}
 .top .tools{margin-left:auto}
 @media(max-width:860px){
  .top{flex-wrap:wrap;justify-content:center}
- .brand{flex-direction:column;text-align:center;gap:.4rem;flex:1 0 100%;justify-content:center}
+ .brand{flex-direction:column;text-align:center;gap:.3rem;flex:1 0 100%;justify-content:center}
  .brand>img{width:130px;height:130px}
  .top .tools{margin-left:0;justify-content:center}
- .top.sm{flex-wrap:nowrap;justify-content:flex-start}
- .top.sm .brand{flex-direction:row;flex:0 1 auto;text-align:start;gap:.6rem}
- .top.sm .brand>img{width:44px;height:44px}
- .top.sm .brand small{display:none}
- .top.sm .tools{margin-left:auto}
+ .blob.cut img{animation:none;filter:none}
+ .reveal{opacity:1;transform:none;transition:none}
 }

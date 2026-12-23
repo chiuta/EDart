@@ -458,7 +458,7 @@ window.I18N.boot(function () {
   function reduceMo() { try { return matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; } }
   /* Mișcarea din hero rulează doar dacă vizitatorul a ales-o (butonul Pauză/Redare sau „Animații”) sau, implicit, dacă „Animații” e bifat și sistemul nu cere „mișcare redusă”.
      Altfel (mișcare redusă, animații oprite sau pauză) se pictează UN SINGUR cadru static, fără buclă; mouse-ul îl mai influențează doar dacă sistemul nu cere „mișcare redusă”. */
-  function heroOn() { return prefs.hero != null ? !!prefs.hero : (!!prefs.motion && !reduceMo()); }
+  function heroOn() { return prefs.hero != null ? !!prefs.hero : (!!prefs.motion && !reduceMo() && !(window.matchMedia && matchMedia('(max-width:860px), (pointer:coarse)').matches)); }
   /* mozaic de pătrate pastel în culorile siglei; animat = buclă rAF care se oprește cât timp fila e ascunsă sau hero-ul e în afara ecranului */
   function startMosaic(cv, live) {
     var cx; try { cx = cv.getContext('2d'); } catch (e) { } if (!cx) return null;
@@ -542,7 +542,6 @@ window.I18N.boot(function () {
   function focusMain() { var hd = $('.top'), y = Math.max(0, Math.round(app.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 0))); app.focus({ preventScroll: true }); try { scrollTo({ top: y, behavior: 'instant' }); } catch (e) { scrollTo(0, y); } }
   /* „Sari la conținut”: href="#app" ar duce în afara paginii pe paginile statice (au <base href="/">) și la „Pagină negăsită” în aplicație, deci click/Enter se tratează aici */
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.skip'); if (a) { e.preventDefault(); focusMain(); } });
-  (function () { var t = document.querySelector('header.top'); if (!t) return; var f = function () { t.classList.toggle('sm', (window.scrollY || 0) > 60); }; addEventListener('scroll', f, { passive: true }); f(); })();
   var ROUTED = ''; /* ruta afișată ultima oară ('' = încă nimic: prima randare) */
   var META_TX = null; /* [[element meta, text original]…] — vezi route() */
   /* prima pagină de start prerandată (doar „/”, în română, tema implicită): hero-ul, banda și rândul social rămân neatinse, ca animațiile să nu repornească și să nu apară salturi; restul se înlocuiește pe loc */
