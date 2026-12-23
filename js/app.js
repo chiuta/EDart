@@ -131,7 +131,7 @@ window.I18N.boot(function () {
   /* ---------- carduri ---------- */
   function itemCard(it) {
     var c = catOf(it.cat), p = minPrice(it);
-    return '<div class="card reveal"><button class="pick" data-open="' + it.id + '"><div class="im">' + img(it.img, it.title) + (it.series ? '<span class="badge">' + esc(it.series) + '</span>' : '') + '</div><div class="tx"><h2 class="h3">' + esc(it.title) + '</h2><div class="mut">' + esc(c.short) + (it.size ? ' · ' + esc(it.size) : '') + '</div><div class="pr">' + (p == null ? 'preț în tabel' : (it.options.length > 1 || (it.canvasChoice && it.cat !== 'limitata') ? 'de la ' : '') + lei(p)) + '</div></div></button></div>';
+    return '<div class="card reveal"><button class="pick" data-open="' + it.id + '"><div class="im">' + img(it.img, it.title) + (it.series ? '<span class="badge">' + esc(it.series) + '</span>' : '') + '</div><div class="tx"><h2 class="h3">' + esc(it.title) + '</h2><div class="mut">' + esc(c.short) + (it.size ? ' · ' + esc(it.size) : '') + '</div><div class="pr">' + (p == null ? TX('preț la cerere') : (it.options.length > 1 || (it.canvasChoice && it.cat !== 'limitata') ? 'de la ' : '') + lei(p)) + '</div></div></button></div>';
   }
   function catCard(c) {
     var n = D.items.filter(function (i) { return i.cat === c.id; }).length;

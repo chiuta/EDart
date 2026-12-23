@@ -188,7 +188,7 @@ function mainImg(src, alt) {
   const d = imgSize(src);
   return `<img src="${esc(src)}"${d ? ` width="${d[0]}" height="${d[1]}"` : ''} alt="${esc(alt)}" style="max-width:100%;max-height:75vh;${d ? `width:min(${d[0]}px,100%,calc(75vh*${(d[0] / d[1]).toFixed(4)}))` : 'width:auto'};height:auto" loading="eager" fetchpriority="high" decoding="async">`;
 }
-const card = (it, hi) => `<article class="card"><a href="lucrare/${slug(it)}/">${itemImg(it) ? gridImg(itemImg(it), it.title, hi) : ''}</a><div class="tx"><h2 class="h3"><a href="lucrare/${slug(it)}/">${esc(it.title)}</a></h2><p class="mut">${esc(it.size || '')} ${price(it) ? '· ' + price(it) : ''}</p></div></article>`;
+const card = (it, hi) => `<article class="card"><a href="lucrare/${slug(it)}/">${itemImg(it) ? gridImg(itemImg(it), it.title, hi) : ''}</a><div class="tx"><h2 class="h3"><a href="lucrare/${slug(it)}/">${esc(it.title)}</a></h2><p class="mut">${esc(it.size || '')} ${price(it) ? '· ' + price(it) : 'preț la cerere'}</p></div></article>`;
 
 /* JSON-LD pentru o lucrare: Product (+ VisualArtwork la tablouri și fotografii). Doar date din js/data.js: fără stoc și fără alte fapte inventate —
    „availability” lipsește intenționat (pagina arată doar variante și prețuri + cerere de ofertă). Un singur preț → Offer; mai multe → AggregateOffer cu Offer-uri */
