@@ -1158,13 +1158,16 @@ window.addEventListener('resize',fix);window.addEventListener('orientationchange
 new MutationObserver(function(){requestAnimationFrame(fix)}).observe(document.body,{childList:true,subtree:true});
 setInterval(fix,700)})();
 
-/* sloganul din antet: pe două rânduri, primul cuvânt singur (în toate limbile cu spații; ro e imagine) */
+/* sloganul din antet: pe două rânduri, primul cuvânt singur (în toate limbile cu spații; ro e imagine). Înainte de orice traducere a DOM-ului rândul se
+   desface la loc (textul trebuie să fie identic cu cel din dicționar), iar după traducere se reface. */
 (function () {
-  var sm = document.querySelector('.brand small'); if (!sm) return; var busy = false;
-  function fix() {
-    if (busy || sm.querySelector('br')) return; var t = (sm.textContent || '').trim(), i = t.indexOf(' ');
+  var sm = document.querySelector('.brand small'); if (!sm) return;
+  function unsplit() { if (!sm.querySelector('br')) return; var t = ''; for (var k = 0; k < sm.childNodes.length; k++) { var c = sm.childNodes[k]; t += c.nodeName === 'BR' ? ' ' : c.textContent; } sm.textContent = t.replace(/\s+/g, ' ').trim(); }
+  function split() {
+    if (sm.querySelector('br')) return; var t = (sm.textContent || '').trim(), i = t.indexOf(' ');
     if (i < 1 || /[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(t)) return;
-    busy = true; sm.textContent = ''; sm.append(t.slice(0, i), document.createElement('br'), t.slice(i + 1)); busy = false;
+    sm.textContent = ''; sm.append(t.slice(0, i), document.createElement('br'), t.slice(i + 1));
   }
-  fix(); new MutationObserver(fix).observe(sm, { childList: true, characterData: true, subtree: true });
+  var II = window.I18N; if (II && II.tDOM) { var t0 = II.tDOM; II.tDOM = function () { unsplit(); var r = t0.apply(this, arguments); split(); return r; }; }
+  split();
 })();
