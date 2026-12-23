@@ -611,3 +611,5 @@ html[lang=ro] .brand small{width:var(--slog)}
  .top .tools{margin-left:auto}
 }
 @media(min-width:861px){.hero.ath .ath-grid{grid-template-columns:minmax(calc(var(--logo) + 1.2rem + var(--slog)),1.05fr) .95fr}}
+/* banda portocalie: Yu Gothic (font de sistem Windows/macOS; fără el, cel mai apropiat sans), majuscule */
+html .marq-in{font-family:"Yu Gothic","YuGothic","Yu Gothic UI","Meiryo","Hiragino Sans","Noto Sans JP","Segoe UI",system-ui,sans-serif;font-weight:700;text-transform:uppercase}
