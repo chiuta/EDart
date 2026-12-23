@@ -68,11 +68,11 @@ window.I18N.boot(function () {
     syncCart();
   }
   function cartText() {
-    var tot = 0, ln = cart.map(function (l) {
-      var it = itemOf(l.id); if (!it) return ''; var u = unit(it, l.oi, l.cotton), t = lineTotal(u, l.q); if (t != null) tot += t;
+    var tot = 0, onreq = false, ln = cart.map(function (l) {
+      var it = itemOf(l.id); if (!it) return ''; var u = unit(it, l.oi, l.cotton), t = lineTotal(u, l.q); if (t != null) tot += t; else onreq = true;
       return '• ' + it.title + ' — ' + it.options[l.oi].l + (l.cotton ? ' (pânză de bumbac)' : '') + (l.extra ? ' [' + l.extra + ']' : '') + ' × ' + l.q + (disc(l.q) ? ' (-' + disc(l.q) + '%)' : '') + ' = ' + (t == null ? 'preț la cerere' : t + ' lei');
     }).filter(Boolean);
-    return 'Bună ziua,\n\nAș dori o ofertă pentru:\n' + ln.join('\n') + '\n\nTotal estimat: ' + tot + ' lei (fără eventuale taxe de livrare).\n';
+    return 'Bună ziua,\n\nAș dori o ofertă pentru:\n' + ln.join('\n') + '\n\nTotal estimat: ' + (onreq ? 'preț la cerere' : tot + ' lei') + ' (fără eventuale taxe de livrare).\n';
   }
   /* ---------- trimitere prin e-mail și copiere (fără server) ---------- */
   var MAIL_MAX = 1800; /* lungimea maximă a linkului mailto: codat; unele programe de e-mail taie tăcut la ~2000 */
@@ -316,11 +316,11 @@ window.I18N.boot(function () {
   function pageCart() {
     var h = '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Cerere de ofertă</div><h1>Cerere de ofertă</h1>';
     if (!cart.length) return h + '<p>Cererea este goală. <a href="#/portofoliu">Alege lucrări din portofoliu</a>.</p></div></section>';
-    var tot = 0;
+    var tot = 0, onreq = false;
     h += '<table><thead><tr><th>Lucrare</th><th>Variantă</th><th>Cant.</th><th>Total</th><th><span class="vh">Acțiuni</span></th></tr></thead><tbody>' + cart.map(function (l, i) {
-      var it = itemOf(l.id); if (!it) return ''; var t = lineTotal(unit(it, l.oi, l.cotton), l.q); if (t != null) tot += t;
+      var it = itemOf(l.id); if (!it) return ''; var t = lineTotal(unit(it, l.oi, l.cotton), l.q); if (t != null) tot += t; else onreq = true;
       return '<tr><td>' + esc(it.title) + '</td><td>' + esc(it.options[l.oi].l) + (l.cotton ? ' · bumbac' : '') + (l.extra ? '<br><small>' + esc(l.extra) + '</small>' : '') + '</td><td><input type="number" min="1" value="' + l.q + '" data-q="' + i + '" style="width:5rem" aria-label="Cantitate"></td><td>' + (t == null ? TX('preț la cerere') : lei(t)) + (disc(l.q) ? ' <small>(-' + disc(l.q) + '%)</small>' : '') + '</td><td><button class="chip" data-del="' + i + '" aria-label="Șterge">✕</button></td></tr>';
-    }).join('') + '</tbody></table><p class="sum">Total estimat: ' + lei(tot) + '</p><p class="mut">Estimare orientativă; livrarea și eventualele personalizări se stabilesc cu artistul. Reduceri: 5 buc. = 5%, 10 buc. = 10%.</p><p class="mut">Mesajul către artist este scris în română; îl poți modifica înainte de a-l trimite.</p><div class="cta"><button type="button" class="btn pri" id="mailCart">Trimite prin e-mail</button><button type="button" class="btn" id="copyCart">Copiază textul</button><button type="button" class="btn" id="clearCart">Golește</button></div><p class="mut" id="cartStat" role="status" aria-live="polite"></p><textarea class="fulltxt" id="cartFull" rows="10" readonly hidden aria-label="Textul complet, pentru copiere manuală"></textarea></div></section>';
+    }).join('') + '</tbody></table><p class="sum">' + (onreq ? TX('Total estimat: {0}', TX('preț la cerere')) : 'Total estimat: ' + lei(tot)) + '</p><p class="mut">Estimare orientativă; livrarea și eventualele personalizări se stabilesc cu artistul. Reduceri: 5 buc. = 5%, 10 buc. = 10%.</p><p class="mut">Mesajul către artist este scris în română; îl poți modifica înainte de a-l trimite.</p><div class="cta"><button type="button" class="btn pri" id="mailCart">Trimite prin e-mail</button><button type="button" class="btn" id="copyCart">Copiază textul</button><button type="button" class="btn" id="clearCart">Golește</button></div><p class="mut" id="cartStat" role="status" aria-live="polite"></p><textarea class="fulltxt" id="cartFull" rows="10" readonly hidden aria-label="Textul complet, pentru copiere manuală"></textarea></div></section>';
     return h;
   }
 
