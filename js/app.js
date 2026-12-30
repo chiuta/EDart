@@ -207,7 +207,7 @@ window.I18N.boot(function () {
   }
   function pageExpos() {
     return '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Expoziții</div><h1>Expoziții</h1><p class="mut" style="max-width:52rem">Expoziții personale și de grup la care a participat Eugen Demetercă.</p>' + (D.expos || []).map(function (x) {
-      return '<article class="panel reveal" id="' + esc(x.id) + '" style="margin-bottom:1.5rem"><h2>' + esc(x.title) + '</h2><p class="mut">' + esc(x.meta) + '</p><p>' + esc(x.text) + '</p><div class="grid">' + x.imgs.map(function (u) { return '<div class="card"><a class="im" href="' + esc(u) + '" target="_blank" rel="noopener">' + img(u, x.title) + '</a></div>'; }).join('') + '</div></article>';
+      return '<article class="panel reveal" id="' + esc(x.id) + '" style="margin-bottom:1.5rem"><h2>' + esc(x.title) + '</h2><p class="mut">' + esc(x.meta) + '</p><p>' + esc(x.text) + '</p><div class="grid">' + x.imgs.map(function (u) { return '<div class="card"><div class="im gimg" data-full="' + esc(u) + '" role="button" tabindex="0">' + img(u, x.title) + '</div></div>'; }).join('') + '</div></article>';
     }).join('') + '</div></section>';
   }
   var SRC = { facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' }, socialShown = 18;
@@ -859,7 +859,7 @@ window.I18N.boot(function () {
     var spb = e.target.closest && e.target.closest('[data-sharep]'); if (spb) { sharePage('artED', ORIGIN + '/social/p/' + spb.dataset.sharep + '/', spb); return; }
     var pgb = e.target.closest && e.target.closest('#pgShare'); if (pgb) { sharePage(document.title, staticUrl(), pgb); return; }
     var g = e.target.closest && e.target.closest('.gimg');
-    if (g) { var all = $$('.gimg'), urls = all.map(function (x) { var m = x.querySelector('img'); return { u: x.dataset.full, cap: m ? m.alt : '', lo: x.dataset.lo, orig: x.dataset.orig, sid: x.dataset.sid }; }); ssOpen(urls, all.indexOf(g), g); return; }
+    if (g) { if (g.tagName === 'A') e.preventDefault(); var all = $$('.gimg'), urls = all.map(function (x) { var m = x.querySelector('img'); return { u: x.dataset.full, cap: m ? m.alt : '', lo: x.dataset.lo, orig: x.dataset.orig, sid: x.dataset.sid }; }); ssOpen(urls, all.indexOf(g), g); return; }
     var lim = e.target.closest && e.target.closest('.lim');
     if (lim && !e.target.closest('button')) { var im = lim.querySelector('img'); if (!im) return; var items = lightList.map(function (id) { return { id: id, u: itemOf(id).img }; }); ssOpen(items, lightIdx, lim); }
   });
