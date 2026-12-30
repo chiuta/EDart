@@ -123,7 +123,7 @@ window.I18N.boot(function () {
   }
 
   /* ---------- meniu ---------- */
-  var NAV = [['#/', 'Acasă'], ['#/portofoliu', 'Portofoliu'], ['#/cursuri', 'Cursuri'], ['#/blog', 'Articole'], ['#/social', 'Din social'], ['#/despre', 'Despre mine'], ['#/contact', 'Contact']];
+  var NAV = [['#/', 'Acasă'], ['#/portofoliu', 'Portofoliu'], ['#/expozitii', 'Expoziții'], ['#/cursuri', 'Cursuri'], ['#/blog', 'Articole'], ['#/social', 'Din social'], ['#/despre', 'Despre mine'], ['#/contact', 'Contact']];
   function renderNav(cur) {
     $('#nav').innerHTML = HT(NAV.map(function (n) { var on = cur === n[0] || (n[0] !== '#/' && cur.indexOf(n[0]) === 0); return '<a href="' + n[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '<button type="button" class="navlang" id="navLang" aria-haspopup="dialog"><span aria-hidden="true">🌐</span> <span class="nl">Limba</span> <b lang="' + I.cur().c + '" data-notr>' + esc(I.cur().n) + '</b></button>');
     $('#nav').classList.remove('open'); $('#btnMenu').setAttribute('aria-expanded', 'false');
@@ -204,6 +204,11 @@ window.I18N.boot(function () {
     return '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Cursuri / ateliere</div><h1>Cursuri și ateliere</h1>' + (D.coursesPage ? '<div class="prose" style="max-width:52rem">' + D.coursesPage.intro.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '<h2>De ce te-ar interesa un astfel de curs?</h2><ul>' + D.coursesPage.why.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><h2>Ce vei învăța din acest curs?</h2><ul>' + D.coursesPage.learn.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') + '<div class="two"><div>' + D.courses.map(function (k) {
       return '<div class="panel reveal" style="margin-bottom:1rem"><h2>' + esc(k.title) + '</h2><p class="mut">' + esc(k.level) + '</p><p>' + esc(k.text) + '</p>' + (k.topics.length ? '<ul>' + k.topics.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
     }).join('') + '<p class="note">Nu sunt anunțate date sau prețuri pentru sesiuni viitoare. Pentru înscrieri sau o ofertă, scrie la <a href="mailto:' + S.email + '">' + S.email + '</a>, sau prin <a href="#/contact">pagina de contact</a>. Ateliere anterioare: ' + D.pastEvents.join(', ') + '.</p></div><div class="panel">' + img(c.cover, 'Cursuri artED') + '</div></div><h2 style="margin-top:2rem">Din ateliere</h2><div class="grid">' + D.gallery.cursuri.map(function (u, i) { return '<div class="card reveal"><div class="im">' + img(u, 'Atelier ' + (i + 1)) + '</div></div>'; }).join('') + '</div></div></section>';
+  }
+  function pageExpos() {
+    return '<section><div class="wrap"><div class="crumbs"><a href="#/">Acasă</a> › Expoziții</div><h1>Expoziții</h1><p class="mut" style="max-width:52rem">Expoziții personale și de grup la care a participat Eugen Demetercă.</p>' + (D.expos || []).map(function (x) {
+      return '<article class="panel reveal" id="' + esc(x.id) + '" style="margin-bottom:1.5rem"><h2>' + esc(x.title) + '</h2><p class="mut">' + esc(x.meta) + '</p><p>' + esc(x.text) + '</p><div class="grid">' + x.imgs.map(function (u) { return '<div class="card"><a class="im" href="' + esc(u) + '" target="_blank" rel="noopener">' + img(u, x.title) + '</a></div>'; }).join('') + '</div></article>';
+    }).join('') + '</div></section>';
   }
   var SRC = { facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' }, socialShown = 18;
   function socialHomeSec() {
@@ -565,6 +570,7 @@ window.I18N.boot(function () {
     var k = p[0] || '';
     if (k === '') html = pageHome();
     else if (k === 'portofoliu') html = pagePortfolio(p[1] && catOf(p[1]) ? p[1] : null);
+    else if (k === 'expozitii') html = pageExpos();
     else if (k === 'cursuri') html = pageCourses();
     else if (k === 'blog') html = p[1] ? pagePost(p[1]) : pageBlog();
     else if (k === 'social') { socialShown = 18; EDIT = p[1] === 'edit'; html = pageSocial(SRC[p[1]] ? p[1] : null); }
@@ -575,7 +581,7 @@ window.I18N.boot(function () {
     else if (k === 'calitate') html = pageQuality();
     else html = page404();
     var y = scrollY, first = !ROUTED; if (hy) hydrate(HT(html)); else app.innerHTML = HT(html); app.removeAttribute('data-pre'); renderNav(h); ROUTED = h; if (soft === true || hy) scrollTo(0, y); else { scrollTo(0, 0); if (!first) app.focus({ preventScroll: true }); } /* focusul trece pe <main> doar după o navigare făcută de vizitator, nu la încărcarea inițială (altfel primul Tab ar sări peste antet și peste „Sari la conținut”) */
-    var TT = { portofoliu: 'Portofoliu', cursuri: 'Cursuri', blog: 'Articole', social: 'Rețele sociale', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' };
+    var TT = { portofoliu: 'Portofoliu', expozitii: 'Expoziții', cursuri: 'Cursuri', blog: 'Articole', social: 'Rețele sociale', despre: 'Despre mine', contact: 'Contact', cerere: 'Cerere de ofertă', legal: 'Confidențialitate', calitate: 'Calitate și securitate' };
     var known = !k || TT[k]; document.title = TX(!k ? 'artED — arta lui Eugen Demetercă' : (known ? TT[k] + ' — artED' : 'Pagină negăsită — artED'));
     /* metaetichetele de descriere și partajare urmează limba aleasă (în pagina rădăcină sunt scrise în română; textul original se reține o dată, ca cheie de traducere) */
     if (!META_TX) META_TX = ['meta[name=description]', 'meta[property="og:description"]', 'meta[name="twitter:description"]', 'meta[property="og:image:alt"]', 'meta[name="twitter:image:alt"]'].map(function (q) { var m = document.querySelector(q); return m && [m, m.getAttribute('content') || '']; }).filter(Boolean);

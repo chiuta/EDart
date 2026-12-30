@@ -21,7 +21,7 @@ await p.evaluate(() => { document.documentElement.dataset.theme = 'galerie'; });
 await go('#/', 900); for (let y = 0; y < 6; y++) { await p.evaluate(() => window.scrollBy(0, 1200)); await wait(250); }
 await go('#/portofoliu', 400);
 await p.evaluate(() => { document.documentElement.dataset.theme = 'atelier'; });
-for (const h of ['#/portofoliu', ...D.cats.map(c => '#/portofoliu/' + c), '#/cursuri', '#/blog', ...D.posts.map(x => '#/blog/' + x), '#/despre', '#/contact', '#/legal', '#/nu-exista']) { await go(h, 700); for (let y = 0; y < 3; y++) { await p.evaluate(() => window.scrollBy(0, 1500)); await wait(120); } }
+for (const h of ['#/portofoliu', ...D.cats.map(c => '#/portofoliu/' + c), '#/expozitii', '#/cursuri', '#/blog', ...D.posts.map(x => '#/blog/' + x), '#/despre', '#/contact', '#/legal', '#/nu-exista']) { await go(h, 700); for (let y = 0; y < 3; y++) { await p.evaluate(() => window.scrollBy(0, 1500)); await wait(120); } }
 await go('#/calitate', 1700);
 for (const h of ['#/social', '#/social/facebook', '#/social/instagram', '#/social/youtube']) { await go(h, 2200); for (let y = 0; y < 3; y++) { await p.evaluate(() => window.scrollBy(0, 2500)); await wait(250); } const mb = p.locator('#moreSoc'); if (await mb.count()) await mb.click().catch(() => { }); await wait(200); }
 // cerere de ofertă cu produse

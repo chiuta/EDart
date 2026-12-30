@@ -245,6 +245,11 @@ page('despre/', {
   title: 'Despre Eugen Demetercă — artED', desc: A.lead, img: A.img, pri: '0.7',
   body: `<section><div class="wrap prose">${crumbs(['Acasă', './'], ['Despre'])}<h1>Despre Eugen Demetercă</h1><p>${esc(A.lead)}</p>${(A.full || []).map(t => `<p>${esc(t)}</p>`).join('')}<p>${esc(A.studies)}</p>${A.timeline ? `<h2 class="h3">Parcurs</h2><ul>${A.timeline.map(([a, b]) => `<li><b>${esc(a)}</b> — ${esc(b)}</li>`).join('')}</ul>` : ''}${A.awards ? `<h2 class="h3">Premii</h2><ul>${A.awards.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div></section>`
 });
+// Expoziții
+page('expozitii/', {
+  title: 'Expoziții — artED', desc: 'Expoziții personale și de grup la care a participat Eugen Demetercă.', img: D.expos?.[0]?.imgs?.[0], pri: '0.8',
+  body: `<section><div class="wrap">${crumbs(['Acasă', './'], ['Expoziții'])}<h1>Expoziții</h1><p class="mut" style="max-width:52rem">Expoziții personale și de grup la care a participat Eugen Demetercă.</p>${(D.expos || []).map((x, xi) => `<article class="panel" id="${esc(x.id)}" style="margin-bottom:1.5rem"><h2>${esc(x.title)}</h2><p class="mut">${esc(x.meta)}</p><p>${esc(x.text)}</p><div class="grid">${x.imgs.map((u, k) => `<div class="card"><a class="im" href="/${esc(u)}" target="_blank" rel="noopener">${gridImg(u, x.title, !xi && !k)}</a></div>`).join('')}</div></article>`).join('')}</div></section>`
+});
 // Cursuri
 page('cursuri/', {
   title: 'Cursuri de grafică asistată de IA — artED', desc: (D.coursesPage?.intro || []).slice(0, 2).join(' ') || 'Cursuri de grafică asistată de inteligența artificială.', img: cat('cursuri')?.cover, pri: '0.7',

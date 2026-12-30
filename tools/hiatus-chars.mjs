@@ -7,7 +7,7 @@ import { chromium } from './pw.mjs';
 const base = process.env.BASE || 'http://127.0.0.1:8812';
 const langs = (process.argv[2] || 'ro,en').split(',');
 const core = (/^CORE = "([^"]*)"/m.exec(fs.readFileSync(new URL('./hiatus_subset.py', import.meta.url), 'utf8')) || [])[1] || '';
-const routes = ['', 'portofoliu', 'portofoliu/limitata', 'portofoliu/deschisa', 'portofoliu/foto', 'portofoliu/calendare', 'cursuri', 'blog', 'blog/fotografii-simple', 'blog/making-of-fire-punk', 'blog/prelucrata-sau-nu', 'social', 'despre', 'contact', 'cerere', 'legal', 'calitate', 'zzz'];
+const routes = ['', 'portofoliu', 'portofoliu/limitata', 'portofoliu/deschisa', 'portofoliu/foto', 'portofoliu/calendare', 'expozitii', 'cursuri', 'blog', 'blog/fotografii-simple', 'blog/making-of-fire-punk', 'blog/prelucrata-sau-nu', 'social', 'despre', 'contact', 'cerere', 'legal', 'calitate', 'zzz'];
 const b = await chromium.launch({ args: ['--no-sandbox'] });
 for (const lang of langs) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });

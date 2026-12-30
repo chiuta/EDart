@@ -67,7 +67,7 @@ async function visit(L) {
     const { ctx, p } = await mk();
     await go(p, '#/', 1100); const D = await p.evaluate(() => ({ cats: window.EDART.categories.map(c => c.id), post: window.EDART.posts[0].id, items: window.EDART.items.map(i => ({ id: i.id, cat: i.cat, cc: !!i.canvasChoice })), names: window.EDART.items.map(i => i.title) })); D.names.forEach(n => NAMES.add(String(n).trim()));
     await snap(p, '#/');
-    for (const h of ['#/portofoliu', ...D.cats.map(c => '#/portofoliu/' + c), '#/cursuri', '#/blog', '#/blog/' + D.post, '#/despre', '#/contact', '#/cerere', '#/legal', '#/calitate', '#/zzz']) { await go(p, h); await snap(p, h); }
+    for (const h of ['#/portofoliu', ...D.cats.map(c => '#/portofoliu/' + c), '#/expozitii', '#/cursuri', '#/blog', '#/blog/' + D.post, '#/despre', '#/contact', '#/cerere', '#/legal', '#/calitate', '#/zzz']) { await go(p, h); await snap(p, h); }
     for (const h of ['#/social', '#/social/facebook', '#/social/instagram', '#/social/youtube']) { await go(p, h, 1600); await snap(p, h, 2); }
     { // articol: „Vocea care citește” (pornit/oprit) și distribuirea paginii
       await go(p, '#/blog/' + D.post, 1500); const rd = p.locator('[data-read]').first(); if (await rd.count()) { await rd.click().catch(() => { }); await p.waitForTimeout(350); await snapIn(p, 'articol: citire pornită'); await rd.click().catch(() => { }); await p.waitForTimeout(250); }
